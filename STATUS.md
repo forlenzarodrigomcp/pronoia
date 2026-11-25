@@ -30,3 +30,9 @@ Los siguientes datos fueron informados en el chat anterior, reproducido por el u
 - AGENTS.md: protocolo permanente de persistencia, recuperación, verificación y commits parciales.
 - STATUS.md: registro inicial con referencias y tarea pendiente.
 - No se modificó el código de la aplicación, no se ejecutaron pruebas funcionales ni se realizó un despliegue manual. El SHA del commit que crea este documento se verifica en el historial de Git, no se autorreferencia aquí.
+
+## Recuperación cartográfica — nuevo hito (25/11/2026)
+- Rama actualizada por fast-forward desde 8fdbb2a9a625b4bfffb84eccaf0499a8bf5b0ef4 hasta f38553eb7fa1aa8d90ef829aae4ce720e2658d24, sin sobrescribir cambios.
+- Se recuperó el GeoJSON público completo 2025/TdF.geojson del repositorio tartagalensis/circuitos_electorales_AR a partir del blob Git d000285461a76269a6432c600bfb945351d2784a; 8.657.876 caracteres, 65 features MultiPolygon. Licencia CC BY 4.0; fuente: https://github.com/tartagalensis/circuitos_electorales_AR .
+- Se inspeccionó la sección Geografía electoral de index.html: contiene resultados provinciales, controles CSV y distribución por sección; no contiene los registros originales ni polígonos integrados. Los archivos originales y el SHA del árbol pendiente no se recuperaron mediante búsqueda de archivos y conversaciones.
+- Próximo paso: implementar visualización de referencia de polígonos, identificadores y navegación, sin asignar cifras a circuitos ni inferir correspondencias no verificadas. Mantener separado del escrutinio. Validar y guardar en esta rama antes de considerar producción.
