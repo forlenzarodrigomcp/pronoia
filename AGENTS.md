@@ -15,3 +15,12 @@ Pronoia es una base de conocimiento institucional de Tierra del Fuego. El usuari
 
 ## Estado inicial
 La v06 original está en index.html. GitHub está conectado. Cloudflare fue creado por el usuario, pero su conexión y despliegue no están verificados. La prioridad inicial es habilitar un flujo de despliegue seguro y gratuito y luego realizar mejoras iterativas.
+
+## Persistencia y continuidad del desarrollo (25/11/2026)
+- Durante el desarrollo de PRONOIA, no depender exclusivamente del contexto de la conversación.
+- Guardar periódicamente los avances en GitHub mediante commits parciales, pequeños y descriptivos, y actualizar STATUS.md con tareas completadas, archivos modificados, SHA de commits, verificaciones realizadas, problemas pendientes y próximo paso.
+- No acumular todo el trabajo en una única operación final. Priorizar que cualquier conversación nueva pueda retomar el desarrollo sin repetir procedimientos ni perder información.
+- Al iniciar o retomar un trabajo, leer AGENTS.md y STATUS.md, comprobar la rama y el HEAD real y reconciliar cualquier divergencia antes de editar. No asumir que un árbol Git creado equivale a un commit o despliegue.
+- Antes de una operación extensa, registrar el punto de partida. Después de cada hito verificable, persistir los cambios en una rama de trabajo, comprobar el commit y actualizar el registro; no publicar cambios parciales automáticamente. Si se crea un objeto Git sin actualizar una referencia, conservar su SHA y el SHA padre en el registro.
+- Nunca inventar datos ni declarar completada una operación sin verificar su resultado. Distinguir pruebas ejecutadas de pendientes, resultados informados por conversaciones previas de los reproducidos, y commit de despliegue efectivo.
+- Mantener STATUS.md actualizado al cerrar o interrumpir una tarea; no incluir claves, tokens, datos personales ni material confidencial nuevo. Para evitar autorreferencias imposibles, registrar el SHA del último commit de trabajo y verificar externamente el SHA del commit que guarda el estado.
