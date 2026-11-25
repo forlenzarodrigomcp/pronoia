@@ -1,3 +1,4 @@
+import logoBase64 from './logo-lla-png.mjs';
 import mapBase64 from './hidrocarburos-map.mjs';
 
 export async function serve(request, _env, html) {
@@ -7,8 +8,12 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-WEGPfJLQPZ8meL98g0xKpL4CbxxWt2Pt2AYQkQ8U79Y='; style-src 'unsafe-inline'; img-src 'self' https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_La_Libertad_Avanza_%28sin_%C3%A1guila%29.svg; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-WEGPfJLQPZ8meL98g0xKpL4CbxxWt2Pt2AYQkQ8U79Y='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
+  if (new URL(request.url).pathname === '/logo-lla.png') {
+    if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
+    return new Response(request.method === 'HEAD' ? null : Uint8Array.from(atob(logoBase64), c => c.charCodeAt(0)), { headers: { ...headers, 'Content-Type': 'image/png', 'Content-Disposition': 'inline', 'Cross-Origin-Resource-Policy': 'same-origin' } });
+  }
   if (new URL(request.url).pathname === '/mapa-hidrocarburos.webp') {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
     return new Response(request.method === 'HEAD' ? null : Uint8Array.from(atob(mapBase64), c => c.charCodeAt(0)), { headers: { ...headers, 'Content-Type': 'image/webp', 'Content-Disposition': 'inline', 'Cross-Origin-Resource-Policy': 'same-origin' } });

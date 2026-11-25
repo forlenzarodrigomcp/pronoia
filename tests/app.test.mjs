@@ -184,5 +184,17 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
   const logo=header.match(/src="([^"]+)"/)[1];
   const {serve}=await import('../worker/serve.mjs');
   const response=await serve(new Request('https://test.invalid'),{},html);
-  assert.ok(response.headers.get('content-security-policy').includes("img-src 'self' "+logo+";"));
+  assert.equal(logo,'/logo-lla.png');
+  assert.ok(response.headers.get('content-security-policy').includes("img-src 'self';"));
+  const png=await serve(new Request('https://test.invalid'+logo),{},html);
+  assert.equal(png.status,200);
+  assert.equal(png.headers.get('content-type'),'image/png');
+  const bytes=Buffer.from(await png.arrayBuffer());
+  assert.equal(bytes.length,209261);
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),760);
+  assert.equal(bytes.readUInt32BE(20),326);
+  const head=await serve(new Request('https://test.invalid'+logo,{method:'HEAD'}),{},html);
+  assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
+  assert.equal((await serve(new Request('https://test.invalid'+logo,{method:'POST'}),{},html)).status,405);
 });
