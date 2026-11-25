@@ -30,3 +30,16 @@ test('2025: totales de los CSV originales por categoría y mesa de control',()=>
     assert.equal(data.tables.flatMap(t=>t.votes[cat]).reduce((a,b)=>a+b,0),expected);
   }
 });
+
+test('2025: controles cartográficos y panel de consulta presentes',()=>{
+  for(const id of ['e25-search','e25-suggestions','e25-find','e25-search-status','e25-zoom-in','e25-zoom-out','e25-zoom-reset','e25-street-link','e25-extent','e25-votes']){
+    assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
+  }
+  assert.match(html,/<div class="e25-workspace">/);
+  assert.match(html,/<div class="e25-detail-pane"/);
+  assert.match(html,/<details class="e25-reference">/);
+  assert.match(html,/<details class="e25-method">/);
+  assert.match(html,/svg\.addEventListener\('pointermove'/);
+  assert.match(html,/e25-street-link/);
+  assert.match(html,/https:\/\/www\.openstreetmap\.org\//);
+});
