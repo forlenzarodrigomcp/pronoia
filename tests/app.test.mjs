@@ -228,3 +228,12 @@ test('En pocas palabras: titular separado, negritas en línea y puntuación cont
   assert.doesNotMatch(css,/\.exec-summary strong\s*\{/);
   assert.match(css,/\.page \.exec-summary \.summary-context strong\{display:inline;font-size:inherit;line-height:inherit/);
 });
+
+test('resúmenes sin elementos de bloque anidados y monto de Salud intacto',()=>{
+  const summaries=[...html.matchAll(/<p class="summary-context">([\s\S]*?)<\/p>/g)];
+  assert.equal(summaries.length,18);
+  assert.equal([...html.matchAll(/<div[^>]*class="exec-summary"/g)].length,18);
+  for(const [,context] of summaries) assert.doesNotMatch(context,/<(?:div|p|section)\b/);
+  const salud=html.match(/<section class="page" id="salud">([\s\S]*?)<\/section>/)[1];
+  assert.match(salud,/<p class="summary-context">[^]*?El reclamo de \$15\.416 millones por aportes adeudados/);
+});
