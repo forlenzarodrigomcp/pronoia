@@ -34,7 +34,7 @@ test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
   assert.ok(html.includes('<h1>Imagen de dirigentes</h1>'));
   assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 12);
   assert.equal([...html.matchAll(/class="image-profile"/g)].length, 14);
-  assert.equal([...html.matchAll(/<table\b/g)].length, 41);
+  assert.equal([...html.matchAll(/<table\b/g)].length, 45);
   for (const [figure] of html.matchAll(/<figure class="data-chart">[\s\S]*?<\/figure>/g)) {
     assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
     assert.match(figure, /download="[^"]+\.csv"/);
@@ -96,4 +96,22 @@ test('creador editorial simplificado interpreta el pedido y añade contexto opta
   for(const id of ['creator-material','creator-context','creator-prepare','creator-packet','creator-open','creator-copy','creator-sources','creator-source-list'])assert.ok(html.includes('id="'+id+'"'),id);
   assert.match(html,/<h1>Creador de contenido<\/h1>/);
   assert.match(html,/class="creator-legacy"/);
+});
+
+test('Fundación Libertad conserva ranking completo, dimensiones, indicadores y fuentes',()=>{
+  const section=html.match(/<section class="page" id="fundacion-libertad">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section,/<h1>Fundación Libertad<\/h1>/);
+  assert.match(section,/<tr class="fl-highlight"><td>7<\/td><td>Tierra del Fuego<\/td><td>7,23<\/td><td>5,30<\/td><td>8,00<\/td><td>6,84<\/td>/);
+  assert.match(section,/<td>24<\/td><td>Formosa<\/td>/);
+  const tables=[...section.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)];
+  assert.deepEqual(tables.map(t=>[...t[1].matchAll(/<tr\b/g)].length),[24,5,5,20]);
+  assert.match(section,/Cargos públicos \/ universo laboral comparable/);
+  assert.match(section,/67,1%/);
+  assert.match(section,/31\/12\/2025/);
+  assert.match(section,/Ficha Tierra del Fuego, p\. 3/);
+  assert.match(section,/Ficha del conjunto provincial, p\. 4/);
+  for(const id of ['panorama','ranking','politica','fiscal','transparencia','contexto','metodo'])assert.ok(section.includes('id="fl-'+id+'"')&&section.includes('data-target="fl-'+id+'"'));
+  assert.match(html,/data-id="fundacion-libertad"/);
+  assert.match(html,/<a class="tile" href="#fundacion-libertad">/);
 });
