@@ -80,17 +80,20 @@ test('ChatGPT handoff encodes complete prompt and preserves fallback for long qu
   assert.match(html, /id="copy-packet"/);
 });
 
-test('creador de contenido prepara instrucciones editoriales por formato', () => {
+test('creador editorial simplificado interpreta el pedido y añade contexto optativo', () => {
   const core=html.match(/\/\/ CREATOR_CORE_START([\s\S]*?)\/\/ CREATOR_CORE_END/);
   assert.ok(core);
   const prompt=new Script(core[1]+'\ncreatorPrompt').runInNewContext();
-  assert.equal(prompt('Gacetilla','Breve',' ',' '),'');
-  const p=prompt('Gacetilla','Breve','Se inauguró una biblioteca.','Conservar la fecha.');
+  assert.equal(prompt('Libre','   '),'');
+  const p=prompt('Gacetilla de prensa','Conservar la fecha.');
   assert.match(p,/Título informativo/);
-  assert.match(p,/Se inauguró una biblioteca\./);
   assert.match(p,/Conservar la fecha\./);
-  assert.match(p,/No inventes cifras/);
-  assert.match(prompt('Corrección de texto','Según el formato','Texto original',''),/Conservá la intención original/);
-  for(const id of ['creator-format','creator-length','creator-material','creator-instructions','creator-prepare','creator-packet','creator-open','creator-copy'])assert.ok(html.includes('id="'+id+'"'),id);
+  assert.match(p,/Ejemplo ficticio/);
+  assert.doesNotMatch(p,/ANTECEDENTES DOCUMENTALES DE PRONOIA/);
+  assert.match(prompt('Libre','Corregí únicamente la ortografía.'),/no reescribas todo/);
+  const q=prompt('Libre','Explicá la cobertura sanitaria.',['Censo 2022: fuente de prueba']);
+  assert.match(q,/ANTECEDENTE 1\nCenso 2022: fuente de prueba/);
+  for(const id of ['creator-material','creator-context','creator-prepare','creator-packet','creator-open','creator-copy','creator-sources','creator-source-list'])assert.ok(html.includes('id="'+id+'"'),id);
   assert.match(html,/<h1>Creador de contenido<\/h1>/);
+  assert.match(html,/class="creator-legacy"/);
 });
