@@ -34,7 +34,7 @@ test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
   assert.ok(html.includes('<h1>Imagen de dirigentes</h1>'));
   assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 13);
   assert.equal([...html.matchAll(/class="image-profile"/g)].length, 14);
-  assert.equal([...html.matchAll(/<table\b/g)].length, 61);
+  assert.equal([...html.matchAll(/<table\b/g)].length, 66);
   for (const [figure] of html.matchAll(/<figure class="data-chart">[\s\S]*?<\/figure>/g)) {
     assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
     assert.match(figure, /download="[^"]+\.csv"/);
@@ -153,10 +153,10 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
   assert.deepEqual(folds.map(x=>[...x[3].matchAll(/data-id="([^"]+)"/g)].map(m=>m[1])),[
     ['marco','educación','salud','trabajo','estado','elecciones'],
     ['puerta','territorio','hidrocarburos'],
-    ['encuestas','actores','empleo','historia','fundacion-libertad'],
+    ['encuestas','actores','empleo','historia','geografia-electoral','fundacion-libertad'],
     ['legislativo','editorial','fuentes']
   ]);
-  assert.equal([...nav.matchAll(/data-id="/g)].length,20);
+  assert.equal([...nav.matchAll(/data-id="/g)].length,21);
   assert.match(nav,/data-id="marco" href="#marco">Vista general/);
   assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
   assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
@@ -170,7 +170,7 @@ test('identidad visual violeta mantiene contraste, navegación y categorías doc
   assert.match(css,/\.workspace-hero\{background:linear-gradient/);
   assert.match(css,/button\{background:var\(--brand\);color:white\}/);
   assert.match(html,/<summary>Economía y producción<\/summary>/);
-  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,20);
+  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,21);
   assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
 });
 
@@ -203,16 +203,16 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
 
 test('énfasis editorial selectivo en las veinte secciones',()=>{
   const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
-  assert.equal(sections.length,20);
+  assert.equal(sections.length,21);
   let count=0;
   for(const [,id,section] of sections){
     const emphasis=[...section.matchAll(/<strong class="editorial-emphasis">([^<>]+)<\/strong>/g)];
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
   }
-  assert.equal(count,213);
+  assert.equal(count,214);
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
-  assert.equal([...html.matchAll(/<table\b/g)].length,61);
+  assert.equal([...html.matchAll(/<table\b/g)].length,66);
 });
 
 test('En pocas palabras: titular separado, negritas en línea y puntuación continua',()=>{
@@ -283,7 +283,7 @@ test('vistas territoriales: provincia por defecto, cuatro ámbitos y datos con a
   assert.equal([...actors.matchAll(/data-territory-record="rg"/g)].length,2);
   assert.equal([...actors.matchAll(/data-territory-record="prov"/g)].length,10);
   assert.match(actors,/No hay fichas con medición exclusiva de Tolhuin/);
-  assert.equal([...html.matchAll(/<table\b/g)].length,61);
+  assert.equal([...html.matchAll(/<table\b/g)].length,66);
 });
 
 test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()=>{
@@ -313,4 +313,18 @@ test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()
   assert.equal([...html.matchAll(/<b>Evaluación:<\/b>/g)].length,19);
   assert.match(html,/item\.node\.closest\('\[data-area-content\]'\)/);
   assert.match(html,/\.page\[data-area-view="diagnostico"\]>\[data-area-content\]:not/);
+});
+
+test('Geografía electoral: cuatro categorías definitivas y referencias oficiales',()=>{
+  const s=html.match(/<section class="page" id="geografia-electoral">([\s\S]*?)<\/section>/)[1];
+  assert.equal([...s.matchAll(/<table\b/g)].length,5);
+  for(const id of ['geo-comparacion','geo-senado','geo-diputados','geo-gobernacion','geo-legislatura','geo-cartografia'])assert.ok(s.includes('id="'+id+'"'),id);
+  for(const v of ['154.189','108.565','455','101.332','96.804','80.218','74.916','40.118','37.310','52.438','25.380'])assert.ok(s.includes(v),v);
+  assert.match(s,/cne_sige/);
+  assert.match(s,/Acta 8/);
+  assert.match(s,/voto, que es secreto/);
+  assert.equal(101332+2707+4526,108565);
+  assert.equal(96804+7648+4113,108565);
+  assert.equal(80218+22083+2528,104829);
+  assert.equal(74916+25380+3884,104180);
 });
