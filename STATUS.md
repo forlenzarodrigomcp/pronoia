@@ -1,0 +1,32 @@
+# PRONOIA — estado de desarrollo y recuperación
+
+Actualizado: 25/11/2026. Este documento es un registro de continuidad, no una certificación de resultados ni del despliegue.
+
+## Referencias verificadas
+- Repositorio: https://github.com/forlenzarodrigomcp/pronoia (privado; permisos de escritura comprobados).
+- Rama principal: main.
+- Último commit funcional identificado antes de documentar este protocolo: `8fdbb2a9a625b4bfffb84eccaf0499a8bf5b0ef4` — Validación de CSV electorales 2025 (#29); archivos modificados: index.html y tests/app.test.mjs.
+- Antecedente: `99701c29258bfb6f280821f1324aa503bc280ce7` — Geografía electoral: observatorio histórico y cartografía oficial (#28).
+- Commit de instrucciones: `b4056c0f44b067c33dbbf346fcd9763e555b0959` — actualización de AGENTS.md con protocolo de continuidad.
+- Rama de trabajo: `cartografia-electoral-validada-2025`. En la comparación previa al commit documental, coincidía con el commit funcional `8fdbb2a9a625b4bfffb84eccaf0499a8bf5b0ef4`; no contenía commits adicionales.
+- Sitio conocido: https://pronoia.forlenzarodrigomcp-1ff.workers.dev/ . No se verificó el despliegue en esta sesión.
+
+## Cartografía electoral: recuperación de la tarea interrumpida
+Los siguientes datos fueron informados en el chat anterior, reproducido por el usuario. No fueron recalculados en esta sesión.
+- Insumos: ambitosElectorales(1).csv, localesDeVotacionyMesas(1).csv, resultados2025(1).csv, TdF.geojson.
+- Procesamiento informado: 11.325 registros de Tierra del Fuego; 35 circuitos, 453 mesas, 67 establecimientos y 153.123 electores.
+- Cruce informado: 35/35 circuitos con correspondencia geográfica, ninguna mesa sin correspondencia; 65 geometrías y 63 códigos cartográficos distintos. Código 00000 repetido tres veces; 28 códigos sin registros asociados no equivalen a cero votos.
+- Desglose informado: Ushuaia 14 circuitos/201 mesas/68.415 electores; Río Grande 19/233/78.368; Tolhuin 1/18/6.099; Antártida Argentina 1/1/241.
+- Cartografía de referencia, con reconstrucciones documentadas; no afirmar oficialidad de todos los límites sin contrastar con la Cámara Nacional Electoral. Fuente metodológica indicada: https://github.com/tartagalensis/circuitos_electorales_AR#circuitos-reconstruidos .
+- El usuario recuerda la creación de un árbol Git en el chat interrumpido, pero no se dispone del SHA de ese objeto ni se verificó su contenido. No confundirlo con un commit publicado.
+
+## Pendientes y próximo paso
+1. Leer AGENTS.md y STATUS.md; comprobar HEAD de main y de la rama de trabajo.
+2. Recuperar el SHA del árbol anterior si está disponible y verificar su contenido y base; si no, recuperar los cuatro insumos y reconstruir únicamente lo que no esté persistido. No afirmar que los archivos están accesibles sin comprobarlo.
+3. Continuar la implementación institucional de cartografía de referencia, conservando las fuentes, advertencias metodológicas y funcionalidades existentes. Validar antes de persistir.
+4. Realizar commits parciales en la rama de trabajo, registrar cada SHA y actualizar este documento en cada hito. Comprobar pruebas y preparar integración; verificar Cloudflare por separado antes de declarar desplegado.
+
+## Cambios de esta sesión
+- AGENTS.md: protocolo permanente de persistencia, recuperación, verificación y commits parciales.
+- STATUS.md: registro inicial con referencias y tarea pendiente.
+- No se modificó el código de la aplicación, no se ejecutaron pruebas funcionales ni se realizó un despliegue manual. El SHA del commit que crea este documento se verifica en el historial de Git, no se autorreferencia aquí.
