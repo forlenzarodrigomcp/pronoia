@@ -9,8 +9,8 @@ Pronoia es una base de conocimiento institucional de Tierra del Fuego. El usuari
 - Realizar QA proporcional: comprobar sintaxis, navegación, buscadores, filtros, formularios y diseño responsive según el cambio; distinguir pruebas realizadas de pendientes.
 - Registrar cambios en commits descriptivos y presentar un resumen corto, pruebas y bloqueos. Preparar una pull request cuando corresponda.
 - No contratar servicios, activar facturación, consumir API pagas ni compartir claves. Cada usuario debe poder usar su propia cuenta de IA o una opción local; no cargar el consumo de terceros al propietario.
-- No publicar datos internos o encuestas privadas ni habilitar despliegue público hasta resolver el control de acceso o separar los datos autorizados. Un repositorio privado no protege el HTML publicado.
-- No modificar la web existente en Netlify sin autorización. Preferir un entorno de prueba protegido en Cloudflare si está disponible sin costo.
+- El propietario autorizó expresamente el acceso público a todo el contenido existente de v07. Mantener el repositorio privado. No incorporar nuevos documentos confidenciales sin autorización de publicación. Un repositorio privado no protege el HTML publicado.
+- No modificar la web existente en Netlify sin autorización. Mantener las pruebas de desarrollo separadas de producción.
 - Pedir intervención humana solo para autorización de cuentas, decisiones irreversibles, privacidad o costos. No solicitar contraseñas ni tokens en el chat.
 
 ## Estado inicial
