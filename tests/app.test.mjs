@@ -16,3 +16,16 @@ test('navigation reaches all sections', () => {
   assert.ok(sections.includes('inicio') && sections.includes('encuestas'));
   for (const id of sections) assert.ok(html.includes('data-id="' + id + '"'), id);
 });
+
+test('la política permite el script de la aplicación y bloquea conexiones externas', async () => {
+  const { createHash } = await import('node:crypto');
+  const { serve } = await import('../worker/serve.mjs');
+  const response = await serve(new Request('https://test.invalid'), {}, html);
+  const policy = response.headers.get('content-security-policy');
+  for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    const digest = createHash('sha256').update(script.replace(/\r\n?/g, '\n')).digest('base64');
+    assert.ok(policy.includes("'sha256-" + digest + "'"));
+  }
+  assert.match(policy, /connect-src 'none'/);
+  assert.doesNotMatch(html, /\son\w+="/i);
+});
