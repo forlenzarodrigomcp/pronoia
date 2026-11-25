@@ -190,10 +190,12 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
   assert.equal(png.status,200);
   assert.equal(png.headers.get('content-type'),'image/png');
   const bytes=Buffer.from(await png.arrayBuffer());
-  assert.equal(bytes.length,209261);
+  assert.equal(bytes.length,115339);
   assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16),760);
-  assert.equal(bytes.readUInt32BE(20),326);
+  assert.equal(bytes.readUInt32BE(16),1000);
+  assert.equal(bytes.readUInt32BE(20),443);
+  assert.equal(bytes[25],6,'PNG RGBA con canal alfa');
+  assert.match(html,/object-fit:contain;background:transparent;flex:0 0 auto/);
   const head=await serve(new Request('https://test.invalid'+logo,{method:'HEAD'}),{},html);
   assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
   assert.equal((await serve(new Request('https://test.invalid'+logo,{method:'POST'}),{},html)).status,405);
