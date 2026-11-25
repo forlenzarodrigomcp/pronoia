@@ -64,3 +64,18 @@ test('asistente conserva cuaderno manual y abre ChatGPT sin transmitir datos en 
   assert.match(html, /id="research-chat-link" href="https:\/\/chatgpt\.com\/"/);
   assert.match(html, /<h1>Asistente de investigación<\/h1>/);
 });
+
+test('ChatGPT handoff encodes complete prompt and preserves fallback for long queries', () => {
+  const core=html.match(/\/\/ CHAT_HANDOFF_START([\s\S]*?)\/\/ CHAT_HANDOFF_END/);
+  assert.ok(core);
+  const link=new Script(core[1]+'\nchatHandoffUrl').runInNewContext();
+  const prompt='¿Qué datos hay sobre educación?\nFuente: TDF & Censo 2022 #1';
+  const url=new URL(link(prompt));
+  assert.equal(url.origin,'https://chatgpt.com');
+  assert.equal(url.searchParams.get('q'),prompt);
+  assert.equal(link('   '),null);
+  assert.equal(link('é'.repeat(8000)),null);
+  assert.equal(link('abc',10),null);
+  assert.match(html, /Consultar en ChatGPT ↗/);
+  assert.match(html, /id="copy-packet"/);
+});
