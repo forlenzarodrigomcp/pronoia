@@ -237,3 +237,8 @@ test('resúmenes sin elementos de bloque anidados y monto de Salud intacto',()=>
   const salud=html.match(/<section class="page" id="salud">([\s\S]*?)<\/section>/)[1];
   assert.match(salud,/<p class="summary-context">[^]*?El reclamo de \$15\.416 millones por aportes adeudados/);
 });
+
+test('firma de autor visible debajo de PRONOIA',()=>{
+  assert.match(html,/<aside><strong>PRONOIA<\/strong><span class="pronoia-author">@RodrigoForlenza<\/span><small>TIERRA DEL FUEGO \/ 2027<\/small>/);
+  assert.match(html,/aside>\.pronoia-author\{display:block/);
+});
