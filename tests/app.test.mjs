@@ -210,7 +210,21 @@ test('énfasis editorial selectivo en las veinte secciones',()=>{
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
   }
-  assert.equal(count,228);
+  assert.equal(count,213);
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
   assert.equal([...html.matchAll(/<table\b/g)].length,59);
+});
+
+test('En pocas palabras: titular separado, negritas en línea y puntuación continua',()=>{
+  const summaries=[...html.matchAll(/<div class="summary-kicker">EN POCAS PALABRAS<\/div><p class="summary-headline"><strong>([^<>]+)<\/strong><\/p><p class="summary-context">([\s\S]*?)<\/p><\/div>/g)];
+  assert.equal(summaries.length,18);
+  for(const [,headline,context] of summaries){
+    assert.ok(headline.trim().endsWith('.'));
+    assert.doesNotMatch(context,/;/);
+    assert.ok(context.replace(/<[^>]+>/g,'').trim().endsWith('.'));
+    assert.ok([...context.matchAll(/<strong\b/g)].length<=2);
+  }
+  const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  assert.doesNotMatch(css,/\.exec-summary strong\s*\{/);
+  assert.match(css,/\.page \.exec-summary \.summary-context strong\{display:inline;font-size:inherit;line-height:inherit/);
 });
