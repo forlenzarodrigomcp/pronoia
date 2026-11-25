@@ -34,6 +34,18 @@ async function authorized(request, env, fetchKeys) {
   return crypto.subtle.verify(algorithm, key, decode(signature), encoder.encode(header + '.' + payload));
 }
 
+async function validOwnerPassword(request, password) {
+  const header = request.headers.get('Authorization') || '';
+  if (!header.startsWith('Basic ') || header.length > 2048) return false;
+  const supplied = atob(header.slice(6));
+  const digest = value => crypto.subtle.digest('SHA-256', encoder.encode(value));
+  const [actual, expected] = await Promise.all([digest(supplied), digest('rodrigo:' + password)]);
+  const expectedBytes = new Uint8Array(expected);
+  let difference = 0;
+  new Uint8Array(actual).forEach((byte, i) => { difference |= byte ^ expectedBytes[i]; });
+  return difference === 0;
+}
+
 export async function serve(request, env, html, fetchKeys = fetch) {
   const headers = {
     'Cache-Control': 'private, no-store',
@@ -42,7 +54,12 @@ export async function serve(request, env, html, fetchKeys = fetch) {
     'X-Frame-Options': 'DENY'
   };
   try {
-    if (!await authorized(request, env, fetchKeys)) return new Response(null, { status: 403, headers });
+    const ownerOnly = !env.ACCESS_AUD && !env.ACCESS_ISSUER && typeof env.OWNER_PASSWORD === 'string' && /^[!-~]{24,128}$/.test(env.OWNER_PASSWORD);
+    if (ownerOnly) {
+      if (!await validOwnerPassword(request, env.OWNER_PASSWORD)) {
+        return new Response(null, { status: 401, headers: { ...headers, 'WWW-Authenticate': 'Basic realm="Pronoia"' } });
+      }
+    } else if (!await authorized(request, env, fetchKeys)) return new Response(null, { status: 403, headers });
   } catch {
     return new Response(null, { status: 403, headers });
   }

@@ -51,3 +51,18 @@ test('valid session receives only the app, with private caching', async () => {
   assert.equal((await visit(token, '/', env, getKeys, 'POST')).status, 405);
   assert.equal(await (await visit(token, '/', env, getKeys, 'HEAD')).text(), '');
 });
+
+test('private owner access requires a configured long password and the matching credentials', async () => {
+  const bindings = { OWNER_PASSWORD: 'a-long-password-for-tests-only' };
+  const visitAs = async (user, pass, config = bindings) => serve(new Request('https://example.test/index.html', {
+    headers: { Authorization: 'Basic ' + Buffer.from(user + ':' + pass).toString('base64') }
+  }), config, 'private fixture');
+  assert.equal((await visitAs('rodrigo', bindings.OWNER_PASSWORD)).status, 200);
+  assert.equal((await visitAs('rodrigo', bindings.OWNER_PASSWORD, { ...bindings, ACCESS_AUD: 'partial' })).status, 403);
+  assert.equal((await visitAs('rodrigo', 'short', { OWNER_PASSWORD: 'short' })).status, 403);
+  for (const response of [await visit(null, '/', bindings), await visitAs('other', bindings.OWNER_PASSWORD), await visitAs('rodrigo', 'wrong')]) {
+    assert.equal(response.status, 401);
+    assert.equal(await response.text(), '');
+    assert.ok(response.headers.has('WWW-Authenticate'));
+  }
+});
