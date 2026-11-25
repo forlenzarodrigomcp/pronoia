@@ -29,3 +29,16 @@ test('la política permite el script de la aplicación y bloquea conexiones exte
   assert.match(policy, /connect-src 'none'/);
   assert.doesNotMatch(html, /\son\w+="/i);
 });
+
+test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
+  assert.ok(html.includes('<h1>Imagen de dirigentes</h1>'));
+  assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 12);
+  assert.equal([...html.matchAll(/class="image-profile"/g)].length, 14);
+  assert.equal([...html.matchAll(/<table\b/g)].length, 41);
+  for (const [figure] of html.matchAll(/<figure class="data-chart">[\s\S]*?<\/figure>/g)) {
+    assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
+    assert.match(figure, /download="[^"]+\.csv"/);
+    assert.match(figure, /href="data:text\/csv;charset=utf-8,/);
+  }
+  assert.match(html, /class="trend-svg"/);
+});
