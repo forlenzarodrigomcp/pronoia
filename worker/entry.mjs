@@ -1,4 +1,5 @@
 import html from '../index.html';
 import { serve } from './serve.mjs';
-
-export default { fetch: (request, env) => serve(request, env, html) };
+import { makeCorpus } from './corpus.mjs';
+const corpus = makeCorpus(html);
+export default { fetch: (request, env) => serve(request, env, html, corpus) };
