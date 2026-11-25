@@ -34,7 +34,7 @@ test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
   assert.ok(html.includes('<h1>Imagen de dirigentes</h1>'));
   assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 12);
   assert.equal([...html.matchAll(/class="image-profile"/g)].length, 14);
-  assert.equal([...html.matchAll(/<table\b/g)].length, 45);
+  assert.equal([...html.matchAll(/<table\b/g)].length, 59);
   for (const [figure] of html.matchAll(/<figure class="data-chart">[\s\S]*?<\/figure>/g)) {
     assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
     assert.match(figure, /download="[^"]+\.csv"/);
@@ -114,4 +114,33 @@ test('Fundación Libertad conserva ranking completo, dimensiones, indicadores y 
   for(const id of ['panorama','ranking','politica','fiscal','transparencia','contexto','metodo'])assert.ok(section.includes('id="fl-'+id+'"')&&section.includes('data-target="fl-'+id+'"'));
   assert.match(html,/data-id="fundacion-libertad"/);
   assert.match(html,/<a class="tile" href="#fundacion-libertad">/);
+});
+
+test('hidrocarburos integra 22 apartados, 14 tablas, cuatro gráficos y mapa',async()=>{
+  const section=html.match(/<section class="page" id="hidrocarburos">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal([...section.matchAll(/class="dossier-heading hc-heading"/g)].length,22);
+  assert.equal([...section.matchAll(/<table\b/g)].length,14);
+  assert.equal([...section.matchAll(/class="hc-chart"/g)].length,4);
+  assert.equal([...section.matchAll(/class="hc-chart-year"/g)].length,32);
+  assert.match(section,/530,8/);assert.match(section,/6.986,2/);
+  assert.match(section,/2026\* enero–septiembre, año incompleto/);
+  assert.match(section,/31\/12\/2025/);
+  assert.match(section,/src="\/mapa-hidrocarburos.webp"/);
+  assert.match(section,/NC = no confirmado/);
+  assert.match(html,/data-id="hidrocarburos"/);
+  assert.match(html,/<a class="tile" href="#hidrocarburos">/);
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(new Set(ids).size,ids.length,'IDs únicos');
+  const {serve}=await import('../worker/serve.mjs');
+  const response=await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp'),{},html);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),'image/webp');
+  const bytes=Buffer.from(await response.arrayBuffer());
+  assert.equal(bytes.length,121760);
+  assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+  assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+  const head=await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp',{method:'HEAD'}),{},html);
+  assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
+  assert.equal((await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp',{method:'POST'}),{},html)).status,405);
 });
