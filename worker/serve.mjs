@@ -8,7 +8,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-WDztv0HnO4+VcnjdKSLJCbMqfVyliAbfqtlHblEI69s='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-gTnPBAhudDjb1QhOHpjNnDBLiSvnSU34tAHpm5QM0SQ='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/logo-lla.png') {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
