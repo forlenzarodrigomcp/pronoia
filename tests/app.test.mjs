@@ -62,7 +62,7 @@ test('asistente recupera antecedentes de preguntas naturales sin inventar coinci
 test('asistente conserva cuaderno manual y abre ChatGPT sin transmitir datos en la URL', () => {
   for(const id of ['research-question','research-find','research-results','research-sources','research-open','packet','prepare','clippings','export-notes','copy-packet']) assert.ok(html.includes('id="'+id+'"'),id);
   assert.match(html, /id="research-chat-link" href="https:\/\/chatgpt\.com\/"/);
-  assert.match(html, /<h1>Asistente de investigación<\/h1>/);
+  assert.match(html, /<h1>Asistente IA<\/h1>/);
 });
 
 test('ChatGPT handoff encodes complete prompt and preserves fallback for long queries', () => {
