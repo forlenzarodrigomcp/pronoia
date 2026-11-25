@@ -51,7 +51,9 @@ export async function serve(request, env, html, fetchKeys = fetch) {
     'Cache-Control': 'private, no-store',
     'Referrer-Policy': 'no-referrer',
     'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'DENY'
+    'X-Frame-Options': 'DENY',
+    'X-Robots-Tag': 'noindex, noarchive',
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-zv+JvzhvngpqXvVVFU+WGjw59OxWDlKuiVDQtgcfpS4='; style-src 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   try {
     const ownerOnly = !env.ACCESS_AUD && !env.ACCESS_ISSUER && typeof env.OWNER_PASSWORD === 'string' && /^[!-~]{24,128}$/.test(env.OWNER_PASSWORD);
