@@ -79,3 +79,18 @@ test('ChatGPT handoff encodes complete prompt and preserves fallback for long qu
   assert.match(html, /Consultar en ChatGPT ↗/);
   assert.match(html, /id="copy-packet"/);
 });
+
+test('creador de contenido prepara instrucciones editoriales por formato', () => {
+  const core=html.match(/\/\/ CREATOR_CORE_START([\s\S]*?)\/\/ CREATOR_CORE_END/);
+  assert.ok(core);
+  const prompt=new Script(core[1]+'\ncreatorPrompt').runInNewContext();
+  assert.equal(prompt('Gacetilla','Breve',' ',' '),'');
+  const p=prompt('Gacetilla','Breve','Se inauguró una biblioteca.','Conservar la fecha.');
+  assert.match(p,/Título informativo/);
+  assert.match(p,/Se inauguró una biblioteca\./);
+  assert.match(p,/Conservar la fecha\./);
+  assert.match(p,/No inventes cifras/);
+  assert.match(prompt('Corrección de texto','Según el formato','Texto original',''),/Conservá la intención original/);
+  for(const id of ['creator-format','creator-length','creator-material','creator-instructions','creator-prepare','creator-packet','creator-open','creator-copy'])assert.ok(html.includes('id="'+id+'"'),id);
+  assert.match(html,/<h1>Creador de contenido<\/h1>/);
+});
