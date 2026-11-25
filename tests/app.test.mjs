@@ -42,3 +42,25 @@ test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
   }
   assert.match(html, /class="trend-svg"/);
 });
+
+test('asistente recupera antecedentes de preguntas naturales sin inventar coincidencias', () => {
+  const core=html.match(/\/\/ RESEARCH_CORE_START([\s\S]*?)\/\/ RESEARCH_CORE_END/);
+  assert.ok(core);
+  const rank=new Script(core[1]+'\nrankResearch').runInNewContext();
+  const items=[
+    {title:'Empleo público histórico',label:'Planta provincial',body:'Serie de empleo público: 19.004 agentes en 2019 y 25.618 en 2024.'},
+    {title:'Salud',label:'Cobertura sanitaria',body:'OSEF y cobertura sanitaria de la población provincial.'},
+    {title:'Educación',label:'Aprender',body:'Matemática y lengua en secundaria.'}
+  ];
+  assert.equal(rank('¿Cómo evolucionó el empleo público provincial entre 2019 y 2024?',items)[0].title,'Empleo público histórico');
+  assert.equal(rank('¿Qué datos hay sobre cobertura sanitaria y OSEF?',items)[0].title,'Salud');
+  assert.equal(rank('¿Qué resultados de aprendizaje hay en matemática y lengua?',items)[0].title,'Educación');
+  assert.equal(rank('¿Qué sabemos de los ornitorrincos?',items).length,0);
+  assert.equal(rank('¿Qué hay?',items).length,0);
+  assert.equal(rank('empleo público',[items[0],items[0]]).length,1);
+});
+test('asistente conserva cuaderno manual y abre ChatGPT sin transmitir datos en la URL', () => {
+  for(const id of ['research-question','research-find','research-results','research-sources','research-open','packet','prepare','clippings','export-notes','copy-packet']) assert.ok(html.includes('id="'+id+'"'),id);
+  assert.match(html, /id="research-chat-link" href="https:\/\/chatgpt\.com\/"/);
+  assert.match(html, /<h1>Asistente de investigación<\/h1>/);
+});
