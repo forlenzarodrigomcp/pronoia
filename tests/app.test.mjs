@@ -148,7 +148,7 @@ test('hidrocarburos integra 22 apartados, 14 tablas, cuatro gráficos y mapa',as
 test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
   const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
-  const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>/g)];
+  const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>(?=<details class="nav-group|<\/nav>|$)/g)];
   assert.deepEqual(folds.map(x=>x[2]),['Plan 2027','Economía y producción','Análisis y datos','Herramientas']);
   assert.deepEqual(folds.map(x=>[...x[3].matchAll(/data-id="([^"]+)"/g)].map(m=>m[1])),[
     ['marco','educación','salud','trabajo','estado','elecciones'],
@@ -268,7 +268,7 @@ test('vistas territoriales: provincia por defecto, cuatro ámbitos y datos con a
   }
   const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];
   for(const k of ['prov','ush','rg','tol'])assert.ok(css.includes('input[value="'+k+'"]:checked)~.territorial-panel[data-territory="'+k+'"]{display:block}'));
-  assert.match(html,/if\(previousTerritoryPage!==id\)/);
+  assert.match(html,/if\(previousTerritoryPage!==id \|\|/);
   assert.match(html,/if\(province\)province.checked=true/);
   assert.match(html,/item\.node\.closest\('\.territorial-panel'\)/);
   const work=sections.find(([,id])=>id==='trabajo')[2];
@@ -284,4 +284,33 @@ test('vistas territoriales: provincia por defecto, cuatro ámbitos y datos con a
   assert.equal([...actors.matchAll(/data-territory-record="prov"/g)].length,10);
   assert.match(actors,/No hay fichas con medición exclusiva de Tolhuin/);
   assert.equal([...html.matchAll(/<table\b/g)].length,61);
+});
+
+test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()=>{
+  const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)[0];
+  const ids=['educación','salud','trabajo','estado','elecciones'];
+  const areas=[...nav.matchAll(/<details class="nav-area" data-area="([^"]+)"><summary>[^<]+<\/summary><div class="nav-subviews">([\s\S]*?)<\/div><\/details>/g)];
+  assert.deepEqual(areas.map(m=>m[1]),ids);
+  for(const [,id,links] of areas){
+    assert.deepEqual([...links.matchAll(/data-view="([^"]+)" href="([^"]+)">([^<]+)/g)].map(m=>m.slice(1)),[
+      ['diagnostico','#'+id,'Diagnóstico'],
+      ['datos','#'+id+'/datos','Datos e indicadores'],
+      ['politicas','#'+id+'/politicas','Posibles políticas públicas']]);
+    const page=html.match(new RegExp('<section class="page" id="'+id+'">([\\s\\S]*?)</section>'))[1];
+    assert.ok(page.includes('class="policy-development"'));
+    assert.ok(page.includes('data-area-content="politicas"'));
+    assert.ok(page.includes('No constituyen decisiones adoptadas'));
+  }
+  const core=html.match(/\/\/ AREA_VIEWS_START([\s\S]*?)\/\/ AREA_VIEWS_END/)[1];
+  const parse=new Script('const pages=[];'+core+'\nparseAreaRoute').runInNewContext();
+  for(const id of ids){
+    assert.equal(parse(id).view,'diagnostico');
+    assert.equal(parse(id+'/datos').view,'datos');
+    assert.equal(parse(id+'/politicas').view,'politicas');
+  }
+  assert.equal(parse('historia/politicas').view,'diagnostico');
+  assert.equal([...html.matchAll(/<b>Instrumento:<\/b>/g)].length,19);
+  assert.equal([...html.matchAll(/<b>Evaluación:<\/b>/g)].length,19);
+  assert.match(html,/item\.node\.closest\('\[data-area-content\]'\)/);
+  assert.match(html,/\.page\[data-area-view="diagnostico"\]>\[data-area-content\]:not/);
 });
