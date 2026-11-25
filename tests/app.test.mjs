@@ -339,3 +339,22 @@ test('CSV provisorios 2025: inventario y control de integridad separados del def
   assert.equal(96240+7550+3941+8+138,107877);
   assert.match(s,/escrutinio provisorio 2025/);
 });
+test('mapa de referencia 2025 conserva geometrías, opciones y advertencias', () => {
+  const matches=[...html.matchAll(/<path data-feature="(f\d+)" data-code="(\d{5})" data-view="([^"]+)" d="([^"]+)"/g)];
+  const ids=new Set(matches.map(m=>m[1]));
+  assert.equal(matches.length,65);
+  assert.equal(ids.size,65);
+  assert.equal(new Set(matches.map(m=>m[2])).size,63);
+  assert.equal(matches.filter(m=>m[2]==='00000').length,3);
+  const options=[...html.matchAll(/<option value="(f\d+)">/g)];
+  assert.equal(options.length,65);
+  assert.ok(options.every(m=>ids.has(m[1])));
+  for(const m of matches){
+    const v=m[3].split(' ').map(Number);
+    assert.equal(v.length,4);
+    assert.ok(v.every(Number.isFinite) && v[2]>0 && v[3]>0);
+    assert.doesNotMatch(m[4],/NaN|Infinity/);
+    assert.match(m[4],/^M/);
+  }
+  for(const phrase of ['Mapa de referencia · circuitos 2025','CC BY 4.0','d000285461a76269a6432c600bfb945351d2784a','no se atribuyen votos, electores ni establecimientos a polígonos.','geo-ref-region','geo-ref-feature','geo-ref-svg','geo-ref-info'])assert.ok(html.includes(phrase),phrase);
+});
