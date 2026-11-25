@@ -254,3 +254,34 @@ test('Salud: cobertura completa y padrones no aditivos',()=>{
   assert.match(s,/El reclamo de \$15\.416 millones/);
   assert.equal([...s.matchAll(/<figure class="data-chart">/g)].length,2);
 });
+
+test('vistas territoriales: provincia por defecto, cuatro ámbitos y datos con alcance explícito',()=>{
+  const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
+  const expected=['educación','salud','trabajo','elecciones','territorio','puerta','actores','historia','indicadores'];
+  const actual=sections.filter(([,id,s])=>s.includes('class="territorial-control"')).map(([,id])=>id);
+  assert.deepEqual(actual,expected);
+  for(const [,id,s] of sections.filter(([,id])=>expected.includes(id))){
+    const control=s.match(/<fieldset class="territorial-control">([\s\S]*?)<\/fieldset>/)[1];
+    const values=[...control.matchAll(/value="([^"]+)"( checked)?\/>/g)].map(m=>[m[1],Boolean(m[2])]);
+    assert.deepEqual(values,[['prov',true],['ush',false],['rg',false],['tol',false]],id);
+    assert.deepEqual([...s.matchAll(/class="territorial-panel" data-territory="([^"]+)"/g)].map(m=>m[1]),['prov','ush','rg','tol'],id);
+  }
+  const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  for(const k of ['prov','ush','rg','tol'])assert.ok(css.includes('input[value="'+k+'"]:checked)~.territorial-panel[data-territory="'+k+'"]{display:block}'));
+  assert.match(html,/if\(previousTerritoryPage!==id\)/);
+  assert.match(html,/if\(province\)province.checked=true/);
+  assert.match(html,/item\.node\.closest\('\.territorial-panel'\)/);
+  const work=sections.find(([,id])=>id==='trabajo')[2];
+  for(const v of ['102.095','90.915','11.180','45.458','41.479','3.979','53.509','46.535','6.974','3.128','2.901','227'])assert.ok(work.includes(v),v);
+  assert.match(work,/No son datos EPH 2026/);
+  assert.match(work,/cuadros 1.23 y 2.23/);
+  const education=sections.find(([,id])=>id==='educación')[2];
+  for(const v of ['68.743','28.917','37.526','2.300'])assert.ok(education.includes(v),v);
+  assert.match(education,/No es tasa de escolarización obligatoria/);
+  const actors=sections.find(([,id])=>id==='actores')[2];
+  assert.equal([...actors.matchAll(/data-territory-record="ush"/g)].length,2);
+  assert.equal([...actors.matchAll(/data-territory-record="rg"/g)].length,2);
+  assert.equal([...actors.matchAll(/data-territory-record="prov"/g)].length,10);
+  assert.match(actors,/No hay fichas con medición exclusiva de Tolhuin/);
+  assert.equal([...html.matchAll(/<table\b/g)].length,61);
+});
