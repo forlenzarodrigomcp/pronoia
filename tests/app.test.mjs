@@ -173,3 +173,16 @@ test('identidad visual violeta mantiene contraste, navegación y categorías doc
   assert.equal([...html.matchAll(/<section class="page" id=/g)].length,20);
   assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
 });
+
+test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
+  const header=html.match(/<div class="top">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(header);
+  assert.match(header,/id="search"[^>]*\/><img class="top-brand-logo"/);
+  assert.match(header,/alt="La Libertad Avanza"/);
+  assert.match(header,/referrerpolicy="no-referrer"/);
+  assert.equal([...html.matchAll(/class="top-brand-logo"/g)].length,1);
+  const logo=header.match(/src="([^"]+)"/)[1];
+  const {serve}=await import('../worker/serve.mjs');
+  const response=await serve(new Request('https://test.invalid'),{},html);
+  assert.ok(response.headers.get('content-security-policy').includes("img-src 'self' "+logo+";"));
+});
