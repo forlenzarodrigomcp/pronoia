@@ -34,7 +34,7 @@ test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
   assert.ok(html.includes('<h1>Imagen de dirigentes</h1>'));
   assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 13);
   assert.equal([...html.matchAll(/class="image-profile"/g)].length, 14);
-  assert.equal([...html.matchAll(/<table\b/g)].length, 66);
+  assert.equal([...html.matchAll(/<table\b/g)].length, 68);
   for (const [figure] of html.matchAll(/<figure class="data-chart">[\s\S]*?<\/figure>/g)) {
     assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
     assert.match(figure, /download="[^"]+\.csv"/);
@@ -212,7 +212,7 @@ test('énfasis editorial selectivo en las veinte secciones',()=>{
   }
   assert.equal(count,214);
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
-  assert.equal([...html.matchAll(/<table\b/g)].length,66);
+  assert.equal([...html.matchAll(/<table\b/g)].length,68);
 });
 
 test('En pocas palabras: titular separado, negritas en línea y puntuación continua',()=>{
@@ -283,7 +283,7 @@ test('vistas territoriales: provincia por defecto, cuatro ámbitos y datos con a
   assert.equal([...actors.matchAll(/data-territory-record="rg"/g)].length,2);
   assert.equal([...actors.matchAll(/data-territory-record="prov"/g)].length,10);
   assert.match(actors,/No hay fichas con medición exclusiva de Tolhuin/);
-  assert.equal([...html.matchAll(/<table\b/g)].length,66);
+  assert.equal([...html.matchAll(/<table\b/g)].length,68);
 });
 
 test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()=>{
@@ -317,7 +317,7 @@ test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()
 
 test('Geografía electoral: cuatro categorías definitivas y referencias oficiales',()=>{
   const s=html.match(/<section class="page" id="geografia-electoral">([\s\S]*?)<\/section>/)[1];
-  assert.equal([...s.matchAll(/<table\b/g)].length,5);
+  assert.equal([...s.matchAll(/<table\b/g)].length,7);
   for(const id of ['geo-comparacion','geo-senado','geo-diputados','geo-gobernacion','geo-legislatura','geo-cartografia'])assert.ok(s.includes('id="'+id+'"'),id);
   for(const v of ['154.189','108.565','455','101.332','96.804','80.218','74.916','40.118','37.310','52.438','25.380'])assert.ok(s.includes(v),v);
   assert.match(s,/cne_sige/);
@@ -327,4 +327,15 @@ test('Geografía electoral: cuatro categorías definitivas y referencias oficial
   assert.equal(96804+7648+4113,108565);
   assert.equal(80218+22083+2528,104829);
   assert.equal(74916+25380+3884,104180);
+});
+
+test('CSV provisorios 2025: inventario y control de integridad separados del definitivo',()=>{
+  const s=html.match(/<section class="page" id="geografia-electoral">([\s\S]*?)<\/section>/)[1];
+  for(const v of ['geo-base2025','11.325','153.123','67','453','35','906','100.614','96.240','108.049','107.877','latitud y longitud están vacíos'])assert.ok(s.includes(v),v);
+  assert.equal(201+233+18+1,453);
+  assert.equal(30+34+2+1,67);
+  assert.equal(68415+78368+6099+241,153123);
+  assert.equal(100614+2747+4443+8+237,108049);
+  assert.equal(96240+7550+3941+8+138,107877);
+  assert.match(s,/escrutinio provisorio 2025/);
 });
