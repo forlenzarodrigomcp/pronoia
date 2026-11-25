@@ -32,9 +32,9 @@ test('la política permite el script de la aplicación y bloquea conexiones exte
 
 test('v08 conserva tablas y añade gráficos con fuente y exportación', () => {
   assert.ok(html.includes('<h1>Imagen de dirigentes</h1>'));
-  assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 12);
+  assert.equal([...html.matchAll(/<figure class="data-chart">/g)].length, 13);
   assert.equal([...html.matchAll(/class="image-profile"/g)].length, 14);
-  assert.equal([...html.matchAll(/<table\b/g)].length, 59);
+  assert.equal([...html.matchAll(/<table\b/g)].length, 61);
   for (const [figure] of html.matchAll(/<figure class="data-chart">[\s\S]*?<\/figure>/g)) {
     assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
     assert.match(figure, /download="[^"]+\.csv"/);
@@ -212,7 +212,7 @@ test('énfasis editorial selectivo en las veinte secciones',()=>{
   }
   assert.equal(count,213);
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
-  assert.equal([...html.matchAll(/<table\b/g)].length,59);
+  assert.equal([...html.matchAll(/<table\b/g)].length,61);
 });
 
 test('En pocas palabras: titular separado, negritas en línea y puntuación continua',()=>{
@@ -241,4 +241,16 @@ test('resúmenes sin elementos de bloque anidados y monto de Salud intacto',()=>
 test('firma de autor visible debajo de PRONOIA',()=>{
   assert.match(html,/<aside><strong>PRONOIA<\/strong><span class="pronoia-author">@RodrigoForlenza<\/span><small>TIERRA DEL FUEGO \/ 2027<\/small>/);
   assert.match(html,/aside>\.pronoia-author\{display:block/);
+});
+
+test('Salud: cobertura completa y padrones no aditivos',()=>{
+  const s=html.match(/<section class="page" id="salud">([\s\S]*?)<\/section>/)[1];
+  for(const x of ['135.016','21.569','28.373','49.942','78.731','53.577','25.154','60.679','14.000','sub-salud-cobertura','sub-salud-padrones','sub-salud-demanda']) assert.ok(s.includes(x),x);
+  assert.equal(135016+21569+28373,184958);
+  assert.equal(21569+28373,49942);
+  assert.equal(53577+25154,78731);
+  assert.match(s,/No son categorías excluyentes ni un padrón provincial consolidado/);
+  assert.match(s,/no porcentajes de habitantes de la provincia/);
+  assert.match(s,/El reclamo de \$15\.416 millones/);
+  assert.equal([...s.matchAll(/<figure class="data-chart">/g)].length,2);
 });
