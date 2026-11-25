@@ -161,3 +161,15 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
   assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
   assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
 });
+
+test('identidad visual violeta mantiene contraste, navegación y categorías documentales',()=>{
+  const css=html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+  assert.ok(css);
+  assert.match(css,/--brand:#6e269d/);
+  assert.match(css,/aside\{background:#211329/);
+  assert.match(css,/\.workspace-hero\{background:linear-gradient/);
+  assert.match(css,/button\{background:var\(--brand\);color:white\}/);
+  assert.match(html,/<summary>Economía y producción<\/summary>/);
+  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,20);
+  assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
+});
