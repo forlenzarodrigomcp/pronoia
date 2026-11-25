@@ -200,3 +200,17 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
   assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
   assert.equal((await serve(new Request('https://test.invalid'+logo,{method:'POST'}),{},html)).status,405);
 });
+
+test('énfasis editorial selectivo en las veinte secciones',()=>{
+  const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
+  assert.equal(sections.length,20);
+  let count=0;
+  for(const [,id,section] of sections){
+    const emphasis=[...section.matchAll(/<strong class="editorial-emphasis">([^<>]+)<\/strong>/g)];
+    assert.ok(emphasis.length>0,id);
+    count+=emphasis.length;
+  }
+  assert.equal(count,228);
+  assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
+  assert.equal([...html.matchAll(/<table\b/g)].length,59);
+});
