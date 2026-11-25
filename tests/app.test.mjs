@@ -144,3 +144,20 @@ test('hidrocarburos integra 22 apartados, 14 tablas, cuatro gráficos y mapa',as
   assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
   assert.equal((await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp',{method:'POST'}),{},html)).status,405);
 });
+
+test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
+  const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);
+  const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>/g)];
+  assert.deepEqual(folds.map(x=>x[2]),['Plan 2027','Desarrollo','Análisis y datos','Herramientas']);
+  assert.deepEqual(folds.map(x=>[...x[3].matchAll(/data-id="([^"]+)"/g)].map(m=>m[1])),[
+    ['marco','educación','salud','trabajo','estado','elecciones'],
+    ['puerta','territorio','hidrocarburos'],
+    ['encuestas','actores','empleo','historia','fundacion-libertad'],
+    ['legislativo','editorial','fuentes']
+  ]);
+  assert.equal([...nav.matchAll(/data-id="/g)].length,20);
+  assert.match(nav,/data-id="marco" href="#marco">Vista general/);
+  assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
+  assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
+});
