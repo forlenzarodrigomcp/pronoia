@@ -5,7 +5,7 @@ Pronoia es una base de conocimiento institucional de Tierra del Fuego. El usuari
 ## Flujo de trabajo
 - Inspeccionar el repositorio y sus instrucciones antes de modificarlo. Implementar los cambios solicitados de punta a punta, con decisiones técnicas razonables y sin preguntas innecesarias.
 - Conservar los datos, fuentes, módulos y funcionalidades existentes salvo solicitud explícita. No inventar cifras, citas o estados legislativos.
-- Mantener la aplicación interactiva, responsive y accesible sobre el Worker gratuito, sin dependencias de ejecución ni servidores pagos. El HTML completo es fuente privada: producción debe servir solo el shell y módulos solicitados; búsqueda y reglas editoriales se ejecutan en el servidor. No incorporar rutas de descarga masiva. Los contenidos públicos y prompts enviados al usuario siguen siendo copiables.
+- Mantener una aplicación estática, interactiva, responsive y accesible, preferentemente sin dependencias de ejecución ni servidores pagos.
 - Realizar QA proporcional: comprobar sintaxis, navegación, buscadores, filtros, formularios y diseño responsive según el cambio; distinguir pruebas realizadas de pendientes.
 - Registrar cambios en commits descriptivos y presentar un resumen corto, pruebas y bloqueos. Preparar una pull request cuando corresponda.
 - No contratar servicios, activar facturación, consumir API pagas ni compartir claves. Cada usuario debe poder usar su propia cuenta de IA o una opción local; no cargar el consumo de terceros al propietario.
