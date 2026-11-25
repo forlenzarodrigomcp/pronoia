@@ -149,7 +149,7 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
   const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
   const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>/g)];
-  assert.deepEqual(folds.map(x=>x[2]),['Plan 2027','Desarrollo','Análisis y datos','Herramientas']);
+  assert.deepEqual(folds.map(x=>x[2]),['Plan 2027','Economía y producción','Análisis y datos','Herramientas']);
   assert.deepEqual(folds.map(x=>[...x[3].matchAll(/data-id="([^"]+)"/g)].map(m=>m[1])),[
     ['marco','educación','salud','trabajo','estado','elecciones'],
     ['puerta','territorio','hidrocarburos'],
