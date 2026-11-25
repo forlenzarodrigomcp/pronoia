@@ -30,3 +30,18 @@ Los siguientes datos fueron informados en el chat anterior, reproducido por el u
 - AGENTS.md: protocolo permanente de persistencia, recuperación, verificación y commits parciales.
 - STATUS.md: registro inicial con referencias y tarea pendiente.
 - No se modificó el código de la aplicación, no se ejecutaron pruebas funcionales ni se realizó un despliegue manual. El SHA del commit que crea este documento se verifica en el historial de Git, no se autorreferencia aquí.
+
+## Recuperación cartográfica — nuevo hito (25/11/2026)
+- Rama actualizada por fast-forward desde 8fdbb2a9a625b4bfffb84eccaf0499a8bf5b0ef4 hasta f38553eb7fa1aa8d90ef829aae4ce720e2658d24, sin sobrescribir cambios.
+- Se recuperó el GeoJSON público completo 2025/TdF.geojson del repositorio tartagalensis/circuitos_electorales_AR a partir del blob Git d000285461a76269a6432c600bfb945351d2784a; 8.657.876 caracteres, 65 features MultiPolygon. Licencia CC BY 4.0; fuente: https://github.com/tartagalensis/circuitos_electorales_AR .
+- Se inspeccionó la sección Geografía electoral de index.html: contiene resultados provinciales, controles CSV y distribución por sección; no contiene los registros originales ni polígonos integrados. Los archivos originales y el SHA del árbol pendiente no se recuperaron mediante búsqueda de archivos y conversaciones.
+- Próximo paso: implementar visualización de referencia de polígonos, identificadores y navegación, sin asignar cifras a circuitos ni inferir correspondencias no verificadas. Mantener separado del escrutinio. Validar y guardar en esta rama antes de considerar producción.
+
+## Implementación cartográfica persistida (25/11/2026)
+- Commit de mapa: 8997fff9c24a66531bef745b6b95c641b125d55a (index.html). SVG integrado, vistas territoriales, selector por código, selección de polígonos, atribución y advertencias. La proyección es esquemática y las líneas simplificadas; no apta para mediciones ni certificación oficial. No requiere llamadas externas.
+- Commit de pruebas: 09c3c82e0de10f5f83af3488862408edea1a3e85 (tests/app.test.mjs). Se agregaron controles automáticos de geometrías, códigos, opciones y advertencias.
+- QA estructural ejecutado sobre el blob index.html d278b484ef2bc405b86ddc06d71f2770f75de137: 65 rutas SVG y 65 identificadores únicos; 63 códigos incluidos 3 marcadores 00000; 65 opciones con correspondencia; ninguna coordenada no finita; los 68 cuadros y el JavaScript previo permanecen idénticos. Al retirar los tres bloques nuevos, el HTML es idéntico al original. Tamaño del HTML: 1.102.922 caracteres; simplificación a 36.688 vértices.
+- No se ejecutó la suite Node completa ni se verificó visualmente en navegador. No se recuperaron los CSV ni el SHA del árbol anterior. No se verificó de nuevo el cruce de 35 circuitos; no se asignaron resultados ni electores a polígonos. No se desplegó el mapa en producción.
+- Próximo paso: abrir PR en borrador, ejecutar QA completa y prueba visual; mantener como referencia institucional y no confundir datos de la base provisoria con definitivos. Recuperar fuentes originales antes de cualquier cruce adicional. Leer también el STATUS.md de la rama de trabajo al retomar.
+
+- PR en borrador abierta: https://github.com/forlenzarodrigomcp/pronoia/pull/30 . HEAD al abrirla: 6e3cbc71ff0411602fb2ccda581d1a9715a3cad3. No se encontraron ejecuciones de GitHub Actions ni estados de CI al consultar ese commit. No fusionada. El registro se sincroniza en main solo como documentación de avances de la rama, no como afirmación de que el mapa esté integrado o publicado.
