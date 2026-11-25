@@ -49,3 +49,10 @@ Los siguientes datos fueron informados en el chat anterior, reproducido por el u
 ## Recuperación de las fuentes originales · 25/11/2026
 - Base de trabajo verificada en PR 30: `d946ded6e433882aa42dd7d1833d0b24e9d3243a`. Se conserva el mapa previo.
 - Se descargó el ZIP CC BY 4.0 de https://datos.mininterior.gob.ar/dataset/elecciones_legislativas_2025 y se verificó con `tar -tf electoral-2025.zip` y Python zipfile que contiene ambitosElectorales.csv, localesDeVotacionyMesas.csv y resultados2025.csv. Incluye columnas de geolocalización. Son resultados del escrutinio provisorio. Próximo paso: validar campos efectivos y cruce de mesas del distrito 24.
+
+## Cruce verificado · 25/11/2026
+- Código: `3f52a2f42487c13c96ad9ec4afdb35d71689c104`, scripts/electoral2025.py. Ejecutado con Python 3: `python scripts/electoral2025.py FUENTES eleccion.json`.
+- ZIP DINE SHA-256 5fb19bb280af8895dc0bc2ac19d79e836fb4053b713a135357743bf35371ee4b. 2.295.376 registros más encabezado en resultados, 11.325 del distrito. 453 mesas, 67 establecimientos, 35 circuitos y 153.123 electores. Clave sección, mesa y tipo dentro del distrito y elección. Verificaciones de duplicados, padrón, categorías y suma por agrupación y tipo de voto.
+- 108.049 votos de todas las clases en Senado, 107.877 en Diputados. Presentar participación calculada por categoría e identificar su denominador. La base no informa votantes únicos.
+- CNE sigE: capas públicas distrito_24.locales_votacion_2025 y distrito_24.circuitos_electorales (https://www.padron.gov.ar/cne_sige/). IDE provincial: inst_educativas (https://ide.tierradelfuego.gob.ar/descargas/). ENACOM: https://www.enacom.gob.ar/multimedia/normativas/2021/res099ok.pdf . 64 puntos utilizables. Conservar las tres sedes sin punto en los selectores y el detalle del circuito, incluido el registro conjunto de bases antárticas.
+- Próximo paso: integrar consulta y comprobar navegación, política CSP y despliegue.
