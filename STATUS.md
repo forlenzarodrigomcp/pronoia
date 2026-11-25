@@ -45,3 +45,7 @@ Los siguientes datos fueron informados en el chat anterior, reproducido por el u
 - Próximo paso: abrir PR en borrador, ejecutar QA completa y prueba visual; mantener como referencia institucional y no confundir datos de la base provisoria con definitivos. Recuperar fuentes originales antes de cualquier cruce adicional. Leer también el STATUS.md de la rama de trabajo al retomar.
 
 - PR en borrador abierta: https://github.com/forlenzarodrigomcp/pronoia/pull/30 . HEAD al abrirla: 6e3cbc71ff0411602fb2ccda581d1a9715a3cad3. No se encontraron ejecuciones de GitHub Actions ni estados de CI al consultar ese commit. No fusionada. El registro se sincroniza en main solo como documentación de avances de la rama, no como afirmación de que el mapa esté integrado o publicado.
+
+## Recuperación de las fuentes originales · 25/11/2026
+- Base de trabajo verificada en PR 30: `d946ded6e433882aa42dd7d1833d0b24e9d3243a`. Se conserva el mapa previo.
+- Se descargó el ZIP CC BY 4.0 de https://datos.mininterior.gob.ar/dataset/elecciones_legislativas_2025 y se verificó con `tar -tf electoral-2025.zip` y Python zipfile que contiene ambitosElectorales.csv, localesDeVotacionyMesas.csv y resultados2025.csv. Incluye columnas de geolocalización. Son resultados del escrutinio provisorio. Próximo paso: validar campos efectivos y cruce de mesas del distrito 24.
