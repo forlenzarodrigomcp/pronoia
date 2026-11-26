@@ -66,3 +66,53 @@ test('2025: selector muestra zonas orientativas y conserva los códigos oficiale
   assert.match(html,/id="e25-circuit-reference"/);
   assert.match(html,/Nombres de zona orientativos/);
 });
+
+
+test('2025: zonas completas conservan los circuitos y no duplican mesas',()=>{
+  const core=html.match(/\/\/ E25_ZONES_START([\s\S]*?)\/\/ E25_ZONES_END/)[1];
+  const {zoneChoices,selectionCodes}=new Script(core+'\n({zoneChoices,selectionCodes})').runInNewContext();
+  const directory=new Map();
+  let zone='';
+  for(const m of html.matchAll(/<summary>([^<]* · \d+ circuitos?)<\/summary>|data-geographic-circuit="(\d+)"/g)){
+    if(m[1])zone=m[1].replace(/ · \d+ circuitos?$/,'');
+    else directory.set(m[2],{zone});
+  }
+  assert.equal(directory.size,35);
+  let groupCount=0,totalTables=0;
+  for(const section of Object.keys(data.sections)){
+    const rows=data.tables.filter(t=>data.sites[t.site].section===Number(section));
+    const codes=[...new Set(rows.map(t=>t.circuit))].sort();
+    const groups=zoneChoices(codes,directory);
+    groupCount+=groups.size;
+    const grouped=[...groups.values()].flatMap(g=>Array.from(g.codes));
+    assert.equal(grouped.length,codes.length);
+    assert.deepEqual(grouped.sort(),codes);
+    assert.equal(selectionCodes('',codes,groups).size,codes.length);
+    const seen=new Set();
+    for(const [key,g] of groups){
+      const selected=selectionCodes(key,codes,groups);
+      assert.deepEqual([...selected].sort(),Array.from(g.codes).sort());
+      const filtered=rows.filter(t=>selected.has(t.circuit));
+      assert.ok(filtered.length);
+      for(const t of filtered){
+        assert.ok(!seen.has(t.id));
+        seen.add(t.id);
+      }
+      for(const category of Object.keys(data.categories)){
+        const aggregate=filtered.reduce((sum,t)=>sum+t.votes[category].reduce((a,b)=>a+b,0),0);
+        const individual=Array.from(g.codes).reduce((sum,c)=>sum+rows.filter(t=>t.circuit===c).reduce((s,t)=>s+t.votes[category].reduce((a,b)=>a+b,0),0),0);
+        assert.equal(aggregate,individual);
+      }
+    }
+    for(const c of codes)assert.deepEqual([...selectionCodes(c,codes,groups)],[c]);
+    assert.equal(selectionCodes('zone:inexistente',codes,groups).size,0);
+    assert.equal(seen.size,rows.length);
+    totalTables+=seen.size;
+  }
+  assert.equal(groupCount,11);
+  assert.equal(totalTables,453);
+  assert.match(html,/options\(circuit,\[\.\.\.zoneOptions,\.\.\.circuitOptions\]/);
+  assert.match(html,/rows\.filter\(t=>chosenCodes\.has\(t\.circuit\)\)/);
+  assert.match(html,/class:circuit\.value&&chosenCodes\.has\(shape\.code\)\?'active':''/);
+  assert.match(html,/No es una unidad electoral oficial ni equivale a límites barriales/);
+});
