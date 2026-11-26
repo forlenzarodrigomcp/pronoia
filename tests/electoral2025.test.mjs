@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
 
 const html = readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const data = JSON.parse(html.match(/<script type="application\/json" id="e25-data">([\s\S]*?)<\/script>/)[1]);
@@ -53,4 +54,15 @@ test('2025: guía territorial cubre cada circuito una sola vez sin reemplazar c�
   assert.match(html,/no son necesariamente sus límites/);
   assert.match(html,/Límites exactos por calle y cobertura de barrios: pendientes de verificación cartográfica/);
   assert.match(html,/https:\/\/www\.riogrande\.gob\.ar\/ciudad\/barrios\//);
+});
+
+test('2025: selector muestra zonas orientativas y conserva los códigos oficiales',()=>{
+  const core=html.match(/\/\/ E25_LABELS_START([\s\S]*?)\/\/ E25_LABELS_END/)[1];
+  const label=new Script(core+'\ncircuitDisplay').runInNewContext();
+  const directory=new Map([['00218',{zone:'Margen Sur y entorno'}]]);
+  assert.equal(label('00218',directory),'Margen Sur y entorno · 00218');
+  assert.equal(label('00101',directory),'Circuito 00101');
+  assert.match(html,/codes\.map\(c=>\[c,circuitLabel\(c\)\]\)/);
+  assert.match(html,/id="e25-circuit-reference"/);
+  assert.match(html,/Nombres de zona orientativos/);
 });
