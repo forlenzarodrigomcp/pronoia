@@ -106,3 +106,9 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - Originales en `data/cartografia-urbana/`, con manifest.json y README.md. Tres archivos WFS verificados mediante coincidencia exacta de Git blob con los archivos adjuntos originales y SHA-256 calculados localmente. 10.168 registros; 10.167 geometrías; 10.189 tramos lineales de origen. Río Grande: calles_rg.5064 tiene geometry=null. No modificar los originales.
 - Licencias: Ushuaia ODbL según metadatos aportados, Río Grande ODbL según metadato oficial indexado, Tolhuin pendiente reconfirmación de la ficha (STATUS anterior registró ODbL). No redistribuir en producción antes de verificar la atribución completa.
 - El compilador actual no admite geometría nula y tiene tope de 512 KiB; requiere ajuste antes de usar las tres fuentes reales. No hubo merge ni despliegue. Costo incremental autorizado cero.
+
+## Compilación real de cartografía urbana
+- Licencias de las tres fichas ODbL/OSM verificadas (Río Grande y Tolhuin fichas oficiales indexadas; Ushuaia ficha aportada y ficha oficial indexada). Atribuciones y fuentes en manifest.json.
+- Compilador actualizado para comprobar SHA-256, recuentos y exclusiones explícitas de geometrías nulas. Proyección a tres decimales. Etiquetas espaciadas sin suprimir ejes. Tope local de 1536 KiB en compilador e integrador; verificar bundle completo antes de despliegue.
+- Ejecutado localmente con Node 22 sobre originales exactos: 10.185 paths, 4.058 etiquetas, 4 tramos colapsados por redondeo (1 RG, 3 Tolhuin), cero duplicados exactos, 1 registro nulo documentado. JSON derivado 994.159 bytes, gzip 241.703 bytes. Archivos generados preservados en data/cartografia-urbana y Biblioteca.
+- Pendiente ejecución de integración sobre checkout completo, pruebas de navegador y comprobación de tamaño Worker y despliegue. No se modificaron resultados ni producción.

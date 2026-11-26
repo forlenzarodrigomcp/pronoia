@@ -15,7 +15,7 @@ export function integrate(html,worker,base){
     if(layer.license==='ODbL-1.0'&&!/OpenStreetMap/i.test(layer.attribution))throw new Error('Atribución ODbL incompleta');
   }
   const json=JSON.stringify(base).replace(/</g,'\\u003c');
-  if(Buffer.byteLength(json)>512*1024)throw new Error('Base superior a 512 KiB');
+  if(Buffer.byteLength(json)>1536*1024)throw new Error('Base superior a 1536 KiB; revisar tamaño del Worker antes de publicar.');
   if(html.includes('id="e25-streets"'))throw new Error('Ya existe una capa vial; regenerar desde la versión sin capa para evitar duplicados');
   const match=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes("document.getElementById('e25-data')"));
   if(!match)throw new Error('No se encontró el script electoral');

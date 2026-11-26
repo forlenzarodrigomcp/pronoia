@@ -21,3 +21,15 @@ test('base vial: rechaza fuentes incompletas, licencias desconocidas y coordenad
   assert.throws(()=>compileBase(manifest.map(x=>({...x,license:'unknown'})),()=>fixture));
   assert.throws(()=>compileBase(manifest,()=>fixture.replace('-68.3','2580000')));
 });
+
+test('base vial: solo excluye registros nulos documentados y verifica integridad',()=>{
+  const withNull=JSON.stringify({...JSON.parse(fixture),features:[...JSON.parse(fixture).features,{id:'known-null',geometry:null}]});
+  const entries=manifest.map(m=>({...m,records:3,null_geometry_ids:['known-null'],sha256:createHash('sha256').update(withNull).digest('hex')}));
+  const out=compileBase(entries,()=>withNull);
+  assert.deepEqual(out.layers['1'].excludedNull,['known-null']);
+  assert.equal(out.layers['1'].features,2);
+  assert.equal(out.layers['1'].sourceLines,3);
+  assert.equal(out.layers['1'].paths.length+out.layers['1'].collapsed+out.layers['1'].duplicates,3);
+  assert.throws(()=>compileBase(entries.map(m=>({...m,null_geometry_ids:[]})),()=>withNull));
+  assert.throws(()=>compileBase(entries.map(m=>({...m,sha256:'0'.repeat(64)})),()=>withNull));
+});
