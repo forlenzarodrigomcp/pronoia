@@ -8,7 +8,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-9c5CdrZS8I5S/3OOb8PaZI+qdCPUL02HOY+w8oKHHQk=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-PWVaY4ztd8mjZ/h3lcqpUiBeLpkSy3/ukkDttQwWYAo='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-rW8bqx90gTrAfSCQdpuQEV+nevPG/58QSzmfJ7lkWPU=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-PWVaY4ztd8mjZ/h3lcqpUiBeLpkSy3/ukkDttQwWYAo='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });

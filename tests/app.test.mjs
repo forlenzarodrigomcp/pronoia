@@ -65,20 +65,12 @@ test('asistente conserva cuaderno manual y abre ChatGPT sin transmitir datos en 
   assert.match(html, /<h1>Asistente IA<\/h1>/);
 });
 
-test('ChatGPT handoff encodes complete prompt and preserves fallback for long queries', () => {
-  const core=html.match(/\/\/ CHAT_HANDOFF_START([\s\S]*?)\/\/ CHAT_HANDOFF_END/);
-  assert.ok(core);
-  const link=new Script(core[1]+'\nchatHandoffUrl').runInNewContext();
-  const prompt='¿Qué datos hay sobre educación?\nFuente: TDF & Censo 2022 #1';
-  const url=new URL(link(prompt));
-  assert.equal(url.origin,'https://chatgpt.com');
-  assert.equal(url.searchParams.get('prompt'),prompt);
-  assert.equal(url.searchParams.has('q'),false);
-  assert.equal(link('   '),null);
-  assert.equal(link('é'.repeat(8000)),null);
-  assert.equal(link('abc',10),null);
-  assert.match(html, /Consultar en ChatGPT ↗/);
-  assert.match(html, /id="copy-packet"/);
+test('IA explica el flujo copiar, abrir, pegar y enviar en ambos módulos',()=>{
+  assert.equal([...html.matchAll(/Copiar consulta y abrir ChatGPT ↗/g)].length,2);
+  assert.equal([...html.matchAll(/El texto no se envía automáticamente\./g)].length,2);
+  assert.match(html,/id="copy-packet"/);
+  assert.match(html,/id="creator-copy"/);
+  assert.doesNotMatch(html,/chatgpt\.com\/\?prompt=/);
 });
 
 test('creador editorial simplificado interpreta el pedido y añade contexto optativo', () => {
@@ -407,6 +399,13 @@ test('ChatGPT handoff waits for full clipboard copy before navigation', async()=
   field.value='¿Qué pasó?';
   await handoff(field,status,link,async text=>{events.push(['copy',text]);return true;});
   assert.equal(events[0][0],'copy');
-  assert.equal(new URL(events[1][1]).searchParams.get('prompt'),field.value);
+  assert.deepEqual(events,[['copy',field.value],['open','https://chatgpt.com/']]);
   assert.equal(link.href,'https://chatgpt.com/');
+  events.length=0;
+  field.closest=()=>({open:false});
+  field.focus=()=>events.push(['focus']);
+  field.select=()=>events.push(['select']);
+  await handoff(field,status,link,async()=>false);
+  assert.deepEqual(events,[['focus'],['select']]);
+  assert.match(status.textContent,/No se pudo copiar/);
 });
