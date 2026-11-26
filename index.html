@@ -913,7 +913,7 @@ aside #navigation .nav-subviews a.nav-subview::before{left:15px}
 <div class="research-intro"><span>01 · Preguntá</span><span>02 · Revisá las fuentes</span><span>03 · Consultá en ChatGPT</span></div>
 <div class="work-block research-query"><label for="research-question">¿Qué querés investigar?</label><textarea id="research-question" maxlength="1200" placeholder="Ej.: ¿Cómo evolucionó el empleo público provincial entre 2019 y 2024?"></textarea><div class="research-examples"><span>Probá con:</span><button type="button" data-research-example="¿Cómo evolucionó el empleo público provincial?">Empleo público</button><button type="button" data-research-example="¿Qué datos hay sobre cobertura sanitaria y OSEF?">Cobertura sanitaria</button><button type="button" data-research-example="¿Qué resultados de aprendizaje hay en matemática y lengua?">Educación</button></div><button id="research-find" type="button">Buscar fuentes y preparar consulta</button><p id="research-status" class="research-status" role="status" aria-live="polite"></p><small>Búsqueda documental local por relevancia. No es una respuesta de IA y puede omitir información.</small></div>
 <div id="research-results" class="work-block" hidden><div class="research-heading"><h2>Fuentes seleccionadas</h2><span id="research-count" class="research-count"></span></div><p>Revisá los fragmentos y desmarcá los que no quieras enviar.</p><div id="research-sources"></div></div>
-<div class="work-block research-packet"><h2>Consulta lista para ChatGPT</h2><p>Incluye la pregunta, <strong class="editorial-emphasis">los fragmentos completos seleccionados y las referencias disponibles</strong>. Revisá la consulta antes de compartirla.</p><label for="packet">Consulta editable</label><textarea id="packet" rows="9" placeholder="La consulta aparecerá acá después de buscar fuentes."></textarea><div class="actions"><button id="research-open" type="button">Consultar en ChatGPT ↗</button><button id="copy-packet" type="button" class="research-secondary">Solo copiar</button><a id="research-chat-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT ↗</a></div><p id="work-status" role="status"></p><div class="notice">Al consultar, ChatGPT recibe el texto precargado mediante el enlace si es lo suficientemente corto; los textos largos se copian completos para pegar. Revisá y enviá la consulta en ChatGPT. El enlace puede quedar en el historial del navegador: no incluyas datos sensibles. Para evitar incluir texto en la URL, usá Solo copiar y Abrir ChatGPT. Pronoia no ejecuta un modelo de IA.</div></div>
+<div class="work-block research-packet"><h2>Consulta lista para ChatGPT</h2><p>Incluye la pregunta, <strong class="editorial-emphasis">los fragmentos completos seleccionados y las referencias disponibles</strong>. Revisá la consulta antes de compartirla.</p><label for="packet">Consulta editable</label><textarea id="packet" rows="9" placeholder="La consulta aparecerá acá después de buscar fuentes."></textarea><div class="actions"><button id="research-open" type="button">Consultar en ChatGPT ↗</button><button id="copy-packet" type="button" class="research-secondary">Solo copiar</button><a id="research-chat-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT ↗</a></div><p id="work-status" role="status"></p><div class="notice">Al consultar, Pronoia intenta copiar el texto completo antes de abrir ChatGPT. Si la consulta es corta, también intenta precargarla mediante el enlace. Para textos largos o si la precarga no funciona, pegá la consulta copiada. Revisá y enviá la consulta en ChatGPT. El enlace puede quedar en el historial del navegador: no incluyas datos sensibles. Para evitar incluir texto en la URL, usá Solo copiar y Abrir ChatGPT. Pronoia no ejecuta un modelo de IA.</div></div>
 <details class="research-manual"><summary>Cuaderno manual y notas</summary><div class="work-block"><h2>Material seleccionado</h2><small id="clip-count"></small><div id="clippings"></div><label for="work-notes">Notas de investigación</label><textarea id="work-notes"></textarea><button id="export-notes">Descargar cuaderno (.txt)</button></div><label for="task">Tarea manual</label><select id="task"><option>Sintetizar los antecedentes</option><option>Comparar fuentes y detectar diferencias</option><option>Editar el texto con estilo conciso y directo</option></select><button id="prepare">Preparar consulta manual</button><p>El cuaderno y la consulta se conservan durante esta sesión de página; <strong class="editorial-emphasis">no se guardan al recargar</strong>.</p></details></section></main><script>const pages=[...document.querySelectorAll('.page')], search=document.getElementById('search');let previousTerritoryPage='';
 // AREA_VIEWS_START
 const thematicAreas=new Set(['educación','salud','trabajo','estado','elecciones']);
@@ -1043,11 +1043,7 @@ byId('prepare').onclick=()=>{
   packet.value='Tarea: '+byId('task').value+'\nConservá las atribuciones, fechas y universos. Señalá lo que requiera verificación.\n\n'+content;
   byId('work-status').textContent='Revisá y editá la consulta antes de copiarla.';packet.focus();
 };
-byId('copy-packet').onclick=async()=>{
-  if(!packet.value.trim()){byId('work-status').textContent='Prepará primero una consulta.';return}
-  try{await navigator.clipboard.writeText(packet.value);byId('work-status').textContent='Consulta copiada.'}
-  catch{packet.focus();packet.select();byId('work-status').textContent='Texto seleccionado. Usá la opción Copiar de tu dispositivo.'}
-};
+byId('copy-packet').onclick=()=>copyChatPacket(packet,byId('work-status'));
 byId('export-notes').onclick=()=>{
   const content=notebookText();
   if(!content){byId('work-status').textContent='El cuaderno está vacío.';return}
@@ -1139,31 +1135,56 @@ document.querySelectorAll('[data-research-example]').forEach(button=>button.oncl
 researchQuestion.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();findResearch()}});
 // CHAT_HANDOFF_START
 function chatHandoffUrl(prompt, maxLength=7500) {
-  const base='https://chatgpt.com/';
   const text=prompt.trim();
   if(!text)return null;
-  const url=base+'?q='+encodeURIComponent(text.toWellFormed());
+  const url='https://chatgpt.com/?prompt='+encodeURIComponent(text.toWellFormed());
   return url.length<=maxLength?url:null;
 }
-// CHAT_HANDOFF_END
-byId('research-open').onclick=()=>{
-  const text=packet.value;
-  if(!text.trim()){byId('work-status').textContent='Prepará primero una consulta.';return}
-  const status=byId('work-status'), link=byId('research-chat-link');
-  const url=chatHandoffUrl(text);
-  if(url){
-    link.href=url;
-    link.click();
-    link.href='https://chatgpt.com/';
-    status.textContent='ChatGPT abierto con la consulta precargada. Revisala y presioná Enviar. Si no aparece, usá Solo copiar.';
+function legacyChatCopy(text, doc) {
+  const previous=doc.activeElement, tmp=doc.createElement('textarea');
+  tmp.value=text;
+  tmp.setAttribute('readonly','');
+  tmp.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+  doc.body.append(tmp);
+  try{tmp.focus({preventScroll:true});tmp.select();return doc.execCommand('copy')===true;}
+  catch{return false;}
+  finally{tmp.remove();previous?.focus?.({preventScroll:true});}
+}
+async function copyChatText(text, doc=document, nav=navigator) {
+  // Complete synchronous copy during the user gesture where supported.
+  if(legacyChatCopy(text,doc))return true;
+  try{if(!nav.clipboard?.writeText)return false;await nav.clipboard.writeText(text);return true;}
+  catch{return false;}
+}
+function selectChatPacket(field) {
+  const details=field.closest('details');
+  if(details)details.open=true;
+  field.focus();field.select();
+}
+async function handoffChatPacket(field,status,link,copy=copyChatText,makeUrl=chatHandoffUrl) {
+  const text=field.value;
+  if(!text.trim()){status.textContent='Prepará primero una consulta.';return;}
+  const url=makeUrl(text);
+  // Never move focus to the other tab before the copy attempt settles.
+  const copied=await copy(text);
+  if(!url&&!copied){
+    selectChatPacket(field);
+    status.textContent='No se pudo copiar automáticamente. Copiá la consulta seleccionada y usá Abrir ChatGPT.';
     return;
   }
-  if(!navigator.clipboard?.writeText){packet.focus();packet.select();status.textContent='Consulta extensa: copiá el texto seleccionado y usá el enlace Abrir ChatGPT.';return}
-  navigator.clipboard.writeText(text).then(()=>{
-    status.textContent='Consulta extensa copiada completa. Pegala y enviala en ChatGPT.';
-  }).catch(()=>{packet.focus();packet.select();status.textContent='No se pudo copiar automáticamente. Copiá el texto seleccionado y abrí ChatGPT.'});
-  link.click();
-};
+  link.href=url||'https://chatgpt.com/';
+  try{link.click();}finally{link.href='https://chatgpt.com/';}
+  status.textContent=url
+    ? (copied?'Consulta copiada. Se solicitó abrir ChatGPT con el texto precargado; si no aparece, pegalo con Ctrl+V.':'Se solicitó abrir ChatGPT con el texto precargado; si no aparece, usá Solo copiar.')
+    : 'Consulta extensa copiada completa. Pegala en ChatGPT con Ctrl+V y revisala antes de enviarla.';
+}
+async function copyChatPacket(field,status) {
+  if(!field.value.trim()){status.textContent='Prepará primero una consulta.';return;}
+  if(await copyChatText(field.value))status.textContent='Consulta copiada.';
+  else{selectChatPacket(field);status.textContent='No se pudo copiar automáticamente. Copiá el texto seleccionado.';}
+}
+// CHAT_HANDOFF_END
+byId('research-open').onclick=()=>handoffChatPacket(packet,byId('work-status'),byId('research-chat-link'));
 
 
 // CREATOR_CORE_START
@@ -1216,17 +1237,8 @@ byId('creator-prepare').onclick=()=>{
 function creatorChanged(){if(creatorPrepared){creatorOutput.hidden=true;creatorSources.hidden=true;creatorStatus.textContent='El pedido cambió. Volvé a tocar Trabajar con IA.';creatorPrepared=null}}
 creatorMaterial.addEventListener('input',creatorChanged);creatorContext.addEventListener('change',creatorChanged);
 document.querySelectorAll('input[name="creator-format"]').forEach(input=>input.addEventListener('change',creatorChanged));
-byId('creator-copy').onclick=async()=>{
-  if(!creatorPacket.value.trim())return;
-  try{await navigator.clipboard.writeText(creatorPacket.value);creatorStatus.textContent='Consulta editorial copiada.'}catch{creatorPacket.focus();creatorPacket.select();creatorStatus.textContent='Copiá el texto seleccionado manualmente.'}
-};
-byId('creator-open').onclick=()=>{
-  const value=creatorPacket.value;if(!value.trim())return;
-  const link=byId('creator-link'),url=chatHandoffUrl(value);
-  if(url){link.href=url;link.click();link.href='https://chatgpt.com/';creatorStatus.textContent='ChatGPT abierto con la consulta. Si no aparece, usá Solo copiar.';return}
-  if(!navigator.clipboard?.writeText){creatorPacket.focus();creatorPacket.select();creatorStatus.textContent='Consulta extensa: copiá el texto seleccionado y abrí ChatGPT.';return}
-  navigator.clipboard.writeText(value).then(()=>{creatorStatus.textContent='Consulta completa copiada. Pegala y enviala en ChatGPT.'}).catch(()=>{creatorPacket.focus();creatorPacket.select();creatorStatus.textContent='No se pudo copiar automáticamente. Copiá el texto y abrí ChatGPT.'});link.click();
-};
+byId('creator-copy').onclick=()=>copyChatPacket(creatorPacket,creatorStatus);
+byId('creator-open').onclick=()=>handoffChatPacket(creatorPacket,creatorStatus,byId('creator-link'));
 
 const table=byId('sub-indicadores-0').nextElementSibling.querySelector('table');
 const metric=byId('metric');

@@ -72,7 +72,8 @@ test('ChatGPT handoff encodes complete prompt and preserves fallback for long qu
   const prompt='¿Qué datos hay sobre educación?\nFuente: TDF & Censo 2022 #1';
   const url=new URL(link(prompt));
   assert.equal(url.origin,'https://chatgpt.com');
-  assert.equal(url.searchParams.get('q'),prompt);
+  assert.equal(url.searchParams.get('prompt'),prompt);
+  assert.equal(url.searchParams.has('q'),false);
   assert.equal(link('   '),null);
   assert.equal(link('é'.repeat(8000)),null);
   assert.equal(link('abc',10),null);
@@ -386,4 +387,26 @@ test('portada compacta conserva los accesos y organiza módulos con expansión p
   assert.deepEqual([...shortcuts.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['cuaderno','indicadores','legislativo','geolocalizacion']);
   assert.match(home,/<details class="home-reference"><summary>Indicadores de referencia<\/summary>/);
   for(const n of ['8,1%','USD 490 M','77,68%','25.618'])assert.ok(home.includes(n));
+});
+
+test('ChatGPT handoff waits for full clipboard copy before navigation', async()=>{
+  const core=html.match(/\/\/ CHAT_HANDOFF_START([\s\S]*?)\/\/ CHAT_HANDOFF_END/);
+  const handoff=new Script(core[1]+'\n handoffChatPacket').runInNewContext();
+  const value='Consulta con fuentes completas\n'+'é'.repeat(8000);
+  const field={value},status={textContent:''};
+  const events=[];
+  const link={href:'https://chatgpt.com/',click(){events.push(['open',this.href]);}};
+  let resolve;
+  const pending=handoff(field,status,link,text=>{events.push(['copy',text]);return new Promise(r=>resolve=r);});
+  assert.deepEqual(events,[['copy',value]]);
+  resolve(true);
+  await pending;
+  assert.deepEqual(events,[['copy',value],['open','https://chatgpt.com/']]);
+  assert.match(status.textContent,/copiada completa/);
+  events.length=0;
+  field.value='¿Qué pasó?';
+  await handoff(field,status,link,async text=>{events.push(['copy',text]);return true;});
+  assert.equal(events[0][0],'copy');
+  assert.equal(new URL(events[1][1]).searchParams.get('prompt'),field.value);
+  assert.equal(link.href,'https://chatgpt.com/');
 });
