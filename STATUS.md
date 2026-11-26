@@ -340,3 +340,8 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - Main `ecacf1aa565e8bd0e958af5d87717450f24c94ef`, build `caeacc66-f890-44d2-95a8-1ab2e29c3251` exitoso para ese SHA. Versión `6f26d410-9bef-45f0-afb0-6afeb5662616` al 100%. HTTP 200; HTML público idéntico al ensamblado de la corrección (SHA-256 `d1b74ab36443c0b8c690ca38bf4fbac2c2b3297f4e0d5ca6744772ece5945d5e`) y misma CSP.
 - QA cartográfica adicional: script electoral existente con datos sintéticos, escritorio y móvil aprobados. Búsqueda acotada de los mismos patrones de credenciales en historial de HTML, JSON/JSONC, MJS, Python y Markdown sin coincidencias. Queda una auditoría completa.
 - Registro en `verificacion-despliegue-pr49` para evitar un build por documentación. Incorporar en el próximo cambio de aplicación. Próximo paso: relevancia de consultas por calle y barrio, con referencias y límites de cobertura explícitos.
+
+## Asistente IA y Creador de contenido · 26/11/2026 (ART)
+- `308d7ef`: ambos comparten proveedores estructurados y fallback documental. Los proveedores pertinentes se alternan, y una mesa exacta conserva su búsqueda exclusiva. El Creador usa contexto al activarlo y pide citar fuente y período si se incorpora evidencia. Copia y revisión manual conservadas.
+- Node 58/58 y Chromium 1440/390 con HTML ensamblado y CSP: consultas de mesa válida/ausente, censo y circuito; Creador con y sin contexto, selección reversible, fuentes censal, legislativa y electoral. Sin datos ni costos nuevos.
+- Próximos pasos: recuperación por calle/barrio con límites de cobertura; búsqueda editorial por tema separada del borrador para reducir ruido en materiales largos; preservar ediciones al regenerar la consulta.
