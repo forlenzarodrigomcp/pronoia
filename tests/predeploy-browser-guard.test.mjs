@@ -18,11 +18,12 @@ test('ISOLATED QA ONLY: real Chromium bank and assistant regression', {timeout:3
  let browser,server;
  try {
   // Test-only free open-source package; never written to the application tree.
-  execFileSync('npm',['install','--prefix',tmp,'--no-save','--no-package-lock','--ignore-scripts','playwright@1.56.1'],{stdio:'inherit',timeout:120000});
+  execFileSync('npm',['install','--prefix',tmp,'--no-save','--no-package-lock','--ignore-scripts','playwright@1.56.1','@sparticuz/chromium@141.0.0'],{stdio:'inherit',timeout:120000});
   const require=createRequire(join(tmp,'package.json'));
   const {chromium}=require('playwright');
-  const cli=join(tmp,'node_modules','playwright','cli.js');
-  execFileSync(process.execPath,[cli,'install','--only-shell','chromium'],{stdio:'inherit',timeout:120000});
+  const packed=require('@sparticuz/chromium');
+  const portable=packed.default||packed;
+  const executablePath=await portable.executablePath();
   const data=JSON.parse(read('data/banco-legislativo-federal.json'));
   const census=JSON.parse(read('data/censo2022-tdf.json'));
   const barrios=buildBarriosReference(JSON.parse(read('data/barrios_sspe.json')));
@@ -33,7 +34,7 @@ test('ISOLATED QA ONLY: real Chromium bank and assistant regression', {timeout:3
   });
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const base='http://127.0.0.1:'+server.address().port;
-  browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  browser=await chromium.launch({headless:true,executablePath,args:[...portable.args,'--no-sandbox','--disable-dev-shm-usage']});
   for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    const context=await browser.newContext({viewport});
    const page=await context.newPage();
