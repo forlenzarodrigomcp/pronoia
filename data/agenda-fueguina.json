@@ -1,0 +1,709 @@
+{
+  "checked": "2026-11-26",
+  "scope": "Calendario anual selectivo de Tierra del Fuego. No reemplaza calendarios oficiales de días inhábiles ni agendas de ediciones futuras.",
+  "records": [
+    {
+      "id": "agenda-f-01",
+      "months": [
+        1
+      ],
+      "day": 3,
+      "title": "Aniversario de la ocupación británica de Malvinas",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Duelo provincial",
+      "summary": "Recuerda los acontecimientos de 1833. El Gobierno informó la declaración de duelo provincial en 2025; comprobar la disposición anual.",
+      "source": "Gobierno de Tierra del Fuego",
+      "url": "https://www.tierradelfuego.gob.ar/blog/2025/01/03/se-conmemora-el-192-aniversario-de-la-ocupacion-ilegal-de-las-islas-malvinas-por-parte-del-reino-unido/"
+    },
+    {
+      "id": "agenda-f-02",
+      "months": [
+        2
+      ],
+      "day": 22,
+      "title": "Día de la Antártida Argentina",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Presencia argentina permanente en la Antártida desde 1904. Ley nacional 20.827.",
+      "source": "Normativa nacional",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-20827-231346/texto"
+    },
+    {
+      "id": "agenda-f-03",
+      "months": [
+        3
+      ],
+      "day": 15,
+      "title": "Día del Enfermero Antártico",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Ley provincial 1542; día laborable con actos oficiales.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://www.legistdf.gob.ar/index.php/2024/04/26/sesion-se-instituyo-el-15-de-marzo-como-dia-del-enfermero-antartico/"
+    },
+    {
+      "id": "agenda-f-04",
+      "months": [
+        4
+      ],
+      "day": 1,
+      "title": "Vigilia por Malvinas",
+      "scope": "Río Grande",
+      "category": "Malvinas y Antártida",
+      "type": "Conmemoración",
+      "summary": "Encuentro anual en vísperas del 2 de abril. Horarios y programa por confirmar cada año.",
+      "source": "Gobierno de Tierra del Fuego",
+      "url": "https://www.tierradelfuego.gob.ar/blog/2026/03/31/la-television-publica-fueguina-transmitira-en-vivo-la-vigilia-por-los-44-anos-de-la-guerra-de-malvinas/"
+    },
+    {
+      "id": "agenda-f-05",
+      "months": [
+        4
+      ],
+      "day": 2,
+      "title": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Feriado nacional",
+      "summary": "Feriado nacional inamovible, Ley 27.399.",
+      "source": "Normativa nacional",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835/texto"
+    },
+    {
+      "id": "agenda-f-06",
+      "months": [
+        4
+      ],
+      "day": 17,
+      "title": "Día del Veterano de Guerra Fueguino",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Ley provincial 1413; homenaje a los veteranos fueguinos.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://www.legistdf.gob.ar/index.php/2022/04/17/malvinas-hoy-se-conmemora-el-dia-del-veterano-de-guerra-fueguino/"
+    },
+    {
+      "id": "agenda-f-07",
+      "months": [
+        4
+      ],
+      "day": 26,
+      "title": "Provincialización de Tierra del Fuego",
+      "scope": "Provincial",
+      "category": "Identidad e historia",
+      "type": "Efeméride",
+      "summary": "Sanción de la Ley nacional 23.775 el 26 de abril de 1990.",
+      "source": "Gobierno de Tierra del Fuego",
+      "url": "https://www.tierradelfuego.gob.ar/provincializacion-tdf-2/"
+    },
+    {
+      "id": "agenda-f-08",
+      "months": [
+        5
+      ],
+      "day": 15,
+      "title": "Duelo por el accidente del Lear Jet de 1984",
+      "scope": "Provincial",
+      "category": "Identidad e historia",
+      "type": "Duelo provincial",
+      "summary": "Ley provincial 1418; conmemoración de los caídos en el accidente. No equivale a feriado general.",
+      "source": "Indicadores legislativos",
+      "url": "https://indicadores.ar/legislacion/tierra-del-fuego/ley-1418"
+    },
+    {
+      "id": "agenda-f-09",
+      "months": [
+        5
+      ],
+      "day": 16,
+      "title": "Aniversario de la Ley 19.640",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Norma del 16 de mayo de 1972 que estableció el área franca y el área aduanera especial.",
+      "source": "Normativa nacional",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto"
+    },
+    {
+      "id": "agenda-f-10",
+      "months": [
+        5
+      ],
+      "day": 17,
+      "title": "Sanción de la Constitución provincial",
+      "scope": "Provincial",
+      "category": "Identidad e historia",
+      "type": "Efeméride",
+      "summary": "Sancionada y promulgada el 17 de mayo de 1991.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://www.legistdf.gob.ar/index.php/la-legislatura/"
+    },
+    {
+      "id": "agenda-f-11",
+      "months": [
+        6
+      ],
+      "day": 1,
+      "title": "Día de la Provincia",
+      "scope": "Provincial",
+      "category": "Identidad e historia",
+      "type": "Feriado provincial",
+      "summary": "Feriado provincial permanente por Ley 7; recuerda la jura de la Constitución provincial.",
+      "source": "Normativa provincial",
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-7-123456789-0abc-defg-751-0000vvorpyel/actualizacion"
+    },
+    {
+      "id": "agenda-f-12",
+      "months": [
+        6
+      ],
+      "day": 2,
+      "title": "Día Nacional del Bombero Voluntario",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Conmemoración nacional instituida por Ley 25.425, relevante para las instituciones locales.",
+      "source": "Normativa nacional",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25425-67002/texto"
+    },
+    {
+      "id": "agenda-f-13",
+      "months": [
+        6
+      ],
+      "day": 10,
+      "title": "Día de la Afirmación de los Derechos Argentinos sobre las Malvinas, Islas y Sector Antártico",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Recuerda la creación de la Comandancia Política y Militar de las Malvinas en 1829.",
+      "source": "Presidencia de la Nación",
+      "url": "https://www.casarosada.gob.ar/informacion/actividad-oficial/9-noticias/51278-dia-de-la-afirmacion-de-los-derechos-argentinos-sobre-las-islas-malvinas-islas-del-atlantico-sur-y-sector-antartico"
+    },
+    {
+      "id": "agenda-f-14",
+      "months": [
+        6
+      ],
+      "day": 17,
+      "title": "Día del Petróleo y Gas Fueguino",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Ley 1592: recuerda el descubrimiento del primer pozo fueguino en 1949.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://www.legistdf.gob.ar/index.php/2025/04/30/sesion-myriam-martinez-presidio-la-2a-sesion-ordinaria-del-parlamento/"
+    },
+    {
+      "id": "agenda-f-15",
+      "months": [
+        6
+      ],
+      "day": 23,
+      "title": "Entrada en vigencia del Tratado Antártico",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "El tratado entró en vigencia el 23 de junio de 1961.",
+      "source": "Gobierno nacional",
+      "url": "https://www.argentina.gob.ar/noticias/se-cumplen-64-anos-de-la-entrada-en-vigencia-del-tratado-antartico"
+    },
+    {
+      "id": "agenda-f-16",
+      "months": [
+        6
+      ],
+      "day": 27,
+      "title": "Día del Trabajador del Estado",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Descanso sectorial",
+      "summary": "Ley provincial 1082 de adhesión a la Ley 26.876. Descanso para personal alcanzado de la administración pública; verificar alcance operativo.",
+      "source": "Gobierno de Tierra del Fuego",
+      "url": "https://www.tierradelfuego.gob.ar/blog/2018/06/25/el-miercoles-27-sera-feriado-para-los-agentes-de-la-administracion-central-y-personal-pomys/"
+    },
+    {
+      "id": "agenda-f-17",
+      "months": [
+        7
+      ],
+      "day": 11,
+      "title": "Aniversario de Río Grande",
+      "scope": "Río Grande",
+      "category": "Identidad e historia",
+      "type": "Aniversario local",
+      "summary": "Fundación oficial en 1921. Calendario local; verificar asueto y alcance administrativo de cada año.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-f-18",
+      "months": [
+        7
+      ],
+      "day": 28,
+      "title": "Día Provincial de la Integridad Territorial Argentina",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Ley provincial 1426; recuerda la elaboración del mapa de Malvinas por la expedición de Magallanes en 1520.",
+      "source": "Biblioteca del Poder Judicial",
+      "url": "https://legislacion.justierradelfuego.gov.ar/cgi-bin/koha/opac-detail.pl?biblionumber=31"
+    },
+    {
+      "id": "agenda-f-19",
+      "months": [
+        9
+      ],
+      "day": 2,
+      "title": "Día de la Industria",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Fecha nacional vinculada a la actividad industrial, relevante para el entramado productivo fueguino.",
+      "source": "Gobierno nacional",
+      "url": "https://www.argentina.gob.ar/noticias/2-de-septiembre-de-1941-dia-de-la-industria"
+    },
+    {
+      "id": "agenda-f-20",
+      "months": [
+        9
+      ],
+      "day": 10,
+      "title": "Día Provincial del Montañista y Escalador Fueguino",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Ley provincial 1610; reconocimiento a la actividad de montaña y rescate.",
+      "source": "Indicadores legislativos",
+      "url": "https://indicadores.ar/legislacion/tierra-del-fuego/ley-1610"
+    },
+    {
+      "id": "agenda-f-21",
+      "months": [
+        9
+      ],
+      "day": 11,
+      "title": "Día del Maestro",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Conmemora a Domingo Faustino Sarmiento. Consultar calendario educativo vigente para el alcance del descanso escolar.",
+      "source": "Gobierno nacional",
+      "url": "https://www.argentina.gob.ar/noticias/11-septiembre-dia-del-maestro"
+    },
+    {
+      "id": "agenda-f-22",
+      "months": [
+        9
+      ],
+      "day": 12,
+      "title": "Día del Espíritu Antártico",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Ley provincial 1633, homenaje al profesor Luis Roberto Fontana.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://buscar.legistdf.gob.ar/?doc=111481"
+    },
+    {
+      "id": "agenda-f-23",
+      "months": [
+        9
+      ],
+      "day": 26,
+      "title": "Día del Periodismo Fueguino",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Instituido por Ley provincial 1564.",
+      "source": "Indicadores legislativos",
+      "url": "https://indicadores.ar/legislacion/tierra-del-fuego/ley-1564"
+    },
+    {
+      "id": "agenda-f-24",
+      "months": [
+        9
+      ],
+      "day": 27,
+      "title": "Día Mundial del Turismo",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Conmemoración internacional, de especial relevancia turística para Tierra del Fuego.",
+      "source": "Gobierno nacional",
+      "url": "https://www.argentina.gob.ar/noticias/27-de-septiembre-dia-mundial-del-turismo"
+    },
+    {
+      "id": "agenda-f-25",
+      "months": [
+        10
+      ],
+      "day": 7,
+      "title": "Día del Antiguo Poblador",
+      "scope": "Tolhuin",
+      "category": "Identidad e historia",
+      "type": "Efeméride",
+      "summary": "Ordenanza municipal 455/2017.",
+      "source": "Concejo Deliberante de Tolhuin",
+      "url": "https://concejodeliberantetolhuin.gob.ar/ordenanza-municipal-2017/"
+    },
+    {
+      "id": "agenda-f-26",
+      "months": [
+        10
+      ],
+      "day": 9,
+      "title": "Aniversario de Tolhuin",
+      "scope": "Tolhuin",
+      "category": "Identidad e historia",
+      "type": "Aniversario local",
+      "summary": "Fundación en 1972. Verificar asueto y alcance administrativo anual.",
+      "source": "Turismo Tierra del Fuego",
+      "url": "https://develop.findelmundo.tur.ar/es/eventos"
+    },
+    {
+      "id": "agenda-f-27",
+      "months": [
+        10
+      ],
+      "day": 12,
+      "title": "Aniversario de Ushuaia",
+      "scope": "Ushuaia",
+      "category": "Identidad e historia",
+      "type": "Aniversario local",
+      "summary": "Aniversario de la Subprefectura fundada en 1884. Verificar asueto local; la fecha coincide con una efeméride nacional trasladable.",
+      "source": "Museo Roca",
+      "url": "https://museoroca.cultura.gob.ar/noticia/como-se-formo-la-provincia-de-tierra-del-fuego/"
+    },
+    {
+      "id": "agenda-f-28",
+      "months": [
+        11
+      ],
+      "day": 6,
+      "title": "Primer izamiento de la bandera argentina en Malvinas",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Rememoración provincial del izamiento de 1820; Ley 841 modificada por Ley 1338.",
+      "source": "Normativa provincial",
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-841-123456789-0abc-defg-833-1000vvorpyel/actualizacion"
+    },
+    {
+      "id": "agenda-f-29",
+      "months": [
+        11
+      ],
+      "day": 8,
+      "title": "Día de las Bibliotecas Fueguinas",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Instituido por Ley provincial 1635.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://buscar.legistdf.gob.ar/?doc=153744"
+    },
+    {
+      "id": "agenda-f-30",
+      "months": [
+        11
+      ],
+      "day": 8,
+      "title": "Día del Trabajador Municipal",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Descanso sectorial",
+      "summary": "Celebración del personal municipal; cada municipio dispone el asueto y eventual traslado. No es feriado provincial general.",
+      "source": "Municipio de Tolhuin",
+      "url": "https://tolhuin.gob.ar/comunicado-5/"
+    },
+    {
+      "id": "agenda-f-31",
+      "months": [
+        11
+      ],
+      "day": 9,
+      "title": "Adopción de la bandera provincial",
+      "scope": "Provincial",
+      "category": "Identidad e historia",
+      "type": "Efeméride",
+      "summary": "Aniversario de la sanción de Ley provincial 458, en 1999.",
+      "source": "Legislatura de Tierra del Fuego",
+      "url": "https://legistdf.gob.ar/lp/leyes/Provinciales/LEYP458.pdf"
+    },
+    {
+      "id": "agenda-f-32",
+      "months": [
+        11
+      ],
+      "day": 18,
+      "title": "Día del Trabajador Público Provincial",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Descanso sectorial",
+      "summary": "Convenio colectivo general de la Administración Pública provincial, art. 69.6. Puede trasladarse; confirmar calendario y personal alcanzado.",
+      "source": "Radio Fueguina",
+      "url": "https://www.radiofueguina.com/2025/11/el-18-de-noviembre-vuelve-a-ser-feriado-para-la-administracion-publica-provincial/"
+    },
+    {
+      "id": "agenda-f-33",
+      "months": [
+        11
+      ],
+      "day": 20,
+      "title": "Día de la Soberanía Nacional",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Fecha histórica trasladable",
+      "summary": "Fecha histórica del feriado nacional trasladable según Ley 27.399. No indica necesariamente el día de descanso efectivo.",
+      "source": "Normativa nacional",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835/texto"
+    },
+    {
+      "id": "agenda-f-34",
+      "months": [
+        11
+      ],
+      "day": 25,
+      "title": "Día del Genocidio Selk'nam",
+      "scope": "Provincial",
+      "category": "Identidad e historia",
+      "type": "Feriado provincial",
+      "summary": "Ley provincial 29 modificada por Ley 1389. Duelo y feriado provincial permanente en memoria del pueblo Selk'nam y las víctimas de San Sebastián de 1886.",
+      "source": "Normativa provincial",
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-1389-123456789-0abc-defg-588-1000vvorpyel/actualizacion"
+    },
+    {
+      "id": "agenda-f-35",
+      "months": [
+        12
+      ],
+      "day": 1,
+      "title": "Firma del Tratado Antártico",
+      "scope": "Provincial",
+      "category": "Malvinas y Antártida",
+      "type": "Efeméride",
+      "summary": "Firmado el 1 de diciembre de 1959; ratificado por Ley nacional 15.802.",
+      "source": "Normativa nacional",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-15802-25713/texto"
+    },
+    {
+      "id": "agenda-f-36",
+      "months": [
+        12
+      ],
+      "day": 13,
+      "title": "Día Nacional del Petróleo",
+      "scope": "Provincial",
+      "category": "Trabajo y comunidad",
+      "type": "Efeméride",
+      "summary": "Aniversario del descubrimiento de petróleo en Comodoro Rivadavia en 1907. No es feriado general; convenios laborales pueden prever descanso específico.",
+      "source": "Gobierno nacional",
+      "url": "https://www.argentina.gob.ar/noticias/13-de-diciembre-descubrimiento-de-petroleo-en-comodoro-rivadavia-0"
+    },
+    {
+      "id": "agenda-v-01",
+      "months": [
+        3
+      ],
+      "day": null,
+      "period": "Primer domingo de marzo",
+      "title": "Fiesta Provincial del Ovejero",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Tradición rural y ganadera.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-v-02",
+      "months": [
+        3
+      ],
+      "day": null,
+      "period": "Segunda semana de marzo (orientativa)",
+      "title": "Exposición Ganadera, Comercial, Industrial y Artesanal",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Exposición de la Asociación Rural de Tierra del Fuego.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-v-03",
+      "months": [
+        3,
+        4
+      ],
+      "day": null,
+      "period": "Semana Santa (orientativa)",
+      "title": "Vuelta a la Tierra del Fuego",
+      "scope": "Provincial",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Competencia de motociclismo enduro. En 2026 se programó del 3 al 5 de abril.",
+      "source": "Municipalidad de Ushuaia",
+      "url": "https://www.ushuaia.gob.ar/noticias/el-intendente-vuoto-se-reunio-con-los-organizadores-de-la-vuelta-a-la-tierra-del-fuego"
+    },
+    {
+      "id": "agenda-v-04",
+      "months": [
+        6
+      ],
+      "day": null,
+      "period": "Junio, alrededor del solsticio",
+      "title": "Fiesta Nacional de la Noche Más Larga",
+      "scope": "Ushuaia",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Fiesta cultural de invierno. En 2026 se programó del 12 al 21 de junio.",
+      "source": "Municipalidad de Ushuaia",
+      "url": "https://www.ushuaia.gob.ar/noticias/la-municipalidad-de-ushuaia-se-prepara-para-celebrar-la-fiesta-nacional-de-la-noche-mas-larga-2026"
+    },
+    {
+      "id": "agenda-v-05",
+      "months": [
+        7
+      ],
+      "day": null,
+      "period": "Julio (orientativo)",
+      "title": "Fiesta Nacional del Invierno",
+      "scope": "Ushuaia",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Celebración turística de la temporada de invierno.",
+      "source": "Ente Patagonia Argentina",
+      "url": "https://patagonia.gob.ar/organice-su-viaje/calendario-anual-patagonia/"
+    },
+    {
+      "id": "agenda-v-06",
+      "months": [
+        7
+      ],
+      "day": null,
+      "period": "Julio, alrededor del aniversario",
+      "title": "Río Grande se Prende",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Actividades comerciales y artísticas vinculadas al aniversario de la ciudad.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-v-07",
+      "months": [
+        8
+      ],
+      "day": null,
+      "period": "Agosto (orientativo)",
+      "title": "Gran Premio de la Hermandad",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Competencia automovilística binacional.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-v-08",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "day": null,
+      "period": "Temporada de invierno",
+      "title": "Marcha Blanca",
+      "scope": "Ushuaia",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Evento de esquí de fondo; confirmar su programación anual.",
+      "source": "Turismo Tierra del Fuego",
+      "url": "https://fdm.tierradelfuego.org.ar/es/eventos"
+    },
+    {
+      "id": "agenda-v-09",
+      "months": [
+        10
+      ],
+      "day": null,
+      "period": "Octubre (orientativo)",
+      "title": "Festival de Aves Playeras",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Actividades ambientales relacionadas con la Reserva Provincial Costa Atlántica.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-v-10",
+      "months": [
+        10
+      ],
+      "day": null,
+      "period": "Octubre (orientativo)",
+      "title": "Feria de Colectividades Extranjeras",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Encuentro cultural de colectividades.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    },
+    {
+      "id": "agenda-v-11",
+      "months": [
+        11
+      ],
+      "day": null,
+      "period": "Noviembre (orientativo)",
+      "title": "Fiesta de las Provincianías",
+      "scope": "Ushuaia",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Celebración de tradiciones regionales; edición 2026 anunciada para el 14 de noviembre.",
+      "source": "Radio Provincia",
+      "url": "https://radioprovinciatdf.com.ar/provincial-2/2026/11/09/la-fiesta-de-las-provincianias-llegara-al-centro-cultural-esther-fadul-el-sabado-14-de-noviembre"
+    },
+    {
+      "id": "agenda-v-12",
+      "months": [
+        12
+      ],
+      "day": null,
+      "period": "Diciembre (orientativo)",
+      "title": "Fiesta Provincial de la Lenga Fueguina",
+      "scope": "Tolhuin",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Fiesta tradicional vinculada a la madera; consultar programa anual.",
+      "source": "Municipio de Tolhuin",
+      "url": "https://tolhuin.gob.ar/se-conocio-el-cronograma-de-la-22-fiesta-provincial-de-la-lenga-fueguina-en-tolhuin/"
+    },
+    {
+      "id": "agenda-v-13",
+      "months": [
+        12
+      ],
+      "day": null,
+      "period": "Primera o segunda semana de diciembre",
+      "title": "Fiesta del Róbalo",
+      "scope": "Río Grande",
+      "category": "Fiestas y eventos",
+      "type": "Fecha variable",
+      "summary": "Evento vinculado a la pesca; la fecha depende también de las mareas.",
+      "source": "Turismo Río Grande",
+      "url": "https://turismo.riogrande.gob.ar/agenda/"
+    }
+  ]
+}

@@ -9,5 +9,8 @@ import { buildBarriosReference } from './barrios-reference.mjs';
 import legislativeBank from '../data/banco-legislativo-federal.json';
 import { renderLegislativeBank } from './legislative-bank.mjs';
 
-const page=renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank);
+import agenda from '../data/agenda-fueguina.json';
+import { renderAgenda } from './agenda.mjs';
+
+const page=renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda);
 export default { fetch: (request, env) => serve(request, env, page) };

@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {validateAgenda,renderAgenda,agendaScript} from '../worker/agenda.mjs';
+import {renderLegislativeBank} from '../worker/legislative-bank.mjs';
+import {renderCensusHtml} from '../worker/census2022-view.mjs';
+import {buildBarriosReference} from '../worker/barrios-reference.mjs';
+import {serve} from '../worker/serve.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const data=JSON.parse(read('data/agenda-fueguina.json'));
+test('Agenda: fechas fijas, fuentes y fiestas variables separadas',()=>{
+ const r=validateAgenda(data);assert.equal(r.length,49);assert.equal(r.filter(x=>x.day===null).length,13);
+ assert.deepEqual(r.filter(x=>x.type==='Feriado provincial').map(x=>[x.months[0],x.day]),[[6,1],[11,25]]);
+ assert.equal(r.filter(x=>x.type==='Aniversario local').length,3);
+ assert.throws(()=>validateAgenda({...data,records:[r[0],r[0]]}));
+ assert.throws(()=>validateAgenda({...data,records:[{...r[0],day:32}]}));
+ const out=renderAgenda(read('index.html'),data);
+ assert.equal((out.match(/class="agenda-card"/g)||[]).length,49);
+ assert.match(out,/<section class="page" id="agenda">/);assert.match(out,/id="agenda-home-next"/);
+ assert.match(out,/data-id="agenda" href="#agenda"/);
+ assert.match(out,/no es un calendario completo de feriados nacionales/);
+});
+test('Agenda: ensamblaje con banco y censo, CSP exacta',async()=>{
+ const base=renderCensusHtml(read('index.html'),JSON.parse(read('data/censo2022-tdf.json')),buildBarriosReference(JSON.parse(read('data/barrios_sspe.json'))));
+ const html=renderAgenda(renderLegislativeBank(base,JSON.parse(read('data/banco-legislativo-federal.json'))),data);
+ const response=await serve(new Request('https://test.invalid/'),{},html);
+ const csp=response.headers.get('content-security-policy');
+ for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){new Function(m[1]);assert.ok(csp.includes('sha256-'+createHash('sha256').update(m[1]).digest('base64')));}
+ assert.match(csp,/connect-src 'none'/);
+ assert.equal((html.match(/class="leg-record(?: leg-new)?"/g)||[]).length,124);
+ assert.ok(html.includes('id="perfil-sociodemografico"'));assert.ok(html.includes('id="electoral25"'));
+});
+test('Agenda: filtros, fechas exactas, recuperación IA y contexto',()=>{
+ const els={};const node=()=>({value:'',textContent:'',hidden:false,events:{},children:[],addEventListener(k,fn){this.events[k]=fn},append(x){this.children.push(x)}});
+ for(const k of ['search','month','scope','category','type','reset','count','empty','next','home-next'])els['agenda-'+k]=node();
+ const nodes=data.records.map(r=>{const n=node();n.dataset={agendaId:r.id};n.button=node();n.querySelector=()=>n.button;return n});
+ els.agenda={querySelectorAll:()=>nodes};els['agenda-data']={textContent:JSON.stringify(data)};
+ let provider,context;new Function('document','registerAssistantSource','setAssistantContext',agendaScript)({getElementById:id=>els[id],createElement:node},(id,p)=>{assert.equal(id,'agenda-fueguina');provider=p},x=>context=x);
+ assert.equal(els['agenda-count'].textContent,'49 de 49 fechas');
+ els['agenda-month'].value='11';els['agenda-month'].events.change();assert.equal(els['agenda-count'].textContent,'8 de 49 fechas');
+ els['agenda-type'].value='Feriado provincial';els['agenda-type'].events.change();assert.equal(els['agenda-count'].textContent,'1 de 49 fechas');
+ els['agenda-reset'].events.click();assert.equal(els['agenda-count'].textContent,'49 de 49 fechas');
+ els['agenda-search'].value='ornitorrinco';els['agenda-search'].events.input();assert.equal(els['agenda-empty'].hidden,false);
+ els['agenda-reset'].events.click();assert.equal(els['agenda-empty'].hidden,true);
+ assert.equal(provider.search('feriados provinciales').length,2);
+ assert.equal(provider.search('aniversario de Tolhuin').length,1);
+ assert.match(provider.search('aniversario de Tolhuin')[0].label,/9 de octubre/);
+ assert.equal(provider.search('qué se conmemora el 25 de noviembre').length,1);
+ assert.match(provider.search('qué se conmemora el 25 de noviembre')[0].label,/Selk/);
+ assert.equal(provider.search('población de Ushuaia').length,0);
+ assert.equal(provider.search('proyectos de ley sobre salud').length,0);
+ assert.equal(provider.search('efemérides de ornitorrincos').length,0);
+ assert.ok(provider.search('próximas fechas importantes')[0].referenceText.includes('Próxima fecha fija:'));
+ assert.equal(els['agenda-next'].children.length,4);assert.equal(els['agenda-home-next'].children.length,2);
+ nodes[0].button.events.click();assert.equal(context.sourceId,'agenda-fueguina');assert.match(context.referenceText,/https:\/\//);
+});
