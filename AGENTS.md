@@ -30,3 +30,9 @@ La v06 original está en index.html. GitHub está conectado. Cloudflare fue crea
 - Preferir recursos estáticos locales, fuentes públicas con licencia de reutilización verificada y dependencias libres. No confundir código libre con alojamiento gratuito ni depender de cuotas gratuitas que puedan facturarse automáticamente.
 - Verificar límites del plan gratuito antes de desplegar cambios que aumenten consumo; si no puede acreditarse el costo cero, documentar el bloqueo y conservar la opción gratuita actual.
 - No activar GitHub Actions u otros procesos que puedan consumir minutos facturables sin verificar previamente disponibilidad y ausencia de cargos. No cambiar los permisos ni la CSP para incorporar servicios innecesarios.
+
+## Criterios permanentes de experiencia de usuario (25/11/2026)
+- Priorizar claridad, simpleza de uso e interactividad fluida por encima de la cantidad de contenido. Mantener una jerarquía visual consistente y espacios independientes para funciones distintas.
+- Evitar portadas saturadas, bloques redundantes, acumulación vertical indiscriminada y menús cada vez más largos. Aplicar divulgación progresiva: resumen, controles esenciales y detalles bajo demanda. Mantener acceso claro a fuentes y metodología.
+- Conservar rutas, contenido y funcionalidades existentes. Agrupar antes de duplicar; crear secciones independientes cuando una función lo justifique. No sumar dependencias externas o animaciones que perjudiquen velocidad o accesibilidad.
+- Probar cambios acotados en ramas de trabajo, con QA funcional y visual en escritorio y móvil, antes de fusionar. No publicar si no se puede verificar proporcionalmente la ausencia de regresiones.
