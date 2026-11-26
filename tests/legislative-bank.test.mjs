@@ -10,8 +10,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const data=JSON.parse(read('data/banco-legislativo-federal.json')),html=read('index.html');
 test('Banco federal: preserva fichas, amplía jurisdicciones y distingue procedencia',()=>{
  const r=validateBank(data);assert.equal(r.length,31);
- assert.equal(r.filter(x=>x.sourceType==='Oficial').length,20);
- assert.equal(r.filter(x=>x.sourceType==='Prensa').length,11);
+ assert.equal(r.filter(x=>x.sourceType==='Oficial').length,23);
+ assert.equal(r.filter(x=>x.sourceType==='Prensa').length,8);
  assert.equal(new Set(r.map(x=>x.jurisdiction)).size,12);
  assert.throws(()=>validateBank({...data,records:[r[0],r[0]]}));
  const out=renderLegislativeBank(html,data);
@@ -20,7 +20,7 @@ test('Banco federal: preserva fichas, amplía jurisdicciones y distingue procede
  assert.match(out,/<strong>86<\/strong><p>Antecedentes disponibles/);
  assert.match(out,/<strong>18<\/strong><p>Jurisdicciones/);
  assert.match(out,/id="leg-source"/);
- for(const row of r)assert.ok(out.includes(row.id));
+ for(const row of r){assert.ok(out.includes(row.id));if(row.secondaryUrl)assert.ok(out.includes(row.secondaryUrl));}
  assert.doesNotMatch(out,/\son\w+="/i);
 });
 test('Banco federal: ensamblaje junto al censo, scripts válidos y CSP exacta',async()=>{
@@ -49,9 +49,9 @@ test('Banco federal: búsqueda, filtros y traspaso explícito de contexto con fu
  new Function('document','registerAssistantSource','setAssistantContext',bankScript)(document,(id,p)=>{assert.equal(id,'banco-legislativo');provider=p;},item=>context=item);
  assert.equal(controls['leg-count'].textContent,'31 de 31 antecedentes');
  controls['leg-source'].value='Prensa';controls['leg-source'].events.change();
- assert.equal(controls['leg-count'].textContent,'11 de 31 antecedentes');
+ assert.equal(controls['leg-count'].textContent,'8 de 31 antecedentes');
  controls['leg-juris'].value='Corrientes';controls['leg-juris'].events.change();
- assert.equal(controls['leg-count'].textContent,'5 de 31 antecedentes');
+ assert.equal(controls['leg-count'].textContent,'4 de 31 antecedentes');
  controls['leg-search'].value='costo fiscal';controls['leg-search'].events.input();
  assert.equal(controls['leg-count'].textContent,'1 de 31 antecedentes');
  assert.ok(nodes.find(n=>!n.hidden).children[0].onclick);
