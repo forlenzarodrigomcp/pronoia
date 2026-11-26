@@ -8,7 +8,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-+C82yGzGig8VPm/bGovd89Xu+MEI84JrBi8Sl5ZwRvg=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-6QB02Q6oqPYMb90OUbIxMmsm3qjD2IobfBmGoH+K9AY='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-+C82yGzGig8VPm/bGovd89Xu+MEI84JrBi8Sl5ZwRvg=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });
