@@ -33,7 +33,7 @@ export function renderLegislativeBank(html,data){
   s=replaceOne(s,anchor,anchor+records.filter(r=>r.theme===theme&&r.level!=='Municipal').sort((a,b)=>b.date.localeCompare(a.date)).map(card).join(''));
  }
  const municipal=records.filter(r=>r.level==='Municipal');
- const municipalMarkup='<div class="notice"><strong>Proyectos municipales y de concejos deliberantes</strong><p>Antecedentes de ordenanzas y propuestas locales, organizados por las mismas categorías.</p></div>'+themes.filter(t=>municipal.some(r=>r.theme===t)).map(t=>'<div class="leg-group" data-theme="'+esc(t)+'"><h2 class="dossier-heading">'+esc(t)+' · Municipal</h2>'+municipal.filter(r=>r.theme===t).sort((a,b)=>b.date.localeCompare(a.date)).map(card).join('')+'</div>').join('');
+ const municipalMarkup='<div class="notice" id="leg-municipal-heading"><strong>Proyectos municipales y de concejos deliberantes</strong><p>Antecedentes de ordenanzas y propuestas locales, organizados por las mismas categorías.</p></div>'+themes.filter(t=>municipal.some(r=>r.theme===t)).map(t=>'<div class="leg-group" data-theme="'+esc(t)+'"><h2 class="dossier-heading">'+esc(t)+' · Municipal</h2>'+municipal.filter(r=>r.theme===t).sort((a,b)=>b.date.localeCompare(a.date)).map(card).join('')+'</div>').join('');
  if(municipal.length)s=s.replace('</section>',municipalMarkup+'</section>');
  const total=old.length+records.length,jurisdictions=ordered([...old.map(x=>x[1]),...records.map(r=>r.jurisdiction)]),states=ordered([...old.map(x=>x[2]),...records.map(r=>r.status)]);
  const metrics='<div class="metrics"><article><strong>'+total+'</strong><p>Antecedentes disponibles</p></article><article><strong>'+jurisdictions.length+'</strong><p>Jurisdicciones</p></article><article><strong>'+records.length+'</strong><p>Nuevas fichas incorporadas</p></article></div>';
@@ -66,7 +66,9 @@ const jurisdiction=[...new Set(docs.map(d=>d.r.dataset.juris))];
 function search(query,limit=8){
  const n=normBank(query);
  if(!/\b(proyectos?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|ordenanzas?|concejales?|concejos?|antecedentes? normativos?|banco)\b/.test(n))return [];
- const named=jurisdiction.filter(j=>{const parts=j.split(' · ');return parts.some(p=>(' '+n+' ').includes(' '+normBank(p)+' '));});
+ const contains=p=>(' '+n+' ').includes(' '+normBank(p)+' ');
+ const specific=jurisdiction.filter(j=>j.includes(' · ')&&contains(j.split(' · ')[1]));
+ const named=specific.length?specific:jurisdiction.filter(j=>contains(j.split(' · ')[0]));
  const ignored=new Set(named.flatMap(words));
  const level=/\b(municipal(?:es)?|ordenanzas?|concejales?|concejos?)\b/.test(n)?'Municipal':/\bprovincial(?:es)?\b/.test(n)?'Provincial':'';
  const party=/\blla\b|\bla libertad avanza\b/.test(n);
@@ -77,7 +79,7 @@ function search(query,limit=8){
 if(typeof registerAssistantSource==='function')registerAssistantSource('banco-legislativo',{search});
 if(typeof researchReference==='function'){const old=researchReference;researchReference=function(entry){return entry?.sourceId==='banco-legislativo'?entry.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#legislativo':old(entry);};}
 const ids=['theme','juris','status','source','level'];
-function filter(){const ts=terms(q('search').value);let visible=0;for(const d of docs){const match=ts.every(t=>has(d,t))&&ids.every(k=>!q(k).value||(k==='level'?(d.r.dataset.level||'Provincial'):d.r.dataset[k])===q(k).value);d.r.hidden=!match;if(match)visible++;}for(const g of groups)g.hidden=![...g.querySelectorAll('.leg-record')].some(r=>!r.hidden);q('count').textContent=visible+' de '+docs.length+' antecedentes';q('empty').hidden=visible!==0;}
+function filter(){const ts=terms(q('search').value);let visible=0;for(const d of docs){const match=ts.every(t=>has(d,t))&&ids.every(k=>!q(k).value||(k==='level'?(d.r.dataset.level||'Provincial'):d.r.dataset[k])===q(k).value);d.r.hidden=!match;if(match)visible++;}for(const g of groups)g.hidden=![...g.querySelectorAll('.leg-record')].some(r=>!r.hidden);if(q('municipal-heading'))q('municipal-heading').hidden=!docs.some(d=>d.r.dataset.level==='Municipal'&&!d.r.hidden);q('count').textContent=visible+' de '+docs.length+' antecedentes';q('empty').hidden=visible!==0;}
 function bind(node,event,fn){node.addEventListener(event,e=>{e.stopImmediatePropagation();fn();},true);}
 bind(q('search'),'input',filter);for(const id of ids)bind(q(id),'change',filter);
 bind(q('reset'),'click',()=>{q('search').value='';for(const id of ids)q(id).value='';filter();});
