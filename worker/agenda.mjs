@@ -42,7 +42,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const words=s=>norm(s).match(/[a-z0-9]+/g)||[];
 const date=r=>r.day===null?r.period:r.day+' de '+months[r.months[0]-1];
 const text=r=>[r.title,date(r),r.scope,r.category,r.type,r.summary,r.source].join(' ');
-const stop=new Set('que cual cuales cuando como donde hay existe existen el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca dia dias fecha fechas calendario agenda efemeride efemerides importante importantes fiesta fiestas evento eventos proximas proximos proxima proximo este esta ano mes local locales provincia provincial tierra fuego'.split(' '));
+const stop=new Set('que cual cuales cuando como donde hay existe existen el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca dia dias fecha fechas calendario agenda efemeride efemerides importante importantes fiesta fiestas evento eventos proximas proximos proxima proximo este esta ano mes local locales provincia provincias provincial provinciales tierra fuego'.split(' '));
 const terms=s=>words(s).filter(x=>!stop.has(x));
 const matches=(r,t)=>words(text(r)).some(w=>w===t||(t.length>=4&&w.startsWith(t)));
 const controls=['month','scope','category','type'],q=id=>document.getElementById('agenda-'+id);
@@ -61,10 +61,12 @@ function search(query,limit=8){
  const ignored=new Set([...months,...scopes.flatMap(words),'feriado','feriados','asueto','asuetos','aniversario','aniversarios','conmemoracion','conmemoraciones','celebra','conmemora']);
  const ts=terms(query).filter(t=>!ignored.has(t)&&!/^\d{4}$/.test(t));
  const holiday=/\b(feriados?|asuetos?)\b/.test(n);
+ const provincialHoliday=holiday&&/\bprovinciales?\b/.test(n)&&!scopes.length;
+ const anniversary=/\baniversarios?\b/.test(n)&&scopes.length>0;
  const localHoliday=r=>['Feriado provincial','Feriado nacional','Aniversario local','Descanso sectorial','Fecha histórica trasladable'].includes(r.type);
  const dates=n.match(/\b([1-9]|[12][0-9]|3[01])\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/);
  const exactDay=dates?Number(dates[1]):null;
- const candidates=rows.filter(r=>(exactDay===null||r.day===exactDay)&&(!namedMonths.length||r.months.some(m=>namedMonths.includes(m)))&&(!scopes.length||scopes.includes(r.scope)||r.scope==='Provincial')&&(!holiday||localHoliday(r)));
+ const candidates=rows.filter(r=>(exactDay===null||r.day===exactDay)&&(!namedMonths.length||r.months.some(m=>namedMonths.includes(m)))&&(!scopes.length||scopes.includes(r.scope)||(!anniversary&&r.scope==='Provincial'))&&(!anniversary||r.type==='Aniversario local')&&(!holiday||localHoliday(r))&&(!provincialHoliday||r.type==='Feriado provincial'));
  if(/\b(proxim[oa]s?)\b/.test(n)&&!ts.length&&!namedMonths.length)return upcoming().filter(v=>candidates.includes(v.r)).slice(0,limit).map(v=>{const x=item(v.r);return {...x,body:x.body+'\nPróxima fecha fija: '+date(v.r)+' de '+v.year,referenceText:x.referenceText+'\nPróxima fecha fija: '+date(v.r)+' de '+v.year};});
  return candidates.map(r=>({r,score:ts.reduce((s,t)=>s+(matches(r,t)?1+(words(r.title).includes(t)?3:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score||a.r.months[0]-b.r.months[0]||(a.r.day??32)-(b.r.day??32)).slice(0,limit).map(x=>item(x.r));
 }
