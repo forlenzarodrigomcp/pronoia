@@ -30,3 +30,10 @@ La v06 original está en index.html. GitHub está conectado. Cloudflare fue crea
 - Preferir recursos estáticos locales, fuentes públicas con licencia de reutilización verificada y dependencias libres. No confundir código libre con alojamiento gratuito ni depender de cuotas gratuitas que puedan facturarse automáticamente.
 - Verificar límites del plan gratuito antes de desplegar cambios que aumenten consumo; si no puede acreditarse el costo cero, documentar el bloqueo y conservar la opción gratuita actual.
 - No activar GitHub Actions u otros procesos que puedan consumir minutos facturables sin verificar previamente disponibilidad y ausencia de cargos. No cambiar los permisos ni la CSP para incorporar servicios innecesarios.
+
+## Principios permanentes de UX (25/11/2026)
+- Priorizar claridad, facilidad de uso, interactividad fluida y continuidad de la identidad visual antes de agregar volumen de información.
+- Una función principal por sección; crear rutas independientes para módulos nuevos en lugar de acumularlos en pantallas existentes. Evitar duplicaciones de bloques, controles, tarjetas y gráficos.
+- Mostrar primero la información esencial y los accesos principales; agrupar el resto por temas, con detalles, metodología y fuentes accesibles mediante expansión progresiva. No eliminar contenido existente por ocultarlo visualmente.
+- Conservar rutas directas, navegación por teclado y uso táctil. No introducir animaciones o recálculos innecesarios; respetar preferencias de movimiento reducido y comprobar escritorio y móvil.
+- En cada iteración, definir el alcance, comprobar regresiones y mantener los cambios de diseño separados de los datos. No fusionar cambios visuales sin QA de navegador proporcional y suite completa; preservar producción mientras se verifica.
