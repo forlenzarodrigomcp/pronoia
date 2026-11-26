@@ -198,3 +198,9 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
   "sha": "2769f1b110314b8fc469c2ea9622c064eea32b7a"
 }.
 - Pendiente: suite automática del Worker, despliegue y prueba real con sesión del usuario.
+
+
+## IA: flujo universal de copia y pegado explícito · 26/11/2026 (ART)
+- Rama `ia-flujo-copiar-pegar`, base main `84a74d0f5584738144753c7a16bb92d98f6f4e21`; commit funcional `b016827757057264977db875f567de7f183dbfb7`. HTML `f9d9dbcbfe90de13e58daaf0287efc1e91430a18`, Worker `667cf2b3631cfb659a58724d5d12161e400524d5`, pruebas `0283ad9ddffd2d738a088eff0b17a25791f19e21`.
+- Ambos módulos muestran «Copiar consulta y abrir ChatGPT» y una instrucción visible: pegar en la nueva pestaña (Ctrl+V/Cmd+V o menú táctil) y enviar manualmente. Se elimina el parámetro de precarga no fiable; solo se abre https://chatgpt.com/ después de completar la copia. Si falla, se selecciona el texto y se indica copiar y abrir manualmente. Se mantienen las dos acciones de respaldo, el contenido de consultas y las referencias completas.
+- QA lógica con funciones JavaScript: copia de 135.000 caracteres y consulta corta antes de navegación a URL sin parámetros, fallo de copia sin navegación y selección manual, compilación sintáctica del script, dos textos de instrucciones y cuatro restantes bloques script/JSON idénticos. CSP actualizada con hash del script `rW8bqx90gTrAfSCQdpuQEV+nevPG/58QSzmfJ7lkWPU=`; sin cambios en permisos ni costes. Pruebas Node adaptadas, suite completa pendiente de build y QA en navegador real pendiente. Guía territorial y Geografía electoral intactas.
