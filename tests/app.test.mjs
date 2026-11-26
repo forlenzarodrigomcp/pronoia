@@ -203,7 +203,7 @@ test('énfasis editorial selectivo en las secciones',()=>{
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
   }
-  assert.equal(count,215);
+  assert.equal(count,199); // 16 resaltados duplicados retirados al consolidar las fichas.
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
   assert.equal([...html.matchAll(/<table\b/g)].length,68);
 });
