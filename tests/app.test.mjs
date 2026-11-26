@@ -145,7 +145,7 @@ test('hidrocarburos integra 22 apartados, 14 tablas, cuatro gráficos y mapa',as
   assert.equal((await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp',{method:'POST'}),{},html)).status,405);
 });
 
-test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
+test('menú lateral agrupa las páginas en cuatro grupos plegables',()=>{
   const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
   const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>(?=<details class="nav-group|<\/nav>|$)/g)];
@@ -153,10 +153,10 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
   assert.deepEqual(folds.map(x=>[...x[3].matchAll(/data-id="([^"]+)"/g)].map(m=>m[1])),[
     ['marco','educación','salud','trabajo','estado','elecciones'],
     ['puerta','territorio','hidrocarburos'],
-    ['encuestas','actores','empleo','historia','geografia-electoral','fundacion-libertad'],
+    ['observatorio-territorial','encuestas','actores','empleo','historia','geografia-electoral','fundacion-libertad'],
     ['legislativo','editorial','fuentes']
   ]);
-  assert.equal([...nav.matchAll(/data-id="/g)].length,22);
+  assert.equal([...nav.matchAll(/data-id="/g)].length,23);
   assert.match(nav,/data-id="marco" href="#marco">Vista general/);
   assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
   assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
@@ -170,7 +170,7 @@ test('identidad visual violeta mantiene contraste, navegación y categorías doc
   assert.match(css,/\.workspace-hero\{background:linear-gradient/);
   assert.match(css,/button\{background:var\(--brand\);color:white\}/);
   assert.match(html,/<summary>Economía y producción<\/summary>/);
-  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,22);
+  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,23);
   assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
 });
 
@@ -203,14 +203,14 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
 
 test('énfasis editorial selectivo en las secciones',()=>{
   const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
-  assert.equal(sections.length,22);
+  assert.equal(sections.length,23);
   let count=0;
   for(const [,id,section] of sections){
     const emphasis=[...section.matchAll(/<strong class="editorial-emphasis">([^<>]+)<\/strong>/g)];
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
   }
-  assert.equal(count,215);
+  assert.equal(count,216);
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
   assert.equal([...html.matchAll(/<table\b/g)].length,68);
 });
@@ -376,14 +376,41 @@ test('portada compacta conserva los accesos y organiza módulos con expansión p
   assert.ok(home);
   const groups=[...home.matchAll(/<details class="home-group"><summary><span class="home-group-label"><strong>([^<]+)<\/strong>[\s\S]*?<\/details>/g)];
   assert.deepEqual(groups.map(g=>g[1]),['Plan 2027','Territorio y economía','Datos y estudios','Herramientas y fuentes']);
-  assert.deepEqual(groups.map(g=>[...g[0].matchAll(/<a class="tile" href="#([^"]+)">/g)].length),[6,3,8,3]);
+  assert.deepEqual(groups.map(g=>[...g[0].matchAll(/<a class="tile" href="#([^"]+)">/g)].length),[6,3,9,3]);
   assert.doesNotMatch(home,/<details[^>]*\bopen\b/);
   const pages=[...html.matchAll(/<section class="page" id="([^"]+)"/g)].map(m=>m[1]);
   const tiles=[...home.matchAll(/<a class="tile" href="#([^"]+)">/g)].map(m=>m[1]);
-  assert.equal(new Set(tiles).size,20);
+  assert.equal(new Set(tiles).size,21);
   assert.deepEqual(tiles.slice().sort(),pages.filter(p=>!['inicio','cuaderno'].includes(p)).sort());
   const shortcuts=home.match(/<div class="shortcuts">[\s\S]*?<\/div>/)?.[0];
   assert.deepEqual([...shortcuts.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['cuaderno','indicadores','legislativo','geolocalizacion']);
   assert.match(home,/<details class="home-reference"><summary>Indicadores de referencia<\/summary>/);
   for(const n of ['8,1%','USD 490 M','77,68%','25.618'])assert.ok(home.includes(n));
+});
+
+test('observatorio territorial conserva datos censales, universos y fichas separadas',()=>{
+  const data=JSON.parse(readFileSync(new URL('../data/observatorio-territorial/censo2022.json',import.meta.url),'utf8'));
+  const page=html.match(/<section class="page" id="observatorio-territorial">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(page);
+  assert.equal(data.periodo,2022);
+  assert.equal(data.estado,'definitivo');
+  assert.equal(data.nivel,'departamento');
+  assert.equal(data.departamentos.reduce((sum,d)=>sum+d.poblacion,0),data.provincia.poblacion);
+  assert.equal(data.provincia.viviendasParticulares+data.provincia.viviendasColectivas,data.provincia.viviendas);
+  assert.equal(data.provincia.viviendasParticularesOcupadas+data.provincia.viviendasParticularesNoOcupadas,data.provincia.viviendasParticulares);
+  const format=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const fichas=[...page.matchAll(/<details class="ot-ficha" name="ot-ambito"( open)?>([\s\S]*?)<\/details>/g)];
+  assert.equal(fichas.length,5);
+  assert.deepEqual(fichas.map(f=>Boolean(f[1])),[true,false,false,false,false]);
+  for(const n of Object.values(data.provincia))assert.ok(fichas[0][2].includes(format(n)));
+  for(let i=0;i<data.departamentos.length;i++){
+    const d=data.departamentos[i];
+    assert.ok(fichas[i+1][2].includes(d.nombre));
+    assert.ok(fichas[i+1][2].includes('<strong>'+format(d.poblacion)+'</strong>'));
+    assert.equal([...fichas[i+1][2].matchAll(/<article>/g)].length,1);
+  }
+  for(const f of Object.values(data.fuentes))assert.ok(page.includes(f.url));
+  assert.match(page,/provincia y departamentos; no municipios ni localidades/);
+  assert.match(page,/No hay imputación de datos a barrios, radios, mesas ni individuos/);
+  assert.doesNotMatch(page,/<script\b|\son\w+=/i);
 });
