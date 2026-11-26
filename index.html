@@ -1249,13 +1249,18 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     g.replaceChildren();
     const [x,y,w,h]=v;
     if(w>36||!streetToggle.checked)return;
-    const taken=new Set(),font=h*.027;
+    const rect=svg.getBoundingClientRect();
+    const scale=Math.min(rect.width/w,rect.height/h);
+    if(scale<=0)return;
+    const font=12/scale, occupied=[], names=new Set();
     for(const l of layer.labels) {
-      if(l.x<x||l.x>x+w||l.y<y||l.y>y+h)continue;
-      const cell=Math.floor((l.x-x)/(w/3))+':'+Math.floor((l.y-y)/(h/10));
-      if(taken.has(cell))continue;taken.add(cell);
+      if(names.has(l.name)||l.x<x||l.x>x+w||l.y-font<y||l.y>y+h)continue;
+      const right=l.x+font*l.name.length*.76;
+      if(right>x+w||occupied.some(b=>l.x<b.right && right>b.left && l.y-font<b.bottom && l.y>b.top))continue;
       const t=svgNode('text');t.setAttribute('x',l.x);t.setAttribute('y',l.y);t.setAttribute('font-size',font);t.textContent=l.name;g.append(t);
-      if(taken.size>=30)break;
+      occupied.push({left:l.x-font/2,right:right+font/2,top:l.y-font*1.25,bottom:l.y+font*.35});
+      names.add(l.name);
+      if(names.size>=30)break;
     }
   }
   streetToggle.addEventListener('change',()=>{const g=svg.querySelector('.e25-roads');if(g)g.style.display=streetToggle.checked?'':'none';if(fit)updateStreetLabels(view());});
@@ -1329,8 +1334,7 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     svg.append(el);
     return el;
   }
-  function map(localSites, codes, preserveView) {
-    const oldView=fit&&preserveView?view():null;
+  function map(localSites, codes) {
     const sectionSites=sites.filter(([,item])=>item.section===Number(section.value));
     const localKeys=new Set(localSites.map(([key])=>key));
     svg.replaceChildren();
@@ -1371,7 +1375,7 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     const x=Math.min(...xs), y=Math.min(...ys), w=Math.max(...xs)-x, h=Math.max(...ys)-y;
     const height=Math.max(h,w/1.6,3)*1.18, width=height*1.6;
     fit=[x+(w-width)/2,y+(h-height)/2,width,height];
-    setView(oldView||fit);
+    setView(fit);
     id('extent').textContent=full?'Volver a la vista de consulta':'Ver toda la sección';
   }
   function render(preserveView=false,requestedSite='') {
@@ -1409,7 +1413,7 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
       for(const text of [label,nf.format(sums[i]),percent(sums[i],type==='POSITIVO'?positive:emitted)]) row.insertCell().textContent=text;
     });
     id('votes').replaceChildren(results);
-    map(local,codes,preserveView);
+    if (!preserveView) map(local,codes);
   }
   for(const el of [section,circuit,site,table,cat]) el.addEventListener('change',()=>{
     if(el===section) circuit.value='';
