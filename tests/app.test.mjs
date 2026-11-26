@@ -369,3 +369,21 @@ test('Geolocalización es una página independiente, enlazada desde el menú y l
   assert.match(history,/href="#geolocalizacion"/);
   assert.equal([...html.matchAll(/id="electoral25"/g)].length,1);
 });
+
+
+test('portada compacta conserva los accesos y organiza módulos con expansión progresiva',()=>{
+  const home=html.match(/<section class="page" id="inicio">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(home);
+  const groups=[...home.matchAll(/<details class="home-group"><summary><span class="home-group-label"><strong>([^<]+)<\/strong>[\s\S]*?<\/details>/g)];
+  assert.deepEqual(groups.map(g=>g[1]),['Plan 2027','Territorio y economía','Datos y estudios','Herramientas y fuentes']);
+  assert.deepEqual(groups.map(g=>[...g[0].matchAll(/<a class="tile" href="#([^"]+)">/g)].length),[6,3,8,3]);
+  assert.doesNotMatch(home,/<details[^>]*\bopen\b/);
+  const pages=[...html.matchAll(/<section class="page" id="([^"]+)"/g)].map(m=>m[1]);
+  const tiles=[...home.matchAll(/<a class="tile" href="#([^"]+)">/g)].map(m=>m[1]);
+  assert.equal(new Set(tiles).size,20);
+  assert.deepEqual(tiles.slice().sort(),pages.filter(p=>!['inicio','cuaderno'].includes(p)).sort());
+  const shortcuts=home.match(/<div class="shortcuts">[\s\S]*?<\/div>/)?.[0];
+  assert.deepEqual([...shortcuts.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['cuaderno','indicadores','legislativo','geolocalizacion']);
+  assert.match(home,/<details class="home-reference"><summary>Indicadores de referencia<\/summary>/);
+  for(const n of ['8,1%','USD 490 M','77,68%','25.618'])assert.ok(home.includes(n));
+});
