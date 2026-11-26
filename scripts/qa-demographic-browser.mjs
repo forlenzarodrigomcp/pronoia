@@ -45,6 +45,11 @@ try{
    assert.match(await q('profile-content').innerText(),/66\.187/);
    assert.equal(await page.locator('aside a[data-id="perfil-sociodemografico"][aria-current="page"]').count(),1);
    await overflow();
+   assert.deepEqual(await q('places').locator('button').allTextContents(),['Toda la provincia','Río Grande','Ushuaia','Tolhuin']);
+   await q('places').getByRole('button',{name:'Ushuaia',exact:true}).click();
+   assert.equal(await q('scope').inputValue(),'Ushuaia|U');
+   assert.match(await q('place-note').innerText(),/no necesariamente todo el municipio/);
+   await q('scope').locator('xpath=ancestor::details').evaluate(d=>{d.open=true;});
    await q('scope').selectOption('Ushuaia');
    await q('group').selectOption('Salud');
    assert.equal(await q('profile-content').locator('.census-profile-card').count(),3);
@@ -64,7 +69,7 @@ try{
    assert.equal(await q('compare-content').locator('tbody tr').count(),3);
    assert.match(await q('compare-content').innerText(),/Departamento Río Grande/);
    await overflow();
-   await q('scope').selectOption('Río Grande|U');
+   await q('places').getByRole('button',{name:'Río Grande',exact:true}).click();
    await q('tabs').locator('[data-view="map-view"]').click();
    await q('map').waitFor({state:'visible'});
    assert.equal(await q('dept').inputValue(),'94008');
@@ -82,6 +87,7 @@ try{
    assert.match(await page.locator('#packet').inputValue(),/No contiene población/);
    await page.locator('#research-map-clear').click();
    await go('perfil-sociodemografico');
+   await q('street-details').locator('summary').click();
    await q('street-search').fill('ALFONSINA');
    await q('street-choice').selectOption('0');
    assert.equal(await q('map').locator('.census-neighborhood').count(),0);
@@ -93,8 +99,8 @@ try{
    assert.equal(await q('map').getAttribute('viewBox'),initial);
    await q('map').locator('[data-radio]').first().focus();
    await page.keyboard.press('Enter');
-   assert.match(await q('detail').innerText(),/Código censal/);
-   await q('scope').selectOption('Tolhuin|U');
+   assert.match(await q('detail').textContent(),/Código censal/);
+   await q('places').getByRole('button',{name:'Tolhuin',exact:true}).click();
    assert.equal(await q('dept').inputValue(),'94011');
    await overflow();
    await go('geolocalizacion');

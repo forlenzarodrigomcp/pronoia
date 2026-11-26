@@ -57,6 +57,14 @@ test('Perfil: navegación, comparación, calles y contexto IA en DOM simulado',(
  assert.equal(q('profile-content').children.length,10);
  assert.ok(q('profile-content').textContent.includes('184.958'));
  assert.equal(q('profile').hidden,false);assert.equal(q('map-view').hidden,true);
+ assert.deepEqual(q('places').children.map(b=>b.textContent),['Toda la provincia','Río Grande','Ushuaia','Tolhuin']);
+ assert.equal(q('places').children[0].getAttribute('aria-pressed'),'true');
+ q('places').children[1].click();assert.equal(q('scope').value,'Río Grande|U');assert.ok(q('place-note').textContent.includes('no necesariamente todo el municipio'));
+ assert.equal(q('places').children[1].getAttribute('aria-pressed'),'true');
+ assert.equal(q('scope').options.length,9);assert.ok(q('scope').options.some(o=>o.value==='Río Grande'&&o.textContent.includes('completo')));
+ q('profile-ai').click();assert.ok(context.item.label.includes('área urbana censal'));
+ assert.ok(q('profile-content').textContent.includes('Cómo se calcula'));
+ assert.ok(q('profile-content').textContent.includes(' de '));
  q('scope').value='Ushuaia';q('scope').onchange();q('group').value='Salud';q('group').onchange();assert.equal(q('profile-content').children.length,3);
  q('profile-ai').click();assert.equal(context.item.sourceId,'censo2022');assert.ok(context.item.body.includes('60.414'));assert.ok(context.item.body.includes('80.009'));
  q('tabs').children[1].click();assert.equal(q('comparison').hidden,false);q('other').value='Ushuaia';q('other').onchange();assert.equal(q('compare-ai').disabled,true);q('other').value='Río Grande';q('other').onchange();assert.equal(q('compare-ai').disabled,false);q('compare-ai').click();assert.ok(context.item.label.includes('Departamento Río Grande'));
