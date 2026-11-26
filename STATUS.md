@@ -72,3 +72,13 @@ Los siguientes datos fueron informados en el chat anterior, reproducido por el u
 - Edge/Playwright en producción: recorrer selectores de sección → circuito → establecimiento → mesa → ambas categorías; comparar las celdas con el derivado auditado. Resultado: 35 circuitos, 67 establecimientos, 453 mesas; cero errores de consola/JS, cero solicitudes fallidas, sin desborde horizontal del módulo a 390 px. Acceso directo: https://pronoia.forlenzarodrigomcp-1ff.workers.dev/#geografia-electoral .
 - Se recuperó también 2025/TdF.geojson de tartagalensis/circuitos_electorales_AR: `git hash-object` = d000285461a76269a6432c600bfb945351d2784a. JSON.parse confirmó FeatureCollection con 65 MultiPolygon. Esa capa histórica sigue identificada como referencia; la consulta nueva usa geometrías del sigE de la CNE.
 - Próximo paso si se obtienen fuentes adicionales: verificar las direcciones puntuales de las dos sedes urbanas pendientes y la posibilidad de desagregar el registro antártico conservando la correspondencia electoral. Todas las mesas ya se consultan en producción.
+
+
+## Iteración UX electoral — 25/11/2026
+Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3cb40b87f`.
+- `e013e2216df43c348ed6bc2daeabd476ab9c6418`: distribución responsiva con mapa y resultados en paralelo, leyenda, metodología y cartografía de referencia plegables.
+- `b4ff3edbdfe8b6c49e1e52c9a0d039a5e520770a`: búsqueda por nombre/dirección, zoom, arrastre con puntero, restablecimiento de vista, teclado y enlace externo voluntario a OpenStreetMap para sedes con coordenadas verificadas. CSP actualizada por hash; connect-src sigue en none. No se incorporaron servicios externos ni se habilitaron conexiones desde la página.
+- `706ba47b30eec2d720fec6548cc498b237908002`: prueba estructural para los nuevos controles.
+- Verificaciones realizadas mediante lectura de los blobs: JSON electoral idéntico al de main, 67 sedes y 453 mesas, IDs nuevos únicos, scripts no electorales intactos, hashes CSP recalculados y cotejados, panel y capa de referencia plegable presentes.
+- Pendiente: ejecutar suite Node y pruebas visuales e interactivas en escritorio y móvil (incluidas búsqueda, foco, zoom/arrastre y selección). No se ha ejecutado la suite ni publicado esta rama. El mapa interior sigue siendo esquemático: falta una cartografía urbana de fondo verificable, con licencia y atribución adecuadas, preferiblemente estática y sin conexiones externas. No confundir el enlace al mapa de calles con una capa de calles integrada.
+- Próximo paso: QA en navegador, evaluar cartografía base, corregir regresiones y revisar PR antes de desplegar.
