@@ -426,3 +426,15 @@ test('IA incorpora datos geográficos documentados y limita coincidencias irrele
   assert.ok(items.every(x=>x.referenceText.includes('recuento provisorio DINE')));
   assert.match(html,/getAssistantCorpus\(\)/);
 });
+
+test('IA conserva la selección explícita del visor con su categoría, tabla y limitaciones',()=>{
+  const core=html.match(/\/\/ RESEARCH_MAP_START([\s\S]*?)\/\/ RESEARCH_MAP_END/)[1];
+  const describe=new Script(core+'\ndescribeMapSelection').runInNewContext();
+  const item=describe({filters:[['Circuito','00101'],['Categoría','SENADOR NACIONAL']],title:'Circuito 00101',meta:'Sedes',count:'Universo de prueba',rows:[['Tipo de prueba','12','10 %']]});
+  assert.match(item.body,/Circuito: 00101/);
+  assert.match(item.body,/Categoría: SENADOR NACIONAL/);
+  assert.match(item.body,/Tipo de prueba \| 12 \| 10 %/);
+  assert.match(item.referenceText,/recuento provisorio DINE/);
+  assert.match(item.referenceText,/No equivale al definitivo/);
+  for(const id of ['e25-ask-ai','research-map-context','research-map-summary','research-map-clear'])assert.ok(html.includes('id="'+id+'"'));
+});
