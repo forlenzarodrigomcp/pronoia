@@ -452,8 +452,17 @@ test('Políticas públicas: fichas desplegables y referencias sin simulador gen�
       assert.ok(body.includes('href="#'+id+'/datos"'));
     }
     assert.doesNotMatch(page,/policy-budget|data-budget-/);
-    assert.ok(page.includes('Ver síntesis de alternativas anteriores'));
+    assert.doesNotMatch(page,/policy-summary|Ver síntesis de alternativas anteriores/);
   }
   assert.doesNotMatch(html,/policyBudget|POLICY_CORE_START/);
   assert.match(html,/mapResearchContext=\{page,title,label,body:readable\(node\),node\}/);
+});
+
+
+test('Políticas públicas: antecedentes útiles consolidados en las fichas vigentes',()=>{
+  for(const [id,phrases] of Object.entries({'edu-1':['asistencia, horas efectivas','jornadas recuperadas'],'edu-3':['intervenciones concluidas'],'salud-1':['sostenibilidad actuarial','hallazgos de auditoría subsanados'],'salud-3':['guardias, vacantes','reintegros','cobertura efectiva por especialidad'],'trabajo-1':['SIPA, EPH y registros sectoriales','empleo formal por rama y transiciones laborales'],'estado-1':['jurisdicción, organismo, modalidad contractual'],'estado-3':['proporción de concursos competitivos']})){
+    const card=html.match(new RegExp('<article id="policy-'+id+'" class="policy-case">([\\s\\S]*?)</article>'))[1];
+    for(const phrase of phrases)assert.ok(card.includes(phrase),id+': '+phrase);
+  }
+  assert.doesNotMatch(html,/policy-summary|Ver síntesis de alternativas anteriores/);
 });

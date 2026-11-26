@@ -247,3 +247,11 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 ## Retiro de la calculadora presupuestaria · 26/11/2026
 - Solicitado por el usuario. Eliminadas las cuatro calculadoras genéricas, su CSS y lógica; se mantienen los componentes de costo documentados, 16 fichas y 16 accesos al asistente, 68 tablas y los scripts anteriores. No sustituir por otra simulación sin evidencia específica de utilidad y datos suficientes.
 - HTML `92bd00d73c9c52d5796c180a8b76be3df4ee8e09`, CSP `520c2baeaa12d729f44a783798c6756a2ef7902b`, pruebas `41636f4acbf5fb80c3f9ada4a00eddd55e78a8db`. QA estructural y sintaxis del script de transferencia aprobadas; pendiente suite de Cloudflare y confirmación de despliegue. Sin costo adicional.
+
+
+## Publicación sin calculadoras · 26/11/2026
+- PR 42 integrada en `46914722e29dccf8afd3019df3815534de8ae2b6`; Workers Builds `3030ec24-825f-4d45-8551-c26fd03680f0`, success y 43 pruebas aprobadas. Versión `10c8768d-0b83-4dcc-831d-9541a763a177` activa al 100% en despliegue `80e95e8d-3be7-42a5-8644-5d58c85d5042`.
+
+## Consolidación de alternativas · 26/11/2026
+- Rama unificar-fichas-politicas: HTML `353b4c424000081b844dbc31939bc061701b4e8b` y pruebas `ed597ca787c23b5a62df2a532468c327145a0ec4`. Se eliminan cuatro bloques redundantes «Ver síntesis de alternativas anteriores» y se trasladan los elementos específicos aún útiles a fichas vigentes: asistencia, jornadas recuperadas, obras concluidas, auditoría y sostenibilidad de OSEF, guardias, reintegros, reclamos, especialidades, seguimiento laboral SIPA/EPH/sectorial, jurisdicción contractual y concursos competitivos. Sin datos nuevos ni cambios de scripts, CSP, navegación o servicios.
+- QA estática: 16 fichas, 16 botones IA, 68 tablas y 19 instrumentos/evaluaciones; seis bloques script/JSON originales idénticos. Suite de Cloudflare pendiente de ejecución; QA visual de navegador no disponible. Preservar el repositorio como historial sin exponer versiones redundantes en la interfaz.
