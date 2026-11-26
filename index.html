@@ -1154,6 +1154,32 @@ function searchAssistantSources(query,limit=8,only=null){
   return rankResearch(query,getAssistantCorpus(),limit);
 }
 // ASSISTANT_REGISTRY_END
+// ASSISTANT_TABLE_START
+function electoralTableNumber(query){
+  return query.match(/\bmesa\s+(?:(?:n[úu]mero|nro\.?)\s+|n[.°º]\s*)?#?\s*(\d+)\b/i)?.[1];
+}
+function electoralTableResearch(data, number, limit){
+  const fmt=new Intl.NumberFormat('es-AR');
+  const reference='Elecciones legislativas nacionales del 26/10/2025 · distrito 24 · recuento provisorio DINE. Fuente: https://datos.mininterior.gob.ar/dataset/elecciones_legislativas_2025 (resultados2025.csv y localesDeVotacionyMesas.csv).';
+  return data.tables.filter(table=>table.id===Number(number)).slice(0,limit).map(table=>{
+    const site=data.sites[table.site];
+    const title='Geografía electoral · resultados por mesa';
+    const label='Mesa '+table.id+' · '+data.sections[site.section]+' · '+site.name;
+    const categories=Object.entries(table.votes).map(([category,votes])=>{
+      const labels=Object.entries(data.categories[category]);
+      const emitted=votes.reduce((sum,vote)=>sum+vote,0);
+      const positive=votes.reduce((sum,vote,i)=>sum+(labels[i][1]==='POSITIVO'?vote:0),0);
+      return category+': '+fmt.format(emitted)+' votos emitidos, '+fmt.format(positive)+' afirmativos. '+labels.map(([name],i)=>name+': '+fmt.format(votes[i])).join(' · ');
+    });
+    const body='Circuito '+table.circuit+' · '+site.address+' · '+fmt.format(table.electors)+' electores registrados.\n'+categories.join('\n');
+    return {title,label,body,referenceText:label+'\n'+body+'\n'+reference+'\nSi el número de mesa aparece en más de una sección, distinguí los resultados por sede y sección.'};
+  });
+}
+// ASSISTANT_TABLE_END
+registerAssistantSource('mesa-electoral',{search(query,limit){
+  const number=electoralTableNumber(query);
+  return number?electoralTableResearch(JSON.parse(byId('e25-data').textContent),number,limit):[];
+}});
 let assistantCorpus=null;
 function getAssistantCorpus(){
   if(assistantCorpus)return assistantCorpus;
@@ -1260,7 +1286,7 @@ function prepareResearchPacket(){
 function findResearch(){
   const question=researchQuestion.value.trim();preparedQuestion=question;
   const status=byId('research-status');researchSources.replaceChildren();
-  researchMatches=question?searchAssistantSources(question,mapResearchContext?7:8,mapResearchContext?.sourceId||null):[];
+  researchMatches=question?searchAssistantSources(question,mapResearchContext?7:8,mapResearchContext?.sourceId||(electoralTableNumber(question)?'mesa-electoral':null)):[];
   if(question&&mapResearchContext){if(researchMatches.some(r=>r.sourceId&&r.sourceId!==mapResearchContext.sourceId))researchMatches=[];researchMatches.unshift(mapResearchContext);}
   researchSelected=new Set(researchMatches);researchResults.hidden=!researchMatches.length;
   if(!researchMatches.length){packet.value='';researchPacketSnapshot='';byId('work-status').textContent='';status.textContent=question?'No encontramos fragmentos pertinentes. Probá con un nombre, código de circuito, establecimiento, calle, ciudad o tema más específico.':'Escribí una pregunta primero.';return}

@@ -8,7 +8,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-G9JASj6o5kZ8DOkGZo9yG2UUCRIM+aXQMQXPw423EsE=' 'sha256-DT96wrOUC5XaJQUQ6y/9w3UTEJtRhi8HHpdUw7jPLo8=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-31HoubYb6DaqbDQoa8FJlPBH+tPh6JM2W9BHubfuEGE=' 'sha256-pTxw9jl5CwBD0rk1cAUajH7r/NGHkADBZMm9Nql7D58='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-e5mMc7W92cGibClo0UTIizf1EuGfPQ8SbStqfLmGJQ8=' 'sha256-HPtn2guxlqmoVmKwlsgsd1yW9gjN/5/cqjnKcPKUn04=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-31HoubYb6DaqbDQoa8FJlPBH+tPh6JM2W9BHubfuEGE=' 'sha256-pTxw9jl5CwBD0rk1cAUajH7r/NGHkADBZMm9Nql7D58='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });
