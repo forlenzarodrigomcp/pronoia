@@ -59,10 +59,12 @@ function search(query,limit=8){
  const namedMonths=months.map((m,i)=>[m,i+1]).filter(([m])=>words(n).includes(m)).map(([,i])=>i);
  const scopes=['Río Grande','Ushuaia','Tolhuin'].filter(s=>n.includes(norm(s)));
  const ignored=new Set([...months,...scopes.flatMap(words),'feriado','feriados','asueto','asuetos','aniversario','aniversarios','conmemoracion','conmemoraciones','celebra','conmemora']);
- const ts=terms(query).filter(t=>!ignored.has(t));
+ const ts=terms(query).filter(t=>!ignored.has(t)&&!/^\d{4}$/.test(t));
  const holiday=/\b(feriados?|asuetos?)\b/.test(n);
  const localHoliday=r=>['Feriado provincial','Feriado nacional','Aniversario local','Descanso sectorial','Fecha histórica trasladable'].includes(r.type);
- const candidates=rows.filter(r=>(!namedMonths.length||r.months.some(m=>namedMonths.includes(m)))&&(!scopes.length||scopes.includes(r.scope)||r.scope==='Provincial')&&(!holiday||localHoliday(r)));
+ const dates=n.match(/\b([1-9]|[12][0-9]|3[01])\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/);
+ const exactDay=dates?Number(dates[1]):null;
+ const candidates=rows.filter(r=>(exactDay===null||r.day===exactDay)&&(!namedMonths.length||r.months.some(m=>namedMonths.includes(m)))&&(!scopes.length||scopes.includes(r.scope)||r.scope==='Provincial')&&(!holiday||localHoliday(r)));
  if(/\b(proxim[oa]s?)\b/.test(n)&&!ts.length&&!namedMonths.length)return upcoming().filter(v=>candidates.includes(v.r)).slice(0,limit).map(v=>{const x=item(v.r);return {...x,body:x.body+'\nPróxima fecha fija: '+date(v.r)+' de '+v.year,referenceText:x.referenceText+'\nPróxima fecha fija: '+date(v.r)+' de '+v.year};});
  return candidates.map(r=>({r,score:ts.reduce((s,t)=>s+(matches(r,t)?1+(words(r.title).includes(t)?3:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score||a.r.months[0]-b.r.months[0]||(a.r.day??32)-(b.r.day??32)).slice(0,limit).map(x=>item(x.r));
 }
