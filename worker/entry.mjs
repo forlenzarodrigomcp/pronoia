@@ -6,5 +6,8 @@ import census from '../data/censo2022-tdf.json';
 import barrios from '../data/barrios_sspe.json';
 import { buildBarriosReference } from './barrios-reference.mjs';
 
-const page=renderCensusHtml(html,census,buildBarriosReference(barrios));
+import legislativeBank from '../data/banco-legislativo-federal.json';
+import { renderLegislativeBank } from './legislative-bank.mjs';
+
+const page=renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank);
 export default { fetch: (request, env) => serve(request, env, page) };
