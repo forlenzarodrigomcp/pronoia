@@ -76,7 +76,8 @@ test('IA explica el flujo copiar, abrir, pegar y enviar en ambos módulos',()=>{
 test('creador editorial simplificado interpreta el pedido y añade contexto optativo', () => {
   const core=html.match(/\/\/ CREATOR_CORE_START([\s\S]*?)\/\/ CREATOR_CORE_END/);
   assert.ok(core);
-  const prompt=new Script(core[1]+'\ncreatorPrompt').runInNewContext();
+  const {creatorPrompt:prompt,creatorSearchQuery}=new Script(core[1]+'\n({creatorPrompt,creatorSearchQuery})').runInNewContext();
+  assert.equal(creatorSearchQuery('Redactá una gacetilla breve sobre población de Ushuaia'),'una sobre poblacion de Ushuaia');
   assert.equal(prompt('Libre','   '),'');
   const p=prompt('Gacetilla de prensa','Conservar la fecha.');
   assert.match(p,/Título informativo/);

@@ -9,7 +9,7 @@ const core=censusScript.match(/\/\/ CENSUS_RESEARCH_START([\s\S]*?)\/\/ CENSUS_R
 const provider=new Script(core+'\ncensusResearchProvider').runInNewContext()(data);
 test('IA: registro reutilizable, ámbitos y fuentes con referencia',()=>{
   const registry=html.match(/\/\/ ASSISTANT_REGISTRY_START([\s\S]*?)\/\/ ASSISTANT_REGISTRY_END/)[1];
-  const api=new Script(registry+'\n({registerAssistantSource,registeredResearch,searchAssistantSources})').runInNewContext();
+  const api=new Script(registry+html.match(/\/\/ ASSISTANT_TABLE_START([\s\S]*?)\/\/ ASSISTANT_TABLE_END/)[1]+'\n({registerAssistantSource,registeredResearch,searchAssistantSources})').runInNewContext();
   api.registerAssistantSource('censo2022',provider);
   assert.throws(()=>api.registerAssistantSource('censo2022',provider),/duplicada/);
   const results=api.searchAssistantSources('censo hogares con NBI Tolhuin',4);
@@ -17,6 +17,12 @@ test('IA: registro reutilizable, ámbitos y fuentes con referencia',()=>{
   assert.ok(results.every(r=>r.sourceId==='censo2022'&&r.referenceText.includes('CC BY 4.0')));
   assert.equal(api.registeredResearch('censo Tolhuin',8,'otra').length,0);
   assert.equal(api.registeredResearch('ornitorrincos').length,0);
+  const legislative={title:'Banco',label:'Ficha',body:'Proyecto',referenceText:'Fuente'};
+  api.registerAssistantSource('banco-legislativo',{search:()=>[legislative]});
+  const mixed=api.searchAssistantSources('censo hogares con NBI Tolhuin',2);
+  assert.equal(mixed[0].sourceId,'censo2022');
+  assert.equal(mixed[1].sourceId,'banco-legislativo');
+  assert.equal(api.searchAssistantSources('resultados mesa 999999').length,0);
   assert.ok(censusScript.includes("registerAssistantSource('censo2022',provider)"));
   assert.ok(censusScript.includes("setAssistantContext({...item,sourceId:'censo2022'}"));
   assert.ok(censusMarkup.includes('id="census22-ask-ai"'));
