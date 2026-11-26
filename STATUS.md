@@ -112,3 +112,8 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - Compilador actualizado para comprobar SHA-256, recuentos y exclusiones explícitas de geometrías nulas. Proyección a tres decimales. Etiquetas espaciadas sin suprimir ejes. Tope local de 1536 KiB en compilador e integrador; verificar bundle completo antes de despliegue.
 - Ejecutado localmente con Node 22 sobre originales exactos: 10.185 paths, 4.058 etiquetas, 4 tramos colapsados por redondeo (1 RG, 3 Tolhuin), cero duplicados exactos, 1 registro nulo documentado. JSON derivado 994.159 bytes, gzip 241.703 bytes. Archivos generados preservados en data/cartografia-urbana y Biblioteca.
 - Pendiente ejecución de integración sobre checkout completo, pruebas de navegador y comprobación de tamaño Worker y despliegue. No se modificaron resultados ni producción.
+
+## Sección Geolocalización — 25/11/2026
+- Commit cb35b2577e7171b0b4c0b9e4635979fd84f049cf: nueva página independiente #geolocalizacion, acceso principal y tarjeta de inicio; Geografía electoral conserva su contenido documental y enlace al visor. No hay duplicación del módulo.
+- Capa vial real integrada localmente: 10.185 paths y atribuciones; interruptor y nombres al acercar, descarga de datos derivados. JSON electoral idéntico al blob anterior; tres scripts compilados y hashes CSP cotejados. Sin llamadas externas.
+- Pruebas de estructura, descarga y QA aislada ajustadas a la nueva sección. Pendiente ejecutar suite Node y navegador del checkout completo, controlar tamaño y límites del plan gratuito de Cloudflare antes del merge y despliegue. No se ha publicado ni contratado ningún servicio.

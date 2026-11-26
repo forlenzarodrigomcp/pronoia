@@ -25,8 +25,9 @@ for i,(section,circuit,lon,lat) in enumerate([(1,'00101',-68.3,-54.8),(2,'00201'
     if lon and not any(x['code']==circuit for x in data['shapes']):
         x,y=lon*600,-lat*1000
         data['shapes'].append({'section':section,'code':circuit,'path':f'M{x-6},{y-6} L{x+6},{y-6} L{x+6},{y+6} L{x-6},{y+6} Z'})
+streets=re.search(r'<script type="application/json" id="e25-streets">([\s\S]*?)</script>',html).group(1)
 fixture=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; connect-src 'none'"><style>{css}
-body{{display:block;margin:18px}} #geografia-electoral{{display:block}} </style></head><body><section id="geografia-electoral">{markup}</section><script type="application/json" id="e25-data">{json.dumps(data,ensure_ascii=False)}</script><script>{source}</script></body></html>'''
+body{{display:block;margin:18px}} #geolocalizacion{{display:block}} </style></head><body><section id="geolocalizacion">{markup}</section><script type="application/json" id="e25-data">{json.dumps(data,ensure_ascii=False)}</script><script type="application/json" id="e25-streets">{streets}</script><script>{source}</script></body></html>'''
 def same_view(a,b):
     return all(math.isclose(float(x),float(y),rel_tol=1e-7,abs_tol=1e-4) for x,y in zip(a.split(),b.split()))
 with sync_playwright() as p:
@@ -39,6 +40,10 @@ with sync_playwright() as p:
         page.route('**/*',lambda route:route.abort())
         page.set_content(fixture)
         page.select_option('#e25-section','2')
+        assert page.locator('#e25-map .e25-roads path').count()==1
+        page.locator('#e25-street-toggle').uncheck()
+        assert page.locator('#e25-map .e25-roads').is_hidden()
+        page.locator('#e25-street-toggle').check()
         assert page.locator('#e25-map circle').count()==3
         page.select_option('#e25-circuit','00201')
         assert page.locator('#e25-map circle').count()==3
