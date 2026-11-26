@@ -54,7 +54,7 @@ const stop=new Set('que cuales cual como hay existe existen hubo quien quienes e
 const terms=s=>words(s).filter(x=>!stop.has(x));
 const q=id=>document.getElementById('leg-'+id), records=[...page.querySelectorAll('.leg-record')], groups=[...page.querySelectorAll('.leg-group')];
 const docs=records.map(r=>{
- const title=r.querySelector('.leg-title').textContent.trim(),label=r.querySelector('.leg-meta').textContent.trim(),body=[title,label,...[...r.querySelectorAll(':scope > p')].map(p=>p.textContent.trim()),...r.querySelectorAll('a[href^="https://"]')].map(v=>typeof v==='string'?v:v.href).join('\n');
+ const title=r.querySelector('.leg-title').textContent.trim(),label=r.querySelector('.leg-meta').textContent.trim(),body=[title,label,r.querySelector('.leg-preview')?.textContent||'',...[...r.querySelectorAll(':scope > p')].map(p=>p.textContent.trim()),...[...r.querySelectorAll('a[href^="https://"]')]].map(v=>typeof v==='string'?v:v.href).join('\n');
  return {r,title,label,body,words:words(body+' '+r.dataset.theme+' '+r.dataset.source)};
 });
 function has(doc,t){return doc.words.some(w=>w===t||(t.length>=4&&(w.startsWith(t)||t.startsWith(w)&&w.length>=4)));}
