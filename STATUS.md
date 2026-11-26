@@ -186,3 +186,15 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - Referencias viales: punto de rótulo dentro de los polígonos simplificados CNE, hasta seis nombres únicos por circuito; prioridad avenidas, bulevares y rutas. No equivalen a límites de calle. Direcciones de sedes separadas, sin inferir domicilios. Referencias de barrios solo como coincidencias documentadas, no como cobertura completa: Municipio de Río Grande, Legislatura provincial y Concejo Deliberante de Ushuaia; enlaces en la guía. Agrupaciones direccionales aproximadas, no unidades oficiales. Pendiente validar perímetros y cobertura barrial con capas municipales.
 - Prueba de regresión añadida en `967e32e9cda150aed0a37a4550b194523526ea12`. QA estructural ejecutado durante la transformación y lectura del blob: 35 códigos únicos y completos; una guía, advertencias y fuentes, 453 mesas y 67 sedes; cinco bloques de scripts/JSON idénticos al HTML anterior; el resto del HTML es idéntico al retirar la guía. Sin nuevo JS, CSP, solicitudes externas automáticas, dependencias ni costos.
 - Pendiente: ejecutar suite Node completa y QA de navegador escritorio/móvil, revisar agrupaciones y verificar cartografía barrial; evaluar posteriormente integración de la guía con el selector si procede. No fusionada ni desplegada.
+
+
+## Corrección de transferencia a ChatGPT · 26/11/2026 (ART)
+- Rama `fix-chatgpt-handoff`, base main `2769f1b110314b8fc469c2ea9622c064eea32b7a`. Commit funcional `75da0b1cd345632cfc552e4d56551aac449472bf`; HTML `0bfe7c244b3e1c9c838fd71b62d472098474615d`, Worker `295be903c26a1b3366c1dbb1b1aaeb76e57c26cc`, pruebas `f56a89332e6fba6e86969108f696fb0ad3ec1cf9`.
+- Asistente y Creador comparten transferencia: copia completa antes de abrir pestaña, intento síncrono en gesto del usuario y alternativa Clipboard API, precarga mediante ?prompt= para URL <=7500 caracteres, respaldo de copia sin truncar y selección manual si falla. Se preservan confirmación por el usuario y aviso de privacidad; no se afirma que la página externa haya precargado el texto. Para consultas largas, pegado manual necesario; el navegador no permite escribir en una página de otro origen.
+- QA ejecutada en JS sobre las funciones recuperadas del blob: se comprobó que no navega antes de terminar la copia, consulta larga completa, enlace corto con caracteres especiales, entrada vacía, límite de URL, restauración de enlace. El hash CSP anterior se cotejó y reemplazó por `9c5CdrZS8I5S/3OOb8PaZI+qdCPUL02HOY+w8oKHHQk=`; restantes cuatro bloques script/JSON idénticos. Prueba Node actualizada y regresión asíncrona añadida. No se verificó ChatGPT autenticado ni navegador real; el parámetro de precarga no es una API contractual. No hay servicios, permisos ni costos nuevos.
+- Guía territorial y Geografía electoral se conservan. La PR 36 se fusionó mediante `2769f1b110314b8fc469c2ea9622c064eea32b7a`; build `8d54f195-990d-495c-9cb6-0b230163661f` consultado: {
+  "status": "stopped",
+  "outcome": "success",
+  "sha": "2769f1b110314b8fc469c2ea9622c064eea32b7a"
+}.
+- Pendiente: suite automática del Worker, despliegue y prueba real con sesión del usuario.
