@@ -41,3 +41,25 @@ test('IA: estadísticas censales reales, denominadores y faltantes',()=>{
     assert.ok(item.body.includes('Cobertura:'));
   }
 });
+
+test('IA: mesa electoral exacta, ambos cargos y denominadores del recuento',()=>{
+  const source=html.match(/\/\/ ASSISTANT_TABLE_START([\s\S]*?)\/\/ ASSISTANT_TABLE_END/)[1];
+  const {electoralTableNumber,electoralTableResearch}=new Script(source+'\n({electoralTableNumber,electoralTableResearch})').runInNewContext();
+  const election=JSON.parse(html.match(/<script type="application\/json" id="e25-data">([\s\S]*?)<\/script>/)[1]);
+  const number=electoralTableNumber('¿Cuántos votos hubo en la mesa número 00001?');
+  const matches=electoralTableResearch(election,number,8);
+  const expected=election.tables.filter(t=>t.id===1);
+  assert.ok(expected.length);
+  assert.equal(matches.length,expected.length);
+  for(const [i,row] of expected.entries()){
+    assert.match(matches[i].label,/^Mesa 1 · /);
+    assert.ok(matches[i].label.includes(election.sites[row.site].name));
+    assert.ok(matches[i].body.includes(row.electors+' electores registrados'));
+    for(const [category,votes] of Object.entries(row.votes)){
+      assert.ok(matches[i].body.includes(category+': '+votes.reduce((a,b)=>a+b,0)+' votos emitidos'));
+    }
+    assert.match(matches[i].referenceText,/26\/10\/2025.*recuento provisorio DINE/);
+  }
+  assert.equal(electoralTableResearch(election,'999999',8).length,0);
+  assert.equal(electoralTableNumber('resultados del circuito 00218'),undefined);
+});
