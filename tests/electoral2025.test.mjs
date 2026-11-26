@@ -43,3 +43,14 @@ test('2025: controles cartográficos y panel de consulta presentes',()=>{
   assert.match(html,/e25-street-link/);
   assert.match(html,/https:\/\/www\.openstreetmap\.org\//);
 });
+
+test('2025: guía territorial cubre cada circuito una sola vez sin reemplazar códigos',()=>{
+  const codes=[...html.matchAll(/data-geographic-circuit="(\d+)"/g)].map(m=>m[1]).sort();
+  assert.deepEqual(codes,data.shapes.map(s=>s.code).sort());
+  assert.equal(new Set(codes).size,35);
+  assert.equal([...html.matchAll(/id="e25-geographic-directory"/g)].length,1);
+  assert.match(html,/<details class="e25-method" id="e25-geographic-directory">/);
+  assert.match(html,/no son necesariamente sus límites/);
+  assert.match(html,/Límites exactos por calle y cobertura de barrios: pendientes de verificación cartográfica/);
+  assert.match(html,/https:\/\/www\.riogrande\.gob\.ar\/ciudad\/barrios\//);
+});
