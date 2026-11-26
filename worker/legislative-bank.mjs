@@ -1,0 +1,81 @@
+// Preserve the existing bank; append source-labelled records before the base page initializes.
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ordered=(a)=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,'es'));
+const replaceOne=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Banco: anclaje incompatible: '+a.slice(0,100));return s.replace(a,()=>b);};
+const opts=arr=>'<option value="">Todos</option>'+ordered(arr).map(v=>'<option>'+esc(v)+'</option>').join('');
+export function validateBank(data){
+ if(data?.checked!=='2026-11-26'||!Array.isArray(data.records)||!data.records.length)throw Error('Banco: datos inválidos');
+ const ids=new Set(),titles=new Set();
+ for(const r of data.records){
+  for(const k of ['id','jurisdiction','theme','title','date','reference','author','status','sourceType','summary','source','url','limits'])if(typeof r[k]!=='string'||!r[k].trim())throw Error('Banco: campo faltante '+k);
+  const key=r.jurisdiction+'|'+r.title;
+  if((r.secondaryUrl&&(!/^https:\/\//.test(r.secondaryUrl)||!r.secondarySource))||ids.has(r.id)||titles.has(key)||!/^https:\/\//.test(r.url)||!/^20\d\d-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?$/.test(r.date)||!['Oficial','Prensa'].includes(r.sourceType))throw Error('Banco: registro inválido '+r.id);
+  ids.add(r.id);titles.add(key);
+ }
+ return data.records;
+}
+function card(r){
+ return '<details class="leg-record leg-new" data-juris="'+esc(r.jurisdiction)+'" data-status="'+esc(r.status)+'" data-theme="'+esc(r.theme)+'" data-source="'+esc(r.sourceType)+'" data-bank-id="'+esc(r.id)+'"><summary><span class="leg-title">'+esc(r.title)+'</span><span class="leg-meta">'+esc(r.jurisdiction+' · '+r.date.slice(0,4)+' · '+r.status)+' · '+(r.sourceType==='Oficial'?'Fuente institucional':'Fuente periodística')+'</span><span class="leg-preview">'+esc(r.summary)+'</span></summary><p><strong>Autoría / procedencia:</strong> '+esc(r.author)+'</p><p><strong>Fecha del antecedente:</strong> '+esc(r.date)+'</p><p><strong>Referencia:</strong> '+esc(r.reference)+'</p><p class="source"><strong>Fuente:</strong> '+esc(r.source)+'. '+esc(r.limits)+' <a href="'+esc(r.url)+'" rel="noopener noreferrer" target="_blank">Abrir fuente original</a></p>'+(r.secondaryUrl?'<p class="source">Fuente periodística complementaria: <a href="'+esc(r.secondaryUrl)+'" rel="noopener noreferrer" target="_blank">'+esc(r.secondarySource)+'</a></p>':'')+'</details>';
+}
+export const bankCss='#legislativo [hidden]{display:none!important}#legislativo .leg-preview{display:block;margin-top:.45rem;font-size:.9rem;font-weight:400;color:#444256;line-height:1.45}#legislativo .leg-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}#legislativo .leg-controls select{width:100%;min-width:0}#legislativo .leg-record summary{overflow-wrap:anywhere}#legislativo .leg-ai{margin:8px 0;font-size:.85rem}#legislativo .leg-meta{line-height:1.4}';
+export function renderLegislativeBank(html,data){
+ const records=validateBank(data);
+ const match=html.match(/<section class="page" id="legislativo">[\s\S]*?<\/section>/);
+ if(!match)throw Error('Banco: sección no encontrada');
+ let s=match[0];
+ const old=[...s.matchAll(/<details class="leg-record" data-juris="([^"]+)" data-status="([^"]+)" data-theme="([^"]+)"/g)];
+ if(old.length!==55)throw Error('Banco: catálogo previo incompatible');
+ const themes=ordered(old.map(x=>x[3]));
+ if(records.some(r=>!themes.includes(r.theme)))throw Error('Banco: tema no reconocido');
+ s=s.replaceAll('<details class="leg-record" data-juris=','<details class="leg-record" data-source="Relevamiento previo" data-juris=');
+ for(const theme of themes){
+  const anchor='<div class="leg-group" data-theme="'+esc(theme)+'"><h2 class="dossier-heading">'+esc(theme)+'</h2>';
+  s=replaceOne(s,anchor,anchor+records.filter(r=>r.theme===theme).sort((a,b)=>b.date.localeCompare(a.date)).map(card).join(''));
+ }
+ const total=old.length+records.length,jurisdictions=ordered([...old.map(x=>x[1]),...records.map(r=>r.jurisdiction)]),states=ordered([...old.map(x=>x[2]),...records.map(r=>r.status)]);
+ const metrics='<div class="metrics"><article><strong>'+total+'</strong><p>Antecedentes disponibles</p></article><article><strong>'+jurisdictions.length+'</strong><p>Jurisdicciones</p></article><article><strong>'+records.length+'</strong><p>Nuevas fichas incorporadas</p></article></div>';
+ s=s.replace(/<div class="metrics">[\s\S]*?<\/div>/,metrics);
+ s=replaceOne(s,'LEGISLACIÓN COMPARADA / CORTE 24 NOV 2026','LEGISLACIÓN COMPARADA / REVISIÓN 26 NOV 2026');
+ s=replaceOne(s,'Antecedentes provinciales y porteños · consulta documental por materia, jurisdicción y estado.','Buscá proyectos presentados y leyes aprobadas en otras provincias. Compará sus mecanismos y consultá la fuente original.');
+ s=s.replace(/<div aria-label="Resumen ejecutivo"[\s\S]*?<\/div><div class="metrics">/, '<div class="metrics">');
+ s=s.replace(/(<select id="leg-juris">)[\s\S]*?(<\/select>)/,'$1'+opts(jurisdictions)+'$2');
+ s=s.replace(/(<select id="leg-status">)[\s\S]*?(<\/select>)/,'$1'+opts(states)+'$2');
+ s=replaceOne(s,'</select></div></div><div class="actions"><button id="leg-reset"','</select></div><div><label for="leg-source">Tipo de fuente</label><select id="leg-source">'+opts(['Oficial','Prensa','Relevamiento previo'])+'</select></div></div><div class="actions"><button id="leg-reset"');
+ s=replaceOne(s,'Buscar por título, expediente, autor o tema','¿Qué proyecto o tema querés encontrar?');
+ s=replaceOne(s,'Ej. OSEF, mecenazgo, 6616','Ej. salud mental, trámites docentes, costos hospitalarios');
+ s=s.replace(/<div class="notice">Los estados[\s\S]*?<\/div>/,'<details class="e25-method"><summary>Cómo leer las fuentes y los estados</summary><p>La fuente institucional puede ser una noticia oficial, un registro parlamentario o un digesto: no siempre incluye el texto íntegro. La prensa acredita que se informó un hecho, no su vigencia jurídica. Una media sanción no equivale a ley; una ley sancionada puede estar pendiente de promulgación o reglamentación. El relevamiento previo se conserva sin nueva verificación individual. El estado corresponde a la fecha indicada en cada ficha.</p></details>');
+ return replaceOne(html,match[0],s).replace('</style>',bankCss+'</style>').replace('</body>','<script>'+bankScript+'</script></body>');
+}
+export const bankScript=String.raw`(()=>{ 
+const page=document.getElementById('legislativo');if(!page)return;
+const normBank=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const words=s=>normBank(s).match(/[a-z0-9]+/g)||[];
+const stop=new Set('que cuales cual como hay existe existen hubo quien quienes el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca proyecto proyectos ley leyes legislacion legislativo legislativa legislatura legislaturas provincia provincias provincial provinciales antecedentes antecedente banco presentado presentados presentacion'.split(' '));
+const terms=s=>words(s).filter(x=>!stop.has(x));
+const q=id=>document.getElementById('leg-'+id), records=[...page.querySelectorAll('.leg-record')], groups=[...page.querySelectorAll('.leg-group')];
+const docs=records.map(r=>{
+ const title=r.querySelector('.leg-title').textContent.trim(),label=r.querySelector('.leg-meta').textContent.trim(),body=[title,label,r.querySelector('.leg-preview')?.textContent||'',...[...r.querySelectorAll(':scope > p')].map(p=>p.textContent.trim()),...[...r.querySelectorAll('a[href^="https://"]')]].map(v=>typeof v==='string'?v:v.href).join('\n');
+ return {r,title,label,body,words:words(body+' '+r.dataset.theme+' '+r.dataset.source)};
+});
+function has(doc,t){return doc.words.some(w=>w===t||(t.length>=4&&(w.startsWith(t)||t.startsWith(w)&&w.length>=4)));}
+function item(d){return {title:'Banco legislativo federal',label:d.title+' · '+d.r.dataset.juris,body:d.body,referenceText:d.body+'\nTipo de fuente: '+d.r.dataset.source+'. Estado a la fecha de la fuente; no acredita vigencia actual.\nSección: #legislativo'};}
+const jurisdiction=[...new Set(docs.map(d=>d.r.dataset.juris))];
+function search(query,limit=8){
+ const n=normBank(query);
+ if(!/\b(proyectos?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|antecedentes? normativos?|banco)\b/.test(n))return [];
+ const named=jurisdiction.filter(j=>(' '+n+' ').includes(' '+normBank(j)+' '));
+ const ignored=new Set(named.flatMap(words));
+ const ts=terms(query).filter(t=>!ignored.has(t));
+ if(!ts.length&&!named.length){if(!/\bbanco legislativo\b/.test(n))return [];return docs.filter(d=>d.r.dataset.source==='Oficial').slice(0,limit).map(item);}
+ return docs.filter(d=>!named.length||named.includes(d.r.dataset.juris)).map(d=>({d,score:ts.reduce((n,t)=>n+(has(d,t)?1+(words(d.title).includes(t)?2:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>item(x.d));
+}
+if(typeof registerAssistantSource==='function')registerAssistantSource('banco-legislativo',{search});
+if(typeof researchReference==='function'){const old=researchReference;researchReference=function(entry){return entry?.sourceId==='banco-legislativo'?entry.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#legislativo':old(entry);};}
+const ids=['theme','juris','status','source'];
+function filter(){const ts=terms(q('search').value);let visible=0;for(const d of docs){const match=ts.every(t=>has(d,t))&&ids.every(k=>!q(k).value||d.r.dataset[k]===q(k).value);d.r.hidden=!match;if(match)visible++;}for(const g of groups)g.hidden=![...g.querySelectorAll('.leg-record')].some(r=>!r.hidden);q('count').textContent=visible+' de '+docs.length+' antecedentes';q('empty').hidden=visible!==0;}
+function bind(node,event,fn){node.addEventListener(event,e=>{e.stopImmediatePropagation();fn();},true);}
+bind(q('search'),'input',filter);for(const id of ids)bind(q(id),'change',filter);
+bind(q('reset'),'click',()=>{q('search').value='';for(const id of ids)q(id).value='';filter();});
+for(const d of docs){const b=document.createElement('button');b.type='button';b.className='leg-ai';b.textContent='Consultar este antecedente en IA';b.onclick=()=>{if(typeof setAssistantContext==='function')setAssistantContext({...item(d),sourceId:'banco-legislativo'},'Explicá el antecedente legislativo seleccionado, su contenido, fuente y estado documentado.');};d.r.append(b);}
+filter();
+})();`;
