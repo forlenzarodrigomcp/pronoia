@@ -440,7 +440,7 @@ test('IA conserva la selección explícita del visor con su categoría, tabla y 
 });
 
 
-test('Políticas públicas: fichas desplegables, referencias y simulador sin datos inventados',()=>{
+test('Políticas públicas: fichas desplegables y referencias sin simulador genérico',()=>{
   const ids=['educación','salud','trabajo','estado'];
   for(const id of ids){
     const page=html.match(new RegExp('<section class="page" id="'+id+'">([\\s\\S]*?)</section>'))[1];
@@ -451,19 +451,9 @@ test('Políticas públicas: fichas desplegables, referencias y simulador sin dat
       assert.ok(body.includes('data-policy-ask="'+key+'"'));
       assert.ok(body.includes('href="#'+id+'/datos"'));
     }
-    assert.equal([...page.matchAll(/class="work-block policy-budget"/g)].length,1);
-    assert.equal([...page.matchAll(/<input type="number" inputmode="decimal" data-budget-field=/g)].length,5);
-    assert.ok(page.includes('No es presupuesto aprobado ni estimación oficial'));
+    assert.doesNotMatch(page,/policy-budget|data-budget-/);
     assert.ok(page.includes('Ver síntesis de alternativas anteriores'));
   }
-  const core=html.match(/\/\/ POLICY_CORE_START([\s\S]*?)\/\/ POLICY_CORE_END/)[1];
-  const calc=new Script(core+'\npolicyBudget').runInNewContext();
-  const values={units:'100',coverage:'50',months:'3',unitCost:'200',fixed:'1000'};
-  const r=calc(values);
-  assert.equal(r.covered,50);
-  assert.equal(r.variable,30000);
-  assert.equal(r.total,31000);
-  assert.equal(calc({...values,coverage:'0'}).total,1000);
-  for(const bad of [{coverage:'101'},{months:'0'},{units:'1.5'},{unitCost:'-1'},{fixed:''},{unitCost:'Infinity'}])assert.equal(calc({...values,...bad}),null);
+  assert.doesNotMatch(html,/policyBudget|POLICY_CORE_START/);
   assert.match(html,/mapResearchContext=\{page,title,label,body:readable\(node\),node\}/);
 });
