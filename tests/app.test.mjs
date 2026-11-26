@@ -409,3 +409,20 @@ test('ChatGPT handoff waits for full clipboard copy before navigation', async()=
   assert.deepEqual(events,[['focus'],['select']]);
   assert.match(status.textContent,/No se pudo copiar/);
 });
+
+test('IA incorpora datos geográficos documentados y limita coincidencias irrelevantes',()=>{
+  const core=html.match(/\/\/ RESEARCH_CORE_START([\s\S]*?)\/\/ RESEARCH_CORE_END/)[1];
+  const geo=html.match(/\/\/ RESEARCH_GEO_START([\s\S]*?)\/\/ RESEARCH_GEO_END/)[1];
+  const api=new Script(core+geo+'\n({rankResearch,makeGeoResearch})').runInNewContext();
+  const data=JSON.parse(html.match(/<script type="application\/json" id="e25-data">([\s\S]*?)<\/script>/)[1]);
+  const directory=data.shapes.map(s=>({code:s.code,section:s.section,city:data.sections[s.section],zone:s.code==='00218'?'Margen Sur':'Zona de prueba',detail:'Referencia vial de prueba'}));
+  const items=api.makeGeoResearch(data,directory);
+  assert.equal(items.filter(x=>x.kind==='circuit').length,35);
+  assert.equal(items.filter(x=>x.kind==='site').length,67);
+  assert.equal(items.filter(x=>x.kind==='section').length,4);
+  assert.match(api.rankResearch('calles del circuito 00218',items)[0].label,/00218/);
+  assert.equal(api.rankResearch('cobertura sanitaria OSEF',items).length,0);
+  assert.equal(api.rankResearch('ornitorrincos',items).length,0);
+  assert.ok(items.every(x=>x.referenceText.includes('recuento provisorio DINE')));
+  assert.match(html,/getAssistantCorpus\(\)/);
+});
