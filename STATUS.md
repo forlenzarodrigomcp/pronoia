@@ -117,3 +117,8 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - Commit cb35b2577e7171b0b4c0b9e4635979fd84f049cf: nueva página independiente #geolocalizacion, acceso principal y tarjeta de inicio; Geografía electoral conserva su contenido documental y enlace al visor. No hay duplicación del módulo.
 - Capa vial real integrada localmente: 10.185 paths y atribuciones; interruptor y nombres al acercar, descarga de datos derivados. JSON electoral idéntico al blob anterior; tres scripts compilados y hashes CSP cotejados. Sin llamadas externas.
 - Pruebas de estructura, descarga y QA aislada ajustadas a la nueva sección. Pendiente ejecutar suite Node y navegador del checkout completo, controlar tamaño y límites del plan gratuito de Cloudflare antes del merge y despliegue. No se ha publicado ni contratado ningún servicio.
+
+## Recuperación y QA de integración · 25/11/2026
+- Se leyeron las instrucciones y el estado de main y electoral25-ux-cartografia. Base main 77bd565af1fdcae9121e9a98b44592c3cb40b87f; HEAD de partida dc1e4ba0ac2a144a7a7ec33e435c57c81654e372. Se verificaron los blobs de los 24 archivos recuperados para probar el Worker, las fuentes y la suite.
+- node --test tests/*.test.mjs: 35 aprobadas. node scripts/cartografia-base.mjs data/cartografia-urbana/manifest.json ../verificacion-vial.json reprodujo exactamente el blob ceddb1c6d2ae077400d2d4b18bc6133a6fbac722. 3.419 tramos de Ushuaia, 5.409 de Río Grande y 1.357 de Tolhuin. Exclusión nula de Río Grande y cuatro tramos colapsados registrados.
+- Pendientes: QA visual y funcional completa, presupuesto del Worker, integración y comprobación pública.
