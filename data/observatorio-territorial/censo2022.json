@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "periodo": 2022,
+  "estado": "definitivo",
+  "nivel": "departamento",
+  "fuentes": {
+    "poblacion": {
+      "organismo": "INDEC",
+      "publicacion": "Censo 2022. Indicadores por sexo y edad. Resultados definitivos",
+      "referencia": "Cuadro 1.23, p. 71",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/1c2022_1.pdf"
+    },
+    "viviendas": {
+      "organismo": "IPIEC, sobre resultados definitivos INDEC",
+      "publicacion": "Censo Nacional de Población, Hogares y Viviendas. Tierra del Fuego, AeIAS. Resultados Definitivos 2022",
+      "referencia": "Estructura demográfica; Viviendas (gráfico 10)",
+      "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/02/CNPHyV-Censo-Nacional-de-Poblacion-Hogares-y-Viviendas.pdf"
+    }
+  },
+  "universos": {
+    "poblacion": "Total de población censada",
+    "viviendas": "Viviendas particulares y colectivas"
+  },
+  "provincia": {
+    "poblacion": 185732,
+    "viviendas": 69833,
+    "viviendasParticulares": 69757,
+    "viviendasColectivas": 76,
+    "viviendasParticularesOcupadas": 65535,
+    "viviendasParticularesNoOcupadas": 4222
+  },
+  "departamentos": [
+    {
+      "nombre": "Río Grande",
+      "poblacion": 99241
+    },
+    {
+      "nombre": "Tolhuin",
+      "poblacion": 6039
+    },
+    {
+      "nombre": "Ushuaia",
+      "poblacion": 80371
+    },
+    {
+      "nombre": "Antártida Argentina e Islas del Atlántico Sur (agrupación del cuadro)",
+      "poblacion": 81
+    }
+  ],
+  "notas": [
+    "No equiparar departamento con municipio o localidad.",
+    "No confundir resultados definitivos con provisorios (190.641 habitantes).",
+    "Las Islas del Atlántico Sur no fueron censadas; la cifra de 81 corresponde a las bases antárticas permanentes censadas.",
+    "No hay imputación de datos a barrios, radios, mesas ni individuos.",
+    "Los totales habitacionales de esta primera ficha corresponden exclusivamente al total provincial."
+  ]
+}
