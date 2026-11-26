@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {censusMarkup,censusScript} from '../worker/census2022-view.mjs';
+import {profileScript} from '../worker/demographic-profile.mjs';
+const data=JSON.parse(readFileSync(new URL('../data/censo2022-tdf.json',import.meta.url),'utf8'));
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const streetJson=html.match(/<script type="application\/json" id="e25-streets">([\s\S]*?)<\/script>/)[1];
+test('Perfil: nueve ámbitos y 23 indicadores, cociente de sumas y cobertura',()=>{
+ const core=new Function(profileScript+'\nreturn demographicCore;')()(data);
+ assert.equal(core.scopes.length,9);
+ assert.equal(core.summarize(core.list('province'),data.indicators[0]).value,184958);
+ assert.equal(core.summarize(core.list('province'),data.indicators[5]).value,66187);
+ assert.equal(core.summarize(core.list('province'),data.indicators[0]).valid,235);
+ for(const s of core.scopes)for(const d of data.indicators){
+  const list=core.list(s.id);
+  const valid=list.filter(f=>f.stats&&Number.isFinite(f.stats[d.table][d.n])&&(d.d===null||(d.d==='area'?f.stats.area:f.stats[d.table][d.d])>0));
+  const n=valid.reduce((a,f)=>a+f.stats[d.table][d.n],0),den=valid.reduce((a,f)=>a+(d.d==='area'?f.stats.area:d.d===null?0:f.stats[d.table][d.d]),0);
+  const got=core.summarize(list,d);
+  assert.equal(got.valid,valid.length);assert.equal(got.total,list.length);
+  assert.equal(got.value,valid.length?(d.d===null?n:n/den*(d.d==='area'?1:100)):null);
+ }
+ assert.equal(core.list('Margen Sur').length,0);
+ assert.equal(core.groups.slice(1).flatMap(g=>core.indicators(g)).length,23);
+});
+test('Perfil: navegación, comparación, calles y contexto IA en DOM simulado',()=>{
+ class E{
+  constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.attrs={};this.style={};this.listeners={};this.className='';this.classList={toggle:()=>{}};this.hidden=false;this.checked=true;this._value=null;this._text='';}
+  get textContent(){return this._text+this.children.map(c=>c.textContent??'').join('');}
+  set textContent(v){this._text=String(v);this.children=[];}
+  get value(){return this._value??(this.tagName==='SELECT'?(this.options[0]?.value??''):'');}
+  set value(v){this._value=String(v);}
+  get options(){return this.children.flatMap(x=>x.tagName==='OPTGROUP'?x.children:x.tagName==='OPTION'?[x]:[]);}
+  get selectedOptions(){return this.options.filter(x=>x.value===this.value).slice(0,1);}
+  append(...nodes){for(const n of nodes){this.children.push(n);n.parent=this;}}
+  replaceChildren(...nodes){this.children=[];this._text='';this._value=null;this.append(...nodes);}
+  setAttribute(k,v){this.attrs[k]=String(v);if(k==='class')this.className=String(v);}
+  getAttribute(k){return this.attrs[k]??null;}
+  addEventListener(k,f){(this.listeners[k]??=[]).push(f);}
+  dispatchEvent(e){for(const f of this.listeners[e.type]||[])f(e);}
+  click(){this.onclick?.();this.dispatchEvent({type:'click'});}
+  querySelectorAll(s){const match=x=>s==='button'?x.tagName==='BUTTON':s==='[data-radio]'?!!x.dataset.radio:s.startsWith('.')?x.className.split(' ').includes(s.slice(1)):false;return this.children.filter(match);}
+  querySelector(s){return this.querySelectorAll(s)[0]||null;}
+  remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);}
+ }
+ const nodes={};for(const m of censusMarkup.matchAll(/<([a-z0-9]+)[^>]*\bid="([^"]+)"/g))nodes[m[2]]=new E(m[1]);
+ const q=id=>nodes['census22-'+id];
+ for(const view of ['profile','comparison','map-view']){const b=new E('button');b.dataset.view=view;q('tabs').append(b);}
+ nodes['census22-data']=new E();nodes['census22-data'].textContent=JSON.stringify(data);
+ nodes['e25-streets']=new E();nodes['e25-streets'].textContent=streetJson;
+ let provider,context;
+ const document={getElementById:id=>nodes[id]||null,createElement:t=>new E(t),createElementNS:(_,t)=>new E(t),createTextNode:t=>{const e=new E('#text');e.textContent=t;return e;}};
+ new Function('document','registerAssistantSource','setAssistantContext','Event',censusScript)(document,(id,p)=>{assert.equal(id,'censo2022');provider=p;},(item,question)=>{context={item,question};},class{constructor(type){this.type=type;}});
+ assert.equal(q('profile-content').children.length,10);
+ assert.ok(q('profile-content').textContent.includes('184.958'));
+ assert.equal(q('profile').hidden,false);assert.equal(q('map-view').hidden,true);
+ q('scope').value='Ushuaia';q('scope').onchange();q('group').value='Salud';q('group').onchange();assert.equal(q('profile-content').children.length,3);
+ q('profile-ai').click();assert.equal(context.item.sourceId,'censo2022');assert.ok(context.item.body.includes('60.414'));assert.ok(context.item.body.includes('80.009'));
+ q('tabs').children[1].click();assert.equal(q('comparison').hidden,false);q('other').value='Ushuaia';q('other').onchange();assert.equal(q('compare-ai').disabled,true);q('other').value='Río Grande';q('other').onchange();assert.equal(q('compare-ai').disabled,false);q('compare-ai').click();assert.ok(context.item.label.includes('Departamento Río Grande'));
+ q('scope').value='Río Grande|U';q('scope').onchange();q('tabs').children[2].click();assert.equal(q('map-view').hidden,false);assert.equal(q('dept').value,'94008');assert.equal(q('type').value,'U');
+ assert.ok(q('map').querySelectorAll('[data-radio]').length>0);
+ assert.ok(q('map').querySelector('.census-streets').children.length>5000);
+ q('street-search').value='ALFONSINA';q('street-search').oninput();assert.ok(q('street-choice').children.length>1);q('street-choice').value='0';q('street-choice').onchange();assert.ok(q('map').querySelector('.census-street-marker'));assert.ok(q('street-note').textContent.includes('orientativa'));
+ const initial=q('map').getAttribute('viewBox');q('plus').click();assert.notEqual(q('map').getAttribute('viewBox'),initial);
+ q('map').querySelectorAll('[data-radio]')[0].click();assert.ok(q('detail').textContent.includes('Código censal'));
+ q('ask-ai').click();assert.ok(context.item.label.includes('Radio '));
+ q('scope').value='Tolhuin|U';q('scope').onchange();assert.equal(q('dept').value,'94011');assert.equal(q('type').value,'U');
+ assert.ok(provider.search('censo hogares con NBI Tolhuin').length);
+ assert.equal(provider.search('censo barrio margen sur').length,0);
+});
