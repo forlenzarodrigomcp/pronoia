@@ -21,7 +21,7 @@ test('ISOLATED QA ONLY: real Chromium bank and assistant regression', {timeout:3
   execFileSync('npm',['install','--prefix',tmp,'--no-save','--no-package-lock','--ignore-scripts','playwright@1.56.1'],{stdio:'inherit',timeout:120000});
   const require=createRequire(join(tmp,'package.json'));
   const {chromium}=require('playwright');
-  const cli=require.resolve('playwright/cli');
+  const cli=join(tmp,'node_modules','playwright','cli.js');
   execFileSync(process.execPath,[cli,'install','--only-shell','chromium'],{stdio:'inherit',timeout:120000});
   const data=JSON.parse(read('data/banco-legislativo-federal.json'));
   const census=JSON.parse(read('data/censo2022-tdf.json'));
