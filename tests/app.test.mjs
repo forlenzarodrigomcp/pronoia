@@ -156,7 +156,7 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
     ['encuestas','actores','empleo','historia','geografia-electoral','fundacion-libertad'],
     ['legislativo','editorial','fuentes']
   ]);
-  assert.equal([...nav.matchAll(/data-id="/g)].length,21);
+  assert.equal([...nav.matchAll(/data-id="/g)].length,22);
   assert.match(nav,/data-id="marco" href="#marco">Vista general/);
   assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
   assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
@@ -170,7 +170,7 @@ test('identidad visual violeta mantiene contraste, navegación y categorías doc
   assert.match(css,/\.workspace-hero\{background:linear-gradient/);
   assert.match(css,/button\{background:var\(--brand\);color:white\}/);
   assert.match(html,/<summary>Economía y producción<\/summary>/);
-  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,21);
+  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,22);
   assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
 });
 
@@ -201,16 +201,16 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
   assert.equal((await serve(new Request('https://test.invalid'+logo,{method:'POST'}),{},html)).status,405);
 });
 
-test('énfasis editorial selectivo en las veinte secciones',()=>{
+test('énfasis editorial selectivo en las secciones',()=>{
   const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
-  assert.equal(sections.length,21);
+  assert.equal(sections.length,22);
   let count=0;
   for(const [,id,section] of sections){
     const emphasis=[...section.matchAll(/<strong class="editorial-emphasis">([^<>]+)<\/strong>/g)];
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
   }
-  assert.equal(count,214);
+  assert.equal(count,215);
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
   assert.equal([...html.matchAll(/<table\b/g)].length,68);
 });
@@ -357,4 +357,15 @@ test('mapa de referencia 2025 conserva geometrías, opciones y advertencias', ()
     assert.match(m[4],/^M/);
   }
   for(const phrase of ['Mapa de referencia · circuitos 2025','CC BY 4.0','d000285461a76269a6432c600bfb945351d2784a','no se atribuyen votos, electores ni establecimientos a polígonos.','geo-ref-region','geo-ref-feature','geo-ref-svg','geo-ref-info'])assert.ok(html.includes(phrase),phrase);
+});
+
+test('Geolocalización es una página independiente, enlazada desde el menú y la sección histórica',()=>{
+  const map=html.match(/<section class="page" id="geolocalizacion">([\s\S]*?)<\/section>/)[1];
+  const history=html.match(/<section class="page" id="geografia-electoral">([\s\S]*?)<\/section>/)[1];
+  assert.match(html,/<a class="nav-link" data-id="geolocalizacion" href="#geolocalizacion">Geolocalización<\/a>/);
+  assert.match(map,/<h1>Geolocalización<\/h1>/);
+  assert.match(map,/id="electoral25"/);
+  assert.doesNotMatch(history,/id="electoral25"/);
+  assert.match(history,/href="#geolocalizacion"/);
+  assert.equal([...html.matchAll(/id="electoral25"/g)].length,1);
 });

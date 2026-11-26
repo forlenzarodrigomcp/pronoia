@@ -24,3 +24,9 @@ La v06 original está en index.html. GitHub está conectado. Cloudflare fue crea
 - Antes de una operación extensa, registrar el punto de partida. Después de cada hito verificable, persistir los cambios en una rama de trabajo, comprobar el commit y actualizar el registro; no publicar cambios parciales automáticamente. Si se crea un objeto Git sin actualizar una referencia, conservar su SHA y el SHA padre en el registro.
 - Nunca inventar datos ni declarar completada una operación sin verificar su resultado. Distinguir pruebas ejecutadas de pendientes, resultados informados por conversaciones previas de los reproducidos, y commit de despliegue efectivo.
 - Mantener STATUS.md actualizado al cerrar o interrumpir una tarea; no incluir claves, tokens, datos personales ni material confidencial nuevo. Para evitar autorreferencias imposibles, registrar el SHA del último commit de trabajo y verificar externamente el SHA del commit que guarda el estado.
+
+## Restricción permanente de costos (25/11/2026)
+- Presupuesto incremental autorizado: cero. No habilitar planes pagos, facturación, APIs con cargo, créditos, almacenamiento o servicios sujetos a cobro automático; tampoco pruebas que puedan generar cargos.
+- Preferir recursos estáticos locales, fuentes públicas con licencia de reutilización verificada y dependencias libres. No confundir código libre con alojamiento gratuito ni depender de cuotas gratuitas que puedan facturarse automáticamente.
+- Verificar límites del plan gratuito antes de desplegar cambios que aumenten consumo; si no puede acreditarse el costo cero, documentar el bloqueo y conservar la opción gratuita actual.
+- No activar GitHub Actions u otros procesos que puedan consumir minutos facturables sin verificar previamente disponibilidad y ausencia de cargos. No cambiar los permisos ni la CSP para incorporar servicios innecesarios.
