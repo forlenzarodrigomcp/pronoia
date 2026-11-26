@@ -34,8 +34,8 @@ test('ISOLATED QA ONLY: real Chromium bank and assistant regression', {timeout:3
   });
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const base='http://127.0.0.1:'+server.address().port;
-  browser=await chromium.launch({headless:true,executablePath,args:[...portable.args,'--no-sandbox','--disable-dev-shm-usage']});
   for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+   browser=await chromium.launch({headless:true,executablePath,args:[...portable.args.filter(a=>!['--disable-web-security','--allow-running-insecure-content'].includes(a)),'--no-sandbox','--disable-dev-shm-usage']});
    const context=await browser.newContext({viewport});
    const page=await context.newPage();
    const errors=[];
@@ -86,6 +86,7 @@ test('ISOLATED QA ONLY: real Chromium bank and assistant regression', {timeout:3
    assert.equal(errors.length,0,errors.join('\n'));
    console.log('PASS REAL CHROMIUM BANK '+viewport.width+'x'+viewport.height+' / 124 cards / municipal, provincial, jurisdiction, source link, AI, empty, reset, overflow and CSP');
    await context.close();
+   await browser.close();browser=null;
   }
  }finally {
   if(browser)await browser.close();
