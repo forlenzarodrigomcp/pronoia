@@ -27,14 +27,15 @@ test('Censo TDF: ensamblaje aislado y política CSP sin relajar conexiones',asyn
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const merged=renderCensusHtml(html,data);
   assert.ok(merged.includes('id="census22-mode"')&&merged.includes('id="electoral25"'));
-  assert.ok(merged.includes('id="census22-panel" hidden'));
+  assert.ok(merged.includes('id="perfil-sociodemografico"')&&merged.includes('id="census22-map-view" hidden')&&merged.includes('id="census22-comparison" class="work-block" hidden'));
+  assert.ok(merged.includes('data-id="perfil-sociodemografico" href="#perfil-sociodemografico"'));
   assert.deepEqual(JSON.parse(merged.match(/<script type="application\/json" id="census22-data">([\s\S]*?)<\/script>/)[1]),data);
   const scripts=source=>[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-  assert.deepEqual(scripts(merged),[...scripts(html),censusScript]);
+  assert.deepEqual(scripts(merged),[...scripts(html).map(s=>s.replace("if(item.referenceText)return item.referenceText+'\\nSección de Pronoia: '+location.origin+location.pathname+'#geolocalizacion';","if(item.referenceText)return item.referenceText+'\\nSección de Pronoia: '+location.origin+location.pathname+(item.sourceId==='censo2022'?'#perfil-sociodemografico':'#geolocalizacion');")),censusScript]);
   new Script(censusScript);
   const response=await serve(new Request('https://test.invalid'),{},merged);
   const csp=response.headers.get('content-security-policy');
-  assert.ok(csp.includes("'sha256-"+createHash('sha256').update(censusScript).digest('base64')+"'"));
+  for(const script of scripts(merged))assert.ok(csp.includes("'sha256-"+createHash('sha256').update(script).digest('base64')+"'"));
   assert.match(csp,/connect-src 'none'/);
   assert.doesNotMatch(merged,/\son\w+="/i);
   assert.throws(()=>renderCensusHtml(html,null));
