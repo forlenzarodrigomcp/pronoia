@@ -226,6 +226,8 @@ aside #navigation .nav-subviews a.nav-subview::before{left:15px}
 #electoral25 .e25-map-actions button{min-height:38px;padding:.35rem .7rem}
 #electoral25 #e25-map{touch-action:pan-y;cursor:grab}
 #electoral25 #e25-map:active{cursor:grabbing}
+#electoral25 #e25-map circle.e25-context{fill:#64748b;opacity:.85}
+#electoral25 .e25-legend i.e25-context{background:#64748b;border-radius:50%;border-color:white;outline:1px solid #64748b}
 #electoral25 #e25-map [tabindex]:focus{outline:none;stroke:#34245c;stroke-width:3}
 #electoral25 #e25-street-link[hidden]{display:none}
 
@@ -862,7 +864,7 @@ aside #navigation .nav-subviews a.nav-subview::before{left:15px}
 <div class="e25-searchbar"><label for="e25-search">Buscar establecimiento por nombre o dirección</label><div class="e25-searchrow"><input id="e25-search" type="search" list="e25-suggestions" autocomplete="off" placeholder="Nombre o dirección del establecimiento"/><datalist id="e25-suggestions"></datalist><button type="button" id="e25-find">Buscar</button></div><p id="e25-search-status" role="status"></p></div><div class="e25-controls"><label>Sección<select id="e25-section"></select></label><label>Circuito<select id="e25-circuit"></select></label>
 <label>Establecimiento<select id="e25-site"></select></label><label>Mesa<select id="e25-table"></select></label><label>Categoría<select id="e25-cat"></select></label></div>
 <div class="e25-workspace"><div class="e25-map-pane"><svg id="e25-map" role="group" aria-label="Establecimientos y circuitos con resultados de 2025"></svg>
-<div class="e25-map-toolbar"><div class="e25-map-actions"><button type="button" id="e25-zoom-in" aria-label="Acercar mapa">+</button><button type="button" id="e25-zoom-out" aria-label="Alejar mapa">−</button><button type="button" id="e25-zoom-reset">Restablecer vista</button><button type="button" id="e25-extent">Ver toda la sección</button></div><div class="e25-legend" aria-label="Leyenda"><span><i></i>Circuito</span><span><i class="e25-selected"></i>Circuito seleccionado</span><span><i class="e25-point"></i>Establecimiento</span></div></div>
+<div class="e25-map-toolbar"><div class="e25-map-actions"><button type="button" id="e25-zoom-in" aria-label="Acercar mapa">+</button><button type="button" id="e25-zoom-out" aria-label="Alejar mapa">−</button><button type="button" id="e25-zoom-reset">Restablecer vista</button><button type="button" id="e25-extent">Ver toda la sección</button></div><div class="e25-legend" aria-label="Leyenda"><span><i></i>Circuito</span><span><i class="e25-selected"></i>Circuito seleccionado</span><span><i class="e25-point"></i>Establecimiento</span><span><i class="e25-context"></i>Otras sedes de la sección</span></div></div>
 <p class="source">Los puntos indican el lugar de votación. Los contornos muestran circuitos con resultados, según la capa de la Cámara Nacional Electoral, simplificada para pantalla. La residencia de los votantes y los límites de mesa quedan fuera de esta cartografía.</p></div>
 <div class="e25-detail-pane" aria-label="Detalle de resultados"><h3 id="e25-title"></h3><p id="e25-meta"></p><p><a id="e25-street-link" target="_blank" rel="noopener noreferrer" hidden>Ver ubicación en mapa de calles ↗</a></p><p id="e25-count" aria-live="polite"></p><div id="e25-votes"></div></div></div>
 <details class="e25-method"><summary>Metodología, denominadores y fuentes</summary><p class="source">Porcentaje por agrupación sobre votos afirmativos de la categoría. Para los demás tipos de voto se usa el total emitido de la categoría. La participación calculada divide ese total por los electores de las mesas seleccionadas. El CSV carece de un conteo independiente de votantes únicos.</p>
@@ -1263,7 +1265,7 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     const matches=exact.length?exact:searchable.filter(item=>norm(item.label).includes(q));
     if(matches.length!==1){searchStatus.textContent=matches.length?matches.length+' coincidencias. Elegí una sugerencia o precisá la búsqueda.':'No se encontró un establecimiento.';return;}
     const {key,s,label}=matches[0];
-    section.value=String(s.section); circuit.value='';site.value='';table.value='';full=false;render();site.value=key;render();
+    section.value=String(s.section); circuit.value='';site.value='';table.value='';full=false;render(false,key);
     search.value=label;searchStatus.textContent='Establecimiento seleccionado.';
   }
   id('find').addEventListener('click',findSite);
@@ -1290,7 +1292,10 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     svg.append(el);
     return el;
   }
-  function map(localSites, codes) {
+  function map(localSites, codes, preserveView) {
+    const oldView=fit&&preserveView?view():null;
+    const sectionSites=sites.filter(([,item])=>item.section===Number(section.value));
+    const localKeys=new Set(localSites.map(([key])=>key));
     svg.replaceChildren();
     const outlines=[];
     for (const shape of data.shapes.filter(s=>codes.includes(s.code))) {
@@ -1300,15 +1305,17 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
       if (full || shape.code===circuit.value || !localSites.some(([,s])=>s.point)) outlines.push(el);
     }
     const markers=[];
-    for (const [key,s] of localSites) {
+    const contextSites=[...sectionSites].sort(([a],[b])=>Number(a===site.value)-Number(b===site.value));
+    for (const [key,s] of contextSites) {
       if (!s.point) continue;
       const x=s.point[0]*600, y=-s.point[1]*1000;
-      const circle=vector('circle',{cx:x,cy:y,class:key===site.value?'active':''},s.name,()=>{
-        site.value=key;table.value='';full=false;render();
+      const circle=vector('circle',{cx:x,cy:y,class:key===site.value?'active':localKeys.has(key)?'':'e25-context','data-site':key},s.name,()=>{
+        if(!localKeys.has(key)){circuit.value='';site.value='';table.value='';full=false;render(false,key);}
+        else {site.value=key;table.value='';full=false;render();}
       });
       markers.push({key,x,y,circle});
     }
-    let bounds=markers.map(({x,y})=>[x,y]);
+    let bounds=markers.filter(m=>full||localKeys.has(m.key)).map(({x,y})=>[x,y]);
     if (!full && site.value && data.sites[site.value].point) {
       bounds=markers.filter(m=>m.key===site.value).map(m=>[m.x,m.y]);
       outlines.length=0;
@@ -1326,10 +1333,10 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     const x=Math.min(...xs), y=Math.min(...ys), w=Math.max(...xs)-x, h=Math.max(...ys)-y;
     const height=Math.max(h,w/1.6,3)*1.18, width=height*1.6;
     fit=[x+(w-width)/2,y+(h-height)/2,width,height];
-    setView(fit);
+    setView(oldView||fit);
     id('extent').textContent=full?'Volver a la vista de consulta':'Ver toda la sección';
   }
-  function render() {
+  function render(preserveView=false,requestedSite='') {
     const rows=data.tables.filter(t=>data.sites[t.site].section===Number(section.value));
     const codes=[...new Set(rows.map(t=>t.circuit))].sort();
     options(circuit,codes.map(c=>[c,c]),'Todos los circuitos');
@@ -1337,6 +1344,7 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
     const keys=new Set(filtered.map(t=>t.site));
     const local=sites.filter(([k])=>keys.has(k)).sort((a,b)=>a[1].name.localeCompare(b[1].name,'es'));
     options(site,local.map(([k,s])=>[k,s.name+(s.point?'':' · sin punto verificado')]),'Todos los establecimientos');
+    if(requestedSite&&local.some(([key])=>key===requestedSite))site.value=requestedSite;
     const bySite=filtered.filter(t=>!site.value || t.site===site.value);
     options(table,site.value?bySite.map(t=>[String(t.id),'Mesa '+t.id]):[],'Todas las mesas');
     table.disabled=!site.value;
@@ -1363,13 +1371,15 @@ byId('tidy-draft').onclick=tidy;byId('copy-draft').onclick=copyDraft;</script><s
       for(const text of [label,nf.format(sums[i]),percent(sums[i],type==='POSITIVO'?positive:emitted)]) row.insertCell().textContent=text;
     });
     id('votes').replaceChildren(results);
-    map(local,codes);
+    map(local,codes,preserveView);
   }
   for(const el of [section,circuit,site,table,cat]) el.addEventListener('change',()=>{
     if(el===section) circuit.value='';
     if(el===section || el===circuit) site.value='';
     if(el===section || el===circuit || el===site) table.value='';
-    full=false;render();
+    const keepView=el===table||el===cat;
+    if(!keepView)full=false;
+    render(keepView);
   });
   id('extent').addEventListener('click',()=>{full=!full;render()});
   render();
