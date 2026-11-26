@@ -67,7 +67,7 @@ function search(query,limit=8){
  const n=normBank(query);
  if(!/\b(proyectos?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|ordenanzas?|concejales?|concejos?|antecedentes? normativos?|banco)\b/.test(n))return [];
  const contains=p=>(' '+n+' ').includes(' '+normBank(p)+' ');
- const specific=jurisdiction.filter(j=>j.includes(' · ')&&contains(j.split(' · ')[1]));
+ const specific=jurisdiction.filter(j=>{const p=j.split(' · ');return p.length===2&&p[0]!==p[1]&&contains(p[1]);});
  const named=specific.length?specific:jurisdiction.filter(j=>contains(j.split(' · ')[0]));
  const ignored=new Set(named.flatMap(words));
  const level=/\b(municipal(?:es)?|ordenanzas?|concejales?|concejos?)\b/.test(n)?'Municipal':/\bprovincial(?:es)?\b/.test(n)?'Provincial':'';
