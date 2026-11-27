@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "checked": "2026-11-26",
+  "items": [
+    {
+      "id": "constitucion-tdf",
+      "category": "Marco constitucional",
+      "jurisdiction": "Provincial",
+      "title": "Constitución provincial",
+      "summary": "Derechos, organización de poderes, administración, régimen municipal y mecanismos institucionales.",
+      "review": "Arts. 1, 74, 105, 169–181, 188 y 203–207: referencias para verificar en el texto oficial según la consulta.",
+      "keywords": [
+        "constitucion provincial",
+        "constitucional",
+        "reforma constitucional",
+        "competencia provincial",
+        "facultades legislativas",
+        "autonomia municipal"
+      ],
+      "url": "https://www.legistdf.gob.ar/index.php/constitucion-provincial/",
+      "sourceType": "Texto oficial publicado por Legislatura",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "constitucion-nacional",
+      "category": "Marco constitucional",
+      "jurisdiction": "Nacional",
+      "title": "Constitución Nacional (Ley 24.430)",
+      "summary": "Derechos, distribución de competencias entre Nación y provincias y autonomía municipal.",
+      "review": "Arts. 5, 31, 75, 121–124: consultar alcance y jerarquía.",
+      "keywords": [
+        "constitucion nacional",
+        "competencia federal",
+        "competencia nacional",
+        "autonomia provincial",
+        "jerarquia normativa"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto",
+      "sourceType": "Texto oficial publicado",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "23775",
+      "category": "Marco constitucional",
+      "jurisdiction": "Nacional",
+      "title": "Ley nacional 23.775 — Provincialización",
+      "summary": "Establece la provincialización y contiene disposiciones de transición institucional.",
+      "review": "Art. 14: continuidad de normativa territorial compatible, sujeta a derogaciones y modificaciones.",
+      "keywords": [
+        "provincializacion",
+        "territorio nacional",
+        "limites provinciales",
+        "ley 23775"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23775-176/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "201",
+      "category": "Régimen electoral",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 201 — Ley Electoral",
+      "summary": "Regula el sistema electoral provincial y otros supuestos previstos en su ámbito.",
+      "review": "Ver texto y reformas; distinguir elección nacional, provincial y municipal.",
+      "keywords": [
+        "ley electoral",
+        "ley 201",
+        "regimen electoral",
+        "eleccion provincial",
+        "escrutinio provincial"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-201-123456789-0abc-defg-796-0000vvorpyel/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "470",
+      "category": "Régimen electoral",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 470 — Partidos políticos",
+      "summary": "Régimen provincial de organización y reconocimiento partidario.",
+      "review": "Consultar modificaciones, incluida Ley 1370.",
+      "keywords": [
+        "ley 470",
+        "partidos politicos",
+        "regimen partidario",
+        "elecciones partidarias"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-470-123456789-0abc-defg-669-0000vvorpyel",
+      "sourceType": "Ficha oficial",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "1370",
+      "category": "Régimen electoral",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 1370 — Modificación de Ley 470",
+      "summary": "Modifica el régimen provincial de partidos políticos.",
+      "review": "Consultar en conjunto con la Ley 470.",
+      "keywords": [
+        "ley 1370",
+        "partidos politicos",
+        "elecciones partidarias"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-1370-123456789-0abc-defg-073-1000vvorpyel/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "495",
+      "category": "Administración pública",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 495 — Administración financiera",
+      "summary": "Regula la administración financiera y los sistemas de control del sector público provincial.",
+      "review": "Arts. 1, 3 y 7: marco de administración y control. Consultar procedimientos presupuestarios y reglas aplicables.",
+      "keywords": [
+        "ley 495",
+        "administracion financiera",
+        "presupuesto",
+        "gasto publico",
+        "deuda publica",
+        "financiamiento",
+        "transferencia presupuestaria"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-495-123456789-0abc-defg-199-0000vvorpyel/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "1015",
+      "category": "Administración pública",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 1015 — Contrataciones públicas",
+      "summary": "Régimen general de contrataciones y compendio complementario del Tribunal de Cuentas.",
+      "review": "Constitución provincial, art. 74; revisar procedimiento y excepciones antes de concluir.",
+      "keywords": [
+        "ley 1015",
+        "contratacion publica",
+        "contrataciones",
+        "licitacion",
+        "compra publica",
+        "concesion"
+      ],
+      "url": "https://www.tcptdf.gob.ar/ley1015",
+      "sourceType": "Compendio oficial",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "141",
+      "category": "Administración pública",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 141 — Procedimiento administrativo",
+      "summary": "Marco provincial de procedimiento administrativo.",
+      "review": "Ver requisitos del acto, competencia y recursos según el caso.",
+      "keywords": [
+        "ley 141",
+        "procedimiento administrativo",
+        "acto administrativo",
+        "recurso administrativo"
+      ],
+      "url": "https://www.tcptdf.gob.ar/normativa-mas-info/123",
+      "sourceType": "Ficha del Tribunal de Cuentas",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "50",
+      "category": "Organización del Estado",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 50 — Tribunal de Cuentas",
+      "summary": "Ley orgánica del órgano de control externo.",
+      "review": "Consultar competencias y relación con Ley 495.",
+      "keywords": [
+        "ley 50",
+        "tribunal de cuentas",
+        "control externo",
+        "auditoria",
+        "rendicion de cuentas"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-50-123456789-0abc-defg-545-0000vvorpyel/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "1018",
+      "category": "Educación",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 1018 — Sistema educativo",
+      "summary": "Regula el derecho a enseñar y aprender en la provincia.",
+      "review": "Art. 1: marco constitucional y relación con Ley Nacional 26.206.",
+      "keywords": [
+        "ley 1018",
+        "sistema educativo",
+        "educacion",
+        "docente",
+        "escuela publica",
+        "calendario escolar"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-1018-123456789-0abc-defg-215-1000vvorpyel/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "1071",
+      "category": "Salud",
+      "jurisdiction": "Provincial",
+      "title": "Ley provincial 1071 — Obra Social provincial",
+      "summary": "Crea la obra social provincial como organismo descentralizado autárquico y define prestaciones.",
+      "review": "Art. 1: creación y objeto; revisar reglamentación y reformas para financiamiento y prestaciones.",
+      "keywords": [
+        "ley 1071",
+        "osef",
+        "obra social",
+        "osptf",
+        "prestaciones medicas",
+        "aportes obra social"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/provincial/ley-1071-123456789-0abc-defg-665-1000vvorpyel/actualizacion",
+      "sourceType": "Texto actualizado según portal",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "19640",
+      "category": "Economía y producción",
+      "jurisdiction": "Nacional",
+      "title": "Ley nacional 19.640 — Régimen fiscal y aduanero",
+      "summary": "Establece un régimen especial fiscal y aduanero para Tierra del Fuego.",
+      "review": "Consultar reglamentaciones y modificaciones; no equiparar ley base y subrégimen industrial.",
+      "keywords": [
+        "ley 19640",
+        "regimen fiscal",
+        "regimen aduanero",
+        "subregimen industrial",
+        "promocion industrial"
+      ],
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185",
+      "sourceType": "Ficha oficial",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "ushuaia",
+      "category": "Normativa municipal",
+      "jurisdiction": "Ushuaia",
+      "title": "Carta Orgánica de Ushuaia",
+      "summary": "Marco institucional municipal, derechos y competencias.",
+      "review": "Consultar artículos aplicables en la edición oficial del Concejo.",
+      "keywords": [
+        "carta organica ushuaia",
+        "municipio de ushuaia",
+        "concejo deliberante ushuaia"
+      ],
+      "url": "https://sistemalegislativo.concejoushuaia.gob.ar/carta_organica/index.php",
+      "sourceType": "Sistema legislativo oficial",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "rio-grande",
+      "category": "Normativa municipal",
+      "jurisdiction": "Río Grande",
+      "title": "Carta Orgánica de Río Grande",
+      "summary": "Marco institucional municipal y atribuciones de sus órganos.",
+      "review": "Art. 125: atribuciones del Concejo; verificar versión y modificaciones.",
+      "keywords": [
+        "carta organica rio grande",
+        "municipio de rio grande",
+        "concejo deliberante rio grande"
+      ],
+      "url": "https://www1.tcptdf.gob.ar/wp-content/uploads/Carta-Organica-Municipal-Rio-Grande-Tierra-del-Fuego.pdf",
+      "sourceType": "Documento oficial del Tribunal de Cuentas",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "236",
+      "category": "Normativa municipal",
+      "jurisdiction": "Territorial / Tolhuin",
+      "title": "Ley territorial 236 — Ley Orgánica de Municipalidades",
+      "summary": "Marco municipal de referencia para Tolhuin según su Concejo.",
+      "review": "Aplicación según Constitución provincial y Ley 892; comprobar cambios institucionales.",
+      "keywords": [
+        "ley 236",
+        "ley organica municipal",
+        "municipio de tolhuin",
+        "concejo deliberante tolhuin"
+      ],
+      "url": "https://concejodeliberantetolhuin.gob.ar/ley-organica-de-municipalidades/",
+      "sourceType": "Texto publicado por Concejo",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    },
+    {
+      "id": "892",
+      "category": "Normativa municipal",
+      "jurisdiction": "Provincial / Tolhuin",
+      "title": "Ley provincial 892 — Transformación de Tolhuin en municipio",
+      "summary": "Transforma la comuna en municipio y remite a régimen legal aplicable.",
+      "review": "Art. 3: remisión a Ley Territorial 236 hasta carta orgánica propia, con modificaciones constitucionales.",
+      "keywords": [
+        "ley 892",
+        "municipio de tolhuin",
+        "concejo deliberante tolhuin",
+        "carta organica tolhuin"
+      ],
+      "url": "https://infoley.legistdf.gob.ar/index.php/acceso/usuarios-saij/carga-de-leyes/silp/1390-municipio-de-tolhuin-transformacion?position=1085&total=2128",
+      "sourceType": "Infoley Legislatura",
+      "checked": "2026-11-26",
+      "status": "Vigencia integral y reformas posteriores pendientes de cotejo",
+      "coverage": "Ficha de referencia; texto íntegro en fuente externa"
+    }
+  ],
+  "portals": [
+    {
+      "title": "Archivo y buscador legislativo",
+      "url": "https://buscar.legistdf.gob.ar/"
+    },
+    {
+      "title": "Normativa jurídica del Tribunal de Cuentas",
+      "url": "https://www.tcptdf.gob.ar/normativa-juridica"
+    },
+    {
+      "title": "Digesto educativo provincial",
+      "url": "https://normativas.tierradelfuego.edu.ar/"
+    },
+    {
+      "title": "Catálogo jurídico del Poder Judicial",
+      "url": "https://legislacion.justierradelfuego.gov.ar/"
+    },
+    {
+      "title": "Normativa electoral DINE",
+      "url": "https://www.argentina.gob.ar/dine/normativa-electoral/tierra-del-fuego-antartida-e-islas-del-atlantico-sur"
+    }
+  ]
+}
