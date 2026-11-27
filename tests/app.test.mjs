@@ -139,7 +139,7 @@ test('hidrocarburos integra 22 apartados, 14 tablas, cuatro gráficos y mapa',as
   assert.equal((await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp',{method:'POST'}),{},html)).status,405);
 });
 
-test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
+test('menú lateral agrupa las páginas en cuatro grupos plegables',()=>{
   const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
   const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>(?=<details class="nav-group|<\/nav>|$)/g)];
@@ -150,7 +150,7 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
     ['encuestas','actores','empleo','historia','geografia-electoral','fundacion-libertad'],
     ['legislativo','editorial','fuentes']
   ]);
-  assert.equal([...nav.matchAll(/data-id="/g)].length,22);
+  assert.equal([...nav.matchAll(/data-id="/g)].length,23);
   assert.match(nav,/data-id="marco" href="#marco">Vista general/);
   assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
   assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
@@ -164,7 +164,7 @@ test('identidad visual violeta mantiene contraste, navegación y categorías doc
   assert.match(css,/\.workspace-hero\{background:linear-gradient/);
   assert.match(css,/button\{background:var\(--brand\);color:white\}/);
   assert.match(html,/<summary>Economía y producción<\/summary>/);
-  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,22);
+  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,23);
   assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
 });
 
