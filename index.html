@@ -1174,6 +1174,20 @@ function registeredResearch(query,limit=8,only=null){
   return found;
 }
 
+
+
+function searchAssistantSources(query,limit=8,only=null,includeDocument=()=>true){
+  const source=only||(electoralTableNumber(query)?'mesa-electoral':null);
+  const structured=registeredResearch(query,limit,source);
+  if(source)return structured;
+  const legal=structured.filter(item=>item.sourceId==='normativa');
+  if(!legal.length)return structured.length?structured:rankResearch(query,getAssistantCorpus().filter(includeDocument),limit);
+  const other=structured.filter(item=>item.sourceId!=='normativa');
+  const documents=other.length?other:rankResearch(query,getAssistantCorpus().filter(includeDocument),limit);
+  if(!documents.length)return legal.slice(0,limit);
+  return [...legal.slice(0,Math.max(1,Math.min(3,Math.floor(limit/2)))),...documents].slice(0,limit);
+}
+// ASSISTANT_REGISTRY_END
 // NORMATIVE_LIBRARY_START
 const normativeCards=[...document.querySelectorAll('#normative-cards [data-normative-id]')];
 function normativeNormalize(value){return norm(String(value||'')).replace(/\b(\d{2})\.(\d{3})\b/g,'$1$2').replace(/[^a-z0-9]+/g,' ').trim();}
@@ -1216,19 +1230,6 @@ for(const card of normativeCards)card.querySelector('[data-normative-ask]').addE
   setAssistantContext(normativeResult(item),'Explicá el alcance jurídico de '+item.title+'. Indicá qué artículos, vigencia y modificaciones debo verificar en la fuente oficial.');
 });
 // NORMATIVE_LIBRARY_END
-
-function searchAssistantSources(query,limit=8,only=null,includeDocument=()=>true){
-  const source=only||(electoralTableNumber(query)?'mesa-electoral':null);
-  const structured=registeredResearch(query,limit,source);
-  if(source)return structured;
-  const legal=structured.filter(item=>item.sourceId==='normativa');
-  if(!legal.length)return structured.length?structured:rankResearch(query,getAssistantCorpus().filter(includeDocument),limit);
-  const other=structured.filter(item=>item.sourceId!=='normativa');
-  const documents=other.length?other:rankResearch(query,getAssistantCorpus().filter(includeDocument),limit);
-  if(!documents.length)return legal.slice(0,limit);
-  return [...legal.slice(0,Math.max(1,Math.min(3,Math.floor(limit/2)))),...documents].slice(0,limit);
-}
-// ASSISTANT_REGISTRY_END
 // ASSISTANT_TABLE_START
 function electoralTableNumber(query){
   return query.match(/\bmesa\s+(?:(?:n[úu]mero|nro\.?)\s+|n[.°º]\s*)?#?\s*(\d+)\b/i)?.[1];
@@ -1286,7 +1287,8 @@ function getAssistantCorpus(){
 const researchQuestion=byId('research-question'), researchResults=byId('research-results'), researchSources=byId('research-sources');
 let researchMatches=[], researchSelected=new Set(), preparedQuestion='', researchPacketSnapshot='';
 function researchReference(item){
-  if(item.referenceText)return item.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+(item.sourceId==='normativa'?'#normativa':'#geolocalizacion');
+  if(item.referenceText&&item.sourceId==='normativa')return item.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#normativa';
+  if(item.referenceText)return item.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#geolocalizacion';
   const node=item.node, copy=node.cloneNode(true);
   for(const table of copy.querySelectorAll('table')){
     const rows=[...table.rows].map(row=>[...row.cells].map(c=>c.textContent.trim()).join(' | '));
