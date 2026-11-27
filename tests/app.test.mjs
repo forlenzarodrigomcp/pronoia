@@ -139,7 +139,7 @@ test('hidrocarburos integra 22 apartados, 14 tablas, cuatro gráficos y mapa',as
   assert.equal((await serve(new Request('https://test.invalid/mapa-hidrocarburos.webp',{method:'POST'}),{},html)).status,405);
 });
 
-test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
+test('menú lateral agrupa las páginas en cuatro grupos plegables',()=>{
   const nav=html.match(/<nav id="navigation">[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav);
   const folds=[...nav.matchAll(/<details class="nav-group nav-fold" data-group="([^"]+)"><summary>([^<]+)<\/summary><div class="nav-items">([\s\S]*?)<\/div><\/details>(?=<details class="nav-group|<\/nav>|$)/g)];
@@ -150,7 +150,7 @@ test('menú lateral agrupa las veinte páginas en cuatro grupos plegables',()=>{
     ['encuestas','actores','empleo','historia','geografia-electoral','fundacion-libertad'],
     ['legislativo','editorial','fuentes']
   ]);
-  assert.equal([...nav.matchAll(/data-id="/g)].length,22);
+  assert.equal([...nav.matchAll(/data-id="/g)].length,23);
   assert.match(nav,/data-id="marco" href="#marco">Vista general/);
   assert.doesNotMatch(nav,/<details[^>]*\bopen\b/);
   assert.match(html,/const group=a\.closest\('\.nav-fold'\);if\(group\)group\.open=true/);
@@ -164,7 +164,7 @@ test('identidad visual violeta mantiene contraste, navegación y categorías doc
   assert.match(css,/\.workspace-hero\{background:linear-gradient/);
   assert.match(css,/button\{background:var\(--brand\);color:white\}/);
   assert.match(html,/<summary>Economía y producción<\/summary>/);
-  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,22);
+  assert.equal([...html.matchAll(/<section class="page" id=/g)].length,23);
   assert.match(html,/class="image-track"><i style="width:[^"]+;background:#347d80"/);
 });
 
@@ -197,9 +197,11 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
 
 test('énfasis editorial selectivo en las secciones',()=>{
   const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
-  assert.equal(sections.length,22);
+  assert.equal(sections.length,23);
   let count=0;
   for(const [,id,section] of sections){
+    // The normative catalog uses its own semantic headings, not editorial emphasis.
+    if(id==='normativa')continue;
     const emphasis=[...section.matchAll(/<strong class="editorial-emphasis">([^<>]+)<\/strong>/g)];
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
@@ -370,11 +372,11 @@ test('portada compacta conserva los accesos y organiza módulos con expansión p
   assert.ok(home);
   const groups=[...home.matchAll(/<details class="home-group"><summary><span class="home-group-label"><strong>([^<]+)<\/strong>[\s\S]*?<\/details>/g)];
   assert.deepEqual(groups.map(g=>g[1]),['Plan 2027','Territorio y economía','Datos y estudios','Herramientas y fuentes']);
-  assert.deepEqual(groups.map(g=>[...g[0].matchAll(/<a class="tile" href="#([^"]+)">/g)].length),[6,3,8,3]);
+  assert.deepEqual(groups.map(g=>[...g[0].matchAll(/<a class="tile" href="#([^"]+)">/g)].length),[6,3,8,4]);
   assert.doesNotMatch(home,/<details[^>]*\bopen\b/);
   const pages=[...html.matchAll(/<section class="page" id="([^"]+)"/g)].map(m=>m[1]);
   const tiles=[...home.matchAll(/<a class="tile" href="#([^"]+)">/g)].map(m=>m[1]);
-  assert.equal(new Set(tiles).size,20);
+  assert.equal(new Set(tiles).size,21);
   assert.deepEqual(tiles.slice().sort(),pages.filter(p=>!['inicio','cuaderno'].includes(p)).sort());
   const shortcuts=home.match(/<div class="shortcuts">[\s\S]*?<\/div>/)?.[0];
   assert.deepEqual([...shortcuts.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['cuaderno','indicadores','legislativo','geolocalizacion']);
@@ -466,4 +468,43 @@ test('Políticas públicas: antecedentes útiles consolidados en las fichas vige
     for(const phrase of phrases)assert.ok(card.includes(phrase),id+': '+phrase);
   }
   assert.doesNotMatch(html,/policy-summary|Ver síntesis de alternativas anteriores/);
+});
+
+
+test('Biblioteca normativa: catálogo y referencias recuperables sin dictamen automático',()=>{
+  const catalog=JSON.parse(readFileSync(new URL('../data/normativa-tdf.json',import.meta.url),'utf8'));
+  const section=html.match(/<section class="page" id="normativa">[\s\S]*?<\/section>/)[0];
+  const ids=[...section.matchAll(/data-normative-id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,catalog.items.length);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const item of catalog.items){
+    assert.ok(ids.includes(item.id));
+    const card=section.match(new RegExp('<article data-normative-id="'+item.id+'"[\\s\\S]*?</article>'))[0];
+    assert.ok(card.includes(item.url.replace(/&/g,'&amp;')));
+    assert.ok(card.includes(item.title));
+    assert.ok(card.includes('Vigencia integral y reformas posteriores pendientes de cotejo'));
+  }
+  const core=html.match(/function normativeNormalize[\s\S]*?(?=function normativeItem)/)[0];
+  const score=new Script("const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();"+core+'\nnormativeScore').runInNewContext();
+  const items=catalog.items.map(i=>({id:i.id,title:i.title,terms:i.keywords}));
+  const matches=q=>items.filter(i=>score(q,i)>0).map(i=>i.id);
+  for(const [q,id] of [['Ley 201','201'],['Ley 19.640','19640'],['propuesta de financiamiento de OSEF','1071'],['proyecto de educación','1018'],['modificar contrataciones públicas','1015'],['carta orgánica Tolhuin','892'],['constitución provincial','constitucion-tdf']])assert.ok(matches(q).includes(id),q);
+  assert.ok(matches('propuesta de financiamiento de OSEF').includes('495'));
+  for(const q of ['ornitorrincos','evolución de la matrícula','mesa 201'])assert.equal(matches(q).length,0,q);
+  assert.match(html,/registerAssistantSource\('normativa'/);
+  assert.match(html,/id="normative-alert"/);
+  assert.match(html,/no implica contradicción ni confirma vigencia/);
+  assert.match(html,/distinguí coincidencia temática de conflicto jurídico demostrado/);
+});
+test('Biblioteca normativa: combina coincidencias jurídicas con antecedentes sin perder consultas de mesa',()=>{
+  const core=html.match(/function searchAssistantSources[\s\S]*?(?=\/\/ ASSISTANT_REGISTRY_END)/)[0];
+  const api=new Script(core+'\nsearchAssistantSources').runInNewContext({
+    registeredResearch:(q,l,only)=>only?[{sourceId:only}]:q==='nada'?[]:[{sourceId:'normativa',label:'ley'}],
+    electoralTableNumber:q=>q.includes('mesa')?'201':null,
+    rankResearch:()=>[{label:'datos'}],getAssistantCorpus:()=>[]
+  });
+  assert.equal(api('proyecto',8).map(x=>x.label).join(','),'ley,datos');
+  assert.equal(api('mesa 201',8)[0].sourceId,'mesa-electoral');
+  assert.equal(api('nada',8)[0].label,'datos');
+  assert.equal(api('proyecto',8,'normativa')[0].sourceId,'normativa');
 });
