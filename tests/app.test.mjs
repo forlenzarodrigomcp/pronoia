@@ -197,9 +197,11 @@ test('logo LLA se ubica al lado del buscador, fuera del hero',async()=>{
 
 test('énfasis editorial selectivo en las secciones',()=>{
   const sections=[...html.matchAll(/<section class="page" id="([^"]+)">([\s\S]*?)<\/section>/g)];
-  assert.equal(sections.length,22);
+  assert.equal(sections.length,23);
   let count=0;
   for(const [,id,section] of sections){
+    // The normative catalog uses its own semantic headings, not editorial emphasis.
+    if(id==='normativa')continue;
     const emphasis=[...section.matchAll(/<strong class="editorial-emphasis">([^<>]+)<\/strong>/g)];
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
