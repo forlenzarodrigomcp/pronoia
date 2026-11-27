@@ -1,5 +1,6 @@
 import html from '../index.html';
 import { serve } from './serve.mjs';
+import { withAuth } from './auth.mjs';
 import { renderCensusHtml } from './census2022-view.mjs';
 import census from '../data/censo2022-tdf.json';
 
@@ -13,4 +14,4 @@ import agenda from '../data/agenda-fueguina.json';
 import { renderAgenda } from './agenda.mjs';
 
 const page=renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda);
-export default { fetch: (request, env) => serve(request, env, page) };
+export default { fetch: (request, env) => withAuth(request, env, () => serve(request, env, page)) };
