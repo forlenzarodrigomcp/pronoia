@@ -15,8 +15,11 @@ import { renderAgenda } from './agenda.mjs';
 
 import knowledge from '../data/knowledge-criteria.json';
 import { renderKnowledge } from './knowledge.mjs';
+import national from '../data/gestion-nacional.json';
+import { renderNationalManagement } from './national-management.mjs';
 
-const page=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
+const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
+const page=renderNationalManagement(localPage,national);
 export default { fetch: (request, env) => withAuth(request, env, () => {
   if (env.PRONOIA_INSTANCE !== 'tdf') {
     return new Response(null, {status:503, headers:{'Cache-Control':'private, no-store'}});

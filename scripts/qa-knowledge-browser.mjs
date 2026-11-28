@@ -184,6 +184,36 @@ try {
       await page.reload();
       assert.match(await page.locator('#kc-count').innerText(),/23 activos/);
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:knowledge:v1')),null);
+      await go('gestion-nacional');
+      await noOverflow('gestion-nacional');
+      await page.getByRole('button',{name:'Medidas y resultados',exact:true}).click();
+      await page.locator('#gn-topic').selectOption('Desregulación');
+      await page.locator('#gn-year').selectOption('2024');
+      await page.locator('#gn-org').selectOption('Jefatura de Gabinete');
+      await page.locator('#gn-status').selectOption('implementada');
+      await page.locator('#gn-search').fill('silencio positivo');
+      assert.match(await page.locator('#gn-count').innerText(),/^1 de /);
+      const silence=page.locator('[data-gn-id="simplificacion-2024"]');
+      await silence.locator('summary').click();
+      assert.ok(await silence.getByRole('link',{name:'Decreto 971/2024',exact:true}).isVisible());
+      await silence.getByRole('button',{name:'Consultar ficha en el asistente'}).click();
+      await page.locator('#cuaderno.active').waitFor();
+      prompt=await readPacket();
+      assert.match(prompt,/Decreto 971\/2024/);
+      assert.match(prompt,/#gestion-nacional/);
+      await go('gestion-nacional');
+      await page.locator('#gn-reset').click();
+      await page.getByRole('button',{name:'Tierra del Fuego',exact:true}).click();
+      assert.ok(await page.locator('[data-gn-id="puerto-plan"]').isVisible());
+      assert.equal(await page.locator('[data-gn-id="ipc-2026"]').count(),0);
+      await page.getByRole('button',{name:'Biblioteca discursiva',exact:true}).click();
+      const speech=page.locator('[data-gn-id="sesiones-2025"]');
+      await speech.locator('summary').click();
+      assert.match(await speech.locator('blockquote').innerText(),/equilibrio fiscal/);
+      assert.match(await speech.locator('blockquote').getAttribute('cite'),/casarosada/);
+      await page.getByRole('button',{name:'Fuentes y metodología',exact:true}).click();
+      assert.ok(await page.locator('#gn-source-list li').count()>20);
+      await noOverflow('fuentes de Gestión Nacional');
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );

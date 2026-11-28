@@ -35,3 +35,5 @@ El corpus empieza el 10 de diciembre de 2023. El corte de verificación es el 28
 5. Ejecutá scripts/qa-knowledge-browser.mjs siguiendo README.md. La prueba arranca el Worker local con credenciales efímeras, recorre ambas vistas de pantalla y bloquea el tráfico a orígenes externos.
 
 El inventario publicado en la aplicación contiene síntesis, enlaces y citas breves. El JSON no incluye copias íntegras de discursos o informes. Ante cambios de jurisdicción o método, conservar las series separadas y explicar la diferencia en la ficha.
+
+Para preservar un original público, usar la opción --archive con sus identificadores y pasar --directory a una carpeta fuera del repositorio. Los PDF se guardan por SHA-256. El manifiesto local permite reanudar sin descargar de nuevo los documentos archivados. El archivo local conserva los originales para la revisión y queda fuera del Worker y de GitHub.
