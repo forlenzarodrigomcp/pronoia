@@ -340,6 +340,31 @@ try {
       const corpusStats=await page.evaluate(()=>({records:getAssistantCorpus().length,largest:Math.max(0,...getAssistantCorpus().map(r=>r.body.length)),structured:getAssistantCorpus().filter(r=>['legislativo','gestion-nacional','perfil-sociodemografico'].includes(r.page.id)).length}));
       assert.equal(corpusStats.structured,0);
       console.log(label+': índice factual '+JSON.stringify(corpusStats));
+      const libraryStats=await page.evaluate(()=>{
+       const result={};
+       for(const id of ['legislativo','gestion-nacional','agenda']){
+        const entries=records.filter(r=>r.page.id===id&&r.atomicLibrary);
+        result[id]={count:entries.length,max:Math.max(0,...entries.map(r=>reference(r).length))};
+       }
+       return result;
+      });
+      assert.ok(libraryStats.legislativo.count>=60);
+      assert.ok(libraryStats['gestion-nacional'].count>=40);
+      assert.ok(libraryStats.agenda.count>=40);
+      assert.ok(Object.values(libraryStats).every(x=>x.max<8000));
+      console.log(label+': fichas individuales del cuaderno '+JSON.stringify(libraryStats));
+      const marg=await searchResearch('¿Qué información económica oficial existe para Margen Sur y Río Grande?');
+      assert.ok(marg.length>0&&marg.length<=8500);
+      assert.doesNotMatch(marg,/Direcciones de sedes:|recuento provisorio DINE/);
+      assert.match(marg,/INDEC|IPIEC|Fuente:/i);
+      console.log(label+': consulta territorial factual '+marg.length+' caracteres');
+      await go('editorial');
+      await page.locator('#creator-context').check();
+      const editorialContext=await creator('Gacetilla de prensa','Prepará una nota informativa sobre estadísticas de empleo privado en Tierra del Fuego.');
+      assert.ok(editorialContext.length<=15500);
+      assert.doesNotMatch(editorialContext,/Direcciones de sedes:|CiudadaníaCódigo provincial|Fichas relacionadas2026/);
+      await go('cuaderno');
+
 
       assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
       const unrelated=await searchResearch('ornitorrincos cuánticos');
