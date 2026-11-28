@@ -5,7 +5,7 @@ import {mkdtempSync,rmSync,readFileSync,writeFileSync,readdirSync} from 'node:fs
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {createRequire} from 'node:module';
+import {createRequire, registerHooks} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
@@ -23,7 +23,15 @@ test('REAL CHROMIUM: Gestió​n Nacional empaquetada con Wrangler', {timeout:30
   const filename=readdirSync(out).find(name=>/\.(js|mjs)$/.test(name));
   assert.ok(filename,'No se encontró el bundle real');
   writeFileSync(join(out,'package.json'),'{"type":"module"}');
+  const bundleRoot=pathToFileURL(out+'/').href;
+  const hooks=registerHooks({load(url,context,nextLoad){
+    if(url.startsWith(bundleRoot)&&url.endsWith('.html')){
+      return {format:'module',shortCircuit:true,source:'export default '+JSON.stringify(readFileSync(new URL(url),'utf8'))+';'};
+    }
+    return nextLoad(url,context);
+  }});
   const {default:worker}=await import(pathToFileURL(join(out,filename)).href);
+  hooks.deregister();
   const env={PRONOIA_INSTANCE:'tdf',OWNER_PASSWORD:'qa-isolated-only'};
   const request=new Request('http://localhost/',{headers:{Authorization:'Basic '+Buffer.from('rodrigo:qa-isolated-only').toString('base64')}});
   const sample=await worker.fetch(request,env);
@@ -64,7 +72,7 @@ test('REAL CHROMIUM: Gestió​n Nacional empaquetada con Wrangler', {timeout:30
     await page.locator('[data-gn-view="'+view+'"]').click();
     assert.equal(await count(),data.records.filter(r=>view==='tdf'?r.scope==='tdf':!view||r.kind===view).length,view);
    }
-   await page.locator('#gn-topics summary').click();
+   if(!(await page.locator('[data-gn-topic="Comercio exterior"]').isVisible()))await page.locator('#gn-topics summary').click();
    await page.locator('[data-gn-topic="Comercio exterior"]').click();
    assert.equal(await page.locator('#gn-topic').inputValue(),'Comercio exterior');
    assert.equal(await count(),data.records.filter(r=>r.topics.includes('Comercio exterior')).length);
