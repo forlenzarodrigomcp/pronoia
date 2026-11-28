@@ -34,7 +34,9 @@ test('Actividades: contexto explícito distingue origen y no certifica territori
  assert.match(item.body,/Localidad declarada: Ushuaia/);
  assert.match(item.body,/pendientes de comprobación/);
  assert.match(activityScript,/setAssistantContext\(item,/);
- assert.doesNotMatch(activityScript,/registerAssistantSource\s*\(/);
+ assert.match(activityScript,/registerAssistantSource\('actividades-locales',\{search:\(\)=>\[\]\}\)/);
+ assert.match(activityScript,/registeredResearch\(request,3,id\)/);
+ assert.match(activityScript,/ANTECEDENTES DOCUMENTALES ELEGIDOS POR EL USUARIO/);
  assert.doesNotMatch(activityScript,/\bfetch\s*\(|__name\s*\(/);
  assert.doesNotThrow(()=>new vm.Script(activityScript));
 });
