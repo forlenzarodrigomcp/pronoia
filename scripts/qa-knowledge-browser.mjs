@@ -256,7 +256,7 @@ try {
       await cq('scope').locator('xpath=ancestor::details').evaluate(d=>{d.open=true;});
       await cq('scope').selectOption('Ushuaia');
       await cq('group').selectOption('Salud');
-      assert.match(await cq('profile-content').innerText(),/60\\.414/);
+      assert.match(await cq('profile-content').innerText(),/60\.414/);
       await cq('profile-ai').click();
       await page.locator('#cuaderno.active').waitFor();
       assert.match(await readPacket(),/#perfil-sociodemografico/);
