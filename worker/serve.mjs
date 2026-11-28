@@ -1,6 +1,8 @@
 import logoBase64 from './logo-lla-png.mjs';
 import mapBase64 from './hidrocarburos-map.mjs';
 
+const nationalScriptHash = "'sha256-BWofjKud22Y4Rf8gFYdYQmxQ1rW54GcDj61MDfjUV84='";
+
 export async function serve(request, _env, html) {
   const headers = {
     'Cache-Control': 'private, no-store',
@@ -8,7 +10,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-s9Vanit2V9cT/Jrtb+G5mI8LWXnWFKd97E3g/2LQhzY=' 'sha256-QFIVmm2DLTZ5H8O0EYexC0TklfbBYUnimAuH8goNTu8=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-31HoubYb6DaqbDQoa8FJlPBH+tPh6JM2W9BHubfuEGE=' 'sha256-v3gByfeCNkirJY9JdOZtQdHyws5CinB0h9to3coKOZg=' 'sha256-lNhpQccDivosH7gzTXNrRWsUsjACdqdkQ9X6zQRoZYQ=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-s9Vanit2V9cT/Jrtb+G5mI8LWXnWFKd97E3g/2LQhzY=' 'sha256-QFIVmm2DLTZ5H8O0EYexC0TklfbBYUnimAuH8goNTu8=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-31HoubYb6DaqbDQoa8FJlPBH+tPh6JM2W9BHubfuEGE=' 'sha256-v3gByfeCNkirJY9JdOZtQdHyws5CinB0h9to3coKOZg=' 'sha256-lNhpQccDivosH7gzTXNrRWsUsjACdqdkQ9X6zQRoZYQ=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4=' "+nationalScriptHash+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });

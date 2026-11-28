@@ -1,0 +1,1841 @@
+{
+  "version": 1,
+  "verified": "2026-11-28",
+  "topics": [
+    "Economía",
+    "Inflación",
+    "Equilibrio fiscal",
+    "Política monetaria",
+    "Empleo y salarios",
+    "Pobreza e ingresos",
+    "Seguridad",
+    "Defensa",
+    "Educación",
+    "Salud",
+    "Discapacidad",
+    "Desregulación",
+    "Modernización del Estado",
+    "Reducción de burocracia",
+    "Infraestructura",
+    "Energía e hidrocarburos",
+    "Industria",
+    "Comercio exterior",
+    "Inversiones",
+    "Desarrollo productivo",
+    "Política exterior",
+    "Transporte",
+    "Justicia",
+    "Federalismo",
+    "Reformas legislativas",
+    "Políticas públicas"
+  ],
+  "sources": [
+    {
+      "id": "bitacora",
+      "title": "Bitácora de gestión",
+      "org": "Gobierno nacional",
+      "role": "Cronología del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/bitacora",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bitacora-inicial",
+      "title": "Bitácora de gestión al 18/02/2024",
+      "org": "Gobierno nacional",
+      "role": "Documento del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/bitacora-gestion-2024-02-18.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bitacora-2025",
+      "title": "Bitácora de gestión al 22/09/2025",
+      "org": "Gobierno nacional",
+      "role": "Documento del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/bitacora-gestion-2025-09-22.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "memorias",
+      "title": "Memorias detalladas del estado de la Nación",
+      "org": "Jefatura de Gabinete",
+      "role": "Archivo de rendición",
+      "url": "https://www.argentina.gob.ar/node/1522",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "memoria2024",
+      "title": "Memoria detallada del estado de la Nación 2024",
+      "org": "Jefatura de Gabinete",
+      "role": "Informe del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2024.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "informes-hcdn",
+      "title": "Informes del jefe de Gabinete al Congreso",
+      "org": "Cámara de Diputados",
+      "role": "Archivo parlamentario",
+      "url": "https://www.hcdn.gob.ar/secparl/dgral_info_parlamentaria/informes/index.html",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "informe145",
+      "title": "Exposición del jefe de Gabinete del 29/04/2026",
+      "org": "Cámara de Diputados",
+      "role": "Declaraciones del Ejecutivo",
+      "url": "https://www3.hcdn.gob.ar/dependencias/prensa/archivos/InformedeGestion29042026.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "asuncion",
+      "title": "Discurso de asunción del 10/12/2023",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50258-palabras-del-presidente-de-la-nacion-javier-milei-luego-del-acto-de-jura-y-asuncion-presidencial-desde-las-escalinatas-del-honorable-congreso-de-la-nacion",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "cadena-dnu",
+      "title": "Cadena nacional del 20/12/2023",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50266-anuncios-delpresidente-de-la-nacion-javier-milei-por-cadena-nacional-desde-el-salon-blanco-de-la-casa-rosada",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "apertura24",
+      "title": "Apertura de sesiones ordinarias de 2024",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50380-el-presidente-inaugura-el-142-periodo-de-sesiones-ordinarias-del-congreso",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "apertura25",
+      "title": "Apertura de sesiones ordinarias de 2025",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50873-discurso-del-presidente-milei-en-apertura-del-143-periodo-de-sesiones-ordinarias-del-congreso",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "apertura26",
+      "title": "Apertura de sesiones ordinarias de 2026",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/slider-principal/51181-discurso-del-presidente-de-la-nacion-javier-milei-en-la-apertura-del-144-periodo-de-sesiones-ordinarias-del-congreso-de-la-nacion",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pacto-discurso",
+      "title": "Discurso en la firma del Pacto de Mayo",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50568-palabras-del-presidente-javier-milei-en-la-firma-del-pacto-de-mayo",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "malvinas-discurso",
+      "title": "Discurso por el 42.º aniversario de Malvinas",
+      "org": "Casa Rosada",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50420-palabras-del-presidente-javier-milei-en-el-acto-en-conmemoracion-del-42-aniversario-del-dia-de-veterano-y-de-los-caidos-en-la-guerra-de-malvinas",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "dnu70",
+      "title": "DNU 70/2023",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-70-2023-395521/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bases",
+      "title": "Ley 27.742: Ley de Bases",
+      "org": "Congreso de la Nación",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27742-401266/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "procedimiento",
+      "title": "Decreto 695/2024",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto reglamentario original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "silencio",
+      "title": "Decreto 971/2024",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-971-2024-405911/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "desreg",
+      "title": "Desregulación en números",
+      "org": "Ministerio de Desregulación",
+      "role": "Indicadores informados por el ejecutor",
+      "url": "https://www.argentina.gob.ar/desregulacion/desregulacion-en-numeros",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rigi",
+      "title": "Decreto 749/2024: reglamentación del RIGI",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto reglamentario original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-749-2024-403230/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "presupuesto26",
+      "title": "Ley 27.798: Presupuesto 2026",
+      "org": "Congreso de la Nación",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27798-2025-422000/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "laboral26",
+      "title": "Ley 27.802: Modernización Laboral",
+      "org": "Congreso de la Nación",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27802-423680/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fiscal25",
+      "title": "Resultado fiscal del Sector Público Nacional 2025",
+      "org": "Ministerio de Economía",
+      "role": "Serie fiscal del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/node/489944",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "opc25",
+      "title": "Ejecución de la Administración Nacional: diciembre 2025",
+      "org": "Oficina de Presupuesto del Congreso",
+      "role": "Evaluación parlamentaria, devengado",
+      "url": "https://opc.gob.ar/ejecucion-presupuestaria/ejecucion-mensual-base-devengado/analisis-de-la-ejecucion-presupuestaria-de-la-administracion-nacional-diciembre-2025/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "opc-inversion",
+      "title": "Informe sobre la Cuenta de Inversión 2025",
+      "org": "Oficina de Presupuesto del Congreso",
+      "role": "Evaluación parlamentaria",
+      "url": "https://opc.gob.ar/cuenta-de-inversion/informe-sobre-la-cuenta-de-inversion-2025/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ipc25",
+      "title": "IPC nacional: diciembre de 2025",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_266741F036E8.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ipc26",
+      "title": "IPC nacional: octubre de 2026",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "eph23",
+      "title": "EPH: mercado de trabajo, 4.º trimestre de 2023",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_4trim23BB05224E02.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "eph26",
+      "title": "EPH: mercado de trabajo, 2.º trimestre de 2026",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pob24",
+      "title": "EPH: incidencia de pobreza, 1.º semestre de 2024",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_241C2355AD3A.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pob25",
+      "title": "EPH: incidencia de pobreza, 2.º semestre de 2025",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_03_269225CA3217.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bandas",
+      "title": "Régimen de bandas cambiarias",
+      "org": "BCRA",
+      "role": "Documentación operativa",
+      "url": "https://www.bcra.gob.ar/regimen-de-bandas-cambiarias/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bcra26",
+      "title": "Informe Monetario Mensual: octubre 2026",
+      "org": "BCRA",
+      "role": "Informe estadístico y de política monetaria",
+      "url": "https://www.bcra.gob.ar/publicaciones/informe-monetario-mensual-octubre-de-2026/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "seguridad",
+      "title": "Estadísticas criminales: SNIC",
+      "org": "Ministerio de Seguridad",
+      "role": "Registro estadístico y bases",
+      "url": "https://www.argentina.gob.ar/seguridad/estadisticascriminales",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "seguridad25",
+      "title": "Presentación de las estadísticas criminales 2025",
+      "org": "Ministerio de Seguridad",
+      "role": "Resultado informado por el Ejecutivo",
+      "url": "https://www.argentina.gob.ar/noticias/monteoliva-presento-las-estadisticas-criminales-2025-argentina-registro-la-menor-tasa-de",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bandera",
+      "title": "Plan Bandera",
+      "org": "Ministerio de Seguridad",
+      "role": "Ficha oficial del operativo",
+      "url": "https://www.argentina.gob.ar/seguridad/plan-bandera",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rosario24",
+      "title": "Homicidios dolosos en Rosario: 2024",
+      "org": "Observatorio de Seguridad Pública de Santa Fe",
+      "role": "Contraste provincial",
+      "url": "https://www.santafe.gob.ar/ms/osp/informs/infografia-anual-sobre-homicidios-dolosos-ocurridos-en-la-ciudad-de-rosario-2024/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "protocolo",
+      "title": "Resolución 943/2023: orden público",
+      "org": "Ministerio de Seguridad",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-943-2023-395359/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "f16",
+      "title": "Llegada de las primeras seis aeronaves F-16",
+      "org": "Ministerio de Defensa",
+      "role": "Hito comunicado por el ejecutor",
+      "url": "https://www.argentina.gob.ar/noticias/mision-cumplida-las-primeras-6-aeronaves-f-16-fighting-falcon-pisaron-suelo-argentino",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "alfabetizacion",
+      "title": "Decreto 579/2024: alfabetización",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "salud-anmat",
+      "title": "ANMAT: evaluación y liberación de lotes de vacunas",
+      "org": "ANMAT",
+      "role": "Producción de gestión informada",
+      "url": "https://www.argentina.gob.ar/noticias/anmat-evaluo-y-libero-mas-de-430-lotes-de-vacunas-entre-junio-de-2025-y-mayo-de-2026",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "discapacidad",
+      "title": "Salud ante el Congreso: política de discapacidad",
+      "org": "Ministerio de Salud",
+      "role": "Comunicación institucional",
+      "url": "https://www.argentina.gob.ar/noticias/el-ministerio-de-salud-de-la-nacion-expuso-ante-el-congreso-sobre-las-medidas-implementadas",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ley19640",
+      "title": "Ley 19.640: zona franca y régimen especial",
+      "org": "Congreso de la Nación",
+      "role": "Antecedente normativo",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "celulares",
+      "title": "Decreto 333/2025: arancel de teléfonos",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-333-2025-412953/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "celulares-vigencia",
+      "title": "Arancel cero para celulares importados",
+      "org": "Ministerio de Economía",
+      "role": "Comunicación de entrada en vigor",
+      "url": "https://www.argentina.gob.ar/noticias/ya-rige-el-arancel-cero-para-celulares-importados",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "envios-tdf",
+      "title": "Entrada en vigor del régimen de envíos desde Tierra del Fuego",
+      "org": "Gobierno nacional",
+      "role": "Comunicación operativa",
+      "url": "https://www.argentina.gob.ar/noticias/entra-en-vigencia-el-regimen-simplificado-para-compras-de-pequenos-envios-desde-tierra-del",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "trabajo",
+      "title": "Situación y evolución del trabajo registrado",
+      "org": "Secretaría de Trabajo",
+      "role": "Archivo administrativo SIPA",
+      "url": "https://www.argentina.gob.ar/trabajo/estadisticas/situacion-y-evolucion-del-trabajo-registrado",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "srt",
+      "title": "Estadísticas de riesgos del trabajo",
+      "org": "SRT",
+      "role": "Archivo sectorial",
+      "url": "https://www.argentina.gob.ar/srt/estadisticas",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "energia",
+      "title": "Datos y estadísticas de energía",
+      "org": "Secretaría de Energía",
+      "role": "Archivo sectorial",
+      "url": "https://www.argentina.gob.ar/economia/energia/datos-y-estadisticas",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "hacienda",
+      "title": "Información estadística de Hacienda",
+      "org": "Secretaría de Hacienda",
+      "role": "Archivo fiscal y presupuestario",
+      "url": "https://www.argentina.gob.ar/economia/sechacienda/infoestadistica",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "rn3",
+      "title": "Tramos por rutas, edición 2025",
+      "org": "Vialidad Nacional",
+      "role": "Inventario de tramos",
+      "url": "https://www.argentina.gob.ar/sites/default/files/2018/07/tramos-por-rutas-2025.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ipc23",
+      "title": "IPC nacional: diciembre de 2023",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/ipc_01_24.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ipc24",
+      "title": "IPC nacional: diciembre de 2024",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_2517A7124C09.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pob26",
+      "title": "EPH: incidencia de pobreza, 1.º semestre de 2026",
+      "org": "INDEC",
+      "role": "Estadística oficial",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pobreza-utdt",
+      "title": "Reporte de pobreza e indigencia — segundo trimestre de 2026",
+      "org": "Martín González-Rozada",
+      "role": "Estimación académica con canasta alternativa",
+      "url": "https://mrozada.github.io/assets/pdf/Reporte_pobreza_q2_2026.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "aviacion",
+      "title": "Decreto 599/2024: reglamento aerocomercial",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto reglamentario original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-599-2024-401320/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "envios-norma",
+      "title": "Resolución 286/2025: reglamento de envíos fueguinos",
+      "org": "Secretaría de Industria y Comercio",
+      "role": "Texto reglamentario original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-286-2025-415281/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "envios-arca",
+      "title": "Resolución General 5727/2025",
+      "org": "ARCA",
+      "role": "Procedimiento aduanero original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "puerto4",
+      "title": "Resolución 4/2026: intervención administrativa",
+      "org": "Agencia Nacional de Puertos y Navegación",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-422506/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "puerto69",
+      "title": "Resolución 69/2026: plan de obras y prórroga",
+      "org": "Agencia Nacional de Puertos y Navegación",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-432379/texto",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "arca",
+      "title": "Recaudación y estadística tributaria",
+      "org": "ARCA",
+      "role": "Archivo estadístico",
+      "url": "https://www.arca.gob.ar/institucional/estudios/",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bm26",
+      "title": "Macro Poverty Outlook para Argentina 2026",
+      "org": "Banco Mundial",
+      "role": "Serie y proyecciones multilaterales",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099943010212620627",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pnip",
+      "title": "Plan Nacional de Inversiones Públicas 2026–2028",
+      "org": "Dirección Nacional de Inversión Pública",
+      "role": "Documento de planificación",
+      "url": "https://www.argentina.gob.ar/sites/default/files/pnip_2026-2028.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "memoria2023",
+      "title": "Memoria detallada del estado de la Nación 2023",
+      "org": "Jefatura de Gabinete",
+      "role": "Informe del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2023.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "memoria2025",
+      "title": "Memoria detallada del estado de la Nación 2025",
+      "org": "Jefatura de Gabinete",
+      "role": "Informe del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2025_-_documento_oficial.pdf",
+      "checked": "2026-11-28"
+    }
+  ],
+  "records": [
+    {
+      "scope": "nacional",
+      "id": "asuncion-2023",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2023-12-10",
+      "org": "Presidencia de la Nación",
+      "title": "Asunción: diagnóstico y ajuste fiscal",
+      "topics": [
+        "Economía",
+        "Equilibrio fiscal",
+        "Inflación"
+      ],
+      "sources": [
+        "asuncion"
+      ],
+      "summary": "El presidente describió desequilibrios fiscales, monetarios y tarifarios y presentó un ajuste inmediato como respuesta.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso de asunción",
+        "Contexto": "Escalinatas del Congreso después de la jura",
+        "Clasificación de la declaración": "Diagnóstico y fundamento de política."
+      },
+      "quote": {
+        "text": "no hay alternativa al ajuste y no hay alternativa al shock.",
+        "source": "asuncion"
+      },
+      "related": [
+        "fiscal-spn-2025",
+        "ipc-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "cadena-2023",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2023-12-20",
+      "org": "Presidencia de la Nación",
+      "title": "Cadena nacional: presentación del DNU de desregulación",
+      "topics": [
+        "Desregulación",
+        "Reducción de burocracia",
+        "Economía"
+      ],
+      "sources": [
+        "cadena-dnu"
+      ],
+      "summary": "Presentó el decreto de desregulación y su justificación. Los anuncios remiten al texto legal y a su tratamiento posterior.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Cadena nacional",
+        "Contexto": "Anuncio del paquete regulatorio en Casa Rosada",
+        "Clasificación de la declaración": "Anuncio y fundamentos."
+      },
+      "related": [
+        "dnu-70"
+      ],
+      "checked": "2026-11-28",
+      "quote": {
+        "source": "cadena-dnu",
+        "text": "Derogación de la Ley de Alquileres"
+      }
+    },
+    {
+      "scope": "nacional",
+      "id": "sesiones-2024",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2024-03-01",
+      "org": "Presidencia de la Nación",
+      "title": "Apertura 2024: equilibrio fiscal y convocatoria federal",
+      "topics": [
+        "Equilibrio fiscal",
+        "Federalismo",
+        "Reformas legislativas"
+      ],
+      "sources": [
+        "apertura24"
+      ],
+      "summary": "Incluyó el equilibrio fiscal entre las políticas propuestas a las provincias y planteó una agenda de reformas tributarias, laborales y federales.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Mensaje ante la Asamblea Legislativa",
+        "Contexto": "142.º período de sesiones ordinarias",
+        "Clasificación de la declaración": "Objetivo y propuesta federal."
+      },
+      "quote": {
+        "text": "el equilibrio fiscal innegociable",
+        "source": "apertura24"
+      },
+      "related": [
+        "pacto-2024",
+        "bases-2024"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "pacto-2024",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2024-07-09",
+      "org": "Presidencia de la Nación",
+      "title": "Firma del Pacto de Mayo",
+      "topics": [
+        "Federalismo",
+        "Política exterior",
+        "Desarrollo productivo",
+        "Equilibrio fiscal"
+      ],
+      "sources": [
+        "pacto-discurso"
+      ],
+      "summary": "La intervención explica prioridades federales asociadas al pacto. La firma es un hito de coordinación y cada reforma requiere instrumentos y seguimiento propios.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso en acto federal",
+        "Contexto": "Acto de firma en San Miguel de Tucumán entre la noche del 8 y la madrugada del 9 de julio",
+        "Clasificación de la declaración": "Compromisos y prioridades."
+      },
+      "related": [
+        "sesiones-2024"
+      ],
+      "checked": "2026-11-28",
+      "quote": {
+        "source": "pacto-discurso",
+        "text": "la inviolabilidad de la propiedad privada"
+      }
+    },
+    {
+      "scope": "nacional",
+      "id": "malvinas-2024",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2024-04-02",
+      "org": "Presidencia de la Nación",
+      "title": "Discurso del 2 de abril sobre Malvinas",
+      "topics": [
+        "Política exterior",
+        "Defensa"
+      ],
+      "sources": [
+        "malvinas-discurso"
+      ],
+      "summary": "La intervención documenta la posición declarada del presidente en el acto de conmemoración.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso conmemorativo",
+        "Contexto": "Acto por el 42.º aniversario del Día del Veterano y de los Caídos en Malvinas",
+        "Clasificación de la declaración": "Posición institucional declarada."
+      },
+      "related": [],
+      "checked": "2026-11-28",
+      "quote": {
+        "source": "malvinas-discurso",
+        "text": "No existe soberanía sin prosperidad económica"
+      }
+    },
+    {
+      "scope": "nacional",
+      "id": "sesiones-2025",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2025-03-01",
+      "org": "Presidencia de la Nación",
+      "title": "Apertura 2025: propuesta de una regla de equilibrio fiscal",
+      "topics": [
+        "Equilibrio fiscal",
+        "Economía",
+        "Reformas legislativas"
+      ],
+      "sources": [
+        "apertura25"
+      ],
+      "summary": "El presidente propuso hacer obligatorio el equilibrio fiscal para presupuestos nacionales y subnacionales y anunció una agenda de reformas.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Mensaje ante la Asamblea Legislativa",
+        "Contexto": "143.º período de sesiones ordinarias",
+        "Clasificación de la declaración": "Propuesta y afirmaciones sobre resultados."
+      },
+      "quote": {
+        "text": "debemos transformar en obligatorio el equilibrio fiscal para cualquier presupuesto estatal",
+        "source": "apertura25"
+      },
+      "related": [
+        "regla-fiscal-propuesta",
+        "fiscal-spn-2025",
+        "fiscal-apn-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "sesiones-2026",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2026-03-01",
+      "org": "Presidencia de la Nación",
+      "title": "Apertura 2026: presupuesto, inflación e inversiones",
+      "topics": [
+        "Equilibrio fiscal",
+        "Inflación",
+        "Inversiones",
+        "Reformas legislativas"
+      ],
+      "sources": [
+        "apertura26"
+      ],
+      "summary": "El presidente reivindicó el presupuesto aprobado, la desinflación y cifras de proyectos asociados al RIGI. Atribuyó la baja de la inflación al programa fiscal y monetario.",
+      "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Mensaje ante la Asamblea Legislativa",
+        "Contexto": "144.º período de sesiones ordinarias",
+        "Clasificación de la declaración": "Afirmaciones sobre resultados y argumentos de política."
+      },
+      "related": [
+        "presupuesto-2026",
+        "rigi-2024",
+        "ipc-2025",
+        "fiscal-apn-2025"
+      ],
+      "checked": "2026-11-28",
+      "quote": {
+        "source": "apertura26",
+        "text": "una inflación que terminó en 2025 en torno al 30%"
+      }
+    },
+    {
+      "scope": "nacional",
+      "id": "gabinete-2026",
+      "kind": "discurso",
+      "status": "discurso",
+      "date": "2026-04-29",
+      "org": "Jefatura de Gabinete",
+      "title": "Exposición de Jefatura de Gabinete al Congreso",
+      "topics": [
+        "Equilibrio fiscal",
+        "Modernización del Estado",
+        "Seguridad",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "informe145",
+        "informes-hcdn"
+      ],
+      "summary": "Presentación de indicadores fiscales y resultados declarados de reorganización administrativa, entre otros temas.",
+      "limits": "Es la exposición del Ejecutivo ante el Congreso. Las cifras de gestión tienen que cotejarse con los registros y sus definiciones.",
+      "details": {
+        "Autor": "Manuel Adorni",
+        "Cargo": "Jefe de Gabinete de Ministros",
+        "Contexto": "Sesión informativa en la Cámara de Diputados",
+        "Tipo de intervención": "Exposición parlamentaria",
+        "Clasificación de la declaración": "Resultados informados por el Ejecutivo"
+      },
+      "related": [
+        "fiscal-spn-2025",
+        "fiscal-apn-2025",
+        "simplificacion-2024"
+      ],
+      "checked": "2026-11-28",
+      "quote": {
+        "source": "informe145",
+        "text": "Por primera vez en 124 años, Argentina tuvo superávit fiscal en la línea financiera"
+      }
+    },
+    {
+      "scope": "nacional",
+      "id": "bitacora-inicio",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2024-02-18",
+      "org": "Gobierno nacional",
+      "title": "Bitácora de gestión: relevamiento inicial",
+      "topics": [
+        "Modernización del Estado",
+        "Economía"
+      ],
+      "sources": [
+        "bitacora-inicial",
+        "bitacora"
+      ],
+      "summary": "El PDF inicial incluye un bloque para diciembre de 2023 y llega a febrero de 2024. El portal de la Bitácora ofrece el archivo mensual y enlaces de ampliación.",
+      "limits": "Una entrada de la bitácora acredita el tipo de comunicación y su alcance documental. Cada medida se contrasta con normas y registros.",
+      "details": {
+        "Corte": "18/02/2024",
+        "Uso": "Localizar medidas y comunicados del comienzo del mandato."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "bitacora-mensual",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2025-09-22",
+      "org": "Gobierno nacional",
+      "title": "Bitácora 2025 y archivo mensual vigente",
+      "topics": [
+        "Modernización del Estado",
+        "Desarrollo productivo",
+        "Política exterior"
+      ],
+      "sources": [
+        "bitacora-2025",
+        "bitacora"
+      ],
+      "summary": "Corte documental de septiembre de 2025 acompañado por el archivo mensual que incluye entradas de 2024, 2025 y 2026.",
+      "limits": "El archivo es dinámico. Un anuncio o resultado informado necesita contraste específico.",
+      "details": {
+        "Corte del PDF": "22/09/2025",
+        "Portal": "Archivo mensual del Ejecutivo"
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "memoria-2024",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2024-12-31",
+      "org": "Jefatura de Gabinete",
+      "title": "Memoria detallada del estado de la Nación 2024",
+      "topics": [
+        "Modernización del Estado",
+        "Economía",
+        "Salud",
+        "Educación",
+        "Defensa",
+        "Política exterior"
+      ],
+      "sources": [
+        "memoria2024",
+        "memorias"
+      ],
+      "summary": "Rendición anual del Poder Ejecutivo por áreas de gobierno.",
+      "limits": "El cierre del año es el período de referencia de la ficha. Las cifras ministeriales no constituyen evaluación independiente.",
+      "details": {
+        "Período": "Año calendario 2024",
+        "Uso": "Localizar políticas, organismos responsables y resultados informados.",
+        "Documento": "239 páginas. Índice de organismos en la página 4 del PDF."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "memoria-2025",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2025-12-31",
+      "org": "Jefatura de Gabinete",
+      "title": "Memoria detallada del estado de la Nación 2025",
+      "topics": [
+        "Modernización del Estado",
+        "Economía",
+        "Salud",
+        "Educación",
+        "Defensa",
+        "Política exterior"
+      ],
+      "sources": [
+        "memoria2025",
+        "memorias"
+      ],
+      "summary": "Publicación de rendición anual del Ejecutivo que reúne programas, ejecución presupuestaria y resultados por área.",
+      "limits": "El cierre del período es la fecha de referencia. Los resultados por área requieren contrastarse con ejecución e indicadores.",
+      "details": {
+        "Período": "Año calendario 2025",
+        "Uso": "Seguimiento programático y contraste con ejecución presupuestaria.",
+        "Documento": "297 páginas. Índice de organismos en la página 4 del PDF."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "informes-congreso",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2026-04-29",
+      "org": "Cámara de Diputados",
+      "title": "Archivo de informes de Jefatura de Gabinete al Congreso",
+      "topics": [
+        "Modernización del Estado",
+        "Federalismo",
+        "Reformas legislativas"
+      ],
+      "sources": [
+        "informes-hcdn",
+        "informe145"
+      ],
+      "summary": "El archivo parlamentario permite localizar informes por número, fecha, cámara y jefe de Gabinete, con registros de la gestión desde 2024.",
+      "limits": "Las respuestas escritas y la exposición de una sesión son productos distintos. Una respuesta gubernamental se coteja con la documentación que cita.",
+      "details": {
+        "Cobertura de trabajo": "Informes del mandato identificados en el índice, más la exposición del 29/04/2026."
+      },
+      "related": [
+        "gabinete-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "dnu-70",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2023-12-21",
+      "org": "Presidencia de la Nación",
+      "title": "DNU 70/2023: desregulación económica",
+      "topics": [
+        "Desregulación",
+        "Economía",
+        "Reformas legislativas",
+        "Justicia"
+      ],
+      "sources": [
+        "dnu70",
+        "cadena-dnu"
+      ],
+      "summary": "El Poder Ejecutivo publicó un DNU con derogaciones y modificaciones regulatorias en varios sectores.",
+      "limits": "La publicación del DNU no acredita por sí misma la vigencia actual de cada artículo. Verificar modificaciones, reglamentaciones y decisiones judiciales por materia.",
+      "details": {
+        "Instrumento": "DNU 70/2023, texto original",
+        "Objetivo declarado": "Desregular áreas de la economía y modificar reglas de intervención."
+      },
+      "related": [
+        "cadena-2023",
+        "bases-2024"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "bases-2024",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-07-08",
+      "org": "Congreso de la Nación",
+      "title": "Ley de Bases: reforma estatal y marco de inversiones",
+      "topics": [
+        "Reformas legislativas",
+        "Modernización del Estado",
+        "Desregulación",
+        "Inversiones",
+        "Empleo y salarios"
+      ],
+      "sources": [
+        "bases"
+      ],
+      "summary": "La ley publicada incluyó disposiciones sobre reorganización estatal, modificaciones legislativas y un régimen para grandes inversiones.",
+      "limits": "Sanción y publicación son hitos distintos de la reglamentación o la ejecución de cada título.",
+      "details": {
+        "Instrumento": "Ley 27.742",
+        "Fecha usada": "Publicación",
+        "Antecedente": "Proyecto de reformas elevado por el Poder Ejecutivo."
+      },
+      "related": [
+        "rigi-2024",
+        "procedimiento-2024",
+        "simplificacion-2024"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "rigi-2024",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2024-08-23",
+      "org": "Ministerio de Economía",
+      "title": "Reglamentación del Régimen de Incentivo para Grandes Inversiones",
+      "topics": [
+        "Inversiones",
+        "Energía e hidrocarburos",
+        "Desarrollo productivo",
+        "Industria"
+      ],
+      "sources": [
+        "bases",
+        "rigi"
+      ],
+      "summary": "El Decreto 749/2024 reglamentó el RIGI establecido en la Ley de Bases.",
+      "limits": "Un proyecto presentado, admitido, aprobado o puesto en marcha corresponde a etapas distintas. No se adjudica alcance fueguino sin resolución específica.",
+      "details": {
+        "Instrumentos": "Ley 27.742, título VII, y Decreto 749/2024",
+        "Objetivo declarado": "Establecer un régimen de incentivos y certidumbre para inversiones elegibles."
+      },
+      "related": [
+        "sesiones-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "procedimiento-2024",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2024-08-05",
+      "org": "Jefatura de Gabinete",
+      "title": "Reglamentación de cambios al procedimiento administrativo",
+      "topics": [
+        "Desregulación",
+        "Modernización del Estado",
+        "Reducción de burocracia",
+        "Justicia"
+      ],
+      "sources": [
+        "procedimiento",
+        "bases"
+      ],
+      "summary": "El Decreto 695/2024 reglamentó modificaciones al régimen de procedimientos administrativos.",
+      "limits": "La aplicación debe verificarse por expediente, jurisdicción y procedimiento alcanzado.",
+      "details": {
+        "Instrumento": "Decreto 695/2024",
+        "Objetivo declarado": "Adaptar la reglamentación a los cambios de la Ley de Bases."
+      },
+      "related": [
+        "simplificacion-2024"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "simplificacion-2024",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-11-01",
+      "org": "Jefatura de Gabinete",
+      "title": "Inicio del silencio positivo en trámites de la Administración central",
+      "topics": [
+        "Desregulación",
+        "Modernización del Estado",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "silencio",
+        "procedimiento",
+        "desreg"
+      ],
+      "summary": "El cronograma normativo hizo aplicable el silencio con efecto positivo a determinados procedimientos de autorización. El Decreto 971/2024 delimitó exclusiones.",
+      "limits": "El mecanismo tiene supuestos y excepciones. Los conteos de desregulación publicados por el ejecutor no miden por sí solos ahorro de tiempo ni impactos económicos.",
+      "details": {
+        "Instrumentos": "Decretos 695/2024 y 971/2024",
+        "Referencia temporal": "Primera etapa del cronograma de implementación",
+        "Problema abordado": "Demoras de la Administración en determinados trámites de autorización."
+      },
+      "related": [
+        "procedimiento-2024",
+        "gabinete-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "regla-fiscal-propuesta",
+      "kind": "medida",
+      "status": "anuncio",
+      "date": "2025-03-01",
+      "org": "Presidencia de la Nación",
+      "title": "Propuesta de regla de equilibrio fiscal para presupuestos",
+      "topics": [
+        "Equilibrio fiscal",
+        "Federalismo",
+        "Reformas legislativas"
+      ],
+      "sources": [
+        "apertura25"
+      ],
+      "summary": "En la apertura de sesiones se propuso hacer obligatorio el equilibrio fiscal para los presupuestos nacionales y subnacionales.",
+      "limits": "La ficha verifica el anuncio de marzo de 2025. El estado jurídico posterior de una regla general como la formulada queda pendiente de cotejo específico.",
+      "details": {
+        "Etapa documentada": "Anuncio en la Asamblea Legislativa",
+        "Objetivo declarado": "Convertir el equilibrio fiscal en una regla aplicable al presupuesto."
+      },
+      "related": [
+        "sesiones-2025",
+        "presupuesto-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "presupuesto-2026",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-01-02",
+      "org": "Congreso de la Nación",
+      "title": "Presupuesto general de la Administración Nacional 2026",
+      "topics": [
+        "Equilibrio fiscal",
+        "Economía",
+        "Reformas legislativas"
+      ],
+      "sources": [
+        "presupuesto26"
+      ],
+      "summary": "La Ley 27.798 fijó el presupuesto de la Administración Nacional para el ejercicio 2026.",
+      "limits": "Los créditos y estimaciones aprobados no equivalen a ejecución ni acreditan por sí solos el resultado fiscal anual.",
+      "details": {
+        "Instrumento": "Ley 27.798",
+        "Período": "Ejercicio 2026"
+      },
+      "related": [
+        "sesiones-2026",
+        "fiscal-spn-2025",
+        "fiscal-apn-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "laboral-2026",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-03-06",
+      "org": "Congreso de la Nación",
+      "title": "Ley de Modernización Laboral",
+      "topics": [
+        "Empleo y salarios",
+        "Reformas legislativas",
+        "Justicia"
+      ],
+      "sources": [
+        "laboral26"
+      ],
+      "summary": "La Ley 27.802 introdujo cambios en la legislación laboral. La ficha registra la publicación del texto original.",
+      "limits": "La aplicabilidad y vigencia deben comprobarse por artículo. El mercado laboral observado no mide automáticamente el efecto de la reforma.",
+      "details": {
+        "Instrumento": "Ley 27.802",
+        "Fecha usada": "Publicación"
+      },
+      "related": [
+        "empleo-serie"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "bandas-2025",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-04-11",
+      "org": "BCRA",
+      "title": "Puesta en marcha del régimen de bandas cambiarias",
+      "topics": [
+        "Política monetaria",
+        "Economía",
+        "Inflación"
+      ],
+      "sources": [
+        "bandas",
+        "bcra26"
+      ],
+      "summary": "El BCRA puso en marcha un esquema de bandas. La autoridad publica el régimen y documenta el cambio de la regla de actualización desde enero de 2026.",
+      "limits": "La banda inicial, los límites vigentes y la cotización efectiva son datos distintos. No usar rangos históricos como precios actuales.",
+      "details": {
+        "Inicio operativo": "11/04/2025",
+        "Cambio de regla": "Desde enero de 2026, actualización de límites con referencia a la inflación mensual T–2."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "protocolo-2023",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2023-12-15",
+      "org": "Ministerio de Seguridad",
+      "title": "Protocolo de actuación federal ante cortes",
+      "topics": [
+        "Seguridad",
+        "Justicia"
+      ],
+      "sources": [
+        "protocolo"
+      ],
+      "summary": "La Resolución 943/2023 aprobó un protocolo para la actuación de fuerzas federales ante afectaciones de vías de circulación.",
+      "limits": "Comprobar el texto actualizado y el contexto de aplicación de cada intervención. Su aprobación no acredita resultados de seguridad.",
+      "details": {
+        "Instrumento": "Resolución 943/2023",
+        "Fecha usada": "Publicación"
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "plan-bandera",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad",
+      "title": "Plan Bandera: operativo federal en Rosario",
+      "topics": [
+        "Seguridad",
+        "Federalismo"
+      ],
+      "sources": [
+        "bandera",
+        "rosario24",
+        "seguridad"
+      ],
+      "summary": "Se documenta el operativo federal en Rosario y existe un registro provincial para contrastar la evolución de homicidios observada en 2024.",
+      "limits": "El cierre del año es el corte de la ficha. El operativo coincide con políticas provinciales y otras condiciones. Las observaciones no aíslan su efecto causal.",
+      "details": {
+        "Cobertura": "Rosario, Santa Fe",
+        "Evidencia externa al ejecutor nacional": "Infografía anual del Observatorio de Seguridad Pública de Santa Fe",
+        "Indicador de contraste": "Homicidios dolosos en la ciudad, según definición provincial."
+      },
+      "related": [
+        "snic-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "f16-2025",
+      "kind": "medida",
+      "status": "oficial",
+      "date": "2025-12-11",
+      "org": "Ministerio de Defensa",
+      "title": "Llegada de las primeras seis aeronaves F-16",
+      "topics": [
+        "Defensa",
+        "Política exterior"
+      ],
+      "sources": [
+        "f16"
+      ],
+      "summary": "El Ministerio de Defensa informó el arribo a Argentina de las primeras seis aeronaves del programa de adquisición.",
+      "limits": "El arribo es un hito logístico comunicado por el ejecutor. No equivale a verificar disponibilidad operativa, planes de mantenimiento ni toda la compra.",
+      "details": {
+        "Unidad": "Aeronaves",
+        "Fecha usada": "Comunicado del Ministerio de Defensa"
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "alfabetizacion-2024",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-07-04",
+      "org": "Secretaría de Educación",
+      "title": "Programa y Plan Nacional de Alfabetización",
+      "topics": [
+        "Educación",
+        "Federalismo",
+        "Políticas públicas"
+      ],
+      "sources": [
+        "alfabetizacion"
+      ],
+      "summary": "El Decreto 579/2024 aprobó el Plan Nacional de Alfabetización y creó el programa correspondiente.",
+      "limits": "La aprobación no mide implementación escolar ni mejoras de aprendizaje. El contraste requiere evaluaciones comparables por cohorte y jurisdicción.",
+      "details": {
+        "Instrumento": "Decreto 579/2024",
+        "Objetivo declarado": "Impulsar políticas de alfabetización con alcance federal."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "tdf",
+      "id": "celulares-tdf",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2026-01-15",
+      "org": "Ministerio de Economía",
+      "title": "Arancel cero para posiciones de teléfonos celulares",
+      "topics": [
+        "Comercio exterior",
+        "Industria",
+        "Desarrollo productivo"
+      ],
+      "sources": [
+        "celulares",
+        "celulares-vigencia",
+        "ley19640"
+      ],
+      "summary": "El Decreto 333/2025 fijó en cero el derecho de importación extrazona de determinadas posiciones de teléfonos desde el 15 de enero de 2026.",
+      "limits": "El cambio arancelario es nacional. No se cuantifica un impacto sobre producción, salarios, empleo o precios de Tierra del Fuego a partir de la norma.",
+      "details": {
+        "Instrumento": "Decreto 333/2025, posiciones NCM 8517.13.00 y 8517.14.31",
+        "Vínculo con Tierra del Fuego": "La comunicación nacional relaciona la apertura en teléfonos con medidas para el sector productor fueguino. La Ley 19.640 aporta el marco previo."
+      },
+      "related": [
+        "pequenos-envios-tdf"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "tdf",
+      "id": "pequenos-envios-tdf",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-07-18",
+      "org": "Ministerio de Economía",
+      "title": "Régimen simplificado de pequeños envíos desde Tierra del Fuego",
+      "topics": [
+        "Industria",
+        "Comercio exterior",
+        "Desarrollo productivo",
+        "Federalismo"
+      ],
+      "sources": [
+        "envios-tdf",
+        "ley19640",
+        "envios-norma",
+        "envios-arca"
+      ],
+      "summary": "La autoridad anunció la entrada en vigencia de un canal simplificado para adquirir productos de empresas fueguinas a través de plataformas de venta en línea.",
+      "limits": "La entrada en vigor no mide cuántas empresas, consumidores, envíos o ventas usaron el régimen.",
+      "details": {
+        "Instrumento citado": "Resolución 286/2025 de la Secretaría de Industria y Comercio",
+        "Vínculo con Tierra del Fuego": "El régimen se aplica a pequeños envíos originados en Tierra del Fuego.",
+        "Problema abordado": "Simplificar envíos de productores de la provincia al territorio continental."
+      },
+      "related": [
+        "celulares-tdf"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "fiscal-spn-2025",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Economía",
+      "title": "Resultado fiscal 2025 del Sector Público Nacional",
+      "topics": [
+        "Equilibrio fiscal",
+        "Economía"
+      ],
+      "sources": [
+        "fiscal25",
+        "hacienda",
+        "opc25"
+      ],
+      "summary": "Economía informó superávit primario de $11.769.219 millones (aprox. 1,4 % del PIB) y financiero de $1.453.819 millones (aprox. 0,2 % del PIB).",
+      "limits": "Perímetro SPN y base caja. El saldo de la APN en base devengado de la OPC responde a otra cobertura y a otro momento contable.",
+      "details": {
+        "Período y universo": "Enero a diciembre de 2025; Sector Público Nacional, base caja.",
+        "Unidad": "Millones de pesos corrientes y porcentaje del PIB.",
+        "Contraste": "OPC para la Administración Pública Nacional en base devengado, consultar la ficha vinculada."
+      },
+      "related": [
+        "fiscal-apn-2025",
+        "sesiones-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "fiscal-apn-2025",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Oficina de Presupuesto del Congreso",
+      "title": "Ejecución 2025: saldo de la Administración Pública Nacional",
+      "topics": [
+        "Equilibrio fiscal",
+        "Economía"
+      ],
+      "sources": [
+        "opc25",
+        "opc-inversion",
+        "fiscal25"
+      ],
+      "summary": "La OPC calculó $9,6 billones de superávit primario y $1,6 billones de déficit financiero en la Administración Pública Nacional.",
+      "limits": "El déficit de la APN en devengado y el superávit del SPN en caja pueden coexistir. No son estimaciones de la misma serie. Para compararlos hace falta reconciliar cobertura y registro.",
+      "details": {
+        "Período y universo": "Ejercicio 2025; Administración Pública Nacional, base devengado.",
+        "Unidad": "Billones de pesos corrientes para los saldos citados.",
+        "Evidencia externa al Ejecutivo": "Evaluación de la Oficina de Presupuesto del Congreso."
+      },
+      "related": [
+        "fiscal-spn-2025",
+        "presupuesto-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "ipc-2025",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "INDEC",
+      "title": "Inflación nacional: cierres 2023, 2024 y 2025",
+      "topics": [
+        "Inflación",
+        "Economía",
+        "Política monetaria"
+      ],
+      "sources": [
+        "ipc23",
+        "ipc24",
+        "ipc25"
+      ],
+      "summary": "Variación del nivel general del IPC entre diciembre y diciembre: 211,4 % en 2023, 117,8 % en 2024 y 31,5 % en 2025.",
+      "limits": "El cierre de 2023 contiene en su mayor parte meses previos al mandato. Desinflación significa un menor ritmo de suba, y no demuestra la causa del cambio.",
+      "details": {
+        "Período y universo": "Diciembre 2023, diciembre 2024 y diciembre 2025, total nacional.",
+        "Unidad": "Variación porcentual interanual del nivel general del IPC.",
+        "Situación de referencia": "El cierre de 2023 se conserva como antecedente, no como resultado atribuible."
+      },
+      "related": [
+        "sesiones-2026",
+        "ipc-2026",
+        "bandas-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "ipc-2026",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-10-31",
+      "org": "INDEC",
+      "title": "Inflación nacional a octubre de 2026",
+      "topics": [
+        "Inflación",
+        "Economía"
+      ],
+      "sources": [
+        "ipc26",
+        "ipc25"
+      ],
+      "summary": "En octubre de 2026 el IPC nacional subió 2,2 % mensual, 26,3 % acumulado desde diciembre de 2025 y 33,1 % interanual.",
+      "limits": "El acumulado de diez meses no es el cierre anual. El IPC nacional o patagónico no mide por sí solo la evolución de precios de Tierra del Fuego.",
+      "details": {
+        "Período y universo": "Octubre de 2026, IPC de cobertura nacional.",
+        "Unidad": "Variaciones porcentuales mensual, acumulada e interanual."
+      },
+      "related": [
+        "ipc-2025",
+        "bandas-2025"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "empleo-serie",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-06-30",
+      "org": "INDEC",
+      "title": "Empleo y desocupación: referencias de la EPH desde 2023",
+      "topics": [
+        "Empleo y salarios",
+        "Economía",
+        "Pobreza e ingresos"
+      ],
+      "sources": [
+        "eph23",
+        "eph26",
+        "trabajo",
+        "srt"
+      ],
+      "summary": "En el cuarto trimestre de 2023, la tasa de empleo fue 45,8 % y la de desocupación, 5,7 %. En el segundo trimestre de 2026, 45,0 % y 7,9 %, respectivamente. INDEC advierte que empleo y desocupación no cambiaron significativamente frente al mismo trimestre de 2025.",
+      "limits": "Los extremos son trimestres distintos y pueden tener estacionalidad. El trimestre de 2023 contiene meses previos al cambio de gobierno. La EPH no equivale al SIPA ni autoriza atribuir cambios a una política.",
+      "details": {
+        "Período y universo": "31 aglomerados urbanos. Cuarto trimestre de 2023 y segundo trimestre de 2026, con contraste interanual en el informe de 2026.",
+        "Unidad": "Empleo como porcentaje de población; desocupación como porcentaje de la población económicamente activa.",
+        "Fuentes complementarias": "SIPA para trabajo registrado y SRT para riesgos del trabajo. Cada fuente tiene cobertura y unidad propias."
+      },
+      "related": [
+        "laboral-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "pobreza-eph",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-06-30",
+      "org": "INDEC",
+      "title": "Pobreza por ingresos: evolución y repunte en la EPH",
+      "topics": [
+        "Pobreza e ingresos",
+        "Economía"
+      ],
+      "sources": [
+        "pob24",
+        "pob25",
+        "pob26",
+        "pobreza-utdt"
+      ],
+      "summary": "La incidencia de pobreza en personas fue 52,9 % y 38,1 % en los semestres de 2024, 31,6 % y 28,2 % en los de 2025, y 32,3 % en el primer semestre de 2026. El último valor aumentó frente al semestre inmediato anterior. INDEC no reportó un cambio significativo frente al mismo semestre de 2025.",
+      "limits": "Serie referida a 31 aglomerados, sujeta a error muestral y revisión. El dato del primer semestre de 2026 es provisorio. No se extrapola a Tierra del Fuego ni se atribuye una causalidad a partir de la secuencia.",
+      "details": {
+        "Período y universo": "Personas de 31 aglomerados urbanos, primer semestre de 2024 a primer semestre de 2026.",
+        "Unidad": "Porcentaje de personas bajo la línea de pobreza.",
+        "Evidencia independiente": "El informe académico utiliza una canasta basada en ENGHo 2017–18 y un período trimestral. Es un ejercicio metodológico alternativo, sin equivalencia con la tasa semestral oficial."
+      },
+      "checked": "2026-11-28",
+      "related": [
+        "pobreza-alternativa"
+      ]
+    },
+    {
+      "scope": "nacional",
+      "id": "snic-2025",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad",
+      "title": "Homicidios dolosos: serie nacional SNIC",
+      "topics": [
+        "Seguridad",
+        "Políticas públicas"
+      ],
+      "sources": [
+        "seguridad",
+        "seguridad25",
+        "rosario24"
+      ],
+      "summary": "La presentación oficial de la serie SNIC informó 4,4 homicidios dolosos por 100.000 habitantes en 2023 y 3,6 en 2025.",
+      "limits": "El SNIC usa registros administrativos y puede actualizar series. El informe de Rosario tiene alcance territorial distinto. El cambio observado no prueba el efecto aislado de un operativo.",
+      "details": {
+        "Período y universo": "Años calendario 2023 y 2025; cobertura nacional del SNIC.",
+        "Unidad": "Tasa por cada 100.000 habitantes.",
+        "Evidencia de contraste": "Serie y bases del SNIC. El observatorio provincial permite contrastar tendencias de Rosario sin equiparar universos."
+      },
+      "related": [
+        "plan-bandera"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "vacunas-anmat-2026",
+      "kind": "medida",
+      "status": "oficial",
+      "date": "2026-09-11",
+      "org": "ANMAT",
+      "title": "Evaluación y liberación de lotes de vacunas",
+      "topics": [
+        "Salud",
+        "Modernización del Estado"
+      ],
+      "sources": [
+        "salud-anmat"
+      ],
+      "summary": "ANMAT informó que evaluó y liberó 430 lotes de vacunas e inmunobiológicos destinados al mercado interno e internacional.",
+      "limits": "Se cuenta actividad de control de lotes. El valor no representa dosis aplicadas, cobertura de vacunación ni resultados sanitarios.",
+      "details": {
+        "Período informado": "Junio de 2025 a mayo de 2026",
+        "Unidad": "Lotes evaluados y liberados",
+        "Fecha usada": "Publicación del informe institucional"
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "discapacidad-2026",
+      "kind": "medida",
+      "status": "oficial",
+      "date": "2026-09-02",
+      "org": "Ministerio de Salud",
+      "title": "Discapacidad: exposición sobre prestaciones y aranceles",
+      "topics": [
+        "Discapacidad",
+        "Salud",
+        "Federalismo"
+      ],
+      "sources": [
+        "discapacidad"
+      ],
+      "summary": "Salud informó en el Congreso actualizaciones de valores del nomenclador y continuidad de adicionales, incluido el correspondiente a provincias patagónicas.",
+      "limits": "Los montos devengados no equivalen a pagos ni a cobertura efectiva. La exposición agrega provincias patagónicas y no desglosa un resultado para Tierra del Fuego.",
+      "details": {
+        "Contexto": "Exposición de Salud ante el Congreso",
+        "Período informado": "Actualizaciones arancelarias de 2026 y ejecución al corte expuesto"
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "transporte-2024",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2024-07-10",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Reglamentación de acceso al mercado del transporte aéreo",
+      "topics": [
+        "Transporte",
+        "Infraestructura",
+        "Desregulación"
+      ],
+      "sources": [
+        "aviacion"
+      ],
+      "summary": "El Decreto 599/2024 aprobó el reglamento de acceso a los mercados aerocomerciales.",
+      "limits": "La norma nacional no demuestra mayor conectividad o movimiento de pasajeros de un aeropuerto específico. Para efectos territoriales se necesitan series de tráfico y rutas.",
+      "details": {
+        "Instrumento": "Decreto 599/2024",
+        "Objetivo declarado": "Reglamentar el acceso a los mercados aerocomerciales."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "tdf",
+      "id": "rn3-inventario",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2025-12-31",
+      "org": "Vialidad Nacional",
+      "title": "Ruta Nacional 3: inventario de tramos para el seguimiento provincial",
+      "topics": [
+        "Infraestructura",
+        "Transporte"
+      ],
+      "sources": [
+        "rn3"
+      ],
+      "summary": "El inventario oficial de tramos permite ubicar la Ruta Nacional 3 y construir una referencia territorial para verificar proyectos viales.",
+      "limits": "Un tramo inventariado no acredita obra licitada, ejecutada ni concluida. El cierre del año representa la edición del documento.",
+      "details": {
+        "Vínculo con Tierra del Fuego": "La RN 3 tiene tramos en la provincia. El inventario permite identificar su cobertura, sin estimar impactos.",
+        "Próxima comprobación": "Contrastar tramos con expediente, contratista, avance físico y financiamiento."
+      },
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "tdf",
+      "id": "puerto-ushuaia",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-01-22",
+      "org": "Agencia Nacional de Puertos y Navegación",
+      "title": "Puerto de Ushuaia: intervención administrativa nacional",
+      "topics": [
+        "Infraestructura",
+        "Transporte",
+        "Federalismo",
+        "Política exterior"
+      ],
+      "sources": [
+        "puerto4",
+        "puerto69"
+      ],
+      "summary": "La Resolución 4/2026 dispuso una intervención administrativa en materia de infraestructura portuaria del Puerto de Ushuaia.",
+      "limits": "La ficha acredita el acto administrativo original. El estado de impugnaciones, convenios y avance material requiere verificación por separado.",
+      "details": {
+        "Instrumento": "Resolución ANPYN 4/2026",
+        "Vínculo con Tierra del Fuego": "El acto identifica expresamente el Puerto de Ushuaia y su convenio de transferencia Nación–Provincia."
+      },
+      "related": [
+        "puerto-plan"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "tdf",
+      "id": "puerto-plan",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-11-19",
+      "org": "Agencia Nacional de Puertos y Navegación",
+      "title": "Plan de obras del Puerto de Ushuaia",
+      "topics": [
+        "Infraestructura",
+        "Transporte",
+        "Federalismo"
+      ],
+      "sources": [
+        "puerto69",
+        "puerto4"
+      ],
+      "summary": "La Resolución 69/2026 aprobó un plan de obras del puerto y prorrogó las medidas adoptadas mediante la Resolución 4/2026, vinculándolas al cumplimiento del plan.",
+      "limits": "La aprobación del plan no mide obras ejecutadas, gastos devengados ni mejora operativa.",
+      "details": {
+        "Instrumento": "Resolución ANPYN 69/2026, artículos 1 y 2",
+        "Vínculo con Tierra del Fuego": "Plan de infraestructura con localización expresa en el Puerto de Ushuaia."
+      },
+      "related": [
+        "puerto-ushuaia"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "pnip-2026",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2026-01-01",
+      "org": "Dirección Nacional de Inversión Pública",
+      "title": "Plan Nacional de Inversiones Públicas 2026–2028",
+      "topics": [
+        "Infraestructura",
+        "Inversiones",
+        "Transporte",
+        "Desarrollo productivo"
+      ],
+      "sources": [
+        "pnip",
+        "presupuesto26",
+        "opc-inversion"
+      ],
+      "summary": "El plan organiza la cartera de inversión pública para el período 2026–2028. Permite identificar proyectos y organismos para contrastarlos con el presupuesto y la Cuenta de Inversión.",
+      "limits": "La fecha de la ficha corresponde al inicio del período cubierto. Proyectos planificados y ejecución física o financiera requieren evidencias por separado.",
+      "details": {
+        "Cobertura": "Planificación plurianual 2026–2028",
+        "Uso": "Localizar proyectos y confrontar instrumentos, etapas y ejecución."
+      },
+      "related": [
+        "presupuesto-2026"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "pobreza-alternativa",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-06-30",
+      "org": "Universidad Torcuato Di Tella",
+      "title": "Pobreza: contraste con una canasta alternativa en el segundo trimestre de 2026",
+      "topics": [
+        "Pobreza e ingresos",
+        "Economía"
+      ],
+      "sources": [
+        "pobreza-utdt",
+        "pob26"
+      ],
+      "summary": "El informe académico estima 44,1 % para el segundo trimestre de 2026 mediante una canasta alternativa basada en ENGHo 2017–18 y datos de la EPH.",
+      "limits": "La estimación usa un trimestre y otra canasta. El 32,3 % publicado por INDEC corresponde al semestre y a su propio método. No se restan ambas cifras como si fueran una serie homogénea.",
+      "details": {
+        "Período y universo": "Segundo trimestre de 2026, estimación del autor sobre microdatos EPH.",
+        "Unidad": "Porcentaje de personas con la línea alternativa.",
+        "Uso": "Contraste de sensibilidad a la definición de la canasta."
+      },
+      "related": [
+        "pobreza-eph"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "memoria-2023",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2023-12-31",
+      "org": "Jefatura de Gabinete",
+      "title": "Memoria de 2023: referencia del año de transición",
+      "topics": [
+        "Modernización del Estado",
+        "Economía"
+      ],
+      "sources": [
+        "memoria2023",
+        "memorias"
+      ],
+      "summary": "El volumen oficial separa la gestión anterior del índice específico del 10 al 31 de diciembre de 2023, que comienza en la página 450 con el discurso de asunción.",
+      "limits": "No atribuir al gobierno que asumió el 10 de diciembre hechos del año completo. Separar los actos de diciembre por fecha y autoridad.",
+      "details": {
+        "Período": "Año calendario 2023. El período del nuevo gobierno empieza el 10/12/2023.",
+        "Uso": "Antecedentes institucionales antes de comparar con la Bitácora inicial.",
+        "Documento": "502 páginas. Índice del tramo 10–31/12/2023 en la página 5 del PDF y capítulos a partir de la 450."
+      },
+      "related": [
+        "bitacora-inicio",
+        "memoria-2024"
+      ],
+      "checked": "2026-11-28"
+    }
+  ]
+}
