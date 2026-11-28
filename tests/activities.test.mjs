@@ -33,17 +33,21 @@ test('Actividades: contexto explícito distingue origen y no certifica territori
  assert.match(item.referenceText,/no constituye encuesta/);
  assert.match(item.body,/Localidad declarada: Ushuaia/);
  assert.match(item.body,/pendientes de comprobación/);
- assert.match(activityScript,/setAssistantContext\(item,/);
+ assert.match(activityScript,/setAssistantContext\(\{/);
  assert.match(activityScript,/registerAssistantSource\('actividades-locales',\{search:\(\)=>\[\]\}\)/);
- assert.match(activityScript,/registeredResearch\(request,3,id\)/);
- assert.match(activityScript,/ANTECEDENTES DOCUMENTALES ELEGIDOS POR EL USUARIO/);
+ assert.match(activityScript,/registeredResearch\(request,2,id\)/);
+ assert.match(activityScript,/exactamente dos páginas/);
+ assert.match(activityScript,/Máximo 420 palabras/);
+ assert.match(activityScript,/Página 1 — INFORMACIÓN/);
+ assert.match(activityScript,/Página 2 — COMUNICACIÓN/);
  assert.doesNotMatch(activityScript,/\bfetch\s*\(|__name\s*\(/);
  assert.doesNotThrow(()=>new vm.Script(activityScript));
 });
 test('Actividades: ruta independiente y CSP exacta, sin relajar seguridad',async()=>{
  const html=renderActivities('<html><style></style><body><a class="nav-child" data-id="agenda" href="#agenda">Agenda y efemérides</a><section class="page" id="agenda"></section></body></html>');
  assert.match(html,/data-id="actividades"/);
- assert.match(html,/id="act-persist" type="checkbox"/);
+ assert.match(html,/id="act-description"/);
+ assert.doesNotMatch(html,/id="act-date"|id="act-persist"|id="act-new"/);
  assert.match(html,/id="agenda"/);
  assert.ok(html.includes('<script>'+activityScript+'</script>'));
  const res=await serve(new Request('https://example.invalid/'),{},html);
