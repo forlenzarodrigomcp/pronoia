@@ -324,7 +324,10 @@ try {
       assert.doesNotMatch(compactPacket,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
       assert.doesNotMatch(compactPacket,/Direcciones de sedes:/);
       console.log(label+': prompt breve '+compactPacket.length+' caracteres');
-      await page.locator('#research-map-clear').click();
+      assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
+      const unrelated=await searchResearch('ornitorrincos cuánticos');
+      assert.equal(unrelated,'');
+      assert.equal(await page.locator('#research-map-context').isVisible(),false);
 
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
