@@ -19,7 +19,7 @@ test('Conocimiento: 23 criterios y trazabilidad sin conversaciones originales',(
  const html=renderKnowledge(read('index.html'),data);
  assert.equal((html.match(/data-kc-id="/g)||[]).length,23);
  assert.match(html,/data-id="conocimiento" href="#conocimiento"/);
- assert.match(html,/id="conocimiento"/);assert.match(html,/se pierden al recargar/);
+ assert.match(html,/id="conocimiento"/);assert.match(html,/No se sincronizan entre dispositivos/);
 });
 test('Conocimiento: ensamblaje con módulos existentes, sintaxis y CSP exacta',async()=>{
  const base=renderCensusHtml(read('index.html'),json('data/censo2022-tdf.json'),buildBarriosReference(json('data/barrios_sspe.json')));
@@ -31,15 +31,20 @@ test('Conocimiento: ensamblaje con módulos existentes, sintaxis y CSP exacta',a
  assert.equal((html.match(/data-kc-id="/g)||[]).length,23);
  assert.match(read('worker/entry.mjs'),/withAuth\(request, env, \(\) => serve\(request, env, page\)\)/);
 });
-test('Conocimiento: filtros, consulta, edición, desactivación y aplicación en prompts',()=>{
+function fixture(storage=new Map()){
  const node=()=>({value:'',textContent:'',hidden:false,checked:true,events:{},addEventListener(k,fn){this.events[k]=fn}});
- const els={};for(const x of ['search','category','filter','count','empty'])els['kc-'+x]=node();
+ const els={};for(const x of ['search','category','filter','count','empty','storage','restore'])els['kc-'+x]=node();
  const cards=data.records.map(r=>{const n=node();n.dataset={kcId:r.id};const children={};for(const k of ['text','active','status','save','reset','ai'])children['.kc-'+k]=node();children['.kc-text'].value=r.body;n.querySelector=k=>children[k];return n;});
  els.conocimiento={querySelectorAll:()=>cards};els['kc-data']={textContent:JSON.stringify(data)};
  let provider,context;
- const prefix="let packet={value:''},researchPacketSnapshot='';let researchReference=x=>'original';let creatorPrompt=(format,material)=>material?'TAREA\\n\\nPEDIDO Y MATERIAL DEL USUARIO\\n'+material:'';let prepareResearchPacket=()=>{packet.value='PREGUNTA\\n\\nFUENTE 1\\nDato';researchPacketSnapshot=packet.value};";
- const suffix="return {creator:(...args)=>creatorPrompt(...args),research:()=>{prepareResearchPacket();return {value:packet.value,snapshot:researchPacketSnapshot}},ref:x=>researchReference(x)};";
- const hooks=new Function('document','registerAssistantSource','setAssistantContext','location',prefix+knowledgeScript+suffix)({getElementById:id=>els[id]},(id,p)=>{assert.equal(id,'conocimiento-pronoia');provider=p},(item,question)=>{context={item,question}}, {origin:'https://test.invalid',pathname:'/'});
+ const prefix="let packet={value:''},researchPacketSnapshot='',researchMatches=[],researchSelected=new Set();let resolveAssistantItem=x=>x;let researchReference=x=>'original';let creatorPrompt=(format,material)=>material?'TAREA\\n\\nPEDIDO Y MATERIAL DEL USUARIO\\n'+material:'';let prepareResearchPacket=()=>{packet.value='PREGUNTA\\n\\nFUENTE 1\\nDato'+researchMatches.map(x=>researchReference(x)).join('');researchPacketSnapshot=packet.value};";
+ const suffix="return {creator:(...args)=>creatorPrompt(...args),research:(items=[])=>{researchMatches=items;researchSelected=new Set(items);prepareResearchPacket();return {value:packet.value,snapshot:researchPacketSnapshot}},ref:x=>researchReference(x)};";
+ const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+ const hooks=new Function('document','registerAssistantSource','setAssistantContext','location','localStorage','window',prefix+knowledgeScript+suffix)({getElementById:id=>els[id]},(id,p)=>{assert.equal(id,'conocimiento-pronoia');provider=p},(item,question)=>{context={item,question}}, {origin:'https://test.invalid',pathname:'/'},localStorage,{confirm:()=>true});
+ return {hooks,els,cards,provider,context:()=>context};
+}
+test('Conocimiento: filtros, consulta, edición, desactivación y aplicación en prompts',()=>{
+ const {hooks,els,cards,provider,context}=fixture();
  assert.match(els['kc-count'].textContent,/23 de 23/);
  assert.equal(provider.search('manual editorial').length,8);
  assert.equal(provider.search('metodología denominadores')[0].label,'Denominadores compatibles');
@@ -49,14 +54,39 @@ test('Conocimiento: filtros, consulta, edición, desactivación y aplicación en
  assert.match(g,/Edición mínima/);assert.match(g,/Gacetilla informativa/);assert.doesNotMatch(g,/Copy breve/);
  assert.match(hooks.creator('Publicación para redes','pedido'),/Copy breve/);
  const research=hooks.research();assert.equal(research.value,research.snapshot);assert.match(research.value,/Denominadores compatibles/);
- assert.match(hooks.ref(provider.search('metodología denominadores')[0]),/#conocimiento/);
+ const criterion=provider.search('metodología denominadores')[0];
+ assert.match(hooks.ref(criterion),/#conocimiento/);
+ assert.equal(hooks.research([criterion]).value.split(criterion.body).length-1,1);
  const card=cards[0],active=card.querySelector('.kc-active');
  active.checked=false;active.events.change();assert.doesNotMatch(hooks.creator('Libre','pedido'),/Edición mínima/);
  assert.equal(provider.search('criterios edición mínima').length,0);
  card.querySelector('.kc-reset').events.click();assert.match(hooks.creator('Libre','pedido'),/Edición mínima/);
  card.querySelector('.kc-text').value='Edición nueva de prueba';card.querySelector('.kc-save').events.click();
  assert.match(hooks.creator('Libre','pedido'),/Edición nueva de prueba/);
- card.querySelector('.kc-ai').events.click();assert.equal(context.item.body,'Edición nueva de prueba');assert.match(context.item.referenceText,/edición de esta sesión/);
+ card.querySelector('.kc-ai').events.click();assert.equal(context().item.body,'Edición nueva de prueba');assert.match(context().item.referenceText,/edición local/);
  els['kc-search'].value='ornitorrinco';els['kc-search'].events.input();assert.equal(els['kc-empty'].hidden,false);
  els['kc-search'].value='';els['kc-search'].events.input();els['kc-category'].value='Core';els['kc-category'].events.change();assert.match(els['kc-count'].textContent,/8 de 23/);
+});
+
+test('Conocimiento: persistencia de cambios, restauración global y recuperación de errores',()=>{
+ const storage=new Map();
+ const first=fixture(storage);
+ const card=first.cards[0], field=card.querySelector('.kc-text'), active=card.querySelector('.kc-active');
+ field.value='Redacción local nueva';card.querySelector('.kc-save').events.click();
+ active.checked=false;active.events.change();
+ const next=fixture(storage);
+ assert.equal(next.cards[0].querySelector('.kc-text').value,field.value);
+ assert.equal(next.cards[0].querySelector('.kc-active').checked,false);
+ assert.doesNotMatch(next.hooks.creator('Libre','pedido'),/Redacción local nueva/);
+ assert.equal(next.provider.resolve({recordId:data.records[0].id}),null);
+ next.els['kc-restore'].events.click();
+ assert.equal(storage.size,0);
+ assert.equal(fixture(storage).cards[0].querySelector('.kc-text').value,data.records[0].body);
+ const key='pronoia:tdf:knowledge:v1';
+ storage.set(key,'{');
+ assert.match(fixture(storage).els['kc-storage'].textContent,/No se pudieron recuperar/);
+ storage.set(key,JSON.stringify({version:1,overrides:{[data.records[0].id]:{body:'x'.repeat(1201),active:'false'}}}));
+ const invalid=fixture(storage);
+ assert.equal(invalid.cards[0].querySelector('.kc-text').value,data.records[0].body);
+ assert.equal(invalid.cards[0].querySelector('.kc-active').checked,true);
 });
