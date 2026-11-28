@@ -311,6 +311,21 @@ try {
       assert.match(await readPacket(),/Sin coincidencias seleccionadas/);
       await page.locator('#research-map-clear').click();
 
+      // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.
+      await go('cuaderno');
+      const compactQuestion='¿Cómo evolucionó el empleo privado en Tierra del Fuego?';
+      let compactPacket=await searchResearch(compactQuestion);
+      assert.ok(compactPacket.length>compactQuestion.length,'Consulta vacía');
+      assert.ok(compactPacket.length<=15000,'Contexto desproporcionado: '+compactPacket.length);
+      const briefQuestion='¿Cuál es la situación económica y laboral de la provincia?';
+      compactPacket=await searchResearch(briefQuestion);
+      assert.ok(compactPacket.length>briefQuestion.length,'Consulta vacía');
+      assert.ok(compactPacket.length<=8500,'Consulta breve desproporcionada: '+compactPacket.length);
+      assert.doesNotMatch(compactPacket,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
+      assert.doesNotMatch(compactPacket,/Direcciones de sedes:/);
+      console.log(label+': prompt breve '+compactPacket.length+' caracteres');
+      await page.locator('#research-map-clear').click();
+
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );
