@@ -49,3 +49,19 @@ test('Contexto: script estático válido y CSP exacta',async()=>{
  assert.match(response.headers.get('Content-Security-Policy'),/connect-src 'none'/);
  assert.doesNotMatch(contextScript,/\bfetch\s*\(|__name\s*\(/);
 });
+
+test('Contexto: combina fuentes estructuradas y estadísticas sin coincidencias genéricas',()=>{
+ const box=sandbox();
+ const local={page:{id:'trabajo'},title:'Trabajo provincial',label:'Empleo y actividad económica',body:'Indicador laboral publicado',referenceText:'Dato laboral · fuente y período'};
+ const other={title:'Biblioteca normativa',label:'Salud escolar',body:'Normativa de vacunación',referenceText:'Ficha sobre vacunas'};
+ const economic={title:'Datos nacionales',label:'Comercio y empresas',body:'Actividad económica y comercio',referenceText:'Dato de comercio nacional'};
+ box.getAssistantCorpus=()=>[local];
+ box.registeredResearch=()=>[other,economic];
+ box.assistantSources=new Map();
+ box.researchTerms=()=>['actividad','economica','laboral','provincia'];
+ const result=box.searchAssistantSources('Actividad económica y laboral provincial',8);
+ assert.equal(result.length,2);
+ assert.ok(result.includes(local));
+ assert.ok(result.includes(economic));
+ assert.ok(!result.includes(other));
+});
