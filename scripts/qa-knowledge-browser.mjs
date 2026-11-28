@@ -329,6 +329,38 @@ try {
       assert.equal(unrelated,'');
       assert.equal(await page.locator('#research-map-context').isVisible(),false);
 
+      // Cross-topic retrieval audit with public-data fixtures; inspect evidence, not the query text.
+      const audit = [
+        ['¿Qué información económica y de emprendimientos hay en Río Grande?',8500,/empleo|trabajo|econom[ií]a|comercio|productiv|emprend/i],
+        ['¿Qué datos hay sobre salud pública en Tierra del Fuego?',8500,/salud|hospital|osef|sanitari/i],
+        ['¿Cómo evolucionó la educación en Tierra del Fuego?',15000,/educaci[oó]n|escolar|docent/i],
+        ['Ley 1018 educación',8500,/1018/]
+      ];
+      for (const [query,max,expected] of audit) {
+        const value=await searchResearch(query);
+        const evidence=value.slice(value.indexOf('\n\nFUENTE 1\n')+1);
+        assert.ok(value.includes('FUENTE 1'),query+': sin fuentes');
+        assert.ok(value.length<=max,query+': '+value.length+' caracteres');
+        assert.match(evidence,expected);
+        assert.doesNotMatch(evidence,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
+        assert.doesNotMatch(evidence,/#geolocalizacion|#geografia-electoral/);
+        console.log(label+': auditoría '+query+' · '+value.length+' caracteres');
+      }
+      const censusAudit=await searchResearch('cuántas personas tienen obra social en Ushuaia según el censo');
+      assert.match(censusAudit,/60\.414/);
+      assert.match(censusAudit,/#perfil-sociodemografico/);
+      const electionAudit=await searchResearch('¿Cuántos votos hubo en la mesa número 00001?');
+      assert.match(electionAudit,/Mesa 1 ·/);
+      assert.match(electionAudit,/recuento provisorio DINE/);
+      const corpusAudit=await page.evaluate(()=>({total:getAssistantCorpus().length,tableChunks:getAssistantCorpus().filter(r=>r.compactReference).length,oversized:getAssistantCorpus().filter(r=>r.body.length>8000).length}));
+      assert.equal(corpusAudit.oversized,0);
+      console.log(label+': corpus '+JSON.stringify(corpusAudit));
+      const exactMaterial='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal de QA.';
+      const editorialAudit=await creator('Libre',exactMaterial);
+      assert.ok(editorialAudit.includes(exactMaterial));
+      assert.ok(editorialAudit.length<=4000);
+      await go('cuaderno');
+
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );
