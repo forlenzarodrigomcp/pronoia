@@ -24,7 +24,7 @@ const page=document.getElementById('conocimiento'),raw=document.getElementById('
 const data=JSON.parse(raw.textContent),rows=data.records.map(r=>({...r,original:r.body,active:true,edited:false}));
 const q=id=>document.getElementById('kc-'+id),norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const tokens=s=>norm(s).match(/[a-z0-9]+/g)||[];
-const stop=new Set('que cual cuales como de del la el los las un una en por para con y o se me quiero saber criterio criterios conocimiento pronoia base editorial core metodologia metodologico metodologicos'.split(' '));
+const stop=new Set('que cual cuales como de del la el los las un una en por para con y o se me quiero saber criterio criterios conocimiento pronoia base editorial core metodologia metodologico metodologicos manual estilo'.split(' '));
 const nodes=new Map([...page.querySelectorAll('[data-kc-id]')].map(n=>[n.dataset.kcId,n]));
 const active=(category)=>rows.filter(r=>r.active&&r.category===category);
 function item(r){const body=r.body;return {title:'Base de conocimiento · '+r.category,label:r.title,body,referenceText:body+'\nTipo: criterio profesional; no fuente factual. Origen: '+(r.edited?'edición de esta sesión':r.status+' · mensajes '+r.refs.join(', '))+'\nSección: #conocimiento',sourceId:'conocimiento-pronoia'};}
