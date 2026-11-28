@@ -485,3 +485,7 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - 4382634faf01be554d17db5f242e65e8c1ba452b actualiza pruebas Node y 90ff292f7049a82d44cc20b5889910de4bac720b actualiza QA Chromium de flujo único, fuentes opcionales, ausencia de coincidencias y privacidad. Suite completa y QA de navegador pendientes; no publicado.
 
 - QA aislada en qa-preparacion-dos-paginas, commit 7774027933d964d0afd48703b636b20594f6a082, build 6206087b-949b-46db-8fb4-4addea749aea confirmado en cola. Guardia de publicación intencional. Resultado pendiente; producción sin cambios.
+
+## Formato ejecutivo definitivo
+- 83fd152b89b3224e3d02eb97b69ccdbb85ded9ca ajusta la ficha según decisión del propietario: página 1 contexto, datos con fuente breve, antecedentes/problemáticas e iniciativas; página 2 idea central, ejes informativos, guion y copy. Sin apartado de verificaciones, pendientes ni marcadores. Se omiten datos no sustentados. Se mantiene máximo 420 palabras, sin agenda administrativa ni cambios fuera de la ruta.
+- Primera QA 6206087b-949b-46db-8fb4-4addea749aea: 82/82 pruebas ordinarias; Chromium llegó al panel de fuentes y falló por selector ambiguo de summary (cuatro elementos). ac3fea5c61996cb6b7be9bfb1953bd88be5bd79d refuerza contrato y a1e16233a3ab12c083ccbb8851b0532e9766b473 corrige selector y prueba nuevo formato. Pendiente segunda QA aislada. No publicado.
