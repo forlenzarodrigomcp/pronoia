@@ -491,7 +491,7 @@
       "title": "Resolución General 5727/2025",
       "org": "ARCA",
       "role": "Procedimiento aduanero original",
-      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-5727-2025-415424/texto",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto",
       "checked": "2026-11-28"
     },
     {
@@ -499,7 +499,7 @@
       "title": "Resolución 4/2026: intervención administrativa",
       "org": "Agencia Nacional de Puertos y Navegación",
       "role": "Texto normativo original",
-      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-4-2026-422506/texto",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-422506/texto",
       "checked": "2026-11-28"
     },
     {
@@ -532,6 +532,22 @@
       "org": "Dirección Nacional de Inversión Pública",
       "role": "Documento de planificación",
       "url": "https://www.argentina.gob.ar/sites/default/files/pnip_2026-2028.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "memoria2023",
+      "title": "Memoria detallada del estado de la Nación 2023",
+      "org": "Jefatura de Gabinete",
+      "role": "Informe del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2023.pdf",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "memoria2025",
+      "title": "Memoria detallada del estado de la Nación 2025",
+      "org": "Jefatura de Gabinete",
+      "role": "Informe del Ejecutivo",
+      "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2025_-_documento_oficial.pdf",
       "checked": "2026-11-28"
     }
   ],
@@ -891,7 +907,8 @@
       "limits": "El cierre del año es el período de referencia de la ficha. Las cifras ministeriales no constituyen evaluación independiente.",
       "details": {
         "Período": "Año calendario 2024",
-        "Uso": "Localizar políticas, organismos responsables y resultados informados."
+        "Uso": "Localizar políticas, organismos responsables y resultados informados.",
+        "Documento": "239 páginas. Índice de organismos en la página 4 del PDF."
       },
       "checked": "2026-11-28"
     },
@@ -912,13 +929,15 @@
         "Política exterior"
       ],
       "sources": [
+        "memoria2025",
         "memorias"
       ],
       "summary": "Publicación de rendición anual del Ejecutivo que reúne programas, ejecución presupuestaria y resultados por área.",
-      "limits": "El cierre del año es el período de referencia. La ficha enlaza el índice institucional que da acceso al documento.",
+      "limits": "El cierre del período es la fecha de referencia. Los resultados por área requieren contrastarse con ejecución e indicadores.",
       "details": {
         "Período": "Año calendario 2025",
-        "Uso": "Seguimiento programático y contraste con ejecución presupuestaria."
+        "Uso": "Seguimiento programático y contraste con ejecución presupuestaria.",
+        "Documento": "297 páginas. Índice de organismos en la página 4 del PDF."
       },
       "checked": "2026-11-28"
     },
@@ -1786,6 +1805,35 @@
       },
       "related": [
         "pobreza-eph"
+      ],
+      "checked": "2026-11-28"
+    },
+    {
+      "scope": "nacional",
+      "id": "memoria-2023",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2023-12-31",
+      "org": "Jefatura de Gabinete",
+      "title": "Memoria de 2023: referencia del año de transición",
+      "topics": [
+        "Modernización del Estado",
+        "Economía"
+      ],
+      "sources": [
+        "memoria2023",
+        "memorias"
+      ],
+      "summary": "El volumen oficial separa la gestión anterior del índice específico del 10 al 31 de diciembre de 2023, que comienza en la página 450 con el discurso de asunción.",
+      "limits": "No atribuir al gobierno que asumió el 10 de diciembre hechos del año completo. Separar los actos de diciembre por fecha y autoridad.",
+      "details": {
+        "Período": "Año calendario 2023. El período del nuevo gobierno empieza el 10/12/2023.",
+        "Uso": "Antecedentes institucionales antes de comparar con la Bitácora inicial.",
+        "Documento": "502 páginas. Índice del tramo 10–31/12/2023 en la página 5 del PDF y capítulos a partir de la 450."
+      },
+      "related": [
+        "bitacora-inicio",
+        "memoria-2024"
       ],
       "checked": "2026-11-28"
     }

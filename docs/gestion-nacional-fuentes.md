@@ -14,7 +14,7 @@ El corpus empieza el 10 de diciembre de 2023. El corte de verificación es el 28
 | Prioridad | Serie u organismo | Períodos revisados y pendientes |
 |---|---|---|
 | Alta | Jefatura de Gabinete. Bitácora de gestión | El PDF inicial contiene diciembre de 2023 y cortes de 2024. Se incorporó un corte de 2025 y el índice dinámico. Restan el desglose mensual 2024–2026, el enlace original de cada hito, y el contraste legal y estadístico de las entradas seleccionadas. [Bitácora](https://www.argentina.gob.ar/bitacora) |
-| Alta | Jefatura de Gabinete. Memorias y Congreso | Memoria 2024 e índice 2025 incorporados. Auditar el recorte de diciembre de 2023 dentro de la memoria del año y separar la gestión anterior. Extraer capítulos 2024–2025 por organismo, con páginas. El ejercicio 2026 sigue abierto al corte. Revisar informes escritos y respuestas de 2024 a 2026, y comparar con la sesión del 29/04/2026. [Memorias](https://www.argentina.gob.ar/node/1522) · [Informes al Congreso](https://www.hcdn.gob.ar/secparl/dgral_info_parlamentaria/informes/index.html) |
+| Alta | Jefatura de Gabinete. Memorias y Congreso | Se localizaron los tres PDF oficiales y se indexaron los inicios de capítulo, incluido el tramo del 10 al 31 de diciembre de 2023. Resta fichar cada capítulo y contrastar resultados. El ejercicio 2026 sigue abierto al corte. Revisar informes escritos y respuestas de 2024 a 2026, y comparar con la sesión del 29/04/2026. [Memorias](https://www.argentina.gob.ar/node/1522) · [Informes al Congreso](https://www.hcdn.gob.ar/secparl/dgral_info_parlamentaria/informes/index.html) |
 | Alta | Casa Rosada y Congreso | Asunción, cadena del DNU, aperturas 2024–2026, Pacto de Mayo, Malvinas y una exposición de Gabinete incorporados. Restan balances y cadenas, conferencias, entrevistas con registro oficial y exposiciones ministeriales. Registrar tipo de afirmación, pasaje y vínculo a una medida concreta. [Discursos](https://www.casarosada.gob.ar/informacion/discursos) |
 | Alta | Economía, Hacienda, OPC y ARCA | SPN y APN 2025 incorporados con sus bases separadas. Resta ampliar 2023–2026, convertir magnitudes nominales a reales cuando corresponda, revisar Cuenta de Inversión, deuda y transferencias jurisdiccionales, y cruzar los informes de recaudación sin mezclar caja con devengado. [Hacienda](https://www.argentina.gob.ar/economia/sechacienda/infoestadistica) · [OPC](https://opc.gob.ar/ejecucion-presupuestaria-2/) · [ARCA](https://www.arca.gob.ar/institucional/estudios/) |
 | Alta | INDEC, BCRA, Trabajo y SRT | IPC, EPH, pobreza y bandas incorporados con períodos y coberturas. Completar serie laboral trimestre por trimestre desde 2023 y desagregar empleo registrado, salarios reales, actividad, exportaciones, importaciones y accidentabilidad. Mantener paneles separados según universo. [Informes INDEC](https://www.indec.gob.ar/indec/web/Institucional-Indec-InformesTecnicos-47) · [BCRA](https://www.bcra.gob.ar/informes/) · [Trabajo](https://www.argentina.gob.ar/trabajo/estadisticas) · [SRT](https://www.argentina.gob.ar/srt/estadisticas) |
@@ -37,3 +37,26 @@ El corpus empieza el 10 de diciembre de 2023. El corte de verificación es el 28
 El inventario publicado en la aplicación contiene síntesis, enlaces y citas breves. El JSON no incluye copias íntegras de discursos o informes. Ante cambios de jurisdicción o método, conservar las series separadas y explicar la diferencia en la ficha.
 
 Para preservar un original público, usar la opción --archive con sus identificadores y pasar --directory a una carpeta fuera del repositorio. Los PDF se guardan por SHA-256. El manifiesto local permite reanudar sin descargar de nuevo los documentos archivados. El archivo local conserva los originales para la revisión y queda fuera del Worker y de GitHub.
+
+## Índice de memorias por organismo
+
+Las páginas de inicio se tomaron del índice de cada PDF oficial. Para 2023 se comprobó además la portada de cada capítulo del tramo 10–31 de diciembre. Las estructuras ministeriales responden al organigrama de cada volumen.
+
+| Organismo o capítulo | [2023 · tramo diciembre](https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2023.pdf#page=450) | [2024](https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2024.pdf#page=4) | [2025](https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2025_-_documento_oficial.pdf#page=4) |
+|---|---:|---:|---:|
+| Asunción | 450 | — | — |
+| Introducción o prólogo | 455 | 5 | 5 |
+| Presidencia | 458 | 9 | 9 |
+| Jefatura de Gabinete | 465 | 49 | 41 |
+| Interior | 472 | — | 73 |
+| Relaciones Exteriores | 474 | 77 | 91 |
+| Defensa | 477 | 89 | 104 |
+| Economía | 480 | 110 | 140 |
+| Infraestructura | 484 | — | — |
+| Justicia | 486 | 133 | 161 |
+| Seguridad | 489 | 145 | 173 |
+| Salud | 493 | 173 | 222 |
+| Capital Humano | 496 | 201 | 247 |
+| Desregulación | — | 227 | 275 |
+
+El guion indica que el volumen no titula un capítulo independiente con ese nombre. Para completar las fichas, registrar página, etapa, organismo responsable e indicador verificable de cada medida.
