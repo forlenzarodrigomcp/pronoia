@@ -4,6 +4,9 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "preview_urls": false,
+  "vars": {
+    "PRONOIA_INSTANCE": "tdf"
+  },
   "build": {
     "command": "node --test tests/*.test.mjs"
   },

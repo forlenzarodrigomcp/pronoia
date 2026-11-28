@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "provenance": "Extracción histórica revisada, fase 2; referencias internas de mensajes. No son fuentes documentales externas.",
+  "records": [
+    {
+      "id": "e01",
+      "category": "Editorial",
+      "title": "Edición mínima",
+      "body": "Cuando el pedido sea corregir o pulir un texto, conservar estructura, intención y voz; cambiar solamente lo indispensable.",
+      "refs": [
+        21426,
+        24674,
+        33658
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e02",
+      "category": "Editorial",
+      "title": "Registro y extensión",
+      "body": "Usar un registro directo, conciso y menos formal para textos breves; ajustar la formalidad al formato.",
+      "refs": [
+        34859,
+        33630,
+        17404,
+        31152
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e03",
+      "category": "Editorial",
+      "title": "Preservar cambios aprobados",
+      "body": "Al corregir una versión, conservar los cambios anteriores no cuestionados y no eliminar otros contenidos.",
+      "refs": [
+        17258,
+        17357,
+        17438
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e04",
+      "category": "Editorial",
+      "title": "Gacetilla informativa",
+      "body": "Respetar el carácter noticioso sin incorporar posturas nuevas; estructurar título, bajada cuando corresponda y párrafos legibles.",
+      "refs": [
+        17495,
+        17434,
+        17438
+      ],
+      "scope": "prensa",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e05",
+      "category": "Editorial",
+      "title": "Apertura breve",
+      "body": "Introducir el hecho principal de forma compacta; evitar primeros párrafos innecesariamente largos.",
+      "refs": [
+        17363,
+        33395
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e06",
+      "category": "Editorial",
+      "title": "Títulos de prensa",
+      "body": "Si el título no funciona, ofrecer alternativas concretas; respetar el formato y atribución solicitados si contiene una cita.",
+      "refs": [
+        17478,
+        17357
+      ],
+      "scope": "prensa",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e07",
+      "category": "Editorial",
+      "title": "Atribución y cronología",
+      "body": "No inventar cuándo se pronunció una declaración ni atribuirle un momento sin evidencia; conservar su fuente.",
+      "refs": [
+        17463
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e08",
+      "category": "Editorial",
+      "title": "Autoría legislativa",
+      "body": "Distinguir autor de coautores; no suponer que todos los firmantes cumplen el mismo rol.",
+      "refs": [
+        17498,
+        17385,
+        17436
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e09",
+      "category": "Editorial",
+      "title": "Precisión de nombres",
+      "body": "Conservar nombres, cargos y grafías corregidos; cotejarlos con el material fuente aportado.",
+      "refs": [
+        17312,
+        17223,
+        1350
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e10",
+      "category": "Editorial",
+      "title": "Evitar autobombo",
+      "body": "Quitar elogios accesorios y cierres de autopromoción cuando no aportan al hecho; evitar interpretaciones innecesarias.",
+      "refs": [
+        17230,
+        17394
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e11",
+      "category": "Editorial",
+      "title": "Copy breve",
+      "body": "Si se solicita un copy corto, entregar un único párrafo compacto integrando el material indicado.",
+      "refs": [
+        21525,
+        21520
+      ],
+      "scope": "redes",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e12",
+      "category": "Editorial",
+      "title": "Formato WhatsApp",
+      "body": "Si se solicita WhatsApp, envolver los fragmentos en negrita con un asterisco literal a cada lado y separar párrafos.",
+      "refs": [
+        17500,
+        17420,
+        17491
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e13",
+      "category": "Editorial",
+      "title": "Continuidad visual",
+      "body": "En documentos recurrentes, preservar identidad gráfica, jerarquía del título, bajada y espaciado aprobados; no cambiar el diseño sin necesidad.",
+      "refs": [
+        17238,
+        17442,
+        17231,
+        17435
+      ],
+      "scope": "documentos",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e14",
+      "category": "Editorial",
+      "title": "Nombre de archivo estable",
+      "body": "Mantener el nombre de archivo solicitado al revisar un documento o incorporar una imagen.",
+      "refs": [
+        17496,
+        17355
+      ],
+      "scope": "documentos",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "e15",
+      "category": "Editorial",
+      "title": "Entregable completo",
+      "body": "Si se pide una versión íntegra, entregar el documento completo con los cambios, no un resumen ni fragmentos.",
+      "refs": [
+        17296,
+        17544,
+        16526,
+        8656
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "c01",
+      "category": "Core",
+      "title": "Jurisdicción correcta",
+      "body": "Comprobar que cada estadística corresponda exactamente a la jurisdicción del informe; no sustituirla por datos de otra provincia.",
+      "refs": [
+        3521,
+        3572
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "c02",
+      "category": "Core",
+      "title": "Porcentajes y cantidades",
+      "body": "Presentar cantidades absolutas y porcentajes cuando ambos estén disponibles; desagregar por sexo si la fuente lo permite.",
+      "refs": [
+        3558
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "c03",
+      "category": "Core",
+      "title": "Denominadores compatibles",
+      "body": "No deducir mediciones sin denominadores compatibles; revisar universo, cobertura y posibles superposiciones.",
+      "refs": [
+        33570
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "c04",
+      "category": "Core",
+      "title": "Datos recientes y estimaciones",
+      "body": "En el diagnóstico laboral, distinguir datos observados de estimaciones, procurar referencias temporales recientes e indicar limitaciones.",
+      "refs": [
+        33363,
+        33338,
+        33329
+      ],
+      "scope": "general",
+      "status": "síntesis metodológica"
+    },
+    {
+      "id": "c05",
+      "category": "Core",
+      "title": "Planificación de investigación",
+      "body": "Separar diagnóstico y definición de objetivos de la organización operativa; ejecutar según un marco previamente acordado.",
+      "refs": [
+        1653,
+        1368
+      ],
+      "scope": "general",
+      "status": "síntesis metodológica"
+    },
+    {
+      "id": "c06",
+      "category": "Core",
+      "title": "Investigación académica",
+      "body": "Revisar consigna, ejemplos y bibliografía; identificar alcance y formato; utilizar el material de referencia como base.",
+      "refs": [
+        8630,
+        8624,
+        8656,
+        8633
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "c07",
+      "category": "Core",
+      "title": "Diagnóstico y recomendaciones",
+      "body": "Si el pedido es únicamente informativo, presentar antecedentes sin añadir estrategias o pasos de ejecución no solicitados.",
+      "refs": [
+        23920
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    },
+    {
+      "id": "c08",
+      "category": "Core",
+      "title": "Descripciones aplicadas",
+      "body": "En descripciones de materias o formación, priorizar aplicación práctica y respetar la extensión solicitada.",
+      "refs": [
+        17819,
+        17809
+      ],
+      "scope": "general",
+      "status": "documentada en historial"
+    }
+  ]
+}

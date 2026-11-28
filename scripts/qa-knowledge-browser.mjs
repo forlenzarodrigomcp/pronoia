@@ -1,0 +1,205 @@
+// Real Chromium against the production entry point, confined to loopback.
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire, registerHooks } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const appRoot = new URL('../', import.meta.url).href;
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.startsWith(appRoot) && /\.(html|json)$/.test(url)) {
+      const raw = JSON.stringify(readFileSync(new URL(url), 'utf8'));
+      const source = url.endsWith('.json') ? 'JSON.parse('+raw+')' : raw;
+      return {format:'module', shortCircuit:true, source:'export default '+source+';'};
+    }
+    return nextLoad(url, context);
+  }
+});
+const { default: app } = await import('../worker/entry.mjs');
+const { default: dataset } = await import('../data/knowledge-criteria.json');
+const bindings = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url),'utf8')).vars;
+const username = 'rodrigo';
+const password = randomBytes(24).toString('hex');
+const server = createServer(async (req, res) => {
+  try {
+    const request = new Request(new URL(req.url, 'http://127.0.0.1'), {method:req.method, headers:req.headers});
+    const response = await app.fetch(request, {...bindings, OWNER_PASSWORD:password});
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch {
+    res.writeHead(500).end();
+  }
+});
+await new Promise((resolve,reject) => {
+  server.once('error',reject);
+  server.listen(0,'127.0.0.1',resolve);
+});
+const base = 'http://127.0.0.1:'+server.address().port;
+const contextOptions = {httpCredentials:{username,password,origin:base},serviceWorkers:'block'};
+let browser;
+try {
+  for (const route of ['/', '/index.html', '/calles-base.json', '/logo-lla.png', '/mapa-hidrocarburos.webp']) {
+    const response = await fetch(base+route);
+    assert.equal(response.status,401);
+    assert.match(response.headers.get('www-authenticate'),/^Basic /);
+  }
+  const wrong = await fetch(base+'/',{headers:{authorization:'Basic '+Buffer.from(username+':incorrecta').toString('base64')}});
+  assert.equal(wrong.status,401);
+  const authorized = {authorization:'Basic '+Buffer.from(username+':'+password).toString('base64')};
+  const assetTypes = [['/calles-base.json', 'application/json'], ['/logo-lla.png', 'image/png'],
+    ['/mapa-hidrocarburos.webp', 'image/webp']];
+  for (const [route, type] of assetTypes) {
+    const head = await fetch(base+route,{method:'HEAD',headers:authorized});
+    assert.equal(head.status,200);
+    assert.ok(head.headers.get('content-type').startsWith(type));
+    assert.equal(await head.text(),'');
+    assert.equal((await fetch(base+route,{method:'POST',headers:authorized})).status,405);
+  }
+  assert.equal((await fetch(base+'/ruta-inexistente',{headers:authorized})).status,404);
+  for (const instance of [undefined,'otra-provincia']) {
+    const env = {OWNER_PASSWORD:password,PRONOIA_INSTANCE:instance};
+    for (const route of ['/', '/calles-base.json', '/logo-lla.png']) {
+      const denied = await app.fetch(new Request(base+route,{headers:authorized}),env);
+      assert.equal(denied.status,503);
+      assert.equal(await denied.text(),'');
+    }
+  }
+  browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
+  const screens = [
+    ['escritorio', {viewport:{width:1440,height:900}}],
+    ['móvil', {...devices['Pixel 7'],viewport:{width:390,height:844}}]
+  ];
+  for (const [label, screen] of screens) {
+    const context = await browser.newContext({...screen,...contextOptions});
+    const errors=[], external=[];
+    await context.route('**/*', route => {
+      if (new URL(route.request().url()).origin === base) return route.continue();
+      external.push(new URL(route.request().url()).origin);
+      return route.abort();
+    });
+    try {
+      const page = await context.newPage();
+      page.on('pageerror', e=>errors.push(e.message));
+      page.on('console', m=>{if(m.type()==='error')errors.push(m.text());});
+      const go = async id => {
+        await page.evaluate(id=>{location.hash=id;},id);
+        await page.locator('#'+id+'.active').waitFor({state:'visible'});
+      };
+      const noOverflow = async id => assert.ok(await page.evaluate(
+        ()=>document.documentElement.scrollWidth<=innerWidth+2
+      ),'Desborde horizontal en '+label+' · '+id);
+      const count = async n => assert.match(await page.locator('#kc-count').innerText(),new RegExp('^'+n+' de 23 criterios'));
+      const first = page.locator('[data-kc-id="e01"]');
+      const byTitle = title => page.locator('.kc-card').filter({has:page.locator('summary',{hasText:title})});
+      const readPacket = () => page.locator('#packet').inputValue();
+      const searchResearch = async query => {
+        await page.locator('#research-question').fill(query);
+        await page.locator('#research-find').click();
+        return readPacket();
+      };
+      const creator = async (format,material) => {
+        await go('editorial');
+        await page.locator('input[name="creator-format"][value="'+format+'"]').check();
+        await page.locator('#creator-material').fill(material);
+        await page.locator('#creator-prepare').click();
+        return page.locator('#creator-packet').inputValue();
+      };
+      const response = await page.goto(base+'/',{waitUntil:'load'});
+      assert.equal(response.status(),200);
+      const headers = response.headers();
+      assert.match(headers['content-security-policy'],/connect-src 'none'/);
+      assert.match(headers['content-security-policy'],/frame-ancestors 'none'/);
+      assert.doesNotMatch(headers['content-security-policy'],/script-src[^;]*(unsafe-inline|unsafe-eval)/);
+      assert.match(headers['cache-control'],/no-store/);
+
+      if (label==='móvil') await page.locator('.mobile-menu').click();
+      const link = page.locator('a[data-id="conocimiento"]');
+      if (!(await link.isVisible())) {
+        await link.locator('xpath=ancestor::details[1]/summary').click();
+      }
+      await link.click();
+      await page.locator('#conocimiento.active').waitFor();
+      await count(23);
+      await noOverflow('conocimiento');
+      await page.locator('#kc-search').fill('edicion minima');
+      await count(1);
+      await page.locator('#kc-search').fill('ornitorrinco');
+      assert.equal(await page.locator('#kc-empty').isVisible(),true);
+      await page.locator('#kc-search').clear();
+      await page.locator('#kc-category').selectOption('Core');
+      await count(8);
+      await page.locator('#kc-category').selectOption('');
+
+      const original = dataset.records.find(record=>record.id==='e01');
+      const edited = 'Corrección local inequívoca de QA';
+      await first.locator('summary').click();
+      await first.locator('.kc-text').fill(edited);
+      await first.locator('.kc-save').click();
+      let prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
+      assert.equal(prompt.split(edited).length-1,1);
+      assert.match(prompt,/Gacetilla informativa/);
+      assert.doesNotMatch(prompt,/Copy breve/);
+      prompt = await creator('Publicación para redes','Prepará un mensaje breve de ejemplo.');
+      assert.match(prompt,/Copy breve/);
+
+      await go('conocimiento');
+      await first.locator('.kc-active').uncheck();
+      await page.locator('#kc-filter').selectOption('inactive');
+      await count(1);
+      await page.reload();
+      await count(23);
+      await first.locator('summary').click();
+      assert.equal(await first.locator('.kc-active').isChecked(),false);
+      assert.equal(await first.locator('.kc-text').inputValue(),edited);
+      assert.doesNotMatch(await creator('Libre','Corregí este ejemplo.'),/Corrección local inequívoca|Edición mínima/);
+      await go('conocimiento');
+      await first.locator('.kc-active').check();
+      assert.match(await creator('Libre','Corregí este ejemplo.'),/Corrección local inequívoca/);
+      await go('conocimiento');
+      await first.locator('.kc-reset').click();
+      assert.equal(await first.locator('.kc-text').inputValue(),original.body);
+
+      const core = dataset.records.find(record=>record.title==='Denominadores compatibles');
+      const coreCard = byTitle(core.title);
+      await coreCard.locator('summary').click();
+      await coreCard.locator('.kc-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      prompt=await readPacket();
+      assert.match(prompt,/PAUTAS METODOLÓGICAS ACTIVAS/);
+      assert.match(prompt,/CRITERIO CONSULTADO 1/);
+      assert.equal(prompt.split(core.body).length-1,1);
+      await go('conocimiento');
+      await coreCard.locator('.kc-active').uncheck();
+      await go('cuaderno');
+      assert.doesNotMatch(await searchResearch('criterios de metodología denominadores'),/Denominadores compatibles/);
+      assert.match(await searchResearch('Ley 1018 educación'),/FUENTE 1/);
+      await noOverflow('cuaderno');
+
+      await go('conocimiento');
+      page.once('dialog',dialog=>dialog.accept());
+      await page.locator('#kc-restore').click();
+      await page.reload();
+      assert.match(await page.locator('#kc-count').innerText(),/23 activos/);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:knowledge:v1')),null);
+      const routes = await page.locator('#navigation a[data-id]').evaluateAll(
+        links=>[...new Set(links.map(link=>link.dataset.id))]
+      );
+      assert.ok(routes.includes('conocimiento')&&routes.includes('perfil-sociodemografico'));
+      for (const id of routes) {
+        await go(id);
+        await noOverflow(id);
+      }
+      assert.deepEqual(errors,[]);
+      assert.deepEqual(external,[]);
+      console.log(label+': '+routes.length+' rutas, persistencia, prompts, regresiones, CSP y desbordes OK');
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser?.close();
+  await new Promise(resolve=>server.close(resolve));
+}
