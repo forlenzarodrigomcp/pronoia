@@ -290,12 +290,13 @@ try {
       assert.match(activityPacket,/exactamente dos páginas/);
       assert.match(activityPacket,/Página 1 — INFORMACIÓN/);
       assert.match(activityPacket,/Página 2 — COMUNICACIÓN/);
+      assert.match(activityPacket,/No incluyas apartados de verificación/);
       assert.match(activityPacket,/ANTECEDENTE 1/);
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
       assert.equal(await page.evaluate(()=>searchAssistantSources('Visita de prueba',8,'actividades-locales').length),0);
       await page.locator('#research-map-clear').click();
       await go('actividades');
-      await page.locator('#act-evidence summary').click();
+      await page.locator('#act-evidence > summary').click();
       const hits=page.locator('#act-sources article');
       assert.ok(await hits.count()>0);
       for(const check of await hits.locator('input').all())await check.uncheck();
