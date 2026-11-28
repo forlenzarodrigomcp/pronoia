@@ -13,5 +13,8 @@ import { renderLegislativeBank } from './legislative-bank.mjs';
 import agenda from '../data/agenda-fueguina.json';
 import { renderAgenda } from './agenda.mjs';
 
-const page=renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda);
+import knowledge from '../data/knowledge-criteria.json';
+import { renderKnowledge } from './knowledge.mjs';
+
+const page=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
 export default { fetch: (request, env) => withAuth(request, env, () => serve(request, env, page)) };
