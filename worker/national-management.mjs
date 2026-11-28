@@ -140,10 +140,10 @@ export function createNationalCatalog(data, labels, id) {
       if(speech&&/\b(milei|presidente|presidencial)\b/.test(q)&&r.details.Autor!=='Javier Milei')return [];
       const tokens=indexed.get(r.id);
       const hit=t=>tokens.has(t)||(t.length>=5&&[...tokens].some(w=>w.startsWith(t)||t.startsWith(w)&&w.length>=5));
-      if(!broad&&!pending&&!targets.some(hit))return [];
+      if(!broad&&!pending&&!(aliases.length?aliases.some(hit):targets.some(hit)))return [];
       if(broad&&results&&!speech&&!stats&&!['implementada','oficial','estadistico'].includes(r.status))return [];
       const title=new Set(words(r.title+' '+r.topics.join(' ')));
-      let score=targets.reduce((sum,t)=>sum+(title.has(t)?4:hit(t)?1:0),0);
+      let score=targets.reduce((sum,t)=>sum+(title.has(t)?4:hit(t)?1:0),0);if(aliases.length&&aliases.some(t=>title.has(t)))score+=5;
       if(years.some(y=>r.date.startsWith(y)||tokens.has(y)))score+=3;
       if(speech&&r.kind==='discurso'||stats&&r.kind==='indicador'||measures&&r.kind==='medida')score+=8;
       if(results&&['implementada','oficial','estadistico'].includes(r.status))score+=6;
@@ -177,12 +177,6 @@ function attachNationalLibrary(data, catalog, states, providerId) {
     q('status').append(option);
   }
   let view='';
-  const priorReference=researchReference;
-  researchReference=function(item) {
-    if (item?.sourceId!==providerId) return priorReference(item);
-    return item.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#gestion-nacional';
-  };
-  registerAssistantSource(providerId,{search:catalog.search});
   function sourceLink(s) {
     const a=make('a',s.title);
     a.href=s.url;
@@ -263,7 +257,7 @@ function attachNationalLibrary(data, catalog, states, providerId) {
   function selectView(id) {
     view=id;
     for (const button of tabs) button.setAttribute('aria-pressed',String(button.dataset.gnView===id));
-    q('overview').hidden=Boolean(id);resetFilters();
+    q('overview').hidden=Boolean(id);q('topics').hidden=Boolean(id);resetFilters();
     draw();
   }
   function resetFilters() {
@@ -276,6 +270,11 @@ function attachNationalLibrary(data, catalog, states, providerId) {
   for(const button of page.querySelectorAll('[data-gn-topic]'))button.addEventListener('click',()=>{selectView('');q('topic').value=button.dataset.gnTopic;draw();});
   draw();
   q('fallback').hidden=true;
+  if(typeof registerAssistantSource==='function'&&typeof researchReference==='function'){
+    const priorReference=researchReference;
+    researchReference=function(item){return item?.sourceId===providerId?item.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#gestion-nacional':priorReference(item);};
+    registerAssistantSource(providerId,{search:catalog.search});
+  }
 }
 
 export const nationalScript = '(()=>{const data=JSON.parse(document.getElementById("gn-data").textContent);'+
@@ -291,11 +290,10 @@ export function renderNationalManagement(html, data) {
     ['tdf','Tierra del Fuego'],['documento',kinds.documento]];
   const tabs=views.map(([id,label])=>'<button type="button" data-gn-view="'+id+'" aria-pressed="'+String(!id)+'">'+label+'</button>').join('');
   const count=kind=>data.records.filter(r=>r.kind===kind).length;
-  const overview='<p id="gn-overview">'+count('medida')+' medidas y resultados · '+count('discurso')+
-    ' intervenciones · '+count('indicador')+' fichas de indicadores · '+data.sources.length+' fuentes.</p>';
+  const overview='<div id="gn-overview" class="gn-metrics">'+[['Medidas y resultados',count('medida')],['Intervenciones',count('discurso')],['Indicadores',count('indicador')],['Fuentes',data.sources.length]].map(([label,n])=>'<div><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div>';
   const sourceById=new Map(data.sources.map(s=>[s.id,s]));
   const fallbackCards=[...data.records].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).map(r=>'<details class="gn-card" data-gn-id="'+escapeHtml(r.id)+'"><summary><strong>'+escapeHtml(r.title)+'</strong><span class="gn-preview">'+escapeHtml(r.summary)+'</span></summary><div><p>'+escapeHtml(r.date+' · '+r.org+' · '+states[r.status])+'</p><dl>'+Object.entries(r.details).map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>'+(r.quote?'<blockquote cite="'+escapeHtml(sourceById.get(r.quote.source).url)+'">'+escapeHtml(r.quote.text)+'</blockquote>':'')+'<p>Alcance y límites: '+escapeHtml(r.limits)+'</p><ul>'+r.sources.map(id=>'<li><a href="'+escapeHtml(sourceById.get(id).url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(sourceById.get(id).title)+'</a></li>').join('')+'</ul></div></details>').join('');
-  const topicButtons='<div class="gn-topics">'+data.topics.map(t=>'<button type="button" data-gn-topic="'+escapeHtml(t)+'">'+escapeHtml(t)+' · '+data.records.filter(r=>r.topics.includes(t)).length+'</button>').join('')+'</div>';
+  const topicButtons='<details id="gn-topics"><summary>Explorar las '+data.topics.length+' temáticas</summary><div class="gn-topics">'+data.topics.map(t=>'<button type="button" data-gn-topic="'+escapeHtml(t)+'">'+escapeHtml(t)+' · '+data.records.filter(r=>r.topics.includes(t)).length+'</button>').join('')+'</div></details>';
   const markup='<section class="page" id="gestion-nacional"><h1>Gestión Nacional</h1>'+
     '<p class="lead">Discursos, medidas e indicadores del Gobierno nacional desde el 10 de diciembre de 2023. Última verificación '+escapeHtml(data.verified)+'.</p>'+
     '<div class="gn-views" role="group" aria-label="Vistas de Gestión Nacional">'+tabs+'</div>'+overview+topicButtons+
@@ -304,7 +302,7 @@ export function renderNationalManagement(html, data) {
     '<button id="gn-reset" type="button">Limpiar filtros</button></div>'+
     '<div id="gn-inventory" hidden><h2>Inventario de fuentes</h2><p>Las normas prueban su publicación y las declaraciones documentan lo informado. Cada indicador conserva período y cobertura. Los cambios observados requieren evidencia adicional para atribuirlos a una política.</p><ul id="gn-source-list"></ul></div>'+
     '<p id="gn-fallback">Las fichas se pueden abrir sin filtros; si estos no responden, recargá la página.</p><p id="gn-count" role="status">'+data.records.length+' de '+data.records.length+' fichas</p><p id="gn-empty" hidden>No se encontraron fichas para los filtros seleccionados.</p><div id="gn-list">'+fallbackCards+'</div></section>';
-  const css='#gestion-nacional .gn-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#gestion-nacional .gn-card{border:1px solid #a49bad;border-radius:12px;padding:14px}#gestion-nacional .gn-card summary{cursor:pointer}#gestion-nacional .gn-preview{display:block;font-weight:400;margin:6px 0;line-height:1.5}#gestion-nacional [hidden]{display:none!important}#gestion-nacional .gn-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#gestion-nacional [aria-pressed=true]{background:#3e2755;color:#fff}#gestion-nacional .gn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}#gestion-nacional .gn-controls label{display:grid;gap:4px;min-width:0}#gestion-nacional .gn-controls :is(input,select){width:100%;min-width:0}#gestion-nacional .gn-card{overflow-wrap:anywhere;margin:10px 0}#gestion-nacional .gn-card dt{font-weight:700}#gestion-nacional .gn-card dd{margin:0 0 8px}#gestion-nacional .gn-card blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid #705488}';
+  const css='#gestion-nacional .gn-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:16px 0}#gestion-nacional .gn-metrics>div{border:1px solid #a49bad;border-radius:12px;padding:14px;display:grid;gap:5px}#gestion-nacional .gn-metrics strong{font-size:1.6rem}#gestion-nacional .gn-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#gestion-nacional .gn-card{border:1px solid #a49bad;border-radius:12px;padding:14px}#gestion-nacional .gn-card summary{cursor:pointer}#gestion-nacional .gn-preview{display:block;font-weight:400;margin:6px 0;line-height:1.5}#gestion-nacional [hidden]{display:none!important}#gestion-nacional .gn-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#gestion-nacional [aria-pressed=true]{background:#3e2755;color:#fff}#gestion-nacional .gn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}#gestion-nacional .gn-controls label{display:grid;gap:4px;min-width:0}#gestion-nacional .gn-controls :is(input,select){width:100%;min-width:0}#gestion-nacional .gn-card{overflow-wrap:anywhere;margin:10px 0}#gestion-nacional .gn-card dt{font-weight:700}#gestion-nacional .gn-card dd{margin:0 0 8px}#gestion-nacional .gn-card blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid #705488}';
   return html.replace(navAnchor,()=>'<a class="nav-child" data-id="gestion-nacional" href="#gestion-nacional">Gestión Nacional</a>'+navAnchor)
     .replace(pageAnchor,()=>markup+pageAnchor).replace('</style>',()=>css+'</style>')
     .replace('</body>',()=>'<script type="application/json" id="gn-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+
