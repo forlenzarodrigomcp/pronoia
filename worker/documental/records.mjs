@@ -21,6 +21,8 @@ function evidenceRecord(item){
  const record={id:sourceId+':'+(sourceRecordId??fingerprint([label,text,item.referenceText,scope].join('\n'))),sourceId,sourceRecordId,
   label,text,kind,scope,period:item.documentDate||null,topics:item.documentTopics||[],localRoute:'#'+localRoute,
   usage:restricted?'research_only':editorial?'guidance':sourceId==='actividades-locales'?'explicit_only':'factual',
+  provenance:{localRoute:'#'+localRoute,sourceRecordId},measurement:null,
+  get referenceText(){return researchReference(item);},
   visibility:restricted?'restricted':publicSources.has(sourceId)?'public':'unknown',item};
  recordCache.set(item,record);return record;
 }
@@ -28,8 +30,9 @@ function communicationEligible(record){
  if(record.usage!=='factual'||record.kind==='geography')return false;
  if(publicSources.has(record.sourceId))return true;
  if(!publicPages.has(record.sourceId))return false;
+ if(record.communication!==undefined)return record.communication;
  const ref=normal(researchReference(record.item));
- return !/\b(haime|vox populi|imagen de dirigentes|intencion de voto|encuesta privada|encuesta de opinion|encuesta provincial|encuesta local|focus group|electoral|circuito electoral)\b/.test(ref)
+ return record.communication=!/\b(haime|vox populi|imagen de dirigentes|intencion de voto|encuesta privada|encuesta de opinion|encuesta provincial|encuesta local|focus group|electoral|circuito electoral)\b/.test(ref)
   && /\b(indec|ipe[c]s?|ipec|opex|sip[a]|censo|ministerio|secretaria|sintys|osef|pami|boletin oficial|energia|argentina\.gob\.ar|tierradelfuego\.gob\.ar)\b/.test(ref);
 }
 `;

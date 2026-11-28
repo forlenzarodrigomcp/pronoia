@@ -1316,7 +1316,7 @@ function describeMapSelection(selection) {
   return {title:'Geolocalización · consulta del visor',label,body,referenceText:label+'\n'+body+'\nElecciones nacionales del 26/10/2025, recuento provisorio DINE. Porcentajes de agrupaciones sobre votos afirmativos de la categoría; otros tipos sobre el total emitido. Participación calculada sobre electores de las mesas seleccionadas. No equivale al definitivo. No permite inferir domicilio, voto individual ni resultados de barrios. Fuentes: https://datos.mininterior.gob.ar/dataset/elecciones_legislativas_2025 · https://www.padron.gov.ar/cne_sige/'};
 }
 // RESEARCH_MAP_END
-let mapResearchContext=null;
+let mapResearchContext=null,contextQuestion='';
 function resolveAssistantItem(item){
   const provider=assistantSources.get(item.sourceId);
   return provider?.resolve ? provider.resolve(item) : item;
@@ -1327,7 +1327,7 @@ function setAssistantContext(item,question){
   mapResearchContext=item;
   byId('research-map-summary').textContent='Contexto incorporado: '+item.label+'. Podés quitarlo o volver al módulo para actualizarlo.';
   byId('research-map-context').hidden=false;
-  researchQuestion.value=question;
+  contextQuestion=question;researchQuestion.value=question;
   location.hash='cuaderno';route();closeNav();findResearch();researchQuestion.focus();
   return true;
 }
@@ -1352,7 +1352,7 @@ byId('e25-ask-ai').addEventListener('click',()=>{
   byId('research-map-summary').textContent='Selección incorporada: '+values.map(v=>v.join(': ')).join(' · ')+'. Podés quitarla o volver al mapa para actualizarla.';
   byId('research-map-context').hidden=false;
   researchQuestion.value='¿Qué muestran estos resultados documentados y cómo se deben interpretar sus denominadores y limitaciones?';
-  location.hash='cuaderno';route();closeNav();findResearch();
+  contextQuestion=researchQuestion.value;location.hash='cuaderno';route();closeNav();findResearch();
   researchQuestion.focus();
 });
 
@@ -1366,25 +1366,27 @@ function prepareResearchPacket(){
   byId('work-status').textContent='Consulta preparada. Revisá el material antes de copiarlo.';
 }
 function findResearch(){
-  const question=researchQuestion.value.trim();preparedQuestion=question;
+  const question=researchQuestion.value.trim();
+  if(mapResearchContext&&question!==preparedQuestion&&question!==contextQuestion)clearMapResearchContext();
+  preparedQuestion=question;
   const status=byId('research-status');researchSources.replaceChildren();
   if(mapResearchContext){
     const current=resolveAssistantItem(mapResearchContext);
     if(current)mapResearchContext=current;else clearMapResearchContext();
   }
-  researchMatches=question?searchAssistantSources(question,mapResearchContext?7:8,mapResearchContext?.sourceId||null):[];
+  researchMatches=question&&!mapResearchContext?searchAssistantSources(question,8):[];
   if(question&&mapResearchContext){
-    if(researchMatches.some(r=>r.sourceId&&r.sourceId!==mapResearchContext.sourceId))researchMatches=[];
-    if(mapResearchContext.recordId)researchMatches=researchMatches.filter(r=>r.recordId!==mapResearchContext.recordId);
     researchMatches.unshift(mapResearchContext);
   }
   byId('normative-alert').hidden=!researchMatches.some(r=>r.sourceId==='normativa');
-  researchSelected=new Set(researchMatches);researchResults.hidden=!researchMatches.length;
-  if(!researchMatches.length){packet.value='';researchPacketSnapshot='';byId('work-status').textContent='';status.textContent=question?'No encontramos fragmentos pertinentes. Probá con un nombre, código de circuito, establecimiento, calle, ciudad o tema más específico.':'Escribí una pregunta primero.';return}
+  researchSelected=new Set(researchMatches);
+  if(question&&!mapResearchContext)researchMatches.push(...(searchAssistantSources.trace?.oversize||[]).slice(0,3));
+  researchResults.hidden=!researchMatches.length;
+  if(!researchMatches.length){packet.value=question?'PREGUNTA\n'+question+'\n\nSin evidencia local recuperada. No inventes datos.':'';researchPacketSnapshot=packet.value;byId('work-status').textContent='';status.textContent=question?'No encontramos fragmentos pertinentes. Probá con un nombre, código de circuito, establecimiento, calle, ciudad o tema más específico.':'Escribí una pregunta primero.';return}
   for(const item of researchMatches){
     const row=make('div','');row.className='research-source';
-    const label=make('label',''), check=document.createElement('input');check.type='checkbox';check.checked=true;
-    label.append(check,make('span',item.title+' · '+item.label));
+    const label=make('label',''), check=document.createElement('input');check.type='checkbox';check.checked=researchSelected.has(item);
+    label.append(check,make('span',item.title+' · '+item.label+(check.checked?'':' · Incorporar ficha completa fuera del presupuesto')));
     check.onchange=()=>{if(packet.value!==researchPacketSnapshot&&packet.value&&!window.confirm('Se regenerará la consulta y se reemplazarán las ediciones manuales. ¿Continuar?')){check.checked=researchSelected.has(item);return}if(check.checked)researchSelected.add(item);else researchSelected.delete(item);prepareResearchPacket()};
     const details=make('details','');details.append(make('summary','Ver fragmento completo y referencias'),make('p',researchReference(item)));
     const preview=make('p',item.body.slice(0,230)+(item.body.length>230?'…':''));
@@ -1394,7 +1396,7 @@ function findResearch(){
   prepareResearchPacket();
 }
 byId('research-find').onclick=findResearch;
-researchQuestion.addEventListener('input',()=>{if(preparedQuestion&&researchQuestion.value.trim()!==preparedQuestion)byId('research-status').textContent='La pregunta cambió. Volvé a buscar fuentes para actualizar la consulta.'});
+researchQuestion.addEventListener('input',()=>{if(mapResearchContext&&researchQuestion.value.trim()!==contextQuestion)clearMapResearchContext();if(preparedQuestion&&researchQuestion.value.trim()!==preparedQuestion)byId('research-status').textContent='La pregunta cambió. Volvé a buscar fuentes para actualizar la consulta.'});
 document.querySelectorAll('[data-research-example]').forEach(button=>button.onclick=()=>{clearMapResearchContext();researchQuestion.value=button.dataset.researchExample;findResearch()});
 researchQuestion.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();findResearch()}});
 // CHAT_HANDOFF_START
@@ -1473,14 +1475,14 @@ function regenerateCreator(){
   creatorSnapshot=creatorPacket.value;
 }
 byId('creator-prepare').onclick=()=>{
-  const material=creatorMaterial.value.trim(),format=document.querySelector('input[name="creator-format"]:checked')?.value||'Libre';
+  const material=creatorMaterial.value,format=document.querySelector('input[name="creator-format"]:checked')?.value||'Libre';
   creatorSourceList.replaceChildren();creatorSources.hidden=true;creatorCandidates=[];creatorSelected=new Set();
-  if(!material){creatorPrepared=null;creatorOutput.hidden=true;creatorPacket.value='';creatorStatus.textContent='Escribí tu pedido o pegá el material primero.';return}
+  if(!material.trim()){creatorPrepared=null;creatorOutput.hidden=true;creatorPacket.value='';creatorStatus.textContent='Escribí tu pedido o pegá el material primero.';return}
   creatorPrepared={material,format};
   if(creatorContext.checked){
     const query=creatorSearchQuery(material);
     if(query)creatorCandidates=searchAssistantSources(query,4,null,
-      r=>!['editorial','cuaderno','fuentes'].includes(r.page.id),(_id,provider)=>!provider.guidanceOnly);
+      r=>!['editorial','cuaderno','fuentes'].includes(r.page.id),(_id,provider)=>!provider.guidanceOnly,'editorial');
     creatorSelected=new Set(creatorCandidates);creatorSources.hidden=!creatorCandidates.length;
     for(const item of creatorCandidates){
       const row=make('div','');row.className='research-source';

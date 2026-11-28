@@ -31,7 +31,7 @@ function uniqueLines(value){
 function queryProfile(query){
  const n=normal(query),words=tokens(n),terms=[...new Set(words.filter(w=>w.length>=3&&!stop.has(w)).map(w=>w.length>5&&w.endsWith('es')?w.slice(0,-2):w.length>4&&w.endsWith('s')?w.slice(0,-1):w))];
  const deep=/\b(exhaustiv[oa]|investigacion profunda|informe integral|revision integral)\b/.test(n);
- const complex=deep||/\b(comparar|comparacion|comparame|evolucion\w*|serie historica|informe detallado|analisis detallado|historico|historica)\b/.test(n)||concepts(words,n).length>=3;
+ const complex=deep||/\b(diferencia|diferencias|ambas|ambos|compara|comparar|comparacion|comparame|evolucion\w*|serie historica|informe detallado|analisis detallado|historico|historica)\b/.test(n)||concepts(words,n).length>=3;
  const election=/\b(electoral\w*|eleccion\w*|votos?|escrutinio|sufragio|comicios|circuito electoral|mesa (?:numero |nro |n )?\d+)\b/.test(n);
  const geo=election||/\b(cartografia|geolocalizacion|mapas?|calles?|avenidas?|direcciones?|ubicacion|donde queda|donde esta|perimetro|circuitos? \d+|sedes de votacion)\b/.test(n)||/^\d{5}$/.test(n.trim());
  const opinion=/\b(encuestas?|opinion publica|sondeos?|haime|vox populi|focus groups?|percepcion|preocupaciones)\b/.test(n);

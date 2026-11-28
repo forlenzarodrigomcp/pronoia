@@ -325,7 +325,9 @@ try {
 
       assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
       const unrelated=await searchResearch('ornitorrincos cuánticos');
-      assert.equal(unrelated,'');
+      assert.match(unrelated,/Sin evidencia local recuperada/);
+      assert.equal(await page.locator('#research-sources input:checked').count(),0);
+      assert.doesNotMatch(unrelated,/FUENTE \d/);
       assert.equal(await page.locator('#research-map-context').isVisible(),false);
 
       // Cross-topic retrieval audit with public-data fixtures; inspect evidence, not the query text.

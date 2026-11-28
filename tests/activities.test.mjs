@@ -35,7 +35,8 @@ test('Actividades: contexto explícito distingue origen y no certifica territori
  assert.match(item.body,/pendientes de comprobación/);
  assert.match(activityScript,/setAssistantContext\(\{/);
  assert.match(activityScript,/registerAssistantSource\('actividades-locales',\{search:\(\)=>\[\]\}\)/);
- assert.match(activityScript,/registeredResearch\(request,2,id\)/);
+ assert.match(activityScript,/searchAssistantSources\(description,6,null,\(\)=>true,\(\)=>true,'activity'\)/);
+ assert.doesNotMatch(activityScript,/registeredResearch\(/);
  assert.match(activityScript,/exactamente dos páginas/);
  assert.match(activityScript,/Máximo 420 palabras/);
  assert.match(activityScript,/Página 1 — INFORMACIÓN/);

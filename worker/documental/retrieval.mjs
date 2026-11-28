@@ -64,34 +64,98 @@ function diversify(ranked,p){
  }
  return result;
 }
-searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true,includeSource=()=>true){
- const p=queryProfile(query);
+searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true,includeSource=()=>true,mode='research'){
+ const p=queryProfile(query),comm=mode!=='research';
  if(!p.n.trim()||limit<=0)return [];
- const accept=r=>includeDocument(r)&&admissible(p,r);
- // Direct handoffs keep their exact selected context; do not silently append other records from the same source.
  if(only&&typeof mapResearchContext!=='undefined'&&mapResearchContext?.sourceId===only)return [];
+ const trace={omitted:0,budget:0,duplicate:0,scope:0,failed:[]};
+ searchAssistantSources.trace=trace;
+ const legal=legalKeys(query);
+ const radio=p.n.match(/\b(?:radio(?: censal)?\s+)?(94\d{7})\b/);
  const exactTable=typeof electoralTableNumber==='function'&&electoralTableNumber(query);
- if(only||exactTable||typeof registeredResearch!=='function'){
-  return selectComplete(priorSearch(query,Math.max(limit,12),only,accept,includeSource),p.budget,p.maxEach,researchReference,limit);
+ const anniversary=/\baniversarios?\b/.test(p.n)&&p.places.length;
+ const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
+ const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley)\b/.test(p.n);
+ const placeNames={rg:'Río Grande',ush:'Ushuaia',tol:'Tolhuin'};
+ const source=only||(exactTable?'mesa-electoral':radio?'censo2022':null)||(anniversary?'agenda-fueguina':charter?'normativa':legislative&&!legal.length?'banco-legislativo':null);
+ const budget=mode==='activity'?6000:p.budget;
+ const accept=r=>admissible(p,r)&&(!comm||communicationEligible(evidenceRecord(r)));
+ if(typeof registeredResearch!=='function')return selectComplete(priorSearch(query,limit,source,r=>includeDocument(r)&&accept(r),includeSource),budget,p.maxEach,researchReference,limit);
+ if(comm&&(p.election||p.opinion||/\b(segmentar|persuadir|intencion de voto)\b/.test(p.n)))return [];
+ if(/\bbarrio\b/.test(p.n)&&/\b(censo|censal|nbi)\b/.test(p.n)&&!radio)return [];
+ const structured=[],seenIds=new Set();
+ const terms=[...new Set(lexemes(query))];
+ if(!terms.length&&!source&&!p.topics.length)return [];
+ const censusQuery=query.replace(/necesidades b[aá]sicas insatisfechas/gi,'NBI');
+ for(const [id,provider] of typeof assistantSources==='undefined'?[]:assistantSources){
+  if((source&&source!==id)||!includeSource(id,provider))continue;
+  if(comm&&!publicSources.has(id))continue;
+  try{
+   if(provider.enumerate){
+    structured.push(...catalogItems(provider));
+   }else{
+    const requests=anniversary&&id==='agenda-fueguina'?p.places.map(k=>'aniversario '+placeNames[k]):
+     charter&&id==='normativa'?p.places.map(k=>'Carta Orgánica de '+placeNames[k]):[id==='censo2022'?censusQuery:query];
+    for(const request of requests)structured.push(...registeredResearch(request,p.deep?32:16,id,includeSource));
+   }
+  }catch{trace.failed.push(id);}
  }
- let structured=[];
- // Each provider gets its own retrieval window; one busy source cannot exhaust the candidate pool.
- if(typeof assistantSources!=='undefined'&&assistantSources.size){
-  for(const [id,provider] of assistantSources){
-   if(!includeSource(id,provider))continue;
-   try{structured.push(...registeredResearch(query,p.deep?24:12,id,includeSource));}catch(e){console.warn('Pronoia: proveedor de consulta no disponible: '+id);}
+ if(typeof assistantSources==='undefined'||!assistantSources.size)structured.push(...registeredResearch(query,12,source,includeSource));
+ const all=getAssistantCorpus();
+ const stats=corpusStats(all);
+ const geographic=!source&&!legal.length&&p.geo?rankResearch(query,all.filter(r=>r.kind),12):[];
+ const staticItems=source||legal.length?[]:all.filter(r=>!r.kind&&includeDocument(r));
+ const ranked=[];
+ const quantitative=/\b(cuant\w*|matricula|serie|estadistic\w*|proporcion|porcentaje|tasa|indicador\w*)\b/.test(p.n);
+ const onshoreOnly=p.n.includes('onshore')&&!p.n.includes('offshore');
+ const offshoreOnly=p.n.includes('offshore')&&!p.n.includes('onshore');
+ const spn=/sector publico nacional|\bspn\b/.test(p.n);
+ const apn=/administracion publica nacional|\bapn\b/.test(p.n);
+ for(const item of [...structured,...staticItems,...geographic]){
+  const record=evidenceRecord(item);
+  if(seenIds.has(record.id))continue;
+  seenIds.add(record.id);
+  if(charter&&!normal(item.label).includes('carta organica'))continue;
+  const labelText=normal(item.label);
+  if((!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores'))||
+     (onshoreOnly&&labelText.includes('offshore'))||
+     (offshoreOnly&&labelText.includes('onshore'))||
+     (/\boficial\b/.test(p.n)&&/alternativ/.test(labelText)&&!/alternativ/.test(p.n))||
+     (spn&&!apn&&labelText.includes('administracion publica nacional'))||
+     (apn&&!spn&&labelText.includes('sector publico nacional'))){trace.scope++;continue;}
+  if(!accept(item)||legal.length&&!exactLaw(legal,item)||radio&&!String(item.label+' '+item.body).includes(radio[1])){trace.scope++;continue;}
+  if(source&&source!==item.sourceId)continue;
+  if(source==='banco-legislativo'&&!lexicalScore(terms,item,stats))continue;
+  if(legal.length||source){ranked.push({item,score:100+lexicalScore(terms,item,stats)});continue;}
+  const lexical=lexicalScore(terms,item,stats);
+  if(!lexical&&!item.sourceId&&!item.kind){
+   const f=fields(item);
+   if(!p.topics.some(t=>f.bt.includes(t)||f.lt.includes(t)))continue;
   }
- }else structured=registeredResearch(query,12,null,includeSource);
- const all=getAssistantCorpus().filter(accept);
- const geographic=p.geo?rankResearch(query,all.filter(r=>r.kind),p.deep?24:12):[];
- const candidates=[...structured.filter(r=>admissible(p,r)),...all.filter(r=>!r.kind),...geographic];
- const ranked=candidates.map((item,index)=>({item,index,score:relevance(p,item)}))
- .filter(x=>x.score>0||x.item.sourceId==='normativa'||(typeof assistantSources!=='undefined'&&assistantSources.get(x.item.sourceId)?.guidanceOnly))
- .sort((a,b)=>b.score-a.score||a.index-b.index);
- // When the user expressly asks for the legal library or professional criteria, preserve provider results.
- for(const x of ranked)if(!x.score)x.score=3;
- const top=ranked[0]?.score||0,threshold=Math.max(3,top*(p.deep?0.12:0.20));
- const eligible=ranked.filter(x=>x.score>=threshold||x.item.sourceId==='normativa'&&p.policy||typeof assistantSources!=='undefined'&&assistantSources.get(x.item.sourceId)?.guidanceOnly);
- return selectComplete(diversify(eligible.slice(0,p.deep?160:80),p),p.budget,p.maxEach,researchReference,limit);
+  const thematic=relevance(p,item);
+  const specialized=item.sourceId&&!['gestion-nacional'].includes(item.sourceId);
+  if(!lexical&&!specialized&&(!p.topics.length||!thematic))continue;
+  if(p.topics.length&&!thematic&&!specialized&&!item.sourceId)continue;
+  if(!p.policy&&record.kind==='legislative')continue;
+  if(!p.policy&&item.node?.closest?.('[data-area-content]')?.dataset?.areaContent==='politicas')continue;
+  if(record.sourceId==='gestion-nacional'&&record.scope==='nacional'&&p.places.length&&!p.namedNational)continue;
+  const label=normal(record.label),scopeHit=p.places.some(place=>label.includes(({rg:'rio grande',ush:'ushuaia',tol:'tolhuin'})[place]));
+  const descriptive=quantitative&&(record.kind==='table'||record.kind==='statistic'||record.kind==='indicador');
+  const pref=p.terms.filter(t=>t.length>3&&label.includes(t)).length;
+  let score=lexical+Math.min(30,thematic)*.32+pref*1.8+(descriptive?6:0)+(scopeHit?3:0);
+  if(specialized)score+=5;
+  if(record.kind==='statistic'&&/\b(censo|departamento|hogares)\b/.test(p.n))score+=12;
+  if(record.period&&p.n.includes(record.period.slice(0,4)))score+=4;
+  if(record.sourceId==='gestion-nacional'&&((spn&&label.includes('sector publico nacional'))||(apn&&label.includes('administracion publica nacional'))))score+=12;
+  if(score>=4&&(lexical>0||thematic>=8||specialized))ranked.push({item,score});
+ }
+ ranked.sort((a,b)=>b.score-a.score||evidenceRecord(a.item).id.localeCompare(evidenceRecord(b.item).id));
+ const top=ranked[0]?.score||0;
+ const coverage=p.topics.length>1||/\b(diferencia|ambas|ambos|comparar|compara)\b/.test(p.n);
+ const ratio=p.deep?.42:coverage?.4:p.complex?.63:.73;
+ const cutoff=legal.length||source?0:Math.max(5,top*ratio);
+ const eligible=ranked.filter(x=>x.score>=cutoff).slice(0,80);
+ const ordered=legal.length||source?eligible.map(x=>x.item):diversify(eligible,p);
+ return selectComplete(ordered,budget,p.maxEach,researchReference,limit,trace);
 };
 `;
