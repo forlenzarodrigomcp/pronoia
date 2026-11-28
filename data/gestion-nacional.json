@@ -549,6 +549,86 @@
       "role": "Informe del Ejecutivo",
       "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2025_-_documento_oficial.pdf",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-retenciones-industria-2025",
+      "title": "Eliminación de derechos de exportación industriales",
+      "org": "Ministerio de Economía",
+      "role": "Comunicación oficial de la medida",
+      "url": "https://www.argentina.gob.ar/node/464345",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-retenciones-granos-2025",
+      "title": "Reducción de derechos de exportación de granos y derivados",
+      "org": "Presidencia de la Nación",
+      "role": "Comunicación oficial de la medida",
+      "url": "https://www.argentina.gob.ar/node/487353",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-exportacion-cueros-2025",
+      "title": "Eliminación de visado previo para exportación de cueros y digitalización aduanera",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "role": "Comunicación oficial de la medida",
+      "url": "https://www.argentina.gob.ar/node/460470",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-exporta-simple-2026",
+      "title": "Exporta Simple: eliminación de topes para exportaciones",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "role": "Comunicación oficial de la medida",
+      "url": "https://www.argentina.gob.ar/noticias/el-gobierno-flexibiliza-el-regimen-exporta-simple-para-que-mas-pymes-y-emprendedores-puedan",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-courier-exportaciones-2026",
+      "title": "Courier: supresión del límite de valor para exportar",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "role": "Comunicación oficial de la medida",
+      "url": "https://www.argentina.gob.ar/noticias/el-gobierno-elimina-los-limites-de-valor-para-exportar-por-courier",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-reorganizacion-estatal-2025",
+      "title": "Reorganización de organismos nacionales",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "role": "Comunicación oficial de la medida",
+      "url": "https://www.argentina.gob.ar/node/466388",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-davos-2024",
+      "title": "Davos 2024: capitalismo, libertad y cooperación social",
+      "org": "Presidencia de la Nación",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50299-palabras-del-presidente-de-la-nacion-javier-milei-en-el-54-reunion-anual-del-foro-economico-mundial-de-davos",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-davos-2025",
+      "title": "Davos 2025: libertad individual y crítica cultural",
+      "org": "Presidencia de la Nación",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50848-discurso-del-presidente-de-la-nacion-javier-milei-desde-el-foro-de-davos-suiza",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-davos-2026",
+      "title": "Davos 2026: ética, mercados y eficiencia dinámica",
+      "org": "Presidencia de la Nación",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/51153-palabras-del-presidente-javier-milei-en-el-foro-economico-de-davos-2026",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "fuente-wef-buenos-aires-2024",
+      "title": "Foro Económico Mundial en Buenos Aires: orientación de la gestión",
+      "org": "Presidencia de la Nación",
+      "role": "Transcripción oficial",
+      "url": "https://www.casarosada.gob.ar/informacion/discursos/50736-palabras-del-presidente-de-la-nacion-javier-milei-en-el-evento-del-foro-economico-mundial-buenos-aires",
+      "checked": "2026-11-28"
     }
   ],
   "records": [
@@ -1835,6 +1915,272 @@
         "bitacora-inicio",
         "memoria-2024"
       ],
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "retenciones-industria-2025",
+      "date": "2025-05-07",
+      "title": "Eliminación de derechos de exportación industriales",
+      "org": "Ministerio de Economía",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "topics": [
+        "Comercio exterior",
+        "Industria",
+        "Desarrollo productivo",
+        "Desregulación"
+      ],
+      "sources": [
+        "fuente-retenciones-industria-2025"
+      ],
+      "summary": "El Decreto 305/2025 eliminó derechos de exportación para 4.411 productos industriales, según la comunicación oficial.",
+      "details": {
+        "Instrumento": "Decreto 305/2025",
+        "Cobertura informada": "88% de los productos industriales; 3.580 empresas inicialmente alcanzadas",
+        "Cambio": "Alícuotas de 3% a 4,5% pasan a cero para las posiciones comprendidas",
+        "Antecedente": "USD 3.804 millones exportados por esos productos en 2024"
+      },
+      "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "retenciones-granos-2025",
+      "date": "2025-12-12",
+      "title": "Reducción de derechos de exportación de granos y derivados",
+      "org": "Presidencia de la Nación",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "topics": [
+        "Comercio exterior",
+        "Economía",
+        "Desarrollo productivo"
+      ],
+      "sources": [
+        "fuente-retenciones-granos-2025"
+      ],
+      "summary": "El Decreto 877/2025 redujo alícuotas de derechos de exportación para granos y derivados.",
+      "details": {
+        "Instrumento": "Decreto 877/2025",
+        "Soja": "26% a 24%",
+        "Derivados de soja": "24,5% a 22,5%",
+        "Trigo y cebada": "9,5% a 7,5%",
+        "Maíz y sorgo": "9,5% a 8,5%",
+        "Girasol": "5,5% a 4,5%"
+      },
+      "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "exportacion-cueros-2025",
+      "date": "2025-03-21",
+      "title": "Eliminación de visado previo para exportación de cueros y digitalización aduanera",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación",
+        "Reducción de burocracia",
+        "Industria"
+      ],
+      "sources": [
+        "fuente-exportacion-cueros-2025"
+      ],
+      "summary": "ARCA derogó el visado sectorial para exportar cueros y modificó la declaración posterior al embarque para que pueda hacerse digitalmente.",
+      "details": {
+        "Instrumentos": "Resoluciones 5665 y 5666/2025",
+        "Sistema": "Sistema Informático MALVINA",
+        "Control": "Permanece a cargo de Aduana"
+      },
+      "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "exporta-simple-2026",
+      "date": "2026-05-14",
+      "title": "Exporta Simple: eliminación de topes para exportaciones",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación",
+        "Reducción de burocracia",
+        "Desarrollo productivo"
+      ],
+      "sources": [
+        "fuente-exporta-simple-2026"
+      ],
+      "summary": "La Resolución General Conjunta 5846/2026 amplió el régimen simplificado de exportaciones, eliminando límites de valor para productos sin derechos de exportación.",
+      "details": {
+        "Instrumento": "Resolución General Conjunta 5846/2026",
+        "Límite anual previo": "USD 600.000 FOB por exportador",
+        "Límite previo por operación": "USD 15.000 FOB",
+        "Excepción": "Los topes continúan para productos sujetos a derechos de exportación"
+      },
+      "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "courier-exportaciones-2026",
+      "date": "2026-07-29",
+      "title": "Courier: supresión del límite de valor para exportar",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-courier-exportaciones-2026"
+      ],
+      "summary": "ARCA modificó el régimen postal simplificado y eliminó el límite de valor FOB para exportaciones bajo esta modalidad.",
+      "details": {
+        "Instrumento": "Resolución General 5883/2026",
+        "Tope previo informado": "USD 3.000",
+        "Alcance": "Exportaciones mediante prestadores de servicios postales; no elimina todos los requisitos"
+      },
+      "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "reorganizacion-estatal-2025",
+      "date": "2025-05-22",
+      "title": "Reorganización de organismos nacionales",
+      "org": "Ministerio de Desregulación y Transformación del Estado",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "topics": [
+        "Modernización del Estado",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-reorganizacion-estatal-2025"
+      ],
+      "summary": "El Ejecutivo presentó cuatro decretos para reorganizar estructuras nacionales.",
+      "details": {
+        "Instrumentos": "Decretos 344, 345, 346 y 347/2025",
+        "Alcance anunciado": "Transformación, fusión o disolución de más de 40 organismos",
+        "Cautela": "No equivale a 40 disoluciones ejecutadas ni a ahorro fiscal medido"
+      },
+      "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "davos-2024",
+      "date": "2024-01-17",
+      "title": "Davos 2024: capitalismo, libertad y cooperación social",
+      "org": "Presidencia de la Nación",
+      "scope": "nacional",
+      "kind": "discurso",
+      "status": "discurso",
+      "topics": [
+        "Economía",
+        "Política exterior",
+        "Pobreza e ingresos"
+      ],
+      "sources": [
+        "fuente-davos-2024"
+      ],
+      "summary": "Milei defendió el mercado, la propiedad privada, la competencia y la cooperación social frente a las alternativas colectivistas. Utilizó comparaciones históricas sobre pobreza y crecimiento.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso público",
+        "Contexto": "54.ª reunión anual del Foro Económico Mundial",
+        "Clasificación de la declaración": "Argumentación política y económica; contrastar afirmaciones empíricas."
+      },
+      "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "davos-2025",
+      "date": "2025-01-23",
+      "title": "Davos 2025: libertad individual y crítica cultural",
+      "org": "Presidencia de la Nación",
+      "scope": "nacional",
+      "kind": "discurso",
+      "status": "discurso",
+      "topics": [
+        "Política exterior",
+        "Justicia",
+        "Economía"
+      ],
+      "sources": [
+        "fuente-davos-2025"
+      ],
+      "summary": "Milei retomó su diagnóstico de 2024 y criticó corrientes culturales y políticas que considera contrarias a la libertad individual.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso público",
+        "Contexto": "Foro Económico Mundial",
+        "Clasificación de la declaración": "Argumentación política y económica; contrastar afirmaciones empíricas."
+      },
+      "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "davos-2026",
+      "date": "2026-01-21",
+      "title": "Davos 2026: ética, mercados y eficiencia dinámica",
+      "org": "Presidencia de la Nación",
+      "scope": "nacional",
+      "kind": "discurso",
+      "status": "discurso",
+      "topics": [
+        "Economía",
+        "Política exterior",
+        "Educación",
+        "Desarrollo productivo"
+      ],
+      "sources": [
+        "fuente-davos-2026"
+      ],
+      "summary": "El presidente planteó la compatibilidad entre ética y mercados, vinculó la eficiencia dinámica con la Escuela Austríaca y destacó la formación y el capital humano.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso público",
+        "Contexto": "Foro Económico Mundial",
+        "Clasificación de la declaración": "Argumentación política y económica; contrastar afirmaciones empíricas."
+      },
+      "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original.",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "wef-buenos-aires-2024",
+      "date": "2024-10-23",
+      "title": "Foro Económico Mundial en Buenos Aires: orientación de la gestión",
+      "org": "Presidencia de la Nación",
+      "scope": "nacional",
+      "kind": "discurso",
+      "status": "discurso",
+      "topics": [
+        "Economía",
+        "Política exterior"
+      ],
+      "sources": [
+        "fuente-wef-buenos-aires-2024"
+      ],
+      "summary": "Milei presentó el rumbo económico adoptado por Argentina desde el inicio de su gestión, en contraste con el enfoque internacional de su intervención de Davos.",
+      "details": {
+        "Autor": "Javier Milei",
+        "Cargo": "Presidente de la Nación",
+        "Tipo de intervención": "Discurso público",
+        "Contexto": "Foro Económico Mundial en Buenos Aires",
+        "Clasificación de la declaración": "Argumentación política y económica; contrastar afirmaciones empíricas."
+      },
+      "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original.",
       "checked": "2026-11-28"
     }
   ]
