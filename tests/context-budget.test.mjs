@@ -91,3 +91,29 @@ test('Contexto: presupuestos por intención y protección frente a duplicados ma
  }
  assert.equal(box.pronoiaCompactEvidence(Array(30).fill(entries[0]),'consulta',x=>x).length,1);
 });
+
+test('Contexto v3: evita contaminación electoral y coincidencias territoriales sin tema',()=>{
+ const box=sandbox();
+ const economy={page:{id:'trabajo'},title:'Trabajo',label:'Mercado laboral',body:'Empleo privado y cuentapropistas, 2026',referenceText:'Indicador laboral · 2026 · INDEC'};
+ const electoral={page:{id:'geografia-electoral'},title:'Geografía electoral',label:'Río Grande',body:'Empleo de datos electorales, votos y mesas',referenceText:'Tabla electoral'};
+ const survey={page:{id:'encuestas'},title:'Opinión pública',label:'Encuesta de Río Grande',body:'Economía y empleo',referenceText:'Encuesta'};
+ const generic={page:{id:'territorio'},title:'Territorio',label:'Río Grande',body:'Localización de la ciudad',referenceText:'Ubicación'};
+ box.getAssistantCorpus=()=>[economy,electoral,survey,generic];
+ box.registeredResearch=()=>[];
+ box.assistantSources=new Map();
+ const r=box.searchAssistantSources('Situación económica y empleo en Río Grande');
+ assert.deepEqual(Array.from(r,x=>x.label),['Mercado laboral']);
+ assert.equal(box.searchAssistantSources('ornitorrincos cuánticos').length,0);
+});
+test('Contexto v3: conserva filas repetidas y no altera selección explícita',()=>{
+ const box=sandbox();
+ const r={referenceText:'Categoría A\n0 | 0\n0 | 0\nFuente: A\nFuente: A'};
+ assert.equal(box.researchReference(r),'Categoría A\n0 | 0\n0 | 0\nFuente: A');
+ box.mapResearchContext=r;
+ assert.equal(box.researchReference(r),r.referenceText);
+});
+test('Contexto v3: conserva material íntegro y permite documentos completos en consultas complejas',()=>{
+ const box=sandbox(),r={s:'x'.repeat(5500)};
+ assert.equal(box.pronoiaCompactEvidence([r],'Consulta breve',r=>r.s).length,0);
+ assert.equal(box.pronoiaCompactEvidence([r],'Comparación histórica',r=>r.s).length,1);
+});
