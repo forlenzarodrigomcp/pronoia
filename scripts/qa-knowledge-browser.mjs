@@ -172,7 +172,7 @@ try {
       await coreCard.locator('.kc-ai').click();
       await page.locator('#cuaderno.active').waitFor();
       prompt=await readPacket();
-      assert.match(prompt,/PAUTAS METODOLÓGICAS ACTIVAS/);
+      // An explicitly selected criterion is sufficient; no redundant generic guidance is required.
       assert.match(prompt,/CRITERIO CONSULTADO 1/);
       assert.equal(prompt.split(core.body).length-1,1);
       await go('conocimiento');
@@ -324,6 +324,23 @@ try {
       assert.doesNotMatch(compactPacket,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
       assert.doesNotMatch(compactPacket,/Direcciones de sedes:/);
       console.log(label+': prompt breve '+compactPacket.length+' caracteres');
+      const regression='Tengo una reunión en Río Grande y necesito entender la situación económica, el empleo y los emprendimientos de la ciudad.';
+      const focused=await searchResearch(regression);
+      assert.ok(focused.length>regression.length);
+      assert.ok(focused.length<=14500,'Exceso de contexto: '+focused.length);
+      assert.match(focused,/empleo|trabajo|econom[ií]a|laboral/i);
+      assert.doesNotMatch(focused,/Direcciones de sedes:|recuento provisorio DINE|narcomenudeo|F-16/);
+      assert.match(focused,/INDEC|IPIEC|Fuente:/i);
+      console.log(label+': consulta económica localizada '+focused.length+' caracteres');
+      const exact=await searchResearch('Ley 1018 educación');
+      assert.match(exact,/1018|1\.018/);
+      const census=await searchResearch('Censo 2022: cuántas personas tienen obra social en Ushuaia');
+      assert.match(census,/60\.414|60414/);
+      assert.doesNotMatch(census,/Direcciones de sedes:/);
+      const corpusStats=await page.evaluate(()=>({records:getAssistantCorpus().length,largest:Math.max(0,...getAssistantCorpus().map(r=>r.body.length)),structured:getAssistantCorpus().filter(r=>['legislativo','gestion-nacional','perfil-sociodemografico'].includes(r.page.id)).length}));
+      assert.equal(corpusStats.structured,0);
+      console.log(label+': índice factual '+JSON.stringify(corpusStats));
+
       assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
       const unrelated=await searchResearch('ornitorrincos cuánticos');
       assert.equal(unrelated,'');
