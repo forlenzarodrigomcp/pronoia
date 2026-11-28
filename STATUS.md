@@ -491,3 +491,5 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - Primera QA 6206087b-949b-46db-8fb4-4addea749aea: 82/82 pruebas ordinarias; Chromium llegó al panel de fuentes y falló por selector ambiguo de summary (cuatro elementos). ac3fea5c61996cb6b7be9bfb1953bd88be5bd79d refuerza contrato y a1e16233a3ab12c083ccbb8851b0532e9766b473 corrige selector y prueba nuevo formato. Pendiente segunda QA aislada. No publicado.
 
 - 2e81946ede23be07b2ead188294b1eba0e4006ae actualiza la documentación de producto. QA final en rama qa-ficha-ejecutiva-final, commit d825f86b40b42a733d68c1757b84c24860a7e5f2, build a94b5322-380e-485e-812f-712cf740f32b en ejecución. Los cambios posteriores al punto de QA son sólo documentación. Verificar resultado antes de integrar; no fusionar la rama con guardia intencional.
+
+- QA final a94b5322-380e-485e-812f-712cf740f32b: 82/82 pruebas ordinarias, Chromium real aprobado (28 rutas escritorio y 28 móvil), Wrangler dry-run 5999.14 KiB / gzip 1766.21 KiB. Único fallo intencional QA_ONLY_INTENTIONAL_DEPLOY_BLOCK. Apta para integración, autorizada por el propietario. No fusionar rama QA.
