@@ -110,37 +110,46 @@ export function createNationalCatalog(data, labels, id) {
       ].join('\n')
     };
   }
-  function search(query, limit = 8) {
-    const q = norm(query);
-    const geographic = /\b(tierra del fuego|tdf|fueguin\w*|ushuaia|rio grande|tolhuin)\b/.test(q);
-    const national = /\b(milei|gobierno nacional|gestion nacional|medidas nacionales|nacion|nacional|bcra|indec|desregulacion|rigi|presidencial|ministerio de seguridad)\b/.test(q);
-    const unfinished = /\b(no (?:estan|fueron|se han) implementad\w*|sin implement\w*|pendientes|solo anunciad\w*)\b/.test(q);
-    const queryYears = words(q).filter(t=>/^20\d{2}$/.test(t));
-    const historicalSeries = queryYears.length>0 && /\b(inflacion|ipc|desempleo|empleo|pobreza|eph|snic|equilibrio fiscal)\b/.test(q);
-    if (!national && (geographic || (!unfinished && !historicalSeries))) return [];
-    const terms = words(q).filter(word=>word.length>2 && !stop.has(word) && !/^20\d{2}$/.test(word));
-    const aliases = groups.filter(([pattern])=>pattern.test(q)).flatMap(([,items])=>items);
-    const targets = new Set([...terms,...aliases]);
-    const wantsSpeech = /\b(dijo|discurs\w*|declar\w*|promet\w*|disert\w*)\b/.test(q);
-    const wantsData = /\b(indicador\w*|estadistic\w*|evolucion|evolucionaron|tasa|cifra\w*|serie\w*|evidencia)\b/.test(q);
-    const wantsMeasures = /\b(medid\w*|reform\w*|implement\w*|decret\w*)\b/.test(q) && !wantsData;
-    const leadingTerms = aliases.length ? aliases : terms.filter(t=>!['tierra','fuego','tdf','ushuaia','fueguinas','resultados','medidas','fuentes','reformas','impacto','gestion','implementadas','indicadores','evidencia'].includes(t));
-    const candidates = ordered.flatMap(r=>{
-      if (geographic && r.scope!=='tdf' ||
-          unfinished && !['anuncio','proyecto','pendiente'].includes(r.status) ||
-          wantsSpeech && r.kind!=='discurso') return [];
-      const tokens = indexed.get(r.id);
-      const hit = token=>tokens.has(token)||token.length>=5&&[...tokens].some(w=>w.startsWith(token));
-      if (leadingTerms.length && !leadingTerms.some(hit) && !unfinished && (!geographic||aliases.length)) return [];
-      const title = new Set(words(r.title+' '+r.topics.join(' ')));
-      let score = [...targets].reduce((sum,t)=>sum+(title.has(t)?3:hit(t)?1:0),0);
-      if (score===0 && !unfinished && !geographic) return [];
-      if (queryYears.some(y=>r.date.startsWith(y)||tokens.has(y))) score+=3;
-      if (wantsSpeech && r.kind==='discurso' || wantsData && r.kind==='indicador' || wantsMeasures && r.kind==='medida') score+=7;
-      if (wantsMeasures && !unfinished && r.status==='implementada') score+=4;
+  function search(query, limit=8) {
+    const q=norm(query);
+    const geo=/\b(tierra del fuego|tdf|fueguin\w*|ushuaia|rio grande|tolhuin)\b/.test(q);
+    const national=/\b(milei|presidente|presidencial|gobierno nacional|gestion nacional|medidas nacionales|nacion|nacional|bcra|indec|desregulacion|rigi|ministerio de seguridad)\b/.test(q);
+    const local=/\b(gobernador|gobierno provincial|melella|municipal|intendente)\b/.test(q);
+    const pending=/\b(no (?:estan|fueron|se han) implementad\w*|sin implement\w*|pendientes|solo anunciad\w*)\b/.test(q);
+    const speech=/\b(dijo|discurs\w*|declar\w*|promet\w*|disert\w*)\b/.test(q);
+    const results=/\b(logr\w*|resultad\w*|avanc\w*)\b/.test(q);
+    const stats=/\b(indicador\w*|estadistic\w*|evolucion\w*|tasa|cifra\w*|serie\w*|evidencia)\b/.test(q);
+    const measures=/\b(medid\w*|reform\w*|implement\w*|decret\w*)\b/.test(q);
+    const years=words(q).filter(w=>/^20\d{2}$/.test(w));
+    const historic=years.length&&/\b(inflacion|ipc|desempleo|empleo|pobreza|eph|snic|equilibrio fiscal)\b/.test(q);
+    if(!national&&(geo||local||(!pending&&!historic&&!(results&&/\bgobierno\b/.test(q)))))return [];
+    const ignore=new Set([...stop,...'presidente presidencial javier hizo hacer hecho tuvo tener tomo cuales fueron dio dijo decir discursos discurso declaraciones declaracion logro logros resultados resultado avances avance medidas medida reformas reforma implemento implementadas implementados implementacion implementado anunciadas anunciados todavia pendientes pendiente fuentes fuente evidencia indicadores indicador datos dato cifras cifra evolucion evolucionaron evoluciono diciembre hasta durante informacion cuanto cuantos impacta afectan directamente impacto materia nivel abrir apertura mejorar cambio cambios compara comparar explica gobierno nacional gestion nacion nacionales tierra fuego tdf fueguino fueguinas fueguinos ushuaia rio grande tolhuin ministerio'.split(' ')]);
+    const terms=words(q).filter(w=>w.length>2&&!ignore.has(w)&&!/^20\d{2}$/.test(w));
+    const extra=[
+      [/export|retencion|comercio exterior|aduan|courier|import/,['exportacion','exportaciones','exportar','retenciones','aduana','aduanera','comercio','exterior','courier','importacion']],
+      [/educacion|escolar|alfabetiz|escuela|docent/,['educacion','alfabetizacion','escolar','escuelas','formacion']],
+      [/salud|hospital|vacuna|sanitar/,['salud','hospital','vacunas','sanitaria']],
+      [/energia|hidrocarbur|petroleo|gas\b/,['energia','hidrocarburos','petroleo','gas']],
+      [/pobreza|indigencia/,['pobreza','indigencia']]
+    ];
+    const aliases=[...groups,...extra].filter(([p])=>p.test(q)).flatMap(([,items])=>items);
+    const targets=[...new Set([...terms,...aliases])];
+    const broad=targets.length===0&&(national||pending||results||speech);
+    return ordered.flatMap(r=>{
+      if(geo&&r.scope!=='tdf'||pending&&!['anuncio','proyecto','pendiente'].includes(r.status)||speech&&r.kind!=='discurso')return [];
+      if(speech&&/\b(milei|presidente|presidencial)\b/.test(q)&&r.details.Autor!=='Javier Milei')return [];
+      const tokens=indexed.get(r.id);
+      const hit=t=>tokens.has(t)||(t.length>=5&&[...tokens].some(w=>w.startsWith(t)||t.startsWith(w)&&w.length>=5));
+      if(!broad&&!pending&&!targets.some(hit))return [];
+      if(broad&&results&&!speech&&!stats&&!['implementada','oficial','estadistico'].includes(r.status))return [];
+      const title=new Set(words(r.title+' '+r.topics.join(' ')));
+      let score=targets.reduce((sum,t)=>sum+(title.has(t)?4:hit(t)?1:0),0);
+      if(years.some(y=>r.date.startsWith(y)||tokens.has(y)))score+=3;
+      if(speech&&r.kind==='discurso'||stats&&r.kind==='indicador'||measures&&r.kind==='medida')score+=8;
+      if(results&&['implementada','oficial','estadistico'].includes(r.status))score+=6;
+      if(measures&&r.status==='implementada')score+=4;
       return [{r,score}];
-    });
-    return candidates.sort((a,b)=>b.score-a.score).slice(0,Math.max(0,limit)).map(({r})=>asResult(r));
+    }).sort((a,b)=>b.score-a.score).slice(0,Math.max(0,limit)).map(({r})=>asResult(r));
   }
   return {filter, search, asResult, sources, related, recordById};
 }
@@ -185,7 +194,7 @@ function attachNationalLibrary(data, catalog, states, providerId) {
     const disclosure=make('details');
     disclosure.className='gn-card';
     disclosure.dataset.gnId=row.id;
-    disclosure.append(make('summary',row.title));
+    const heading=make('summary');heading.append(make('strong',row.title));const preview=make('span',row.summary);preview.className='gn-preview';heading.append(preview);disclosure.append(heading);
     const content=make('div');
     content.append(make('p',row.date+' · '+row.org+' · '+states[row.status]),make('p',row.summary));
     const metadata=make('dl');
@@ -254,7 +263,7 @@ function attachNationalLibrary(data, catalog, states, providerId) {
   function selectView(id) {
     view=id;
     for (const button of tabs) button.setAttribute('aria-pressed',String(button.dataset.gnView===id));
-    q('overview').hidden=Boolean(id);
+    q('overview').hidden=Boolean(id);resetFilters();
     draw();
   }
   function resetFilters() {
@@ -264,7 +273,9 @@ function attachNationalLibrary(data, catalog, states, providerId) {
   q('reset').addEventListener('click',()=>{resetFilters();draw();q('search').focus();});
   q('search').addEventListener('input',draw);
   for (const name of ['topic','year','org','status']) q(name).addEventListener('change',draw);
+  for(const button of page.querySelectorAll('[data-gn-topic]'))button.addEventListener('click',()=>{selectView('');q('topic').value=button.dataset.gnTopic;draw();});
   draw();
+  q('fallback').hidden=true;
 }
 
 export const nationalScript = '(()=>{const data=JSON.parse(document.getElementById("gn-data").textContent);'+
@@ -282,15 +293,18 @@ export function renderNationalManagement(html, data) {
   const count=kind=>data.records.filter(r=>r.kind===kind).length;
   const overview='<p id="gn-overview">'+count('medida')+' medidas y resultados · '+count('discurso')+
     ' intervenciones · '+count('indicador')+' fichas de indicadores · '+data.sources.length+' fuentes.</p>';
+  const sourceById=new Map(data.sources.map(s=>[s.id,s]));
+  const fallbackCards=[...data.records].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).map(r=>'<details class="gn-card" data-gn-id="'+escapeHtml(r.id)+'"><summary><strong>'+escapeHtml(r.title)+'</strong><span class="gn-preview">'+escapeHtml(r.summary)+'</span></summary><div><p>'+escapeHtml(r.date+' · '+r.org+' · '+states[r.status])+'</p><dl>'+Object.entries(r.details).map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>'+(r.quote?'<blockquote cite="'+escapeHtml(sourceById.get(r.quote.source).url)+'">'+escapeHtml(r.quote.text)+'</blockquote>':'')+'<p>Alcance y límites: '+escapeHtml(r.limits)+'</p><ul>'+r.sources.map(id=>'<li><a href="'+escapeHtml(sourceById.get(id).url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(sourceById.get(id).title)+'</a></li>').join('')+'</ul></div></details>').join('');
+  const topicButtons='<div class="gn-topics">'+data.topics.map(t=>'<button type="button" data-gn-topic="'+escapeHtml(t)+'">'+escapeHtml(t)+' · '+data.records.filter(r=>r.topics.includes(t)).length+'</button>').join('')+'</div>';
   const markup='<section class="page" id="gestion-nacional"><h1>Gestión Nacional</h1>'+
     '<p class="lead">Discursos, medidas e indicadores del Gobierno nacional desde el 10 de diciembre de 2023. Última verificación '+escapeHtml(data.verified)+'.</p>'+
-    '<div class="gn-views" role="group" aria-label="Vistas de Gestión Nacional">'+tabs+'</div>'+overview+
+    '<div class="gn-views" role="group" aria-label="Vistas de Gestión Nacional">'+tabs+'</div>'+overview+topicButtons+
     '<div class="gn-controls"><label>Buscar fichas<input id="gn-search" type="search"></label>'+
     select('topic','Tema')+select('year','Año de ficha')+select('org','Organismo')+select('status','Estado')+
     '<button id="gn-reset" type="button">Limpiar filtros</button></div>'+
     '<div id="gn-inventory" hidden><h2>Inventario de fuentes</h2><p>Las normas prueban su publicación y las declaraciones documentan lo informado. Cada indicador conserva período y cobertura. Los cambios observados requieren evidencia adicional para atribuirlos a una política.</p><ul id="gn-source-list"></ul></div>'+
-    '<p id="gn-count" role="status"></p><p id="gn-empty" hidden>No se encontraron fichas para los filtros seleccionados.</p><div id="gn-list"></div></section>';
-  const css='#gestion-nacional [hidden]{display:none!important}#gestion-nacional .gn-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#gestion-nacional [aria-pressed=true]{background:#3e2755;color:#fff}#gestion-nacional .gn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}#gestion-nacional .gn-controls label{display:grid;gap:4px;min-width:0}#gestion-nacional .gn-controls :is(input,select){width:100%;min-width:0}#gestion-nacional .gn-card{overflow-wrap:anywhere;margin:10px 0}#gestion-nacional .gn-card dt{font-weight:700}#gestion-nacional .gn-card dd{margin:0 0 8px}#gestion-nacional .gn-card blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid #705488}';
+    '<p id="gn-fallback">Las fichas se pueden abrir sin filtros; si estos no responden, recargá la página.</p><p id="gn-count" role="status">'+data.records.length+' de '+data.records.length+' fichas</p><p id="gn-empty" hidden>No se encontraron fichas para los filtros seleccionados.</p><div id="gn-list">'+fallbackCards+'</div></section>';
+  const css='#gestion-nacional .gn-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#gestion-nacional .gn-card{border:1px solid #a49bad;border-radius:12px;padding:14px}#gestion-nacional .gn-card summary{cursor:pointer}#gestion-nacional .gn-preview{display:block;font-weight:400;margin:6px 0;line-height:1.5}#gestion-nacional [hidden]{display:none!important}#gestion-nacional .gn-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#gestion-nacional [aria-pressed=true]{background:#3e2755;color:#fff}#gestion-nacional .gn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}#gestion-nacional .gn-controls label{display:grid;gap:4px;min-width:0}#gestion-nacional .gn-controls :is(input,select){width:100%;min-width:0}#gestion-nacional .gn-card{overflow-wrap:anywhere;margin:10px 0}#gestion-nacional .gn-card dt{font-weight:700}#gestion-nacional .gn-card dd{margin:0 0 8px}#gestion-nacional .gn-card blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid #705488}';
   return html.replace(navAnchor,()=>'<a class="nav-child" data-id="gestion-nacional" href="#gestion-nacional">Gestión Nacional</a>'+navAnchor)
     .replace(pageAnchor,()=>markup+pageAnchor).replace('</style>',()=>css+'</style>')
     .replace('</body>',()=>'<script type="application/json" id="gn-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+
