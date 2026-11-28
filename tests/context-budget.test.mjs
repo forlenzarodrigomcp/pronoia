@@ -65,3 +65,29 @@ test('Contexto: combina fuentes estructuradas y estadísticas sin coincidencias 
  assert.ok(result.includes(economic));
  assert.ok(!result.includes(other));
 });
+
+test('Contexto: no elimina filas de datos repetidas ni modifica material del usuario',()=>{
+ const box=sandbox();
+ const ref='Indicador | Cantidad\nA | 0\nA | 0\nFuente: A\nFuente: A';
+ assert.equal(box.researchReference({referenceText:ref}),'Indicador | Cantidad\nA | 0\nA | 0\nFuente: A');
+ const text='Texto literal\nFUENTE 1\nNo modificar\n'+'X'.repeat(24000);
+ assert.ok(box.creatorPrompt('Libre',text,['Documento']).startsWith(text));
+});
+test('Contexto: no confunde reunión de trabajo con mesa electoral',()=>{
+ const box=sandbox();
+ const doc={page:{id:'trabajo'},title:'Trabajo',label:'Empleo',body:'Datos laborales',referenceText:'Serie de empleo'};
+ const geo={page:{id:'geolocalizacion'},kind:'zone',body:'Ubicación de mesas de votación',referenceText:'Mesa electoral'};
+ box.getAssistantCorpus=()=>[doc,geo];
+ assert.equal(box.searchAssistantSources('mesa de trabajo sobre empleo',8).length,1);
+ assert.equal(box.searchAssistantSources('mesas electorales',8).length,2);
+});
+test('Contexto: presupuestos por intención y protección frente a duplicados masivos',()=>{
+ const box=sandbox();
+ const entries=Array.from({length:24},(_,i)=>('Ficha '+i+'\n'+'A'.repeat(1950)));
+ for(const [q,max] of [['consulta simple',6000],['cómo evolucionó el empleo',12000],['investigación profunda',25000]]){
+  const chosen=box.pronoiaCompactEvidence(entries,q,x=>x);
+  assert.ok(chosen.length>0);
+  assert.ok(chosen.reduce((sum,x)=>sum+x.length+40,0)<=max);
+ }
+ assert.equal(box.pronoiaCompactEvidence(Array(30).fill(entries[0]),'consulta',x=>x).length,1);
+});
