@@ -65,3 +65,27 @@ test('Gestión Nacional: navegación, sintaxis y hash CSP exacto con conexión b
   assert.match(csp,/connect-src 'none'/);
   assert.ok(csp.includes("'sha256-"+hash+"'"));
 });
+
+test('Gestión Nacional: la biblioteca se puede leer y desplegar sin ejecución de su script',()=>{
+  const html=renderNationalManagement(read('index.html'),data);
+  const section=html.slice(html.indexOf('<section class="page" id="gestion-nacional">'),html.indexOf('<section class="page" id="fuentes">'));
+  assert.equal((section.match(/<details class="gn-card"/g)||[]).length,data.records.length);
+  assert.equal((section.match(/class="gn-preview"/g)||[]).length,data.records.length);
+  assert.match(section,/54 de 54 fichas|[0-9]+ de [0-9]+ fichas/);
+  assert.match(section,/data-gn-id="retenciones-industria-2025"/);
+  assert.match(section,/data-gn-id="davos-2024"/);
+  assert.match(section,/https:\/\/www\.argentina\.gob\.ar\/node\/464345/);
+});
+
+test('Gestión Nacional: preguntas naturales y búsquedas de exportación',()=>{
+  const general=catalog.search('¿Cuáles son los logros del gobierno?');
+  assert.ok(general.length>1);
+  assert.ok(general.every(item=>['implementada','oficial','estadistico'].includes(catalog.recordById.get(item.recordId).status)));
+  assert.ok(ids(catalog.search('¿Qué dijo el presidente sobre la inflación?')).includes('asuncion-2023'));
+  assert.ok(ids(catalog.search('¿Qué discursos dio Milei?')).includes('davos-2026'));
+  const exports=catalog.search('¿Qué medidas tomó el Gobierno nacional para abrir las exportaciones?');
+  assert.ok(ids(exports).includes('exporta-simple-2026'));
+  assert.ok(ids(exports).includes('retenciones-industria-2025'));
+  assert.equal(catalog.search('¿Cuáles son los logros del gobierno provincial?').length,0);
+  assert.equal(catalog.search('Gestión Nacional: ornitorrinco de Neptuno').length,0);
+});
