@@ -71,12 +71,12 @@ try {
       assert.equal(await denied.text(),'');
     }
   }
-  browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:JSON.parse(process.env.PRONOIA_CHROMIUM_ARGS||'[]')});
   const screens = [
     ['escritorio', {viewport:{width:1440,height:900}}],
     ['móvil', {...devices['Pixel 7'],viewport:{width:390,height:844}}]
   ];
   for (const [label, screen] of screens) {
+    browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:JSON.parse(process.env.PRONOIA_CHROMIUM_ARGS||'[]')});
     const context = await browser.newContext({...screen,...contextOptions});
     const errors=[], external=[];
     await context.route('**/*', route => {
@@ -289,6 +289,8 @@ try {
       console.log(label+': '+routes.length+' rutas, persistencia, prompts, regresiones, CSP y desbordes OK');
     } finally {
       await context.close();
+      await browser.close();
+      browser = undefined;
     }
   }
 } finally {
