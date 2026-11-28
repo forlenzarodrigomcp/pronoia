@@ -89,3 +89,77 @@ test('Gestión Nacional: preguntas naturales y búsquedas de exportación',()=>{
   assert.equal(catalog.search('¿Cuáles son los logros del gobierno provincial?').length,0);
   assert.equal(catalog.search('Gestión Nacional: ornitorrinco de Neptuno').length,0);
 });
+
+test('Gestión Nacional: el cliente es texto estático, no depende de helpers del empaquetador',()=>{
+  assert.ok(nationalScript.includes(createNationalCatalog.toString()),'El catálogo del cliente debe coincidir con el catálogo probado');
+  assert.doesNotMatch(nationalScript,/\b__name\s*\(/);
+  assert.doesNotMatch(read('worker/national-management.mjs'),/attachNationalLibrary\.toString\(|createNationalCatalog\.toString\(/);
+  const html=renderNationalManagement(read('index.html'),data);
+  for(const id of ['topic','year','org','status']){
+    const select=html.match(new RegExp('<select id="gn-'+id+'">([\\s\\S]*?)</select>'));
+    assert.ok(select&&select[1].includes('</option><option value="'),'Filtro sin opciones: '+id);
+  }
+  assert.match(html,/id="gn-source-list"><li>/);
+  assert.match(html,/id="gn-interactive" hidden/);
+  assert.match(html,/data-gn-ask hidden/);
+});
+
+test('Gestión Nacional: el script realmente servido inicializa controles y proveedor IA',()=>{
+  class Node{
+    constructor(dataset={}){this.dataset=dataset;this.hidden=false;this.value='';this.children=[];this.listeners={};this.attributes={};}
+    addEventListener(name,fn){this.listeners[name]=fn;}
+    click(){this.listeners.click?.();}
+    setAttribute(name,val){this.attributes[name]=val;}
+    replaceChildren(...nodes){this.children=nodes;}
+    querySelectorAll(selector){return this.queries?.[selector]??[];}
+    querySelector(selector){return this.querySelectorAll(selector)[0];}
+    focus(){}
+  }
+  const nodes=new Map(['list','topic','year','org','status','search','count','empty','inventory','overview','topics','reset','interactive','fallback'].map(id=>['gn-'+id,new Node()]));
+  const get=id=>nodes.get('gn-'+id);
+  const page=new Node();
+  nodes.set('gestion-nacional',page);
+  nodes.set('gn-data',{textContent:JSON.stringify(data)});
+  const tabs=['','medida','discurso','indicador','tdf','documento'].map(id=>new Node({gnView:id}));
+  const topics=data.topics.map(t=>new Node({gnTopic:t}));
+  page.queries={'[data-gn-view]':tabs,'[data-gn-topic]':topics};
+  const cards=data.records.map(row=>{
+    const node=new Node({gnId:row.id});
+    node.queries={'[data-gn-related]':(row.related??[]).map(id=>new Node({gnRelated:id})),'[data-gn-ask]':[new Node()],'summary':[new Node()]};
+    return node;
+  });
+  get('list').queries={'[data-gn-id]':cards};
+  let source,selected;
+  const result=new Function('document','registerAssistantSource','researchReference','setAssistantContext','location',nationalScript+'\nreturn researchReference;')(
+    {getElementById:id=>nodes.get(id)},
+    (id,p)=>{assert.equal(id,'gestion-nacional');source=p;},
+    x=>x.referenceText,
+    (item,q)=>{selected={item,q};},
+    {origin:'https://test.invalid',pathname:'/'}
+  );
+  assert.equal(page.dataset.gnReady,'true');
+  assert.equal(page.dataset.gnAssistantReady,'true');
+  assert.equal(get('interactive').hidden,false);
+  assert.equal(get('fallback').hidden,true);
+  assert.equal(get('list').children.length,data.records.length);
+  tabs[2].click();
+  assert.ok(get('list').children.every(n=>data.records.find(r=>r.id===n.dataset.gnId).kind==='discurso'));
+  assert.equal(tabs[2].attributes['aria-pressed'],'true');
+  topics.find(t=>t.dataset.gnTopic==='Comercio exterior').click();
+  assert.equal(get('topic').value,'Comercio exterior');
+  assert.ok(get('list').children.length>0);
+  assert.ok(get('list').children.every(n=>data.records.find(r=>r.id===n.dataset.gnId).topics.includes('Comercio exterior')));
+  get('search').value='ornitorrinco';
+  get('search').listeners.input();
+  assert.equal(get('list').children.length,0);
+  assert.equal(get('empty').hidden,false);
+  get('reset').click();
+  assert.equal(get('list').children.length,data.records.length);
+  tabs[5].click();
+  assert.equal(get('inventory').hidden,false);
+  const first=cards.find(n=>n.dataset.gnId==='ipc-2026');
+  first.querySelector('[data-gn-ask]').click();
+  assert.equal(selected.item.recordId,'ipc-2026');
+  assert.match(result(selected.item),/#gestion-nacional/);
+  assert.ok(source.search('¿Qué discursos dio Milei?').length>0);
+});

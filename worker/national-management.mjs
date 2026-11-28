@@ -154,155 +154,39 @@ export function createNationalCatalog(data, labels, id) {
   return {filter, search, asResult, sources, related, recordById};
 }
 
-function attachNationalLibrary(data, catalog, states, providerId) {
-  const page = document.getElementById('gestion-nacional');
-  if (!page) return;
-  const q = suffix=>document.getElementById('gn-'+suffix);
-  const make = (tag, value)=>{
-    const node=document.createElement(tag);
-    if (value!==undefined) node.textContent=value;
-    return node;
-  };
-  const appendOptions = (field, items)=>items.forEach(item=>{
-    const option=make('option',item);
-    option.value=item;
-    field.append(option);
-  });
-  appendOptions(q('topic'),data.topics);
-  appendOptions(q('year'),[...new Set(data.records.map(r=>r.date.slice(0,4)))].sort().reverse());
-  appendOptions(q('org'),[...new Set(data.records.map(r=>r.org))].sort((a,b)=>a.localeCompare(b,'es')));
-  for (const [key,label] of Object.entries(states)) {
-    const option=make('option',label);
-    option.value=key;
-    q('status').append(option);
-  }
-  let view='';
-  function sourceLink(s) {
-    const a=make('a',s.title);
-    a.href=s.url;
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-    return a;
-  }
-  function card(row) {
-    const disclosure=make('details');
-    disclosure.className='gn-card';
-    disclosure.dataset.gnId=row.id;
-    const heading=make('summary');heading.append(make('strong',row.title));const preview=make('span',row.summary);preview.className='gn-preview';heading.append(preview);disclosure.append(heading);
-    const content=make('div');
-    content.append(make('p',row.date+' · '+row.org+' · '+states[row.status]),make('p',row.summary));
-    const metadata=make('dl');
-    for (const [key,value] of Object.entries(row.details)) metadata.append(make('dt',key),make('dd',value));
-    content.append(metadata);
-    if (row.quote) {
-      const citation=make('blockquote',row.quote.text);
-      const source=catalog.sources(row).find(item=>item.id===row.quote.source);
-      citation.cite=source.url;
-      content.append(citation);
-    }
-    content.append(make('p','Límites: '+row.limits),make('p','Verificado: '+row.checked));
-    const refs=make('ul');
-    for (const source of catalog.sources(row)) {
-      const ref=make('li');
-      ref.append(sourceLink(source),document.createTextNode(' · '+source.role));
-      refs.append(ref);
-    }
-    content.append(refs);
-    const linked=catalog.related(row);
-    if (linked.length) {
-      const links=make('ul');
-      for (const record of linked) {
-        const li=make('li');
-        const open=make('button',record.title);
-        open.type='button';
-        open.addEventListener('click',()=>{
-          resetFilters();
-          selectView('');
-          const target=[...q('list').children].find(node=>node.dataset.gnId===record.id);
-          if (target) {
-            target.open=true;
-            target.querySelector('summary').focus();
-          }
-        });
-        li.append(open);
-        links.append(li);
-      }
-      content.append(make('p','Fichas relacionadas'),links);
-    }
-    const ask=make('button','Consultar ficha en el asistente');
-    ask.type='button';
-    ask.addEventListener('click',()=>setAssistantContext(catalog.asResult(row),
-      'Gestión Nacional: explicá '+row.title+' y distinguí la evidencia, el alcance y sus límites.'));
-    content.append(ask);
-    disclosure.append(content);
-    return disclosure;
-  }
-  function draw() {
-    const rows=catalog.filter({
-      view, topic:q('topic').value, year:q('year').value, org:q('org').value,
-      status:q('status').value, query:q('search').value
-    });
-    q('count').textContent=rows.length+' de '+data.records.length+' fichas';
-    q('empty').hidden=rows.length!==0;
-    q('list').replaceChildren(...rows.map(card));
-    q('inventory').hidden=view!=='documento';
-  }
-  const sources=q('source-list');
-  for (const source of data.sources) {
-    const li=make('li');
-    li.append(sourceLink(source),document.createTextNode(' · '+source.org+' · '+source.role));
-    sources.append(li);
-  }
-  const tabs=[...page.querySelectorAll('[data-gn-view]')];
-  function selectView(id) {
-    view=id;
-    for (const button of tabs) button.setAttribute('aria-pressed',String(button.dataset.gnView===id));
-    q('overview').hidden=Boolean(id);q('topics').hidden=Boolean(id);resetFilters();
-    draw();
-  }
-  function resetFilters() {
-    for (const field of ['search','topic','year','org','status']) q(field).value='';
-  }
-  for (const tab of tabs) tab.addEventListener('click',()=>selectView(tab.dataset.gnView));
-  q('reset').addEventListener('click',()=>{resetFilters();draw();q('search').focus();});
-  q('search').addEventListener('input',draw);
-  for (const name of ['topic','year','org','status']) q(name).addEventListener('change',draw);
-  for(const button of page.querySelectorAll('[data-gn-topic]'))button.addEventListener('click',()=>{selectView('');q('topic').value=button.dataset.gnTopic;draw();});
-  draw();
-  q('fallback').hidden=true;
-  if(typeof registerAssistantSource==='function'&&typeof researchReference==='function'){
-    const priorReference=researchReference;
-    researchReference=function(item){return item?.sourceId===providerId?item.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#gestion-nacional':priorReference(item);};
-    registerAssistantSource(providerId,{search:catalog.search});
-  }
-}
 
-export const nationalScript = '(()=>{const data=JSON.parse(document.getElementById("gn-data").textContent);'+
-  'const labels='+JSON.stringify(states)+',id='+JSON.stringify(providerId)+';'+
-  '('+attachNationalLibrary.toString()+')(data,('+createNationalCatalog.toString()+')(data,labels,id),labels,id);})();';
+// Static browser source. Never serialize a function at runtime: Wrangler transforms functions and injects module-local helpers.
+export const nationalScript = "(()=>{\nfunction createNationalCatalog(data, labels, id) {\n  const norm = value => String(value??'').normalize('NFD').replace(/\\p{M}/gu,'').toLowerCase();\n  const words = value => norm(value).match(/[a-z0-9]+/g)??[];\n  const sourceById = new Map(data.sources.map(s=>[s.id,s]));\n  const recordById = new Map(data.records.map(r=>[r.id,r]));\n  const ordered = [...data.records].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));\n  const details = r => Object.entries(r.details);\n  const sources = r => r.sources.map(key=>sourceById.get(key));\n  const related = r => (r.related??[]).map(key=>recordById.get(key));\n  const list = r => [r.title,r.org,r.summary,r.date,r.status,...r.topics,...(r.tags??[]),\n    ...details(r).flat(),r.quote?.text,r.scope==='tdf'?'Tierra del Fuego fueguino TDF':'Gobierno nacional'];\n  const indexed = new Map(ordered.map(r=>[r.id,new Set(words(list(r).join(' ')))]));\n  const stop = new Set('que cuales cual como en el la las los a de del por un una y o se al sobre desde para con fueron estan son su este esta hoy gobierno nacional gestion milei argentina argentinos'.split(' '));\n  const groups = [\n    [/desregul|burocrac|tramite/,['desregulacion','modernizacion','burocracia']],\n    [/empleo|desempleo|salari|laboral|desocup/,['empleo','desempleo','desocupacion','laboral','salarios']],\n    [/fiscal|presupuest|superavit|deficit/,['fiscal','presupuestaria','superavit','deficit']],\n    [/seguridad|delito|homicid/,['seguridad','snic','homicidios']],\n    [/inflacion|ipc|precios/,['inflacion','ipc','precios']],\n    [/monetari|cambiari|bcra/,['monetaria','bcra','bandas','cambiario']]\n  ];\n  function filter({view, topic, year, org, status, query}) {\n    const terms = words(query);\n    return ordered.filter(r=>\n      (view==='tdf'?r.scope==='tdf':!view||view===r.kind) &&\n      (!topic||r.topics.includes(topic)) && (!year||r.date.startsWith(year)) &&\n      (!org||r.org===org) && (!status||r.status===status) &&\n      terms.every(t=>[...indexed.get(r.id)].some(w=>w.includes(t))));\n  }\n  function asResult(r) {\n    const documentLinks = sources(r).map(s=>s.title+' · '+s.role+' · '+s.url);\n    return {\n      title:'Gestión Nacional', label:r.title, body:r.summary, sourceId:id, recordId:r.id,\n      referenceText:[\n        r.title, r.date+' · '+r.org+' · '+labels[r.status],\n        'Alcance: '+(r.scope==='tdf'?'vínculo documentado con Tierra del Fuego':'Nacional'),\n        r.summary, ...details(r).map(([key,value])=>key+': '+value),\n        ...(r.quote ? ['Cita documental: «'+r.quote.text+'» ('+sourceById.get(r.quote.source).title+')'] : []),\n        'Límites: '+r.limits, 'Verificación: '+r.checked, ...documentLinks,\n        ...related(r).map(item=>'Relacionado: '+item.title+' · '+item.date+' · '+sources(item)[0].url)\n      ].join('\\n')\n    };\n  }\n  function search(query, limit=8) {\n    const q=norm(query);\n    const geo=/\\b(tierra del fuego|tdf|fueguin\\w*|ushuaia|rio grande|tolhuin)\\b/.test(q);\n    const national=/\\b(milei|presidente|presidencial|gobierno nacional|gestion nacional|medidas nacionales|nacion|nacional|bcra|indec|desregulacion|rigi|ministerio de seguridad)\\b/.test(q);\n    const local=/\\b(gobernador|gobierno provincial|melella|municipal|intendente)\\b/.test(q);\n    const pending=/\\b(no (?:estan|fueron|se han) implementad\\w*|sin implement\\w*|pendientes|solo anunciad\\w*)\\b/.test(q);\n    const speech=/\\b(dijo|discurs\\w*|declar\\w*|promet\\w*|disert\\w*)\\b/.test(q);\n    const results=/\\b(logr\\w*|resultad\\w*|avanc\\w*)\\b/.test(q);\n    const stats=/\\b(indicador\\w*|estadistic\\w*|evolucion\\w*|tasa|cifra\\w*|serie\\w*|evidencia)\\b/.test(q);\n    const measures=/\\b(medid\\w*|reform\\w*|implement\\w*|decret\\w*)\\b/.test(q);\n    const years=words(q).filter(w=>/^20\\d{2}$/.test(w));\n    const historic=years.length&&/\\b(inflacion|ipc|desempleo|empleo|pobreza|eph|snic|equilibrio fiscal)\\b/.test(q);\n    if(!national&&(geo||local||(!pending&&!historic&&!(results&&/\\bgobierno\\b/.test(q)))))return [];\n    const ignore=new Set([...stop,...'presidente presidencial javier hizo hacer hecho tuvo tener tomo cuales fueron dio dijo decir discursos discurso declaraciones declaracion logro logros resultados resultado avances avance medidas medida reformas reforma implemento implementadas implementados implementacion implementado anunciadas anunciados todavia pendientes pendiente fuentes fuente evidencia indicadores indicador datos dato cifras cifra evolucion evolucionaron evoluciono diciembre hasta durante informacion cuanto cuantos impacta afectan directamente impacto materia nivel abrir apertura mejorar cambio cambios compara comparar explica gobierno nacional gestion nacion nacionales tierra fuego tdf fueguino fueguinas fueguinos ushuaia rio grande tolhuin ministerio'.split(' ')]);\n    const terms=words(q).filter(w=>w.length>2&&!ignore.has(w)&&!/^20\\d{2}$/.test(w));\n    const extra=[\n      [/export|retencion|comercio exterior|aduan|courier|import/,['exportacion','exportaciones','exportar','retenciones','aduana','aduanera','comercio','exterior','courier','importacion']],\n      [/educacion|escolar|alfabetiz|escuela|docent/,['educacion','alfabetizacion','escolar','escuelas','formacion']],\n      [/salud|hospital|vacuna|sanitar/,['salud','hospital','vacunas','sanitaria']],\n      [/energia|hidrocarbur|petroleo|gas\\b/,['energia','hidrocarburos','petroleo','gas']],\n      [/pobreza|indigencia/,['pobreza','indigencia']]\n    ];\n    const aliases=[...groups,...extra].filter(([p])=>p.test(q)).flatMap(([,items])=>items);\n    const targets=[...new Set([...terms,...aliases])];\n    const broad=targets.length===0&&(national||pending||results||speech);\n    return ordered.flatMap(r=>{\n      if(geo&&r.scope!=='tdf'||pending&&!['anuncio','proyecto','pendiente'].includes(r.status)||speech&&r.kind!=='discurso')return [];\n      if(speech&&/\\b(milei|presidente|presidencial)\\b/.test(q)&&r.details.Autor!=='Javier Milei')return [];\n      const tokens=indexed.get(r.id);\n      const hit=t=>tokens.has(t)||(t.length>=5&&[...tokens].some(w=>w.startsWith(t)||t.startsWith(w)&&w.length>=5));\n      if(!broad&&!pending&&!(aliases.length?aliases.some(hit):targets.some(hit)))return [];\n      if(broad&&results&&!speech&&!stats&&!['implementada','oficial','estadistico'].includes(r.status))return [];\n      const title=new Set(words(r.title+' '+r.topics.join(' ')));\n      let score=targets.reduce((sum,t)=>sum+(title.has(t)?4:hit(t)?1:0),0);if(aliases.length&&aliases.some(t=>title.has(t)))score+=5;\n      if(years.some(y=>r.date.startsWith(y)||tokens.has(y)))score+=3;\n      if(speech&&r.kind==='discurso'||stats&&r.kind==='indicador'||measures&&r.kind==='medida')score+=8;\n      if(results&&['implementada','oficial','estadistico'].includes(r.status))score+=6;\n      if(measures&&r.status==='implementada')score+=4;\n      return [{r,score}];\n    }).sort((a,b)=>b.score-a.score).slice(0,Math.max(0,limit)).map(({r})=>asResult(r));\n  }\n  return {filter, search, asResult, sources, related, recordById};\n}\nfunction attachNationalLibrary(data,catalog,labels,id) {\n  const page=document.getElementById('gestion-nacional');\n  if(!page)return;\n  const q=name=>document.getElementById('gn-'+name);\n  const list=q('list');\n  const cards=new Map([...list.querySelectorAll('[data-gn-id]')].map(node=>[node.dataset.gnId,node]));\n  if(cards.size!==data.records.length)throw Error('Biblioteca nacional incompleta');\n  const tabs=[...page.querySelectorAll('[data-gn-view]')];\n  let view='';\n  function draw(){\n    const rows=catalog.filter({view,topic:q('topic').value,year:q('year').value,org:q('org').value,status:q('status').value,query:q('search').value});\n    list.replaceChildren(...rows.map(row=>cards.get(row.id)));\n    q('count').textContent=rows.length+' de '+data.records.length+' fichas';\n    q('empty').hidden=rows.length!==0;\n    q('inventory').hidden=view!=='documento';\n  }\n  function reset(){for(const name of ['search','topic','year','org','status'])q(name).value='';}\n  function choose(next){\n    view=next;\n    reset();\n    for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.gnView===view));\n    q('overview').hidden=Boolean(view);\n    q('topics').hidden=Boolean(view);\n    draw();\n  }\n  for(const tab of tabs)tab.addEventListener('click',()=>choose(tab.dataset.gnView));\n  for(const button of page.querySelectorAll('[data-gn-topic]'))button.addEventListener('click',()=>{\n    choose('');q('topic').value=button.dataset.gnTopic;draw();\n  });\n  q('reset').addEventListener('click',()=>{reset();draw();q('search').focus();});\n  q('search').addEventListener('input',draw);\n  for(const name of ['topic','year','org','status'])q(name).addEventListener('change',draw);\n  for(const [key,node] of cards){\n    for(const button of node.querySelectorAll('[data-gn-related]'))button.addEventListener('click',()=>{\n      choose('');const target=cards.get(button.dataset.gnRelated);\n      if(target){target.open=true;target.querySelector('summary').focus();}\n    });\n  }\n  draw();\n  q('interactive').hidden=false;\n  q('fallback').hidden=true;\n  page.dataset.gnReady='true';\n  if(typeof registerAssistantSource==='function'&&typeof researchReference==='function'&&typeof setAssistantContext==='function'){\n    const prior=researchReference;\n    researchReference=function(item){return item?.sourceId===id?item.referenceText+'\\nSección de Pronoia: '+location.origin+location.pathname+'#gestion-nacional':prior(item);};\n    registerAssistantSource(id,{search:catalog.search});\n    for(const [key,node] of cards){\n      const ask=node.querySelector('[data-gn-ask]');\n      ask.hidden=false;\n      ask.addEventListener('click',()=>{\n        const row=catalog.recordById.get(key);\n        setAssistantContext(catalog.asResult(row),'Gestión Nacional: explicá '+row.title+' y distinguí la evidencia, el alcance y sus límites.');\n      });\n    }\n    page.dataset.gnAssistantReady='true';\n  }\n}\nconst data=JSON.parse(document.getElementById('gn-data').textContent);\nconst labels={\"anuncio\":\"Anuncio\",\"proyecto\":\"Proyecto\",\"aprobada\":\"Medida aprobada\",\"reglamentada\":\"Medida reglamentada\",\"implementada\":\"Implementación documentada\",\"oficial\":\"Resultado informado\",\"estadistico\":\"Evidencia estadística\",\"discurso\":\"Declaración original\",\"documento\":\"Documento de gestión\",\"pendiente\":\"Estado pendiente de verificación\"};\nconst id='gestion-nacional';\nattachNationalLibrary(data,createNationalCatalog(data,labels,id),labels,id);\n})();";
 
 export function renderNationalManagement(html, data) {
   validateNationalData(data);
   const slots=[navAnchor,pageAnchor,'</body>'];
   if (slots.some(slot=>html.split(slot).length!==2)) throw Error('Anclaje de Gestión Nacional incompatible');
-  const select=(id, label)=>'<label>'+label+'<select id="gn-'+id+'"><option value="">Todos</option></select></label>';
+  const select=(id,label,items)=>'<label>'+escapeHtml(label)+'<select id="gn-'+id+'"><option value="">Todos</option>'+items.map(([value,name])=>'<option value="'+escapeHtml(value)+'">'+escapeHtml(name)+'</option>').join('')+'</select></label>';
+  const pairs=values=>values.map(value=>[value,value]);
   const views=[['','Vista general'],['medida',kinds.medida],['discurso',kinds.discurso],['indicador',kinds.indicador],
     ['tdf','Tierra del Fuego'],['documento',kinds.documento]];
   const tabs=views.map(([id,label])=>'<button type="button" data-gn-view="'+id+'" aria-pressed="'+String(!id)+'">'+label+'</button>').join('');
   const count=kind=>data.records.filter(r=>r.kind===kind).length;
   const overview='<div id="gn-overview" class="gn-metrics">'+[['Medidas y resultados',count('medida')],['Intervenciones',count('discurso')],['Indicadores',count('indicador')],['Fuentes',data.sources.length]].map(([label,n])=>'<div><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div>';
   const sourceById=new Map(data.sources.map(s=>[s.id,s]));
-  const fallbackCards=[...data.records].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).map(r=>'<details class="gn-card" data-gn-id="'+escapeHtml(r.id)+'"><summary><strong>'+escapeHtml(r.title)+'</strong><span class="gn-preview">'+escapeHtml(r.summary)+'</span></summary><div><p>'+escapeHtml(r.date+' · '+r.org+' · '+states[r.status])+'</p><dl>'+Object.entries(r.details).map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>'+(r.quote?'<blockquote cite="'+escapeHtml(sourceById.get(r.quote.source).url)+'">'+escapeHtml(r.quote.text)+'</blockquote>':'')+'<p>Alcance y límites: '+escapeHtml(r.limits)+'</p><ul>'+r.sources.map(id=>'<li><a href="'+escapeHtml(sourceById.get(id).url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(sourceById.get(id).title)+'</a></li>').join('')+'</ul></div></details>').join('');
+  const recordById=new Map(data.records.map(r=>[r.id,r]));
+  const sourceLink=source=>'<a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.title)+'</a>';
+  const fallbackCards=[...data.records].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).map(r=>{
+    const linked=(r.related??[]).map(id=>'<li><button type="button" data-gn-related="'+escapeHtml(id)+'">'+escapeHtml(recordById.get(id).title)+'</button></li>').join('');
+    return '<details class="gn-card" data-gn-id="'+escapeHtml(r.id)+'"><summary><span class="gn-meta">'+escapeHtml(r.date+' · '+states[r.status]+' · '+r.org)+'</span><strong>'+escapeHtml(r.title)+'</strong><span class="gn-preview">'+escapeHtml(r.summary)+'</span></summary><div><p>'+r.topics.map(escapeHtml).join(' · ')+'</p><dl>'+Object.entries(r.details).map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>'+(r.quote?'<blockquote cite="'+escapeHtml(sourceById.get(r.quote.source).url)+'">'+escapeHtml(r.quote.text)+'</blockquote>':'')+'<p><strong>Fuentes originales</strong></p><ul>'+r.sources.map(id=>'<li>'+sourceLink(sourceById.get(id))+' · '+escapeHtml(sourceById.get(id).role)+'</li>').join('')+'</ul><p>Alcance y límites: '+escapeHtml(r.limits)+'</p><p>Verificación documental: '+escapeHtml(r.checked)+'</p>'+(linked?'<p>Fichas relacionadas</p><ul>'+linked+'</ul>':'')+'<button type="button" data-gn-ask hidden>Consultar ficha en el asistente</button></div></details>';
+  }).join('');
+  const sourceList=data.sources.map(source=>'<li>'+sourceLink(source)+' · '+escapeHtml(source.org)+' · '+escapeHtml(source.role)+'</li>').join('');
   const topicButtons='<details id="gn-topics"><summary>Explorar las '+data.topics.length+' temáticas</summary><div class="gn-topics">'+data.topics.map(t=>'<button type="button" data-gn-topic="'+escapeHtml(t)+'">'+escapeHtml(t)+' · '+data.records.filter(r=>r.topics.includes(t)).length+'</button>').join('')+'</div></details>';
   const markup='<section class="page" id="gestion-nacional"><h1>Gestión Nacional</h1>'+
     '<p class="lead">Discursos, medidas e indicadores del Gobierno nacional desde el 10 de diciembre de 2023. Última verificación '+escapeHtml(data.verified)+'.</p>'+
-    '<div class="gn-views" role="group" aria-label="Vistas de Gestión Nacional">'+tabs+'</div>'+overview+topicButtons+
+    '<div id="gn-interactive" hidden><div class="gn-views" role="group" aria-label="Vistas de Gestión Nacional">'+tabs+'</div>'+overview+topicButtons+
     '<div class="gn-controls"><label>Buscar fichas<input id="gn-search" type="search"></label>'+
-    select('topic','Tema')+select('year','Año de ficha')+select('org','Organismo')+select('status','Estado')+
-    '<button id="gn-reset" type="button">Limpiar filtros</button></div>'+
-    '<div id="gn-inventory" hidden><h2>Inventario de fuentes</h2><p>Las normas prueban su publicación y las declaraciones documentan lo informado. Cada indicador conserva período y cobertura. Los cambios observados requieren evidencia adicional para atribuirlos a una política.</p><ul id="gn-source-list"></ul></div>'+
-    '<p id="gn-fallback">Las fichas se pueden abrir sin filtros; si estos no responden, recargá la página.</p><p id="gn-count" role="status">'+data.records.length+' de '+data.records.length+' fichas</p><p id="gn-empty" hidden>No se encontraron fichas para los filtros seleccionados.</p><div id="gn-list">'+fallbackCards+'</div></section>';
-  const css='#gestion-nacional .gn-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:16px 0}#gestion-nacional .gn-metrics>div{border:1px solid #a49bad;border-radius:12px;padding:14px;display:grid;gap:5px}#gestion-nacional .gn-metrics strong{font-size:1.6rem}#gestion-nacional .gn-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#gestion-nacional .gn-card{border:1px solid #a49bad;border-radius:12px;padding:14px}#gestion-nacional .gn-card summary{cursor:pointer}#gestion-nacional .gn-preview{display:block;font-weight:400;margin:6px 0;line-height:1.5}#gestion-nacional [hidden]{display:none!important}#gestion-nacional .gn-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#gestion-nacional [aria-pressed=true]{background:#3e2755;color:#fff}#gestion-nacional .gn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}#gestion-nacional .gn-controls label{display:grid;gap:4px;min-width:0}#gestion-nacional .gn-controls :is(input,select){width:100%;min-width:0}#gestion-nacional .gn-card{overflow-wrap:anywhere;margin:10px 0}#gestion-nacional .gn-card dt{font-weight:700}#gestion-nacional .gn-card dd{margin:0 0 8px}#gestion-nacional .gn-card blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid #705488}';
+    select('topic','Tema',pairs(data.topics))+select('year','Año de ficha',pairs([...new Set(data.records.map(r=>r.date.slice(0,4)))].sort().reverse()))+select('org','Organismo',pairs([...new Set(data.records.map(r=>r.org))].sort((a,b)=>a.localeCompare(b,'es'))))+select('status','Estado',Object.entries(states))+
+    '<button id="gn-reset" type="button">Limpiar filtros</button></div></div>'+
+    '<div id="gn-inventory" hidden><h2>Inventario de fuentes</h2><p>Las normas prueban su publicación y las declaraciones documentan lo informado. Cada indicador conserva período y cobertura. Los cambios observados requieren evidencia adicional para atribuirlos a una política.</p><ul id="gn-source-list">'+sourceList+'</ul></div>'+
+    '<p id="gn-fallback">Las fichas están disponibles. Los controles interactivos requieren que el módulo se inicialice.</p><p id="gn-count" role="status">'+data.records.length+' de '+data.records.length+' fichas</p><p id="gn-empty" hidden>No se encontraron fichas para los filtros seleccionados.</p><div id="gn-list">'+fallbackCards+'</div></section>';
+  const css='#gestion-nacional .gn-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:16px 0}#gestion-nacional .gn-metrics>div{border:1px solid #a49bad;border-radius:12px;padding:14px;display:grid;gap:5px}#gestion-nacional .gn-metrics strong{font-size:1.6rem}#gestion-nacional .gn-topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#gestion-nacional .gn-card{border:1px solid #a49bad;border-radius:12px;padding:14px}#gestion-nacional .gn-card summary{cursor:pointer}#gestion-nacional .gn-card summary strong,#gestion-nacional .gn-meta{display:block}#gestion-nacional .gn-meta{font-size:.83em;opacity:.8;margin-bottom:6px}#gestion-nacional .gn-preview{display:block;font-weight:400;margin:6px 0;line-height:1.5}#gestion-nacional [hidden]{display:none!important}#gestion-nacional .gn-views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#gestion-nacional [aria-pressed=true]{background:#3e2755;color:#fff}#gestion-nacional .gn-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}#gestion-nacional .gn-controls label{display:grid;gap:4px;min-width:0}#gestion-nacional .gn-controls :is(input,select){width:100%;min-width:0}#gestion-nacional .gn-card{overflow-wrap:anywhere;margin:10px 0}#gestion-nacional .gn-card dt{font-weight:700}#gestion-nacional .gn-card dd{margin:0 0 8px}#gestion-nacional .gn-card blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid #705488}';
   return html.replace(navAnchor,()=>'<a class="nav-child" data-id="gestion-nacional" href="#gestion-nacional">Gestión Nacional</a>'+navAnchor)
     .replace(pageAnchor,()=>markup+pageAnchor).replace('</style>',()=>css+'</style>')
     .replace('</body>',()=>'<script type="application/json" id="gn-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+
