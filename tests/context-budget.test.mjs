@@ -117,3 +117,22 @@ test('Contexto v3: conserva material íntegro y permite documentos completos en 
  assert.equal(box.pronoiaCompactEvidence([r],'Consulta breve',r=>r.s).length,0);
  assert.equal(box.pronoiaCompactEvidence([r],'Comparación histórica',r=>r.s).length,1);
 });
+
+test('Contexto v3: edición textual no añade documentos y conserva material literal y criterio activo',()=>{
+ const box=sandbox();
+ box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[
+  {recordId:'e01',label:'Edición mínima',body:'Criterio editado por usuario'},
+  {recordId:'e04',label:'Gacetilla informativa',body:'Regla de prensa'},
+  {recordId:'e11',label:'Copy breve',body:'Regla de redes'}
+ ]}]]);
+ const material='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal.';
+ const prompt=box.creatorPrompt('Libre',material,['Dato documental innecesario']);
+ assert.ok(prompt.includes(material));
+ assert.match(prompt,/Criterio editado por usuario/);
+ assert.doesNotMatch(prompt,/Dato documental innecesario|Regla de prensa|Regla de redes/);
+ assert.ok(prompt.length<1500);
+ const enriched=box.creatorPrompt('Gacetilla de prensa','Corregí y verificá los datos de este texto.',['Fuente relevante']);
+ assert.match(enriched,/Fuente relevante/);
+ assert.match(enriched,/Regla de prensa/);
+ assert.doesNotMatch(enriched,/Regla de redes/);
+});
