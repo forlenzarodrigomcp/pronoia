@@ -276,6 +276,51 @@ try {
       assert.match(await readPacket(),/No contiene población/);
       await page.locator('#research-map-clear').click();
 
+      // Institutional activities: local data, explicit consent, no automatic transmission.
+      await go('actividades');
+      await noOverflow('actividades');
+      assert.match(await page.locator('#act-count').innerText(),/^0 de 0/);
+      await page.locator('#act-new').click();
+      await page.locator('#act-save').click();
+      assert.match(await page.locator('#act-error').innerText(),/Completá/);
+      const activityTitle='Visita institucional de prueba <b>literal</b>';
+      await page.locator('#act-title').fill(activityTitle);
+      await page.locator('#act-date').fill('2026-12-04');
+      await page.locator('#act-place').selectOption('Ushuaia');
+      await page.locator('#act-type').selectOption('Visita a establecimiento');
+      await page.locator('#act-topic').fill('Educación');
+      await page.locator('#act-objective').fill('Relevar información pública');
+      await page.locator('#act-save').click();
+      assert.match(await page.locator('#act-count').innerText(),/^1 de 1/);
+      assert.equal(await page.locator('#act-list h3').innerText(),activityTitle);
+      assert.equal(await page.locator('#act-list h3 b').count(),0);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
+      page.once('dialog',d=>d.accept());
+      await page.locator('#act-persist').check();
+      await page.reload();
+      await go('actividades');
+      assert.match(await page.locator('#act-count').innerText(),/^1 de 1/);
+      await page.getByRole('button',{name:'Editar',exact:true}).click();
+      await page.locator('#act-state').selectOption('Realizada');
+      await page.locator('#act-save').click();
+      await page.locator('#act-filter-state').selectOption('Prevista');
+      assert.equal(await page.locator('#act-empty').isVisible(),true);
+      await page.locator('#act-reset').click();
+      await page.locator('#act-search').fill('educacion');
+      assert.match(await page.locator('#act-count').innerText(),/^1 de 1/);
+      await page.getByRole('button',{name:'Preparar ficha en Asistente IA',exact:true}).click();
+      await page.locator('#cuaderno.active').waitFor();
+      const activityPacket=await readPacket();
+      assert.ok(activityPacket.includes(activityTitle));
+      assert.match(activityPacket,/no constituye encuesta/);
+      await page.locator('#research-map-clear').click();
+      await go('actividades');
+      await page.locator('#act-persist').uncheck();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
+      page.once('dialog',d=>d.accept());
+      await page.getByRole('button',{name:'Eliminar',exact:true}).click();
+      assert.match(await page.locator('#act-count').innerText(),/^0 de 0/);
+
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );
