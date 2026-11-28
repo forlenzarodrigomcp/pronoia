@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+import {activityModelScript} from '../worker/activity-model.mjs';
+import {activityScript,renderActivities} from '../worker/activities.mjs';
+import {serve} from '../worker/serve.mjs';
+const model=vm.runInNewContext(activityModelScript+'\n;({actRecord,actDate,actLoad,actList,actContext})');
+const now='2026-11-28T10:00:00Z';
+const valid={title:'Visita de prueba',date:'2026-12-04',time:'10:30',place:'Ushuaia',type:'Visita a establecimiento',state:'Prevista',topic:'Educación',location:'Edificio ficticio',objective:'Relevar servicios',notes:'Observación de prueba'};
+const record=(raw=valid,id='a-1')=>model.actRecord(raw,id,now);
+test('Actividades: contrato, fechas reales, campos y validación',()=>{
+ assert.equal(record().title,valid.title);
+ assert.equal(record().createdAt,now);
+ assert.equal(model.actDate('2028-02-29'),true);
+ for(const date of ['2026-02-29','2026-04-31','2026-13-01','2026-1-01'])assert.equal(model.actDate(date),false);
+ for(const raw of [{...valid,title:''},{...valid,time:'25:00'},{...valid,place:'Desconocida'},{...valid,state:'X'},{...valid,notes:'a'.repeat(1801)}])assert.throws(()=>record(raw));
+ assert.equal(model.actRecord({...record(),title:'Editada'},'a-1','2026-11-29T00:00:00Z').createdAt,now);
+});
+test('Actividades: almacenamiento versionado, duplicados, filtros y orden',()=>{
+ const a=record(),b=record({...valid,title:'Reunión de prueba',date:'2026-12-01',place:'Río Grande',state:'Realizada'},'a-2');
+ const loaded=model.actLoad(JSON.stringify({version:1,records:[a,b]}));
+ assert.equal(loaded.length,2);
+ assert.equal(model.actList(loaded)[0].id,'a-2');
+ assert.equal(model.actList(loaded,{query:'educacion',place:'Ushuaia'})[0].id,'a-1');
+ assert.equal(model.actList(loaded,{state:'Realizada'}).length,1);
+ assert.equal(model.actList(loaded,{query:'ornitorrinco'}).length,0);
+ for(const raw of ['{',JSON.stringify({version:2,records:[]}),JSON.stringify({version:1,records:[a,a]})])assert.throws(()=>model.actLoad(raw));
+});
+test('Actividades: contexto explícito distingue origen y no certifica territorio',()=>{
+ const item=model.actContext(record());
+ assert.equal(item.sourceId,'actividades-locales');
+ assert.match(item.referenceText,/no constituye encuesta/);
+ assert.match(item.body,/Localidad declarada: Ushuaia/);
+ assert.match(item.body,/pendientes de comprobación/);
+ assert.match(activityScript,/setAssistantContext\(item,/);
+ assert.doesNotMatch(activityScript,/registerAssistantSource\s*\(/);
+ assert.doesNotMatch(activityScript,/\bfetch\s*\(|__name\s*\(/);
+ assert.doesNotThrow(()=>new vm.Script(activityScript));
+});
+test('Actividades: ruta independiente y CSP exacta, sin relajar seguridad',async()=>{
+ const html=renderActivities('<html><style></style><body><a class="nav-child" data-id="agenda" href="#agenda">Agenda y efemérides</a><section class="page" id="agenda"></section></body></html>');
+ assert.match(html,/data-id="actividades"/);
+ assert.match(html,/id="act-persist" type="checkbox"/);
+ assert.match(html,/id="agenda"/);
+ assert.ok(html.includes('<script>'+activityScript+'</script>'));
+ const res=await serve(new Request('https://example.invalid/'),{},html);
+ const csp=res.headers.get('Content-Security-Policy');
+ assert.ok(csp.includes("'sha256-"+createHash('sha256').update(activityScript).digest('base64')+"'"));
+ assert.match(csp,/connect-src 'none'/);
+ assert.doesNotMatch(csp,/script-src[^;]*unsafe-inline/);
+});
