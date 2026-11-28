@@ -17,4 +17,9 @@ import knowledge from '../data/knowledge-criteria.json';
 import { renderKnowledge } from './knowledge.mjs';
 
 const page=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
-export default { fetch: (request, env) => withAuth(request, env, () => serve(request, env, page)) };
+export default { fetch: (request, env) => withAuth(request, env, () => {
+  if (env.PRONOIA_INSTANCE !== 'tdf') {
+    return new Response(null, {status:503, headers:{'Cache-Control':'private, no-store'}});
+  }
+  return serve(request, env, page);
+}) };

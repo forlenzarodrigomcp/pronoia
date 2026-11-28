@@ -29,7 +29,7 @@ test('Conocimiento: ensamblaje con módulos existentes, sintaxis y CSP exacta',a
  assert.match(csp,/connect-src 'none'/);assert.equal((html.match(/class="agenda-card"/g)||[]).length,49);
  assert.equal((html.match(/class="leg-record(?: leg-new)?"/g)||[]).length,124);
  assert.equal((html.match(/data-kc-id="/g)||[]).length,23);
- assert.match(read('worker/entry.mjs'),/withAuth\(request, env, \(\) => serve\(request, env, page\)\)/);
+ assert.match(read('worker/entry.mjs'),/withAuth\(request, env, \(\) => \{/);
 });
 function fixture(storage=new Map()){
  const node=()=>({value:'',textContent:'',hidden:false,checked:true,events:{},addEventListener(k,fn){this.events[k]=fn}});
