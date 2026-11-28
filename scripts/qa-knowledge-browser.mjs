@@ -214,6 +214,64 @@ try {
       await page.getByRole('button',{name:'Fuentes y metodología',exact:true}).click();
       assert.ok(await page.locator('#gn-source-list li').count()>20);
       await noOverflow('fuentes de Gestión Nacional');
+      // Exercise existing controls, not just route visibility, in the authenticated full application.
+      await go('agenda');
+      assert.match(await page.locator('#agenda-count').innerText(),/^49 de 49 fechas/);
+      await page.locator('#agenda-month').selectOption('11');
+      assert.match(await page.locator('#agenda-count').innerText(),/^8 de 49 fechas/);
+      await page.locator('#agenda-type').selectOption('Feriado provincial');
+      assert.match(await page.locator('#agenda-count').innerText(),/^1 de 49 fechas/);
+      const agendaCard = page.locator('.agenda-card:visible').first();
+      await agendaCard.locator('summary').click();
+      await agendaCard.locator('.agenda-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/#agenda/);
+      await go('agenda');
+      await page.locator('#agenda-reset').click();
+      await page.locator('#agenda-search').fill('ornitorrinco');
+      assert.ok(await page.locator('#agenda-empty').isVisible());
+      await page.locator('#agenda-reset').click();
+      assert.match(await page.locator('#agenda-count').innerText(),/^49 de 49 fechas/);
+
+      await go('legislativo');
+      assert.match(await page.locator('#leg-count').innerText(),/^124 de 124 antecedentes/);
+      await page.locator('#leg-level').selectOption('Municipal');
+      assert.match(await page.locator('#leg-count').innerText(),/^13 de 124 antecedentes/);
+      const legCard = page.locator('.leg-record:visible').first();
+      await legCard.locator('summary').click();
+      await legCard.locator('.leg-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/#legislativo/);
+      await go('legislativo');
+      await page.locator('#leg-reset').click();
+      await page.locator('#leg-search').fill('ornitorrinco');
+      assert.ok(await page.locator('#leg-empty').isVisible());
+      await page.locator('#leg-reset').click();
+      assert.match(await page.locator('#leg-count').innerText(),/^124 de 124 antecedentes/);
+
+      await go('perfil-sociodemografico');
+      const cq = id=>page.locator('#census22-'+id);
+      await cq('places').getByRole('button',{name:'Ushuaia',exact:true}).click();
+      assert.equal(await cq('scope').inputValue(),'Ushuaia|U');
+      await cq('scope').locator('xpath=ancestor::details').evaluate(d=>{d.open=true;});
+      await cq('scope').selectOption('Ushuaia');
+      await cq('group').selectOption('Salud');
+      assert.match(await cq('profile-content').innerText(),/60\\.414/);
+      await cq('profile-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/#perfil-sociodemografico/);
+      await page.locator('#research-map-clear').click();
+      await go('perfil-sociodemografico');
+      await cq('places').getByRole('button',{name:'Río Grande',exact:true}).click();
+      await cq('tabs').locator('[data-view="map-view"]').click();
+      await cq('neighborhood-search').fill('Chacra XIII');
+      await cq('neighborhood-choice').selectOption('Río Grande|Chacra XIII');
+      assert.equal(await cq('radio').inputValue(),'');
+      await cq('neighborhood-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/No contiene población/);
+      await page.locator('#research-map-clear').click();
+
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );
