@@ -400,7 +400,9 @@ try {
       const exactMaterial='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal de QA.';
       const editorialAudit=await creator('Libre',exactMaterial);
       assert.ok(editorialAudit.includes(exactMaterial));
-      assert.ok(editorialAudit.length<=4000);
+      assert.ok(editorialAudit.length<=4000,'Edición textual: '+editorialAudit.length+' caracteres');
+      assert.doesNotMatch(editorialAudit,/ANTECEDENTES DOCUMENTALES DE PRONOIA/);
+      console.log(label+': edición textual '+editorialAudit.length+' caracteres');
       await go('cuaderno');
 
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
