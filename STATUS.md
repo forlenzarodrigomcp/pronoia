@@ -533,3 +533,5 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 ## Motor documental · referencia local del 28/11/2026
 
 Rama motor-documental-evaluacion desde 34b6e70f45490cf5fbc2ceb6cc772451e0b77a0e. El delta desde 1543241f es exclusivamente documental. En el checkout limpio, node --test pasó 93/93. El siguiente hito congela preguntas y etiquetas antes de tocar el ranking. La medición usa la aplicación autenticada en loopback y los controles de cada modo.
+
+Hito A (anterior 0fb7b7c). Benchmark prefijado de 80 consultas, 20 reservadas, scripts/eval-retrieval.mjs y docs/evaluacion/base.json. Chromium completó 28 rutas en escritorio y móvil. En desarrollo, recall macro 0,696 y cobertura de juicios 29,4 %. La búsqueda de una ley provincial ficticia sobre educación añadió 3825 caracteres de evidencia. Siguiente paso: contrato documental, elegibilidad y ranking.

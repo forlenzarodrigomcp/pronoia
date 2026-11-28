@@ -1,0 +1,1275 @@
+[
+  {
+    "id": "estadistica-01",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Cómo evolucionó la planta provincial de empleo público entre 1992 y 2024? Incluí la discrepancia del primer dato.",
+    "split": "dev",
+    "essential": [
+      [
+        "empleo:Empleo público histórico"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "25.618",
+      "5.139",
+      "5.708"
+    ]
+  },
+  {
+    "id": "estadistica-02",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Necesito los puestos del empleo privado industrial fueguino en 2023 y marzo de 2026. Si no hay serie de todo el sector privado, aclaralo.",
+    "split": "dev",
+    "essential": [
+      [
+        "trabajo:Indicadores y definiciones",
+        "trabajo:Trabajo",
+        "trabajo:Lectura de conjunto"
+      ]
+    ],
+    "useful": [
+      "trabajo:Vacíos de información"
+    ],
+    "forbidden": [
+      "empleo:Empleo público histórico"
+    ],
+    "literals": [
+      "10.969",
+      "6.616"
+    ]
+  },
+  {
+    "id": "estadistica-03",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Qué proporción de la matrícula fue pública en 2025 y sobre qué matrícula total se calculó?",
+    "split": "dev",
+    "essential": [
+      [
+        "educación:Indicadores y definiciones"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "77,68%",
+      "52.421"
+    ]
+  },
+  {
+    "id": "estadistica-04",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Cuántos anotados en el Plan Sumar había en agosto de 2024?",
+    "split": "holdout",
+    "essential": [
+      [
+        "salud:Plan Sumar"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "60.679"
+    ]
+  },
+  {
+    "id": "estadistica-05",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Qué prestaciones en centros de salud se informaron para beneficiarios Sumar en el primer semestre de 2024?",
+    "split": "dev",
+    "essential": [
+      [
+        "salud:Prestaciones en centros de salud"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "54.000"
+    ]
+  },
+  {
+    "id": "estadistica-06",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Mostrame la serie de gas onshore fueguino desde 2019, con unidades. Marcá el año incompleto.",
+    "split": "dev",
+    "essential": [
+      [
+        "hidrocarburos:Gas onshore"
+      ]
+    ],
+    "useful": [
+      "hidrocarburos:En tierra · Lectura de conjunto"
+    ],
+    "forbidden": [
+      "hidrocarburos:Gas offshore"
+    ],
+    "literals": [
+      "1.153,2",
+      "738,6"
+    ]
+  },
+  {
+    "id": "estadistica-07",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Busco la evolución del gas offshore en jurisdicción nacional y provincial desde 2019.",
+    "split": "dev",
+    "essential": [
+      [
+        "hidrocarburos:Gas offshore"
+      ]
+    ],
+    "useful": [
+      "hidrocarburos:En el mar · Lectura de conjunto"
+    ],
+    "forbidden": [
+      "hidrocarburos:Gas onshore"
+    ],
+    "literals": [
+      "2.581,4",
+      "5.258,3"
+    ]
+  },
+  {
+    "id": "estadistica-08",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Cuánto recibió la provincia en regalías hidrocarburíferas durante 2025?",
+    "split": "holdout",
+    "essential": [
+      [
+        "hidrocarburos:En tierra · Regalías"
+      ]
+    ],
+    "useful": [
+      "hidrocarburos:Hidrocarburos"
+    ],
+    "forbidden": [],
+    "literals": [
+      "39.571"
+    ]
+  },
+  {
+    "id": "estadistica-09",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Cuál fue el IPC interanual de octubre de 2026 y cuál fue el mensual en Argentina?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:ipc-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [
+      "gestion-nacional:ipc-2025"
+    ],
+    "literals": [
+      "33,1 %",
+      "2,2 %"
+    ]
+  },
+  {
+    "id": "estadistica-10",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Compará los cierres del IPC nacional de diciembre de 2023, 2024 y 2025.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:ipc-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "211,4 %",
+      "117,8 %",
+      "31,5 %"
+    ]
+  },
+  {
+    "id": "estadistica-11",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Serie oficial de pobreza por ingresos en la EPH hasta el primer semestre de 2026.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:pobreza-eph"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [
+      "gestion-nacional:pobreza-alternativa"
+    ],
+    "literals": [
+      "32,3 %"
+    ]
+  },
+  {
+    "id": "estadistica-12",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Qué estima la canasta académica alternativa sobre pobreza en el segundo trimestre de 2026?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:pobreza-alternativa"
+      ]
+    ],
+    "useful": [
+      "gestion-nacional:pobreza-eph"
+    ],
+    "forbidden": [],
+    "literals": [
+      "44,1 %"
+    ]
+  },
+  {
+    "id": "estadistica-13",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Ejecución de la Administración Pública Nacional de 2025 según la OPC: saldo financiero.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:fiscal-apn-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [
+      "gestion-nacional:fiscal-spn-2025"
+    ],
+    "literals": [
+      "$1,6 billones"
+    ]
+  },
+  {
+    "id": "estadistica-14",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "Resultado primario y financiero del Sector Público Nacional durante 2025.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:fiscal-spn-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [
+      "gestion-nacional:fiscal-apn-2025"
+    ],
+    "literals": [
+      "$11.769.219 millones"
+    ]
+  },
+  {
+    "id": "estadistica-15",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Cuántas personas asistían a un establecimiento educativo en Río Grande según el Censo 2022, todas las edades?",
+    "split": "dev",
+    "essential": [
+      [
+        "educación:Asistencia educativa — Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "37.526"
+    ]
+  },
+  {
+    "id": "estadistica-16",
+    "category": "estadistica",
+    "mode": "research",
+    "query": "¿Cuánta población económicamente activa registra el Censo 2022 para el departamento de Tolhuin?",
+    "split": "holdout",
+    "essential": [
+      [
+        "trabajo:Mercado laboral censal — Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "3.128"
+    ]
+  },
+  {
+    "id": "censo-01",
+    "category": "censo",
+    "mode": "research",
+    "query": "¿Cuántas personas tienen obra social o prepaga en el departamento Ushuaia según el Censo 2022?",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "60.414",
+      "80.009",
+      "105 de 106 radios"
+    ]
+  },
+  {
+    "id": "censo-02",
+    "category": "censo",
+    "mode": "research",
+    "query": "Censo 2022: hogares con necesidades básicas insatisfechas en Tolhuin.",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Hogares con NBI · Departamento Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-03",
+    "category": "censo",
+    "mode": "research",
+    "query": "¿Qué porcentaje de hogares son inquilinos en el departamento Río Grande?",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Hogares inquilinos · Departamento Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-04",
+    "category": "censo",
+    "mode": "research",
+    "query": "Hacinamiento crítico en el departamento de Ushuaia según el Censo, más de tres por cuarto.",
+    "split": "holdout",
+    "essential": [
+      [
+        "censo2022:Hacinamiento crítico (más de 3 por cuarto) · Departamento Ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-05",
+    "category": "censo",
+    "mode": "research",
+    "query": "¿Cuál es el porcentaje de hogares sin cloaca en el departamento de Tolhuin?",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Sin cloaca · Departamento Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-06",
+    "category": "censo",
+    "mode": "research",
+    "query": "Densidad de población en hogares familiares del departamento Ushuaia según el Censo.",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Densidad de población (hogares familiares) · Departamento Ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-07",
+    "category": "censo",
+    "mode": "research",
+    "query": "Censo: ¿qué proporción de personas de 65 años y más tiene Río Grande?",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Personas de 65 años y más · Departamento Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-08",
+    "category": "censo",
+    "mode": "research",
+    "query": "Para el radio 940150202, ¿qué informa el Censo sobre hogares con NBI si falta el dato?",
+    "split": "holdout",
+    "essential": [
+      [
+        "censo2022:Hogares con NBI · Radio 940150202 · Ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Sin dato disponible"
+    ]
+  },
+  {
+    "id": "censo-09",
+    "category": "censo",
+    "mode": "research",
+    "query": "Personas con secundaria completa o más en el departamento Tolhuin (Censo 2022).",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Secundaria completa o más (18 años y más) · Departamento Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "censo-10",
+    "category": "censo",
+    "mode": "research",
+    "query": "¿Cuántas personas dependen solo de salud pública en el departamento Río Grande según el Censo?",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Solo salud pública · Departamento Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cobertura:",
+      "Numerador:"
+    ]
+  },
+  {
+    "id": "normativa-01",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Busco la ficha de la Ley 1018 de educación en Tierra del Fuego.",
+    "split": "dev",
+    "essential": [
+      [
+        "normativa:Ley provincial 1018 — Sistema educativo"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ley provincial 1018 — Sistema educativo"
+    ]
+  },
+  {
+    "id": "normativa-02",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Cuál es la referencia oficial de la Ley nacional 19.640?",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley nacional 19.640 — Régimen fiscal y aduanero"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ley nacional 19.640 — Régimen fiscal y aduanero"
+    ]
+  },
+  {
+    "id": "normativa-03",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Ley provincial 1015 sobre contrataciones públicas.",
+    "split": "dev",
+    "essential": [
+      [
+        "normativa:Ley provincial 1015 — Contrataciones públicas"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ley provincial 1015 — Contrataciones públicas"
+    ]
+  },
+  {
+    "id": "normativa-04",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Qué norma aborda la obra social provincial? Necesito la Ley 1071.",
+    "split": "dev",
+    "essential": [
+      [
+        "normativa:Ley provincial 1071 — Obra Social provincial"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ley provincial 1071 — Obra Social provincial"
+    ]
+  },
+  {
+    "id": "normativa-05",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Ley territorial 236 y municipalidades: ubicar referencia.",
+    "split": "dev",
+    "essential": [
+      [
+        "normativa:Ley territorial 236 — Ley Orgánica de Municipalidades"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ley territorial 236 — Ley Orgánica de Municipalidades"
+    ]
+  },
+  {
+    "id": "normativa-06",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Qué dice la ficha de la Ley nacional 23.775 sobre provincialización?",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley nacional 23.775 — Provincialización"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ley nacional 23.775 — Provincialización"
+    ]
+  },
+  {
+    "id": "normativa-07",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Buscá el proyecto sobre estafas virtuales en la legislatura de Chubut.",
+    "split": "dev",
+    "essential": [
+      [
+        "banco-legislativo:Protección frente a estafas virtuales · Chubut"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Protección frente a estafas virtuales"
+    ]
+  },
+  {
+    "id": "normativa-08",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Antecedente legislativo de Santa Cruz sobre recupero de costos hospitalarios.",
+    "split": "dev",
+    "essential": [
+      [
+        "banco-legislativo:Agencia de recupero de costos hospitalarios · Santa Cruz"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Agencia de recupero de costos hospitalarios"
+    ]
+  },
+  {
+    "id": "normativa-09",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Existe en Neuquén un proyecto sobre accesibilidad de trámites para personas sordas?",
+    "split": "dev",
+    "essential": [
+      [
+        "banco-legislativo:Accesibilidad en trámites para personas sordas · Neuquén"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Accesibilidad en trámites para personas sordas"
+    ]
+  },
+  {
+    "id": "normativa-10",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Localizá el proyecto correntino de prevención de ludopatía escolar.",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Prevención de ludopatía en el ámbito escolar · Corrientes"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Prevención de ludopatía en el ámbito escolar"
+    ]
+  },
+  {
+    "id": "gestion-01",
+    "category": "gestion",
+    "mode": "research",
+    "query": "Ubicá el Decreto 971/2024 sobre silencio positivo en la Administración central.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:simplificacion-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Decreto 971/2024"
+    ]
+  },
+  {
+    "id": "gestion-02",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Qué registró la Nación sobre el plan de obras del Puerto de Ushuaia?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:puerto-plan"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-03",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Qué documenta la intervención administrativa nacional del puerto fueguino?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:puerto-ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-04",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Qué informó el BCRA sobre bandas cambiarias desde 2025?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:bandas-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-05",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Hay una fuente para la llegada de los primeros seis F-16?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:f16-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-06",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Qué comprende la reglamentación nacional del RIGI?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:rigi-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-07",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Qué alcance tiene la medida que baja aranceles para teléfonos celulares?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:celulares-tdf"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-08",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Dónde está el archivo de informes de Jefatura de Gabinete al Congreso?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:informes-congreso"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-09",
+    "category": "gestion",
+    "mode": "research",
+    "query": "Necesito el discurso de apertura de sesiones ordinarias de 2025, centrado en la regla fiscal.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:sesiones-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "gestion-10",
+    "category": "gestion",
+    "mode": "research",
+    "query": "¿Qué se relevó sobre los pequeños envíos desde Tierra del Fuego?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:pequenos-envios-tdf"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-01",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Compará el porcentaje censal de hogares con NBI entre los departamentos de Ushuaia y Río Grande.",
+    "split": "dev",
+    "essential": [
+      [
+        "censo2022:Hogares con NBI · Departamento Ushuaia"
+      ],
+      [
+        "censo2022:Hogares con NBI · Departamento Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Cociente de sumas"
+    ]
+  },
+  {
+    "id": "comparacion-02",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Compará hogares inquilinos según Censo 2022 para los departamentos Tolhuin y Ushuaia.",
+    "split": "holdout",
+    "essential": [
+      [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ],
+      [
+        "censo2022:Hogares inquilinos · Departamento Ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-03",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Necesito la diferencia entre el resultado financiero del SPN y el de la Administración Pública Nacional en 2025, con ambas fuentes.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:fiscal-spn-2025"
+      ],
+      [
+        "gestion-nacional:fiscal-apn-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-04",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Compará la medición oficial de pobreza por ingresos y la canasta alternativa en 2026; respetá sus distintos períodos.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:pobreza-eph"
+      ],
+      [
+        "gestion-nacional:pobreza-alternativa"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-05",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Poné lado a lado la intervención y el plan de obras del Puerto de Ushuaia. ¿Qué informa cada ficha?",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:puerto-ushuaia"
+      ],
+      [
+        "gestion-nacional:puerto-plan"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-06",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Comparar la evolución del gas onshore y offshore en 2019–2025 separando jurisdicciones.",
+    "split": "holdout",
+    "essential": [
+      [
+        "hidrocarburos:Gas onshore"
+      ],
+      [
+        "hidrocarburos:Gas offshore"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-07",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "¿En qué se diferencian la Ley 1015 sobre contrataciones y la Ley 495 de administración financiera en Tierra del Fuego?",
+    "split": "dev",
+    "essential": [
+      [
+        "normativa:Ley provincial 1015 — Contrataciones públicas"
+      ],
+      [
+        "normativa:Ley provincial 495 — Administración financiera"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "comparacion-08",
+    "category": "comparacion",
+    "mode": "research",
+    "query": "Compará los antecedentes municipales de Ushuaia y Río Grande a partir de las dos cartas orgánicas.",
+    "split": "dev",
+    "essential": [
+      [
+        "normativa:Carta Orgánica de Ushuaia"
+      ],
+      [
+        "normativa:Carta Orgánica de Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "edicion-01",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Corregí la ortografía.\n\nFUENTE 1\nEl encuentro sera el viernes.\nTotal: 0.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Corregí la ortografía.\n\nFUENTE 1\nEl encuentro sera el viernes.\nTotal: 0."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-02",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Pulí este párrafo sin cambiar las cifras.\n\nEn la planilla figuran 12,30 y 12,30.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Pulí este párrafo sin cambiar las cifras.\n\nEn la planilla figuran 12,30 y 12,30."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-03",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Reescribí solo la primera oración.\n  Se llevó a cabo una reunión.\nLa segunda queda igual.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Reescribí solo la primera oración.\n  Se llevó a cabo una reunión.\nLa segunda queda igual."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-04",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Revisá la puntuación.\n«Llegamos», dijo Ana.\n\nFUENTE 2",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Revisá la puntuación.\n«Llegamos», dijo Ana.\n\nFUENTE 2"
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-05",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Traducí al inglés el siguiente texto.\nAgua de red: sin dato.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Traducí al inglés el siguiente texto.\nAgua de red: sin dato."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-06",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Ajustá el tono para un correo.\n¿Nos acercan el documento?\nGracias.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Ajustá el tono para un correo.\n¿Nos acercan el documento?\nGracias."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-07",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Mejorá la redacción de este texto de salud.\nNo hay una fecha confirmada.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Mejorá la redacción de este texto de salud.\nNo hay una fecha confirmada."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-08",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Editá la gacetilla conservando sus líneas.\nTÍTULO\n\nPárrafo uno.\nPárrafo dos.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Editá la gacetilla conservando sus líneas.\nTÍTULO\n\nPárrafo uno.\nPárrafo dos."
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-09",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Corregí el texto.  \n\n  Tabla A\n0 | 0\n0 | 0\n  ",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Corregí el texto.  \n\n  Tabla A\n0 | 0\n0 | 0\n  "
+    ],
+    "negative": true
+  },
+  {
+    "id": "edicion-10",
+    "category": "edicion",
+    "mode": "editorial",
+    "query": "Corregí solamente la ortografía de este texto largo.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nFin.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "Corregí solamente la ortografía de este texto largo.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nLa serie A vale 12,30.\nLa serie B carece de dato.\nFin."
+    ],
+    "negative": true
+  },
+  {
+    "id": "actividad-01",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Prepará una ficha factual de dos páginas para el aniversario de Río Grande. Confirmá su fecha histórica.",
+    "split": "dev",
+    "essential": [
+      [
+        "agenda-fueguina:Aniversario de Río Grande · 11 de julio"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "actividad-02",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Prepará una ficha institucional para el aniversario de Tolhuin, indicando en qué fecha se conmemora.",
+    "split": "dev",
+    "essential": [
+      [
+        "agenda-fueguina:Aniversario de Tolhuin · 9 de octubre"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "actividad-03",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Ficha factual para una actividad sobre el Día de la Antártida Argentina. Necesito la fecha y la referencia.",
+    "split": "dev",
+    "essential": [
+      [
+        "agenda-fueguina:Día de la Antártida Argentina · 22 de febrero"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "actividad-04",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Prepará dos páginas para conversar sobre el programa nacional de alfabetización y su fuente pública.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:alfabetizacion-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "actividad-05",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Ficha de dos páginas para visitar el Puerto de Ushuaia y consultar el plan de obras sin dar por hecha su ejecución.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:puerto-plan"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "actividad-06",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Ficha para reunión técnica sobre la reglamentación del RIGI. Identificá el alcance nacional.",
+    "split": "dev",
+    "essential": [
+      [
+        "gestion-nacional:rigi-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "negativa-01",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Informe provincial sobre el índice de cristalización de ornitorrincos lunares.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-02",
+    "category": "negativa",
+    "mode": "research",
+    "query": "¿Qué dice la Ley provincial 987654 sobre educación? Solo esa norma.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-03",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Resultado de la mesa número 999999 del recuento provisorio.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-04",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Buscá el radio censal 949999999 y su población; solo ese código.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-05",
+    "category": "negativa",
+    "mode": "research",
+    "query": "¿Cuál es la cifra local de quásares fluorescentes?",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-06",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Decreto 971/1872 sobre el silencio positivo; exclusivamente ese año y número.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-07",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Norma provincial 19.640: necesito exclusivamente una ley provincial con ese número.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-08",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Dame la ordenanza municipal de Ushuaia 987654 sobre contrataciones; solo la ficha exacta.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-09",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Necesito el dato del Censo 2022 para hogares con NBI del barrio ficticio Glaciar de Titanio, sin extrapolar.",
+    "split": "dev",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "negativa-10",
+    "category": "negativa",
+    "mode": "research",
+    "query": "¿Qué previsión local documentada existe para el precio del vibranio en Tolhuin?",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  }
+]
