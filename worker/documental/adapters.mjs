@@ -1,0 +1,56 @@
+export const adapters = String.raw`// The manual clipping/search index previously shared the same large HTML containers.
+ // Replace only known library containers by their individual cards, preserving their links and navigation.
+if(typeof records!=='undefined'&&typeof document!=='undefined'&&typeof readable==='function'){
+ const libraries=[['legislativo','.leg-record','.leg-title'],['gestion-nacional','[data-gn-id]','summary strong'],['agenda','[data-agenda-id]','h3']];
+ for(const [id,selector,labelSelector] of libraries){
+  const page=byId(id);if(!page)continue;
+  const cards=[...page.querySelectorAll(selector)];if(!cards.length)continue;
+  const title=page.querySelector('h1')?.textContent||id;
+  for(let i=records.length-1;i>=0;i--)if(records[i].page===page&&records[i].node.querySelectorAll(selector).length>0)records.splice(i,1);
+  const known=new Set(records.filter(r=>r.page===page).map(r=>r.node));
+  for(const node of cards){
+   if(known.has(node))continue;
+   const body=readable(node),label=node.querySelector(labelSelector)?.textContent?.trim()||title;
+   records.push({page,title,label,body,node,key:norm([title,label,body].join(' ')),atomicLibrary:true});
+  }
+ }
+ const priorNotebookReference=reference;
+ reference=function(item){
+  if(!item.atomicLibrary)return priorNotebookReference(item);
+  return [item.title,item.label,item.body,...new Set([...item.node.querySelectorAll('a[href^="http"]')].map(a=>a.href))].filter(Boolean).join('\n');
+ };
+ const priorShow=showRecord;
+ showRecord=function(item){
+  if(item.atomicLibrary){
+   if(item.page.id==='agenda'&&item.node.hidden)byId('agenda-reset')?.click();
+   if(item.page.id==='gestion-nacional'&&(item.node.hidden||!item.node.isConnected||!item.node.getClientRects().length)){
+    byId('gn-reset')?.click();
+    item.page.querySelector('[data-gn-view=""]')?.click();
+    const current=[...item.page.querySelectorAll('[data-gn-id]')].find(n=>n.dataset.gnId===item.node.dataset.gnId);
+    if(current)item={...item,node:current};
+   }
+  }
+  return priorShow(item);
+ };
+}
+const priorCorpus=getAssistantCorpus;
+let compactCorpus=null;
+getAssistantCorpus=function(){
+ if(compactCorpus)return compactCorpus;
+ // Keep complete long individual records available for detailed queries. Never index structured page containers.
+ compactCorpus=priorCorpus().filter(r=>{
+  if(structuredPages.has(r.page?.id)||String(r.body||'').length>10000)return false;
+  if(!r.node||r.kind||r.body.length<=3500)return true;
+  // Oversized containers qualify only if they are a coherent table, figure or territorial record.
+  return !!r.node.matches?.('figure,.tablewrap,table,.territorial-panel,article,[data-territory-record]')&&r.node.querySelectorAll('table').length<=1;
+ });
+ return compactCorpus;
+};
+const priorSearch=searchAssistantSources;
+const priorReference=researchReference;
+researchReference=function(item){
+ const raw=priorReference(item);
+ if(typeof mapResearchContext!=='undefined'&&item===mapResearchContext)return raw;
+ return uniqueLines(raw);
+};
+`;
