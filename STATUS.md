@@ -503,3 +503,7 @@ Rama: `electoral25-ux-cartografia`, base main `77bd565af1fdcae9121e9a98b44592c3c
 - 6d30be5c1a2ae5fc36ab98d28e3142a90c22ec17 y 899a3645e2ec1d034e2c5c93a521a4365797da6c añaden pruebas Chromium y Node. Pendiente QA aislada completa; producción intacta.
 
 - QA aislada qa-contexto-documental-acotado, commit a2d3fcd71d4f85f3b32e2508a39ee0aa4fa4cce3, build 55c9f777-7d9c-4f11-b551-a0fdcf32fa19 confirmado en cola. Pendiente resultado; no fusionar rama QA, no publicar antes de validación.
+
+## Segunda revisión del motor de recuperación
+- QA inicial 55c9f777-7d9c-4f11-b551-a0fdcf32fa19: 85 pruebas ordinarias aprobadas según log; Chromium escritorio generó prompt breve de 6686 caracteres, pero test se detuvo al pulsar un botón de contexto oculto, sin completar móvil. No constituye QA integral aprobada.
+- 7827d059023ea9234453c2cdad767195a5a934cf y 07da3197d493a42bc813dbecc0ccd966307ce12b combinan candidatos estructurados con documentos estadísticos de índice genérico, aplican ranking temático y coincidencias por palabras en vez de subcadenas indiscriminadas; preservan rutas explícitas de consulta. 0e32d5a7173b884beefc3bd2280d6e7327026ad4 ajusta conceptos y consultas cartográficas explícitas. adaef7f67edf9dd7696ca578e9b9190598b9d747 corrige test del botón oculto y prueba ausencia de resultados. faee18851ee03ed8ecd95d3f94cab803d1f9de93 prueba competencia de fuentes pertinentes y rechazo de fichas irrelevantes. Pendiente QA de segunda iteración.
