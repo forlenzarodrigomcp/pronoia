@@ -40,6 +40,10 @@ test('Actividades: contexto explícito distingue origen y no certifica territori
  assert.match(activityScript,/Máximo 420 palabras/);
  assert.match(activityScript,/Página 1 — INFORMACIÓN/);
  assert.match(activityScript,/Página 2 — COMUNICACIÓN/);
+ assert.match(activityScript,/No incluyas apartados de verificación/);
+ assert.match(activityScript,/propuestas e iniciativas relacionadas/);
+ assert.match(activityScript,/idea central, hasta dos ejes informativos/);
+ assert.doesNotMatch(activityScript,/dos preguntas o pendientes de verificación|usar marcadores de verificación|preguntas para verificar/);
  assert.doesNotMatch(activityScript,/\bfetch\s*\(|__name\s*\(/);
  assert.doesNotThrow(()=>new vm.Script(activityScript));
 });
