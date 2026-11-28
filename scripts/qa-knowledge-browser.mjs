@@ -4,13 +4,17 @@ import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire, registerHooks } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { dirname } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const appRoot = new URL('../', import.meta.url).href;
+const bundle = process.env.PRONOIA_QA_BUNDLE;
+const bundleRoot = bundle ? pathToFileURL(dirname(bundle)+'/').href : null;
 registerHooks({
   load(url, context, nextLoad) {
-    if (url.startsWith(appRoot) && /\.(html|json)$/.test(url)) {
+    if ((url.startsWith(appRoot) || (bundleRoot && url.startsWith(bundleRoot))) && /\.(html|json)$/.test(url)) {
       const raw = JSON.stringify(readFileSync(new URL(url), 'utf8'));
       const source = url.endsWith('.json') ? 'JSON.parse('+raw+')' : raw;
       return {format:'module', shortCircuit:true, source:'export default '+source+';'};
@@ -18,7 +22,7 @@ registerHooks({
     return nextLoad(url, context);
   }
 });
-const { default: app } = await import('../worker/entry.mjs');
+const { default: app } = await import(bundle ? pathToFileURL(bundle).href : '../worker/entry.mjs');
 const { default: dataset } = await import('../data/knowledge-criteria.json');
 const bindings = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url),'utf8')).vars;
 const username = 'rodrigo';
@@ -67,12 +71,12 @@ try {
       assert.equal(await denied.text(),'');
     }
   }
-  browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
   const screens = [
     ['escritorio', {viewport:{width:1440,height:900}}],
     ['móvil', {...devices['Pixel 7'],viewport:{width:390,height:844}}]
   ];
   for (const [label, screen] of screens) {
+    browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:JSON.parse(process.env.PRONOIA_CHROMIUM_ARGS||'[]')});
     const context = await browser.newContext({...screen,...contextOptions});
     const errors=[], external=[];
     await context.route('**/*', route => {
@@ -214,6 +218,127 @@ try {
       await page.getByRole('button',{name:'Fuentes y metodología',exact:true}).click();
       assert.ok(await page.locator('#gn-source-list li').count()>20);
       await noOverflow('fuentes de Gestión Nacional');
+      // Exercise existing controls, not just route visibility, in the authenticated full application.
+      await go('agenda');
+      assert.match(await page.locator('#agenda-count').innerText(),/^49 de 49 fechas/);
+      await page.locator('#agenda-month').selectOption('11');
+      assert.match(await page.locator('#agenda-count').innerText(),/^8 de 49 fechas/);
+      await page.locator('#agenda-type').selectOption('Feriado provincial');
+      assert.match(await page.locator('#agenda-count').innerText(),/^1 de 49 fechas/);
+      const agendaCard = page.locator('.agenda-card:visible').first();
+      await agendaCard.locator('summary').click();
+      await agendaCard.locator('.agenda-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/#agenda/);
+      await go('agenda');
+      await page.locator('#agenda-reset').click();
+      await page.locator('#agenda-search').fill('ornitorrinco');
+      assert.ok(await page.locator('#agenda-empty').isVisible());
+      await page.locator('#agenda-reset').click();
+      assert.match(await page.locator('#agenda-count').innerText(),/^49 de 49 fechas/);
+
+      await go('legislativo');
+      assert.match(await page.locator('#leg-count').innerText(),/^124 de 124 antecedentes/);
+      await page.locator('#leg-level').selectOption('Municipal');
+      assert.match(await page.locator('#leg-count').innerText(),/^13 de 124 antecedentes/);
+      const legCard = page.locator('.leg-record:visible').first();
+      await legCard.locator('summary').click();
+      await legCard.locator('.leg-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/#legislativo/);
+      await go('legislativo');
+      await page.locator('#leg-reset').click();
+      await page.locator('#leg-search').fill('ornitorrinco');
+      assert.ok(await page.locator('#leg-empty').isVisible());
+      await page.locator('#leg-reset').click();
+      assert.match(await page.locator('#leg-count').innerText(),/^124 de 124 antecedentes/);
+
+      await go('perfil-sociodemografico');
+      const cq = id=>page.locator('#census22-'+id);
+      await cq('places').getByRole('button',{name:'Ushuaia',exact:true}).click();
+      assert.equal(await cq('scope').inputValue(),'Ushuaia|U');
+      await cq('scope').locator('xpath=ancestor::details').evaluate(d=>{d.open=true;});
+      await cq('scope').selectOption('Ushuaia');
+      await cq('group').selectOption('Salud');
+      assert.match(await cq('profile-content').innerText(),/60\.414/);
+      await cq('profile-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/#perfil-sociodemografico/);
+      await page.locator('#research-map-clear').click();
+      await go('perfil-sociodemografico');
+      await cq('places').getByRole('button',{name:'Río Grande',exact:true}).click();
+      await cq('tabs').locator('[data-view="map-view"]').click();
+      await cq('neighborhood-search').fill('Chacra XIII');
+      await cq('neighborhood-choice').selectOption('Río Grande|Chacra XIII');
+      assert.equal(await cq('radio').inputValue(),'');
+      await cq('neighborhood-ai').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/No contiene población/);
+      await page.locator('#research-map-clear').click();
+
+      // Institutional activities: local data, explicit consent, no automatic transmission.
+      await go('actividades');
+      await noOverflow('actividades');
+      assert.match(await page.locator('#act-count').innerText(),/^0 de 0/);
+      await page.locator('#act-new').click();
+      await page.locator('#act-save').click();
+      assert.match(await page.locator('#act-error').innerText(),/Completá/);
+      const activityTitle='Visita institucional de prueba <b>literal</b>';
+      await page.locator('#act-title').fill(activityTitle);
+      await page.locator('#act-date').fill('2026-12-04');
+      await page.locator('#act-place').selectOption('Ushuaia');
+      await page.locator('#act-type').selectOption('Visita a establecimiento');
+      await page.locator('#act-topic').fill('Educación');
+      await page.locator('#act-objective').fill('Relevar información pública');
+      await page.locator('#act-save').click();
+      assert.match(await page.locator('#act-count').innerText(),/^1 de 1/);
+      assert.equal(await page.locator('#act-list h3').innerText(),activityTitle);
+      assert.equal(await page.locator('#act-list h3 b').count(),0);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
+      page.once('dialog',d=>d.accept());
+      await page.locator('#act-persist').check();
+      await page.reload();
+      await go('actividades');
+      assert.match(await page.locator('#act-count').innerText(),/^1 de 1/);
+      await page.getByRole('button',{name:'Editar',exact:true}).click();
+      await page.locator('#act-state').selectOption('Realizada');
+      await page.locator('#act-save').click();
+      await page.locator('#act-filter-state').selectOption('Prevista');
+      assert.equal(await page.locator('#act-empty').isVisible(),true);
+      await page.locator('#act-reset').click();
+      await page.locator('#act-search').fill('educacion');
+      assert.match(await page.locator('#act-count').innerText(),/^1 de 1/);
+      await page.getByRole('button',{name:'Preparar ficha en Asistente IA',exact:true}).click();
+      assert.equal(await page.locator('#act-brief').isVisible(),true);
+      assert.match(await page.locator('#act-brief-selected').innerText(),/^0 fuentes/);
+      await page.locator('#act-brief-query').fill('ornitorrinco');
+      await page.locator('#act-brief-search').click();
+      assert.equal(await page.locator('#act-brief-results input').count(),0);
+      await page.locator('#act-brief-query').fill('educación');
+      await page.locator('#act-brief-search').click();
+      const hits=page.locator('#act-brief-results article');
+      assert.ok(await hits.count()>0);
+      const selectedTitle=await hits.first().locator('label span').innerText();
+      const selectedReference=await hits.first().locator('details p').textContent();
+      await hits.first().locator('input').check();
+      assert.match(await page.locator('#act-brief-selected').innerText(),/^1 fuentes/);
+      await page.locator('#act-brief-send').click();
+      await page.locator('#cuaderno.active').waitFor();
+      const activityPacket=await readPacket();
+      assert.ok(activityPacket.includes(activityTitle));
+      assert.match(activityPacket,/no constituye encuesta/);
+      assert.match(activityPacket,/ANTECEDENTE 1/);
+      assert.ok(activityPacket.includes(selectedReference));
+      assert.doesNotMatch(activityPacket,/ANTECEDENTE 2\n/);
+      await page.evaluate(()=>{if(searchAssistantSources('Visita institucional de prueba',8,'actividades-locales').length)throw Error('Notas privadas indexadas');});
+      await page.locator('#research-map-clear').click();
+      await go('actividades');
+      await page.locator('#act-persist').uncheck();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
+      page.once('dialog',d=>d.accept());
+      await page.getByRole('button',{name:'Eliminar',exact:true}).click();
+      assert.match(await page.locator('#act-count').innerText(),/^0 de 0/);
+
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );
@@ -227,6 +352,8 @@ try {
       console.log(label+': '+routes.length+' rutas, persistencia, prompts, regresiones, CSP y desbordes OK');
     } finally {
       await context.close();
+      await browser.close();
+      browser = undefined;
     }
   }
 } finally {
