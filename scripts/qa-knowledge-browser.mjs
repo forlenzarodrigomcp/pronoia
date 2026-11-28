@@ -4,13 +4,17 @@ import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire, registerHooks } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { dirname } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const appRoot = new URL('../', import.meta.url).href;
+const bundle = process.env.PRONOIA_QA_BUNDLE;
+const bundleRoot = bundle ? pathToFileURL(dirname(bundle)+'/').href : null;
 registerHooks({
   load(url, context, nextLoad) {
-    if (url.startsWith(appRoot) && /\.(html|json)$/.test(url)) {
+    if ((url.startsWith(appRoot) || (bundleRoot && url.startsWith(bundleRoot))) && /\.(html|json)$/.test(url)) {
       const raw = JSON.stringify(readFileSync(new URL(url), 'utf8'));
       const source = url.endsWith('.json') ? 'JSON.parse('+raw+')' : raw;
       return {format:'module', shortCircuit:true, source:'export default '+source+';'};
@@ -18,7 +22,7 @@ registerHooks({
     return nextLoad(url, context);
   }
 });
-const { default: app } = await import('../worker/entry.mjs');
+const { default: app } = await import(bundle ? pathToFileURL(bundle).href : '../worker/entry.mjs');
 const { default: dataset } = await import('../data/knowledge-criteria.json');
 const bindings = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url),'utf8')).vars;
 const username = 'rodrigo';
@@ -67,7 +71,7 @@ try {
       assert.equal(await denied.text(),'');
     }
   }
-  browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
+  browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:JSON.parse(process.env.PRONOIA_CHROMIUM_ARGS||'[]')});
   const screens = [
     ['escritorio', {viewport:{width:1440,height:900}}],
     ['móvil', {...devices['Pixel 7'],viewport:{width:390,height:844}}]
