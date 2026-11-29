@@ -65,16 +65,19 @@ function node(tag,s){const e=document.createElement(tag);if(s!==undefined)e.text
 function status(s){q('status').textContent=s;}
 function activitySearchTopic(value){
  const n=String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const explicit=n.match(/\b(?:para (?:hablar|conversar|dialogar|discutir|trabajar|informar|debatir) (?:de|sobre|acerca de)|(?:reunion|encuentro|charla|visita|taller) (?:sobre|acerca de|de)|tema(?: principal)?\s*:)\s*([^.!?;\n]+)/);
+ const explicit=n.match(/\b(?:para (?:hablar|conversar|dialogar|discutir|trabajar|informar|debatir) (?:de|sobre|acerca de)|(?:reunion|encuentro|charla|visita|taller|ficha informativa) (?:sobre|acerca de|de)|tema(?: principal)?\s*:)\s*([^.!?;\n]+)/);
  if(!explicit)return value;
  const subject=explicit[1].split(/[,;]|\b(?:pero|aunque|sin embargo|no obstante|estaban|estan|estuvieron|se quejaron|me dijeron|nos dijeron|porque creian|porque creen)\b/)[0].trim();
  if(!subject||/^(?:vecinos|trabajo|equipo|prensa|la tarde|la manana)$/.test(subject))return value;
+ // An unnamed program or initiative is not a documentary subject.
+ if(/^(?:(?:un|una|el|la) )?(?:programa|proyecto|iniciativa|medida|politica publica)(?: (?:municipal|provincial|nacional|local|public[oa]))?$/.test(subject))return '';
  const places=['margen sur','rio grande','ushuaia','tolhuin','tierra del fuego'].filter(p=>n.includes(p));
  return [subject,...places.filter(place=>!subject.includes(place))].join(' ');
 }
 function retrieve(){
  if(typeof searchAssistantSources!=='function')return [];
  searchTopic=activitySearchTopic(description);
+ if(!searchTopic.trim())return [];
  const items=searchAssistantSources(searchTopic,6,null,()=>true,()=>true,'activity');
  return items.map(item=>({label:item.title+' · '+item.label,reference:researchReference(item)}));
 }
@@ -93,7 +96,7 @@ function send(){
  if(typeof setAssistantContext!=='function'){status('El asistente no está disponible.');return;}
  const sources=hits.filter((_,i)=>selected.has(i));
  const body='Descripción de la actividad, aportada por el usuario y no verificada:\n'+description;
- const referenceText=body+'\nTema de búsqueda documental: '+searchTopic+'\nLa búsqueda no certifica la pertinencia de cada coincidencia. No constituye encuesta ni certificación territorial.\n\nANTECEDENTES DOCUMENTALES\n'+(sources.length?sources.map((r,i)=>'ANTECEDENTE '+(i+1)+'\n'+r.reference).join('\n\n---\n\n'):'Sin coincidencias seleccionadas. Omitir cifras y hechos no sustentados.');
+ const referenceText=body+'\nTema de búsqueda documental: '+(searchTopic||'No especificado con precisión; no se recuperaron antecedentes automáticamente.')+'\nLa búsqueda no certifica la pertinencia de cada coincidencia. No constituye encuesta ni certificación territorial.\n\nANTECEDENTES DOCUMENTALES\n'+(sources.length?sources.map((r,i)=>'ANTECEDENTE '+(i+1)+'\n'+r.reference).join('\n\n---\n\n'):'Sin coincidencias seleccionadas. Omitir cifras y hechos no sustentados.');
  if(setAssistantContext({title:'Preparación de actividades',label:'Ficha de dos páginas',body,referenceText,sourceId:'actividades-locales'},QUESTION))status('Consulta preparada. Revisala y abrila en ChatGPT.');
 }
 q('generate').addEventListener('click',()=>{
