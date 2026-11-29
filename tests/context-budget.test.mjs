@@ -4,7 +4,8 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
 import {serve} from '../worker/serve.mjs';
-function sandbox(){
+import {institutionalContext} from '../worker/documental/institutional-context.mjs';
+function sandbox(overrides={}){
  const fake=[
   {page:{id:'legislativo'},body:'biblioteca completa'},
   {page:{id:'gestion-nacional'},body:'biblioteca completa'},
@@ -19,7 +20,7 @@ function sandbox(){
   researchReference:r=>r.referenceText,
   prepareResearchPacket:()=>{},
   creatorPrompt:(format,material,context)=>[material,...context].join('\n'),
-  researchTerms:()=>[],packet:{value:''}
+  researchTerms:()=>[],packet:{value:''},...overrides
  };
  vm.createContext(box);vm.runInContext(contextScript,box);return box;
 }
@@ -181,4 +182,50 @@ test('Contexto: identifica memorias anuales solicitadas sin añadir otros años 
  box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[...memories,ipc]}]]);
  assert.deepEqual(Array.from(box.searchAssistantSources('Memoria detallada del estado de la Nación de 2024'),x=>x.recordId),['memoria-2024']);
  assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas del estado de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
+});
+
+
+test('Atribución institucional: editor con y sin biblioteca usa el mismo contrato',()=>{
+ const box=sandbox();
+ const original='Corregí esta frase sin cambiar el sentido.';
+ const count=text=>text.split(institutionalContext).length-1;
+ assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
+ box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
+ assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
+ assert.ok(box.creatorPrompt('Libre',original,[]).includes(original));
+ assert.equal(box.creatorPrompt('Libre','   ',[]),'');
+});
+
+test('Atribución institucional: investigación sin coincidencias mantiene límites y contrato una sola vez',()=>{
+ const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
+ const box=sandbox({
+  researchMatches:[],preparedQuestion:'Consulta sin fuente local',researchPacketSnapshot:'',
+  byId,findResearch(){box.packet.value='PREGUNTA\n'+box.preparedQuestion+'\n\nSin evidencia local recuperada.';}
+ });
+ box.findResearch();
+ assert.match(box.packet.value,/Sin evidencia local recuperada/);
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.equal(box.researchPacketSnapshot,box.packet.value);
+ byId('research-find').onclick();
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+});
+
+test('Atribución institucional: investigación y actividad no duplican instrucciones ni inventan fuentes',()=>{
+ const item={sourceId:'actividades-locales',label:'Ficha de dos páginas',referenceText:'Relato aportado por el usuario'};
+ const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
+ const box=sandbox({
+  researchMatches:[item],researchSelected:new Set([item]),resolveAssistantItem:r=>r,
+  mapResearchContext:item,preparedQuestion:'Consulta de actividad. '+institutionalContext,
+  researchPacketSnapshot:'',assistantSources:new Map(),byId
+ });
+ box.prepareResearchPacket();
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.ok(box.packet.value.includes(item.referenceText));
+ box.mapResearchContext=null;
+ box.preparedQuestion='¿Qué antecedentes documentados existen?';
+ box.prepareResearchPacket();
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ box.researchSelected.clear();
+ box.prepareResearchPacket();
+ assert.equal(box.packet.value,'');
 });
