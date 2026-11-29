@@ -108,3 +108,9 @@ test('Actividades: fichas de recursos públicos separadas por jurisdicción y co
  assert.equal(provider.search('ornitorrinco').length,0);
  assert.match(retrieval,/record.sourceId==='recursos-publicos'/);
 });
+
+ test('Actividades: atribución institucional sin confundir programas de terceros con acciones propias',()=>{
+ assert.match(activityScript,/Distinguí actuaciones de la gestión nacional, del dirigente o bloque y de otros gobiernos/);
+ assert.match(activityScript,/distinguí medidas nuevas de continuidad de programas previos/);
+ assert.match(activityScript,/No presentes iniciativas municipales o provinciales como logros, adhesiones o reivindicaciones del protagonista/);
+ });
