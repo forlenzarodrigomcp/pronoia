@@ -17,7 +17,7 @@ function activitySearchTopic(value){
  const subject=explicit[1].split(/[,;]|\b(?:pero|aunque|sin embargo|no obstante|estaban|estan|estuvieron|se quejaron|me dijeron|nos dijeron|porque creian|porque creen)\b/)[0].trim();
  if(!subject||/^(?:vecinos|trabajo|equipo|prensa|la tarde|la manana)$/.test(subject))return value;
  const places=['margen sur','rio grande','ushuaia','tolhuin','tierra del fuego'].filter(p=>n.includes(p));
- return [...new Set([subject,...places])].join(' ');
+ return [subject,...places.filter(place=>!subject.includes(place))].join(' ');
 }
 function retrieve(){
  if(typeof searchAssistantSources!=='function')return [];
