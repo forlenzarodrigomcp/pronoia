@@ -182,6 +182,7 @@ test('Contexto: identifica memorias anuales solicitadas sin añadir otros años 
  box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[...memories,ipc]}]]);
  assert.deepEqual(Array.from(box.searchAssistantSources('Memoria detallada del estado de la Nación de 2024'),x=>x.recordId),['memoria-2024']);
  assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas del estado de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
 });
 
 
