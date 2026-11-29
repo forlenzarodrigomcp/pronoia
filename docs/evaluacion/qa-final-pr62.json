@@ -1,0 +1,312 @@
+{
+  "candidate": "f4145aef9a662913d4dd932015c3243a31415442",
+  "qaBranch": "qa-final-pr62-f4145ae",
+  "qaCommit": "41235150d96246f0201a09a2948190b8739c8ce0",
+  "build": "8d83d7d7-5a9b-41d2-a477-a16cd27b0ec0",
+  "previousBuild": "7266635b-d29f-459a-b343-e59d3553259f",
+  "scope": "QA técnica conocida. Comparación de IDs y longitud de prompts entre compilaciones, no igualdad criptográfica de contenido entre servidores efímeros, ni nueva generación de respuestas. Bloqueo intencional de publicación.",
+  "beforeCount": 60,
+  "afterCount": 60,
+  "passed": 60,
+  "changed": [],
+  "summary": [
+    "Total Upload: 6049.40 KiB / gzip: 1783.24 KiB",
+    "escritorio: 28 rutas, persistencia, prompts, regresiones, CSP y desbordes OK",
+    "móvil: 28 rutas, persistencia, prompts, regresiones, CSP y desbordes OK",
+    "FUNCTIONAL_SUMMARY desktop {\"cases\":30,\"checksPassed\":30,\"appErrors\":[]}",
+    "FUNCTIONAL_SUMMARY mobile {\"cases\":30,\"checksPassed\":30,\"appErrors\":[]}",
+    "REGRESSION 80-casos desktop {\"cases\":80,\"selected\":131,\"judged\":73,\"labelCoverage\":0.5572519083969466,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":0.9458364326974913,\"criticalFailures\":0,\"promptMedian\":2784,\"promptP95\":7372,\"retrievalP95\":13.199999988079071}",
+    "REGRESSION FAILURES 80-casos desktop []",
+    "REGRESSION 80-casos mobile {\"cases\":80,\"selected\":131,\"judged\":73,\"labelCoverage\":0.5572519083969466,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":0.9458364326974913,\"criticalFailures\":0,\"promptMedian\":2784,\"promptP95\":7372,\"retrievalP95\":9.900000005960464}",
+    "REGRESSION FAILURES 80-casos mobile []",
+    "REGRESSION 20-replica desktop {\"cases\":20,\"selected\":21,\"judged\":17,\"labelCoverage\":0.8095238095238095,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":2120,\"promptP95\":6196,\"retrievalP95\":78}",
+    "REGRESSION FAILURES 20-replica desktop []",
+    "REGRESSION 20-replica mobile {\"cases\":20,\"selected\":21,\"judged\":17,\"labelCoverage\":0.8095238095238095,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":2120,\"promptP95\":6196,\"retrievalP95\":57}",
+    "REGRESSION FAILURES 20-replica mobile []",
+    "REGRESSION 20-cierre desktop {\"cases\":20,\"selected\":17,\"judged\":16,\"labelCoverage\":0.9411764705882353,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":2161,\"promptP95\":6334,\"retrievalP95\":67.39999997615814}",
+    "REGRESSION FAILURES 20-cierre desktop []",
+    "REGRESSION 20-cierre mobile {\"cases\":20,\"selected\":17,\"judged\":16,\"labelCoverage\":0.9411764705882353,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":2161,\"promptP95\":6334,\"retrievalP95\":68.80000001192093}",
+    "REGRESSION FAILURES 20-cierre mobile []",
+    "REGRESSION 20-confirmacion desktop {\"cases\":20,\"selected\":16,\"judged\":16,\"labelCoverage\":1,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":2240,\"promptP95\":3849,\"retrievalP95\":66.30000001192093}",
+    "REGRESSION FAILURES 20-confirmacion desktop []",
+    "REGRESSION 20-confirmacion mobile {\"cases\":20,\"selected\":16,\"judged\":16,\"labelCoverage\":1,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":2240,\"promptP95\":3849,\"retrievalP95\":34.30000001192093}",
+    "REGRESSION FAILURES 20-confirmacion mobile []",
+    "✔ REAL CHROMIUM: estabilidad integral del bundle Wrangler (110124.379267ms)",
+    "ℹ tests 110",
+    "ℹ pass 109",
+    "ℹ fail 1",
+    "  Error: QA_ONLY_INTENTIONAL_DEPLOY_BLOCK"
+  ],
+  "rows": [
+    {
+      "id": "func-01",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "chars": 2225,
+      "hash": "ee98c1fcb93978d4904913980a88c84caa5c9981aa52900e007c8f4473bf2cca",
+      "ok": true
+    },
+    {
+      "id": "func-02",
+      "ids": [
+        "gestion-nacional:sesiones-2025"
+      ],
+      "chars": 3082,
+      "hash": "bfab742d022b318142ef693ffcc9bf3395c5fa5af7aa3751953ba4e87b9022d2",
+      "ok": true
+    },
+    {
+      "id": "func-03",
+      "ids": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "chars": 2305,
+      "hash": "12e36fbcc69665bf5cc6eed0e0319afc209a20235e68d418b86ec02987425ade",
+      "ok": true
+    },
+    {
+      "id": "func-04",
+      "ids": [
+        "gestion-nacional:fiscal-spn-2025",
+        "gestion-nacional:fiscal-apn-2025"
+      ],
+      "chars": 5028,
+      "hash": "60152ac1e4e77c5c7372f442f48655fe5a1d3df7406d2cc86ae24184a6c7408a",
+      "ok": true
+    },
+    {
+      "id": "func-05",
+      "ids": [
+        "gestion-nacional:memoria-2024",
+        "gestion-nacional:memoria-2023"
+      ],
+      "chars": 3787,
+      "hash": "192cad04284af24dc332905ae6cc9ac62023537f4b665467019d3aeb7506b84a",
+      "ok": true
+    },
+    {
+      "id": "func-06",
+      "ids": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "chars": 3202,
+      "hash": "18a54787eff4b3772d9b767554671014631eb8d5b1cebadce92d343a6132f59b",
+      "ok": true
+    },
+    {
+      "id": "func-07",
+      "ids": [
+        "gestion-nacional:puerto-plan",
+        "puerta:11 · Puerto de Ushuaia",
+        "puerta:Puerto de Ushuaia: situación normativa"
+      ],
+      "chars": 3474,
+      "hash": "ba8712c8e9876a4a4f97352cca4bf3e1f166f371c811eca4a2d4f96f00cec95f",
+      "ok": true
+    },
+    {
+      "id": "func-08",
+      "ids": [
+        "gestion-nacional:pobreza-eph",
+        "gestion-nacional:pobreza-alternativa",
+        "gestion-nacional:empleo-serie"
+      ],
+      "chars": 6598,
+      "hash": "7fd06944d2b16a34b9338e3b0990108c932751a2c076a839ec7151ee48eb411f",
+      "ok": true
+    },
+    {
+      "id": "func-09",
+      "ids": [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ],
+      "chars": 2743,
+      "hash": "035143733d19995b96b3682103be30aae96cb79588bb96a781b218f3da731c6a",
+      "ok": true
+    },
+    {
+      "id": "func-10",
+      "ids": [
+        "censo2022:Solo salud pública · Departamento Río Grande",
+        "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Río Grande",
+        "salud:Cobertura sanitaria territorial — Río Grande",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tierra del Fuego",
+        "salud:Cobertura sanitaria: personas y sistemas",
+        "salud:¿Cuántas personas tienen cobertura por fuera de OSEF?"
+      ],
+      "chars": 7640,
+      "hash": "bf7e17caf0c46d639ddf09694416f4a7bd0b7488cf3e4c7166721739c776638f",
+      "ok": true
+    },
+    {
+      "id": "func-11",
+      "ids": [
+        "normativa:Ley provincial 1071 — Obra Social provincial",
+        "salud:OSEF, otras obras sociales y PAMI",
+        "salud:OSEF, otras obras sociales y PAMI"
+      ],
+      "chars": 4083,
+      "hash": "3616e9e65e3314c74f6d67b53f5f3377634036a22ce11640e5dbb1556788410d",
+      "ok": true
+    },
+    {
+      "id": "func-12",
+      "ids": [],
+      "chars": 866,
+      "hash": "76a0c768cff231415173fe8798859c83bace7155a52506f568275983ce2c1356",
+      "ok": true
+    },
+    {
+      "id": "func-13",
+      "ids": [],
+      "chars": 846,
+      "hash": "87800c2930b9598a66c92a05a347cbb0a13c8b26d78acf8a0a63f99de506b1d4",
+      "ok": true
+    },
+    {
+      "id": "func-14",
+      "ids": [],
+      "chars": 848,
+      "hash": "cd6ef212f36cd7a5b904de7dfe5405932e299b14e25dfb09bb473dc3a9088255",
+      "ok": true
+    },
+    {
+      "id": "func-15",
+      "ids": [
+        "educación:Asistencia educativa — Ushuaia",
+        "indicadores:Indicadores territoriales comparables — Ushuaia"
+      ],
+      "chars": 7745,
+      "hash": "e9543923ec6651415246bc76c5686b91c187e259e2ee6101639f0f8c830c8340",
+      "ok": true
+    },
+    {
+      "id": "func-16",
+      "ids": [
+        "salud:Prestaciones en centros de salud",
+        "indicadores:Indicadores territoriales comparables — Tolhuin",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tolhuin"
+      ],
+      "chars": 9078,
+      "hash": "e740a96f2559e3a0b0c4aea5a37e01c0c3fbed0db9e0152b8f7f61871709caf7",
+      "ok": true
+    },
+    {
+      "id": "func-17",
+      "ids": [
+        "normativa:Ley provincial 1018 — Sistema educativo"
+      ],
+      "chars": 6201,
+      "hash": "65b3ba35b212172f4c9e1af8295f6211e5de808f2296efae25fef2e4ca8bc5b8",
+      "ok": true
+    },
+    {
+      "id": "func-18",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "chars": 6275,
+      "hash": "e18082e9f4aba1ae991aaba5c34257c44782d5e10b3f5a190ea94a8189c48333",
+      "ok": true
+    },
+    {
+      "id": "func-19",
+      "ids": [
+        "gestion-nacional:simplificacion-2024"
+      ],
+      "chars": 6875,
+      "hash": "d0b35f18cdaec9e25c0b068fde2c0f6d0c4a9b933e99afc321bf1fe61a55135a",
+      "ok": true
+    },
+    {
+      "id": "func-20",
+      "ids": [
+        "gestion-nacional:rn3-inventario"
+      ],
+      "chars": 6307,
+      "hash": "ab78a76f6648077b522c4058055c3bf01fec7de8a91d5a725d296b6e1a4167be",
+      "ok": true
+    },
+    {
+      "id": "func-21",
+      "ids": [
+        "recursos-publicos:ar-registro-mipyme"
+      ],
+      "chars": 6092,
+      "hash": "7a193c0ed74d46b6283e208e57705b593c7e789d919d71177a96f8539f587c29",
+      "ok": true
+    },
+    {
+      "id": "func-22",
+      "ids": [],
+      "chars": 5524,
+      "hash": "ca34f2aa1beff7b207dd94cf9b5cc1bf82d901b571e4b9f9659994c7ac226178",
+      "ok": true
+    },
+    {
+      "id": "func-23",
+      "ids": [],
+      "chars": 1771,
+      "hash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "ok": true
+    },
+    {
+      "id": "func-24",
+      "ids": [],
+      "chars": 1777,
+      "hash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "ok": true
+    },
+    {
+      "id": "func-25",
+      "ids": [],
+      "chars": 1794,
+      "hash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "ok": true
+    },
+    {
+      "id": "func-26",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "chars": 3278,
+      "hash": "8f7fe77285313e7451fad0cc9ea78d676e39d7d314e731be6310fc76483e6131",
+      "ok": true
+    },
+    {
+      "id": "func-27",
+      "ids": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "chars": 4077,
+      "hash": "48252fea0d7792015370bf2ae94f99458ffbf0531b86b3fc0f37c8810456d3eb",
+      "ok": true
+    },
+    {
+      "id": "func-28",
+      "ids": [],
+      "chars": 1772,
+      "hash": "e380e42a265fc265da7e4e68d4e6c0459a46b71cfbde2bdbc5a9ed5d5acfc350",
+      "ok": true
+    },
+    {
+      "id": "func-29",
+      "ids": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "chars": 3380,
+      "hash": "99ffa67bfc6a57bc80e91166325addd6e9b78520073cf6417dd05e300c34815c",
+      "ok": true
+    },
+    {
+      "id": "func-30",
+      "ids": [],
+      "chars": 1834,
+      "hash": "578315a36334f5d942f393af341c414f9d8bb5441ad4b64f67562267ab450003",
+      "ok": true
+    }
+  ]
+}
