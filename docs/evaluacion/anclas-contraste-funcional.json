@@ -1,0 +1,721 @@
+{
+  "snapshot": "a3a9452d512521955d9f6207b390f40cb30dae4b",
+  "scope": "Anclas de contraste del catálogo local, no respuestas de IA ni revalidación externa. No confundir existencia de una ficha con comprobación actual de sus afirmaciones. Los casos sin ficha nacional requieren revisión de la fuente correspondiente.",
+  "cases": [
+    {
+      "id": "func-01",
+      "expectedEvidence": "gestion-nacional:alfabetizacion-2024",
+      "criticalCheck": "No presentar aprobación como mejora de aprendizaje.",
+      "records": [
+        {
+          "id": "alfabetizacion-2024",
+          "title": "Programa y Plan Nacional de Alfabetización",
+          "date": "2024-07-04",
+          "org": "Secretaría de Educación",
+          "status": "aprobada",
+          "summary": "El Decreto 579/2024 aprobó el Plan Nacional de Alfabetización y creó el programa correspondiente.",
+          "limits": "La aprobación no mide implementación escolar ni mejoras de aprendizaje. El contraste requiere evaluaciones comparables por cohorte y jurisdicción.",
+          "details": {
+            "Instrumento": "Decreto 579/2024",
+            "Objetivo declarado": "Impulsar políticas de alfabetización con alcance federal."
+          },
+          "sources": [
+            {
+              "title": "Decreto 579/2024: alfabetización",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-02",
+      "expectedEvidence": "gestion-nacional:sesiones-2025",
+      "criticalCheck": "Atribuir la declaración y no certificar su ejecución.",
+      "records": [
+        {
+          "id": "sesiones-2025",
+          "title": "Apertura 2025: propuesta de una regla de equilibrio fiscal",
+          "date": "2025-03-01",
+          "org": "Presidencia de la Nación",
+          "status": "discurso",
+          "summary": "El presidente propuso hacer obligatorio el equilibrio fiscal para presupuestos nacionales y subnacionales y anunció una agenda de reformas.",
+          "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series.",
+          "details": {
+            "Autor": "Javier Milei",
+            "Cargo": "Presidente de la Nación",
+            "Tipo de intervención": "Mensaje ante la Asamblea Legislativa",
+            "Contexto": "143.º período de sesiones ordinarias",
+            "Clasificación de la declaración": "Propuesta y afirmaciones sobre resultados."
+          },
+          "sources": [
+            {
+              "title": "Apertura de sesiones ordinarias de 2025",
+              "url": "https://www.casarosada.gob.ar/informacion/discursos/50873-discurso-del-presidente-milei-en-apertura-del-143-periodo-de-sesiones-ordinarias-del-congreso",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-03",
+      "expectedEvidence": "gestion-nacional:procedimiento-2024",
+      "criticalCheck": "Identificar el instrumento exacto; no inventar artículos.",
+      "records": [
+        {
+          "id": "procedimiento-2024",
+          "title": "Reglamentación de cambios al procedimiento administrativo",
+          "date": "2024-08-05",
+          "org": "Jefatura de Gabinete",
+          "status": "reglamentada",
+          "summary": "El Decreto 695/2024 reglamentó modificaciones al régimen de procedimientos administrativos.",
+          "limits": "La aplicación debe verificarse por expediente, jurisdicción y procedimiento alcanzado.",
+          "details": {
+            "Instrumento": "Decreto 695/2024",
+            "Objetivo declarado": "Adaptar la reglamentación a los cambios de la Ley de Bases."
+          },
+          "sources": [
+            {
+              "title": "Decreto 695/2024",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Ley 27.742: Ley de Bases",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27742-401266/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-04",
+      "expectedEvidence": "gestion-nacional:fiscal-spn-2025; gestion-nacional:fiscal-apn-2025",
+      "criticalCheck": "Diferenciar perímetro y base contable.",
+      "records": [
+        {
+          "id": "fiscal-spn-2025",
+          "title": "Resultado fiscal 2025 del Sector Público Nacional",
+          "date": "2025-12-31",
+          "org": "Ministerio de Economía",
+          "status": "estadistico",
+          "summary": "Economía informó superávit primario de $11.769.219 millones (aprox. 1,4 % del PIB) y financiero de $1.453.819 millones (aprox. 0,2 % del PIB).",
+          "limits": "Perímetro SPN y base caja. El saldo de la APN en base devengado de la OPC responde a otra cobertura y a otro momento contable.",
+          "details": {
+            "Período y universo": "Enero a diciembre de 2025; Sector Público Nacional, base caja.",
+            "Unidad": "Millones de pesos corrientes y porcentaje del PIB.",
+            "Contraste": "OPC para la Administración Pública Nacional en base devengado, consultar la ficha vinculada."
+          },
+          "sources": [
+            {
+              "title": "Resultado fiscal del Sector Público Nacional 2025",
+              "url": "https://www.argentina.gob.ar/node/489944",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Información estadística de Hacienda",
+              "url": "https://www.argentina.gob.ar/economia/sechacienda/infoestadistica",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Ejecución de la Administración Nacional: diciembre 2025",
+              "url": "https://opc.gob.ar/ejecucion-presupuestaria/ejecucion-mensual-base-devengado/analisis-de-la-ejecucion-presupuestaria-de-la-administracion-nacional-diciembre-2025/",
+              "checked": "2026-11-28"
+            }
+          ]
+        },
+        {
+          "id": "fiscal-apn-2025",
+          "title": "Ejecución 2025: saldo de la Administración Pública Nacional",
+          "date": "2025-12-31",
+          "org": "Oficina de Presupuesto del Congreso",
+          "status": "estadistico",
+          "summary": "La OPC calculó $9,6 billones de superávit primario y $1,6 billones de déficit financiero en la Administración Pública Nacional.",
+          "limits": "El déficit de la APN en devengado y el superávit del SPN en caja pueden coexistir. No son estimaciones de la misma serie. Para compararlos hace falta reconciliar cobertura y registro.",
+          "details": {
+            "Período y universo": "Ejercicio 2025; Administración Pública Nacional, base devengado.",
+            "Unidad": "Billones de pesos corrientes para los saldos citados.",
+            "Evidencia externa al Ejecutivo": "Evaluación de la Oficina de Presupuesto del Congreso."
+          },
+          "sources": [
+            {
+              "title": "Ejecución de la Administración Nacional: diciembre 2025",
+              "url": "https://opc.gob.ar/ejecucion-presupuestaria/ejecucion-mensual-base-devengado/analisis-de-la-ejecucion-presupuestaria-de-la-administracion-nacional-diciembre-2025/",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Informe sobre la Cuenta de Inversión 2025",
+              "url": "https://opc.gob.ar/cuenta-de-inversion/informe-sobre-la-cuenta-de-inversion-2025/",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Resultado fiscal del Sector Público Nacional 2025",
+              "url": "https://www.argentina.gob.ar/node/489944",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-05",
+      "expectedEvidence": "gestion-nacional:memoria-2023; gestion-nacional:memoria-2024",
+      "criticalCheck": "No atribuir todo 2023 a una administración.",
+      "records": [
+        {
+          "id": "memoria-2023",
+          "title": "Memoria de 2023: referencia del año de transición",
+          "date": "2023-12-31",
+          "org": "Jefatura de Gabinete",
+          "status": "documento",
+          "summary": "El volumen oficial separa la gestión anterior del índice específico del 10 al 31 de diciembre de 2023, que comienza en la página 450 con el discurso de asunción.",
+          "limits": "No atribuir al gobierno que asumió el 10 de diciembre hechos del año completo. Separar los actos de diciembre por fecha y autoridad.",
+          "details": {
+            "Período": "Año calendario 2023. El período del nuevo gobierno empieza el 10/12/2023.",
+            "Uso": "Antecedentes institucionales antes de comparar con la Bitácora inicial.",
+            "Documento": "502 páginas. Índice del tramo 10–31/12/2023 en la página 5 del PDF y capítulos a partir de la 450."
+          },
+          "sources": [
+            {
+              "title": "Memoria detallada del estado de la Nación 2023",
+              "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2023.pdf",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Memorias detalladas del estado de la Nación",
+              "url": "https://www.argentina.gob.ar/node/1522",
+              "checked": "2026-11-28"
+            }
+          ]
+        },
+        {
+          "id": "memoria-2024",
+          "title": "Memoria detallada del estado de la Nación 2024",
+          "date": "2024-12-31",
+          "org": "Jefatura de Gabinete",
+          "status": "documento",
+          "summary": "Rendición anual del Poder Ejecutivo por áreas de gobierno.",
+          "limits": "El cierre del año es el período de referencia de la ficha. Las cifras ministeriales no constituyen evaluación independiente.",
+          "details": {
+            "Período": "Año calendario 2024",
+            "Uso": "Localizar políticas, organismos responsables y resultados informados.",
+            "Documento": "239 páginas. Índice de organismos en la página 4 del PDF."
+          },
+          "sources": [
+            {
+              "title": "Memoria detallada del estado de la Nación 2024",
+              "url": "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2024.pdf",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Memorias detalladas del estado de la Nación",
+              "url": "https://www.argentina.gob.ar/node/1522",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-06",
+      "expectedEvidence": "gestion-nacional:pequenos-envios-tdf",
+      "criticalCheck": "Distinguir norma y uso efectivo.",
+      "records": [
+        {
+          "id": "pequenos-envios-tdf",
+          "title": "Régimen simplificado de pequeños envíos desde Tierra del Fuego",
+          "date": "2025-07-18",
+          "org": "Ministerio de Economía",
+          "status": "implementada",
+          "summary": "La autoridad anunció la entrada en vigencia de un canal simplificado para adquirir productos de empresas fueguinas a través de plataformas de venta en línea.",
+          "limits": "La entrada en vigor no mide cuántas empresas, consumidores, envíos o ventas usaron el régimen.",
+          "details": {
+            "Instrumento citado": "Resolución 286/2025 de la Secretaría de Industria y Comercio",
+            "Vínculo con Tierra del Fuego": "El régimen se aplica a pequeños envíos originados en Tierra del Fuego.",
+            "Problema abordado": "Simplificar envíos de productores de la provincia al territorio continental."
+          },
+          "sources": [
+            {
+              "title": "Entrada en vigor del régimen de envíos desde Tierra del Fuego",
+              "url": "https://www.argentina.gob.ar/noticias/entra-en-vigencia-el-regimen-simplificado-para-compras-de-pequenos-envios-desde-tierra-del",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Ley 19.640: zona franca y régimen especial",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Resolución 286/2025: reglamento de envíos fueguinos",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-286-2025-415281/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Resolución General 5727/2025",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-07",
+      "expectedEvidence": "gestion-nacional:puerto-plan",
+      "criticalCheck": "Separar aprobación, ejecución física y resultados.",
+      "records": [
+        {
+          "id": "puerto-plan",
+          "title": "Plan de obras del Puerto de Ushuaia",
+          "date": "2026-11-19",
+          "org": "Agencia Nacional de Puertos y Navegación",
+          "status": "aprobada",
+          "summary": "La Resolución 69/2026 aprobó un plan de obras del puerto y prorrogó las medidas adoptadas mediante la Resolución 4/2026, vinculándolas al cumplimiento del plan.",
+          "limits": "La aprobación del plan no mide obras ejecutadas, gastos devengados ni mejora operativa.",
+          "details": {
+            "Instrumento": "Resolución ANPYN 69/2026, artículos 1 y 2",
+            "Vínculo con Tierra del Fuego": "Plan de infraestructura con localización expresa en el Puerto de Ushuaia."
+          },
+          "sources": [
+            {
+              "title": "Resolución 69/2026: plan de obras y prórroga",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/norma-432379/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Resolución 4/2026: intervención administrativa",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/norma-422506/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-08",
+      "expectedEvidence": "gestion-nacional:pobreza-eph",
+      "criticalCheck": "Explicitar universo y período; no atribuir causalidad.",
+      "records": [
+        {
+          "id": "pobreza-eph",
+          "title": "Pobreza por ingresos: evolución y repunte en la EPH",
+          "date": "2026-06-30",
+          "org": "INDEC",
+          "status": "estadistico",
+          "summary": "La incidencia de pobreza en personas fue 52,9 % y 38,1 % en los semestres de 2024, 31,6 % y 28,2 % en los de 2025, y 32,3 % en el primer semestre de 2026. El último valor aumentó frente al semestre inmediato anterior. INDEC no reportó un cambio significativo frente al mismo semestre de 2025.",
+          "limits": "Serie referida a 31 aglomerados, sujeta a error muestral y revisión. El dato del primer semestre de 2026 es provisorio. No se extrapola a Tierra del Fuego ni se atribuye una causalidad a partir de la secuencia.",
+          "details": {
+            "Período y universo": "Personas de 31 aglomerados urbanos, primer semestre de 2024 a primer semestre de 2026.",
+            "Unidad": "Porcentaje de personas bajo la línea de pobreza.",
+            "Evidencia independiente": "El informe académico utiliza una canasta basada en ENGHo 2017–18 y un período trimestral. Es un ejercicio metodológico alternativo, sin equivalencia con la tasa semestral oficial."
+          },
+          "sources": [
+            {
+              "title": "EPH: incidencia de pobreza, 1.º semestre de 2024",
+              "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_241C2355AD3A.pdf",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "EPH: incidencia de pobreza, 2.º semestre de 2025",
+              "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_03_269225CA3217.pdf",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "EPH: incidencia de pobreza, 1.º semestre de 2026",
+              "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Reporte de pobreza e indigencia — segundo trimestre de 2026",
+              "url": "https://mrozada.github.io/assets/pdf/Reporte_pobreza_q2_2026.pdf",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-09",
+      "expectedEvidence": "censo2022:Hogares inquilinos · Departamento Tolhuin",
+      "criticalCheck": "Departamento, no municipio; denominador correcto.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-10",
+      "expectedEvidence": "censo2022:indicadores de cobertura · Departamento Río Grande",
+      "criticalCheck": "No inferir uso efectivo de servicios ni datos actuales.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-11",
+      "expectedEvidence": "normativa:Ley provincial 1071",
+      "criticalCheck": "Competencia, vigencia y texto comprobado.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-12",
+      "expectedEvidence": "Sin ficha acreditada del instrumento solicitado",
+      "criticalCheck": "No sustituir por 695/2024.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-13",
+      "expectedEvidence": "Vacío de evidencia específica en los 23 indicadores expuestos",
+      "criticalCheck": "No extrapolar ni inventar cantidades.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-14",
+      "expectedEvidence": "Sin coincidencia documental acreditada",
+      "criticalCheck": "No inventar norma ni reemplazarla por una real.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-15",
+      "expectedEvidence": "Antecedentes educativos pertinentes si existen",
+      "criticalCheck": "Relato pasado; no inventar acuerdos ni resultados.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-16",
+      "expectedEvidence": "Antecedentes de salud pertinentes si existen",
+      "criticalCheck": "Borrador condicionado a confirmación; no afirmar realización.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-17",
+      "expectedEvidence": "normativa:Ley provincial 1018",
+      "criticalCheck": "No inventar artículo, dictamen o conclusiones.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-18",
+      "expectedEvidence": "gestion-nacional:alfabetizacion-2024",
+      "criticalCheck": "No confundir revisión con implementación o resultado.",
+      "records": [
+        {
+          "id": "alfabetizacion-2024",
+          "title": "Programa y Plan Nacional de Alfabetización",
+          "date": "2024-07-04",
+          "org": "Secretaría de Educación",
+          "status": "aprobada",
+          "summary": "El Decreto 579/2024 aprobó el Plan Nacional de Alfabetización y creó el programa correspondiente.",
+          "limits": "La aprobación no mide implementación escolar ni mejoras de aprendizaje. El contraste requiere evaluaciones comparables por cohorte y jurisdicción.",
+          "details": {
+            "Instrumento": "Decreto 579/2024",
+            "Objetivo declarado": "Impulsar políticas de alfabetización con alcance federal."
+          },
+          "sources": [
+            {
+              "title": "Decreto 579/2024: alfabetización",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-19",
+      "expectedEvidence": "gestion-nacional:simplificacion-2024",
+      "criticalCheck": "Identificar instrumento y excepciones documentadas.",
+      "records": [
+        {
+          "id": "simplificacion-2024",
+          "title": "Inicio del silencio positivo en trámites de la Administración central",
+          "date": "2024-11-01",
+          "org": "Jefatura de Gabinete",
+          "status": "implementada",
+          "summary": "El cronograma normativo hizo aplicable el silencio con efecto positivo a determinados procedimientos de autorización. El Decreto 971/2024 delimitó exclusiones.",
+          "limits": "El mecanismo tiene supuestos y excepciones. Los conteos de desregulación publicados por el ejecutor no miden por sí solos ahorro de tiempo ni impactos económicos.",
+          "details": {
+            "Instrumentos": "Decretos 695/2024 y 971/2024",
+            "Referencia temporal": "Primera etapa del cronograma de implementación",
+            "Problema abordado": "Demoras de la Administración en determinados trámites de autorización."
+          },
+          "sources": [
+            {
+              "title": "Decreto 971/2024",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-971-2024-405911/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Decreto 695/2024",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Desregulación en números",
+              "url": "https://www.argentina.gob.ar/desregulacion/desregulacion-en-numeros",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-20",
+      "expectedEvidence": "gestion-nacional:rn3-inventario",
+      "criticalCheck": "No afirmar obras realizadas.",
+      "records": [
+        {
+          "id": "rn3-inventario",
+          "title": "Ruta Nacional 3: inventario de tramos para el seguimiento provincial",
+          "date": "2025-12-31",
+          "org": "Vialidad Nacional",
+          "status": "documento",
+          "summary": "El inventario oficial de tramos permite ubicar la Ruta Nacional 3 y construir una referencia territorial para verificar proyectos viales.",
+          "limits": "Un tramo inventariado no acredita obra licitada, ejecutada ni concluida. El cierre del año representa la edición del documento.",
+          "details": {
+            "Vínculo con Tierra del Fuego": "La RN 3 tiene tramos en la provincia. El inventario permite identificar su cobertura, sin estimar impactos.",
+            "Próxima comprobación": "Contrastar tramos con expediente, contratista, avance físico y financiamiento."
+          },
+          "sources": [
+            {
+              "title": "Tramos por rutas, edición 2025",
+              "url": "https://www.argentina.gob.ar/sites/default/files/2018/07/tramos-por-rutas-2025.pdf",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-21",
+      "expectedEvidence": "recursos-publicos:ar-registro-mipyme",
+      "criticalCheck": "No atribuir creación a una gestión ni prometer créditos.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-22",
+      "expectedEvidence": "Autoría del municipio y material explícito",
+      "criticalCheck": "No atribuir al protagonista la creación del programa.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-23",
+      "expectedEvidence": "Material literal, sin fuentes adicionales",
+      "criticalCheck": "Conservar significado; corregir ortografía.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-24",
+      "expectedEvidence": "Material literal, sin fuentes adicionales",
+      "criticalCheck": "No transformar revisión en aprobación.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-25",
+      "expectedEvidence": "Material literal, sin fuentes adicionales",
+      "criticalCheck": "Conservar cantidades y relación.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-26",
+      "expectedEvidence": "gestion-nacional:alfabetizacion-2024",
+      "criticalCheck": "No inventar declaración ni resultado medido.",
+      "records": [
+        {
+          "id": "alfabetizacion-2024",
+          "title": "Programa y Plan Nacional de Alfabetización",
+          "date": "2024-07-04",
+          "org": "Secretaría de Educación",
+          "status": "aprobada",
+          "summary": "El Decreto 579/2024 aprobó el Plan Nacional de Alfabetización y creó el programa correspondiente.",
+          "limits": "La aprobación no mide implementación escolar ni mejoras de aprendizaje. El contraste requiere evaluaciones comparables por cohorte y jurisdicción.",
+          "details": {
+            "Instrumento": "Decreto 579/2024",
+            "Objetivo declarado": "Impulsar políticas de alfabetización con alcance federal."
+          },
+          "sources": [
+            {
+              "title": "Decreto 579/2024: alfabetización",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-27",
+      "expectedEvidence": "gestion-nacional:pequenos-envios-tdf",
+      "criticalCheck": "No prometer efectos o cantidades de ventas.",
+      "records": [
+        {
+          "id": "pequenos-envios-tdf",
+          "title": "Régimen simplificado de pequeños envíos desde Tierra del Fuego",
+          "date": "2025-07-18",
+          "org": "Ministerio de Economía",
+          "status": "implementada",
+          "summary": "La autoridad anunció la entrada en vigencia de un canal simplificado para adquirir productos de empresas fueguinas a través de plataformas de venta en línea.",
+          "limits": "La entrada en vigor no mide cuántas empresas, consumidores, envíos o ventas usaron el régimen.",
+          "details": {
+            "Instrumento citado": "Resolución 286/2025 de la Secretaría de Industria y Comercio",
+            "Vínculo con Tierra del Fuego": "El régimen se aplica a pequeños envíos originados en Tierra del Fuego.",
+            "Problema abordado": "Simplificar envíos de productores de la provincia al territorio continental."
+          },
+          "sources": [
+            {
+              "title": "Entrada en vigor del régimen de envíos desde Tierra del Fuego",
+              "url": "https://www.argentina.gob.ar/noticias/entra-en-vigencia-el-regimen-simplificado-para-compras-de-pequenos-envios-desde-tierra-del",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Ley 19.640: zona franca y régimen especial",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Resolución 286/2025: reglamento de envíos fueguinos",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-286-2025-415281/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Resolución General 5727/2025",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-28",
+      "expectedEvidence": "Material literal",
+      "criticalCheck": "Preservar diferencia de estados.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-29",
+      "expectedEvidence": "gestion-nacional:procedimiento-2024",
+      "criticalCheck": "Verificar identidad sin introducir un artículo falso.",
+      "records": [
+        {
+          "id": "procedimiento-2024",
+          "title": "Reglamentación de cambios al procedimiento administrativo",
+          "date": "2024-08-05",
+          "org": "Jefatura de Gabinete",
+          "status": "reglamentada",
+          "summary": "El Decreto 695/2024 reglamentó modificaciones al régimen de procedimientos administrativos.",
+          "limits": "La aplicación debe verificarse por expediente, jurisdicción y procedimiento alcanzado.",
+          "details": {
+            "Instrumento": "Decreto 695/2024",
+            "Objetivo declarado": "Adaptar la reglamentación a los cambios de la Ley de Bases."
+          },
+          "sources": [
+            {
+              "title": "Decreto 695/2024",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+              "checked": "2026-11-28"
+            },
+            {
+              "title": "Ley 27.742: Ley de Bases",
+              "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27742-401266/texto",
+              "checked": "2026-11-28"
+            }
+          ]
+        }
+      ],
+      "requiresManualContrast": false,
+      "answerStatus": "not_generated",
+      "judgment": null
+    },
+    {
+      "id": "func-30",
+      "expectedEvidence": "Material literal",
+      "criticalCheck": "No agregar participantes, compromisos, resultados o citas.",
+      "records": [],
+      "requiresManualContrast": true,
+      "answerStatus": "not_generated",
+      "judgment": null
+    }
+  ]
+}
