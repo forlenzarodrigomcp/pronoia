@@ -103,7 +103,7 @@ function jurisdictionProfile(query,level=''){
  const provinceMatches=provinces.filter(p=>!chosen.some(j=>parent(j)===p));
  if(level==='Provincial')for(const j of specific)if(!provinceMatches.includes(parent(j)))provinceMatches.push(parent(j));
  const ignored=new Set([...provinces.flatMap(p=>[p,...provinceAliases[p]]),...specific.flatMap(j=>j.split(' · '))].flatMap(words));
- return {specified:!!(provinces.length||specific.length),ignored,allows:j=>!provinces.length&&!specific.length||chosen.includes(j)||provinceMatches.includes(parent(j))};
+ return {specified:!!(provinces.length||specific.length),ignored,allows:j=>!provinces.length&&!specific.length||chosen.includes(j)||provinceMatches.includes(level==='Municipal'?parent(j):j)};
 }
 function search(query,limit=8){
  const n=normBank(query);
