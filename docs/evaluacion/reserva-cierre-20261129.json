@@ -1,0 +1,322 @@
+[
+  {
+    "id": "cierre-n01",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Cuántos lotes de vacunas e inmunobiológicos evaluó y liberó ANMAT entre junio de 2025 y mayo de 2026?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:vacunas-anmat-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "430"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-n02",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué cambió el Decreto 599/2024 para el acceso al mercado aerocomercial?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:transporte-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "599/2024"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-n03",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué resoluciones eliminaron el visado previo para exportar cueros y cómo se digitalizó el trámite?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:exportacion-cueros-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "5665",
+      "5666"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-n04",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué tope anterior eliminó ARCA para exportaciones por courier con la Resolución General 5883/2026?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:courier-exportaciones-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "3.000"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-n05",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Cuántos productos industriales quedaron sin derechos de exportación con el Decreto 305/2025?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:retenciones-industria-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "4.411"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-n06",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué límites anteriores tenía Exporta Simple y qué excepción conserva la Resolución General Conjunta 5846/2026?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:exporta-simple-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "600.000",
+      "15.000"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-l01",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Necesito la ficha exacta de la Ley provincial 892 que transformó Tolhuin en municipio.",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley provincial 892 — Transformación de Tolhuin en municipio"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-l02",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Qué ley provincial modificó el régimen de partidos políticos mediante la Ley 1370? Ubicá esa ficha.",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley provincial 1370 — Modificación de Ley 470"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-l03",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Localizá la Ley provincial 470 sobre organización y reconocimiento partidario.",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley provincial 470 — Partidos políticos"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-l04",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Qué norma provincial regula los sistemas de control y administración financiera? Busco la Ley 495.",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley provincial 495 — Administración financiera"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-b01",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "¿Qué antecedente legislativo de Santa Cruz regula la seguridad de instalaciones deportivas y recreativas?",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Seguridad de infraestructura deportiva y recreativa · Santa Cruz"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-b02",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "Busco el proyecto de la Legislatura del Neuquén para acompañar las trayectorias educativas de estudiantes deportistas.",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Trayectorias educativas de estudiantes deportistas · Neuquén"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-b03",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "¿Qué iniciativa provincial de Catamarca digitaliza la inscripción y reinscripción docente?",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Digitalización de inscripción y reinscripción docente · Catamarca"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-b04",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "¿Qué propuesta legislativa provincial de Corrientes plantea evaluar el costo fiscal de las leyes?",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Evaluación del costo fiscal de las leyes · Corrientes"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-a01",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Prepará una ficha factual de dos páginas para una reunión técnica sobre la evaluación y liberación de lotes de vacunas por ANMAT.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:vacunas-anmat-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "430"
+    ],
+    "negative": false
+  },
+  {
+    "id": "cierre-a02",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Prepará una ficha informativa sobre el Plan Nacional de Inversiones Públicas 2026–2028, distinguiendo planificación de ejecución.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:pnip-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "cierre-e01",
+    "category": "editorial",
+    "mode": "editorial",
+    "query": "Pulí únicamente la puntuación de este texto.\n\nSe recibieron 8 notas; 3 siguen pendientes.\nNo se confirmó la fecha.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "cierre-e02",
+    "category": "editorial",
+    "mode": "editorial",
+    "query": "Traducí al inglés sin modificar cifras.\n\nTotal: 14,50\nTotal: 14,50\nSin dato.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "cierre-x01",
+    "category": "negativa",
+    "mode": "research",
+    "query": "¿A cuánto se vende el kilogramo de nebulonita cristalina en Ushuaia? Necesito un precio local documentado.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "cierre-x02",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Busco exclusivamente una ordenanza del Concejo Deliberante de Tolhuin sobre homologación de cursos de salud y educación; no quiero leyes provinciales de otros distritos.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  }
+]
