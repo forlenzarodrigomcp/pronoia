@@ -115,6 +115,9 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const offshoreOnly=p.n.includes('offshore')&&!p.n.includes('onshore');
  const spn=/sector publico nacional|\bspn\b/.test(p.n);
  const apn=/administracion publica nacional|\bapn\b/.test(p.n);
+ const fiscalComparison=spn&&apn&&/\b(?:caja|devengad[oa])\b/.test(p.n);
+ const portWorksPlan=/\bplan(?:es)? de obras?\b/.test(p.n)&&/\bpuert[oa]s?\b/.test(p.n);
+ const openingYear=p.n.match(/\bapertura de sesiones(?: ordinarias)? (?:de |del )?(20\d{2})\b/)?.[1];
  for(const item of [...structured,...staticItems,...geographic]){
   const record=evidenceRecord(item);
   if(seenIds.has(record.id))continue;
@@ -135,6 +138,9 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(memoryYears.length&&!legal.length&&!(record.sourceId==='gestion-nacional'&&/^memoria-/.test(String(record.sourceRecordId))&&memoryYears.includes(String(record.period||'').slice(0,4)))){trace.scope++;continue;}
   if(charter&&!normal(item.label).includes('carta organica'))continue;
   const labelText=normal(item.label);
+  if(fiscalComparison&&!/sector publico nacional|administracion publica nacional|\b(?:spn|apn)\b/.test(labelText)){trace.scope++;continue;}
+  if(portWorksPlan&&!/\bplan(?:es)? de obras?\b/.test(normal(item.label+' '+item.body))){trace.scope++;continue;}
+  if(openingYear&&p.speechEvidence&&(record.kind!=='discurso'||!String(record.period||'').startsWith(openingYear))){trace.scope++;continue;}
   if((!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores'))||
      (onshoreOnly&&labelText.includes('offshore'))||
      (offshoreOnly&&labelText.includes('onshore'))||

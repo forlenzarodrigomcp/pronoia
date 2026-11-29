@@ -41,7 +41,10 @@ try{
    const manual=c.id==='func-10';
    const missing=manual?[]:required.filter(id=>!result.ids.some(actual=>actual===id||actual.startsWith(id+' —')||actual.startsWith(id+' ·')));
    const expectNone=['func-12','func-13','func-14','func-22','func-23','func-24','func-25','func-28','func-30'].includes(c.id);
-   const exactRequested=c.id==='func-05'?result.ids.length===2&&required.every(id=>result.ids.includes(id)):true;
+   const exclusiveCases=['func-02','func-04','func-05'];
+   const exactRequested=exclusiveCases.includes(c.id)
+    ? result.ids.length===required.length&&required.every(id=>result.ids.includes(id))
+    : c.id!=='func-07'||!result.ids.some(id=>id.includes('Puerto Río Grande'));
    const checks={exactRequested,contract:result.contractCount===1,material:result.materialPreserved,uniqueEvidence:result.duplicates===0,resolved:!result.ids.some(id=>id.startsWith('unresolved:')),noUnexpectedEvidence:!expectNone||result.refs===0,expectedEvidence:missing.length===0};
    const row={id:c.id,mode:c.mode,ids:result.ids,refs:result.refs,promptChars:result.prompt.length,promptHash:hash(result.prompt),checks,missing,manualEvidenceReview:manual,answerStatus:'not_generated'};
    rows.push(row);

@@ -39,7 +39,7 @@ function queryProfile(query){
  // Explicit requests for enacted measures are not requests for political declarations.
  const measureEvidence=/\b(?:medidas?|programas?|instrumentos?|reformas?|normas?|decretos?|resoluciones?)\b/.test(n)&&/\b(?:nacionales?|provinciales?|municipales?|adoptad\w*|aprobad\w*|reglamentad\w*|implementad\w*|publicad\w*|vigent\w*)\b/.test(n);
  const omitSpeeches=/\b(?:sin|exclui(?:r)?|evita(?:r)?|no incluir|no quiero)\s+(?:los\s+)?discursos?\b/.test(n);
- const speechEvidence=!omitSpeeches&&/\b(?:discursos?|transcripciones?|citas textuales|declaraciones originales|que dijo)\b/.test(n);
+ const speechEvidence=!omitSpeeches&&/\b(?:discursos?|transcripciones?|citas textuales|declaracion(?:es)? original(?:es)?|que dijo)\b/.test(n);
  const places=[['rg','rio grande'],['ush','ushuaia'],['tol','tolhuin']].filter(([,p])=>n.includes(p)).map(([key])=>key);
  // Geographic aliases only select broader documented public statistics, never neighborhood estimates.
  if(n.includes('margen sur')&&!places.includes('rg'))places.push('rg');
