@@ -67,6 +67,21 @@ test('Banco federal: búsqueda, filtros y traspaso explícito de contexto con fu
  assert.match(hits[0].label,/Evaluación del costo fiscal/);
  assert.equal(provider.search('población en Ushuaia').length,0);
  assert.equal(provider.search('proyectos sobre ornitorrincos').length,0);
+ assert.ok(provider.matchesJurisdiction('proyecto correntino sobre ludopatía'));
+ const correntino=provider.search('Localizá el proyecto correntino de prevención de ludopatía escolar.');
+ assert.ok(correntino.length>0);
+ assert.ok(correntino.every(x=>x.scopeLabel==='Corrientes'));
+ assert.match(correntino[0].label,/ludopatía/i);
+ assert.ok(provider.search('proyecto sobre costo fiscal en Corrientes.').every(x=>x.scopeLabel==='Corrientes'));
+ assert.deepEqual(provider.search('proyecto de ley en Tucumán sobre ornitorrincos'),[]);
+ assert.deepEqual(provider.search('ordenanza de Río Grande sobre escuelas'),[]);
+ const comparison=provider.search('Compará las propuestas legislativas de Chubut sobre celulares en el aula y de Santa Cruz sobre salud laboral docente.',16);
+ assert.ok(comparison.every(x=>['Chubut','Santa Cruz'].includes(x.scopeLabel)));
+ assert.ok(comparison.some(x=>x.scopeLabel==='Chubut'));
+ assert.ok(comparison.some(x=>x.scopeLabel==='Santa Cruz'));
+ const city=provider.search('ordenanzas en Ciudad Autónoma de Buenos Aires sobre comercio',16);
+ assert.ok(city.every(x=>x.scopeLabel==='CABA'));
+
  controls['leg-reset'].events.click();assert.equal(controls['leg-count'].textContent,'69 de 69 antecedentes');
  controls['leg-level'].value='Municipal';controls['leg-level'].events.change();assert.equal(controls['leg-count'].textContent,'13 de 69 antecedentes');
  assert.equal(provider.search('proyectos municipales de LLA',100).length,13);
