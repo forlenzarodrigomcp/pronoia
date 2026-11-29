@@ -287,8 +287,8 @@ try {
       assert.match(focusedActivity,/emprende\.riogrande\.gob\.ar/);
       assert.match(focusedActivity,/prodyambiente\.tierradelfuego\.gob\.ar/);
       assert.match(focusedActivity,/argentina\.gob\.ar\/servicio\/registrar-una-pyme/);
-      const unrelated=await page.evaluate(()=>searchAssistantSources('salud hospitalaria',6,null,()=>true,()=>true,'activity').some(r=>r.sourceId==='recursos-publicos'));
-      assert.equal(unrelated,false);
+      const unrelatedActivity=await page.evaluate(()=>searchAssistantSources('salud hospitalaria',6,null,()=>true,()=>true,'activity').some(r=>r.sourceId==='recursos-publicos'));
+      assert.equal(unrelatedActivity,false);
       await page.locator('#research-map-clear').click();
 
       // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.
