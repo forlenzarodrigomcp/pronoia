@@ -53,7 +53,7 @@ function exactLaw(keys,item){
 function priceObject(query){
  const n=normal(query);
  // Match explicit prices, not a general question about inflation or public spending.
- const named=n.match(/\b(?:precio|cotizacion|costo unitario)(?:\s+(?:medio|promedio|local|minorista|mayorista|actual))*\s+(?:del? |de la |de los |de las )(.+)/);
+ const named=n.match(/\b(?:precio|cotizacion|costo unitario)(?:\s+(?:medio|promedio|local|minorista|mayorista|actual|estimado|unitario))*\s+(?:(?:por|el|la)\s+(?:kilo(?:gramo)?s?|litros?|galon(?:es)?|toneladas?|metros? cubicos?|unidades?|docenas?)\s+)?(?:de(?:l)?\s+)(?:(?:la|los|las|el)\s+)?(.+)/);
  const asked=n.match(/\b(?:cuanto (?:cuesta|vale|sale|se paga por)|a cuanto se vende)\s+(.+)/);
  if(!named&&!asked)return null;
  let object=(named||asked)[1].split(/[,;?.]|\b(?:segun|durante|entre|para|desde|hasta|en)\b/)[0].trim();
