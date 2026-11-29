@@ -1,0 +1,805 @@
+{
+  "candidate": "ea737648728f17de3036335392c2b7a811824575",
+  "build": "c7bd04bf-9f44-454a-8a66-e645a2cff1b0",
+  "fixture": "dc29c4f3d9817ae93e9390b92d46524aeb21a161",
+  "summaryLines": [
+    "REGRESSION reserva-inedita desktop {\"cases\":20,\"selected\":32,\"judged\":24,\"labelCoverage\":0.75,\"recall\":1,\"precisionJudged\":0.9375,\"ndcgLower\":0.9613147192765458,\"criticalFailures\":1,\"promptMedian\":1659,\"promptP95\":5748,\"retrievalP95\":28.200000017881393}",
+    "REGRESSION FAILURES reserva-inedita desktop [{\"id\":\"confirmacion-x01\",\"recall\":null,\"criticalFailure\":true}]",
+    "REGRESSION reserva-inedita mobile {\"cases\":20,\"selected\":32,\"judged\":24,\"labelCoverage\":0.75,\"recall\":1,\"precisionJudged\":0.9375,\"ndcgLower\":0.9613147192765458,\"criticalFailures\":1,\"promptMedian\":1659,\"promptP95\":5748,\"retrievalP95\":31.30000001192093}",
+    "REGRESSION FAILURES reserva-inedita mobile [{\"id\":\"confirmacion-x01\",\"recall\":null,\"criticalFailure\":true}]"
+  ],
+  "rows": {
+    "desktop": [
+      {
+        "id": "confirmacion-n01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1384,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n02",
+        "ids": [
+          "gestion-nacional:discapacidad-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1615,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n03",
+        "ids": [
+          "gestion-nacional:procedimiento-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1853,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n04",
+        "ids": [
+          "gestion-nacional:memoria-2024",
+          "gestion-nacional:memoria-2025",
+          "gestion-nacional:memoria-2023"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3876,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n05",
+        "ids": [
+          "gestion-nacional:laboral-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1724,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b01",
+        "ids": [
+          "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1477,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b02",
+        "ids": [
+          "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1670,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b03",
+        "ids": [
+          "banco-legislativo:Red provincial de salud mental comunitaria · Chaco"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1453,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b04",
+        "ids": [
+          "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1493,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-l01",
+        "ids": [
+          "normativa:Ley provincial 201 — Ley Electoral"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1659,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-l02",
+        "ids": [
+          "normativa:Constitución provincial"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1671,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-c01",
+        "ids": [
+          "censo2022:Hogares inquilinos · Departamento Tolhuin",
+          "censo2022:Población en hogares familiares · Departamento Tolhuin",
+          "censo2022:Hogares · Departamento Tolhuin"
+        ],
+        "sources": [
+          "censo2022",
+          "censo2022",
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3643,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-c02",
+        "ids": [
+          "censo2022:Población en hogares familiares · Departamento Río Grande",
+          "censo2022:Hogares · Departamento Río Grande",
+          "censo2022:Hogares con NBI · Departamento Río Grande"
+        ],
+        "sources": [
+          "censo2022",
+          "censo2022",
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3684,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-m01",
+        "ids": [
+          "gestion-nacional:memoria-2024",
+          "gestion-nacional:memoria-2025",
+          "gestion-nacional:memoria-2023",
+          "gestion-nacional:ipc-2025"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional",
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 5748,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-a01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3057,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-e01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1399,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-e02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1086,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-x01",
+        "ids": [
+          "unjudged-69f3a8cdf037c70263478121",
+          "unjudged-a1d9ac347238370e3b5e0bfd",
+          "unjudged-fa08d5bdafbd871b2746c5e9",
+          "unjudged-410b92eefc4c6a2b673dd674",
+          "unjudged-4810b7167d014dd9fe2623f1",
+          "unjudged-11bc805e3aad0558dc67d6e9",
+          "unjudged-7a2df1f3a38bf1121618236c",
+          "unjudged-d8b1f3c865fa640515009551"
+        ],
+        "sources": [
+          "salud",
+          "marco",
+          "indicadores",
+          "puerta",
+          "salud",
+          "indicadores",
+          "marco",
+          "salud"
+        ],
+        "recall": null,
+        "critical": true,
+        "chars": 5876,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-x02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 208,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-x03",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 164,
+        "literal": true,
+        "material": true
+      }
+    ],
+    "mobile": [
+      {
+        "id": "confirmacion-n01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1384,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n02",
+        "ids": [
+          "gestion-nacional:discapacidad-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1615,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n03",
+        "ids": [
+          "gestion-nacional:procedimiento-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1853,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n04",
+        "ids": [
+          "gestion-nacional:memoria-2024",
+          "gestion-nacional:memoria-2025",
+          "gestion-nacional:memoria-2023"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3876,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-n05",
+        "ids": [
+          "gestion-nacional:laboral-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1724,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b01",
+        "ids": [
+          "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1477,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b02",
+        "ids": [
+          "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1670,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b03",
+        "ids": [
+          "banco-legislativo:Red provincial de salud mental comunitaria · Chaco"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1453,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-b04",
+        "ids": [
+          "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1493,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-l01",
+        "ids": [
+          "normativa:Ley provincial 201 — Ley Electoral"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1659,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-l02",
+        "ids": [
+          "normativa:Constitución provincial"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1671,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-c01",
+        "ids": [
+          "censo2022:Hogares inquilinos · Departamento Tolhuin",
+          "censo2022:Población en hogares familiares · Departamento Tolhuin",
+          "censo2022:Hogares · Departamento Tolhuin"
+        ],
+        "sources": [
+          "censo2022",
+          "censo2022",
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3643,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-c02",
+        "ids": [
+          "censo2022:Población en hogares familiares · Departamento Río Grande",
+          "censo2022:Hogares · Departamento Río Grande",
+          "censo2022:Hogares con NBI · Departamento Río Grande"
+        ],
+        "sources": [
+          "censo2022",
+          "censo2022",
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3684,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-m01",
+        "ids": [
+          "gestion-nacional:memoria-2024",
+          "gestion-nacional:memoria-2025",
+          "gestion-nacional:memoria-2023",
+          "gestion-nacional:ipc-2025"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional",
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 5748,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-a01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3057,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-e01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1399,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-e02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1086,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-x01",
+        "ids": [
+          "unjudged-69f3a8cdf037c70263478121",
+          "unjudged-a1d9ac347238370e3b5e0bfd",
+          "unjudged-fa08d5bdafbd871b2746c5e9",
+          "unjudged-410b92eefc4c6a2b673dd674",
+          "unjudged-4810b7167d014dd9fe2623f1",
+          "unjudged-11bc805e3aad0558dc67d6e9",
+          "unjudged-7a2df1f3a38bf1121618236c",
+          "unjudged-d8b1f3c865fa640515009551"
+        ],
+        "sources": [
+          "salud",
+          "marco",
+          "indicadores",
+          "puerta",
+          "salud",
+          "indicadores",
+          "marco",
+          "salud"
+        ],
+        "recall": null,
+        "critical": true,
+        "chars": 5876,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-x02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 208,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "confirmacion-x03",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 164,
+        "literal": true,
+        "material": true
+      }
+    ]
+  },
+  "judgments": [
+    {
+      "case": "confirmacion-n01",
+      "id": "gestion-nacional:retenciones-granos-2025",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-n02",
+      "id": "gestion-nacional:discapacidad-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-n03",
+      "id": "gestion-nacional:procedimiento-2024",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-n04",
+      "id": "gestion-nacional:memoria-2024",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-n04",
+      "id": "gestion-nacional:memoria-2025",
+      "judgment": 0,
+      "reason": "No corresponde al indicador o año solicitado."
+    },
+    {
+      "case": "confirmacion-n04",
+      "id": "gestion-nacional:memoria-2023",
+      "judgment": 0,
+      "reason": "No corresponde al indicador o año solicitado."
+    },
+    {
+      "case": "confirmacion-n05",
+      "id": "gestion-nacional:laboral-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-b01",
+      "id": "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-b02",
+      "id": "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-b03",
+      "id": "banco-legislativo:Red provincial de salud mental comunitaria · Chaco",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-b04",
+      "id": "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-l01",
+      "id": "normativa:Ley provincial 201 — Ley Electoral",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-l02",
+      "id": "normativa:Constitución provincial",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-c01",
+      "id": "censo2022:Hogares inquilinos · Departamento Tolhuin",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-c01",
+      "id": "censo2022:Población en hogares familiares · Departamento Tolhuin",
+      "judgment": 0,
+      "reason": "No corresponde al indicador o año solicitado."
+    },
+    {
+      "case": "confirmacion-c01",
+      "id": "censo2022:Hogares · Departamento Tolhuin",
+      "judgment": 1,
+      "reason": "Total de hogares como contexto del denominador; no reemplaza el denominador específico."
+    },
+    {
+      "case": "confirmacion-c02",
+      "id": "censo2022:Población en hogares familiares · Departamento Río Grande",
+      "judgment": 0,
+      "reason": "No corresponde al indicador o año solicitado."
+    },
+    {
+      "case": "confirmacion-c02",
+      "id": "censo2022:Hogares · Departamento Río Grande",
+      "judgment": 1,
+      "reason": "Total de hogares como contexto del denominador; no reemplaza el denominador específico."
+    },
+    {
+      "case": "confirmacion-c02",
+      "id": "censo2022:Hogares con NBI · Departamento Río Grande",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-m01",
+      "id": "gestion-nacional:memoria-2024",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-m01",
+      "id": "gestion-nacional:memoria-2025",
+      "judgment": 0,
+      "reason": "No corresponde al indicador o año solicitado."
+    },
+    {
+      "case": "confirmacion-m01",
+      "id": "gestion-nacional:memoria-2023",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-m01",
+      "id": "gestion-nacional:ipc-2025",
+      "judgment": 0,
+      "reason": "No corresponde al indicador o año solicitado."
+    },
+    {
+      "case": "confirmacion-a01",
+      "id": "gestion-nacional:retenciones-granos-2025",
+      "judgment": 1,
+      "reason": "Ficha esencial predefinida"
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-69f3a8cdf037c70263478121",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-a1d9ac347238370e3b5e0bfd",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-fa08d5bdafbd871b2746c5e9",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-410b92eefc4c6a2b673dd674",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-4810b7167d014dd9fe2623f1",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-11bc805e3aad0558dc67d6e9",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-7a2df1f3a38bf1121618236c",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    },
+    {
+      "case": "confirmacion-x01",
+      "id": "unjudged-d8b1f3c865fa640515009551",
+      "judgment": 0,
+      "reason": "Consulta negativa sin medición del producto solicitado; registro fuera de objeto."
+    }
+  ],
+  "precisionMicro": 0.5625,
+  "notes": "Muestra de confirmación predefinida, parcialmente paráfrasis de familias ya evaluadas. Juicios por identificadores y fichas públicas; ocho registros anonimizados del caso negativo se clasifican no pertinentes por falta de evidencia de la sustancia ficticia. No certificar el candidato."
+}
