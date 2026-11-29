@@ -268,6 +268,29 @@ try {
       assert.match(await readPacket(),/Sin coincidencias seleccionadas/);
       await page.locator('#research-map-clear').click();
 
+      // Activity focus and factual evidence: real bundled site, not a mocked corpus.
+      await go('actividades');
+      const activityCase='Reunión en Margen Sur para hablar de emprendedurismo, pero hubo comentarios sobre la responsabilidad del presidente.';
+      await page.locator('#act-description').fill(activityCase);
+      await page.locator('#act-generate').click();
+      await page.locator('#cuaderno.active').waitFor();
+      const focusedActivity=await readPacket();
+      assert.ok(focusedActivity.includes(activityCase));
+      assert.match(focusedActivity,/Tema de búsqueda documental: emprendedurismo margen sur/);
+      assert.match(focusedActivity,/perspectiva posterior a la actividad/);
+      const activityEvidence=await page.evaluate(()=>searchAssistantSources('emprendedurismo margen sur',6,null,()=>true,()=>true,'activity').map(r=>({label:r.label,kind:r.documentKind||null,source:r.sourceId||r.page?.id,topics:r.documentTopics||[]})));
+      console.log('ACTIVITY_AUDIT '+label+' '+JSON.stringify(activityEvidence));
+      assert.ok(activityEvidence.every(r=>r.kind!=='discurso'));
+      assert.ok(activityEvidence.some(r=>r.label.includes('Escuela Municipal de Emprendedores')),'Falta recurso municipal');
+      assert.ok(activityEvidence.some(r=>r.label.includes('Financiamiento provincial')),'Falta recurso provincial');
+      assert.ok(activityEvidence.some(r=>r.label.includes('Registro y certificado MiPyME')),'Falta recurso nacional');
+      assert.match(focusedActivity,/emprende\.riogrande\.gob\.ar/);
+      assert.match(focusedActivity,/prodyambiente\.tierradelfuego\.gob\.ar/);
+      assert.match(focusedActivity,/argentina\.gob\.ar\/servicio\/registrar-una-pyme/);
+      const unrelated=await page.evaluate(()=>searchAssistantSources('salud hospitalaria',6,null,()=>true,()=>true,'activity').some(r=>r.sourceId==='recursos-publicos'));
+      assert.equal(unrelated,false);
+      await page.locator('#research-map-clear').click();
+
       // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.
       await go('cuaderno');
       const compactQuestion='¿Cómo evolucionó el empleo privado en Tierra del Fuego?';
