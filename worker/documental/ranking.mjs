@@ -40,7 +40,7 @@ function lexicalScore(terms,item,stats){
 }
 function legalKeys(text){
  const n=normal(text).replace(/\.(?=\d{3}\b)/g,'');
- const re=/\b(ley|decreto|resolucion|norma|ordenanza)\s+(?:(provincial|territorial|nacional|municipal)\s+)?(?:de\s+(?:ushuaia|rio grande|tolhuin)\s+)?(?:n[°º.]?\s*)?(\d+)(?:\s*\/\s*(\d{4}))?\b/g;
+ const re=/\b(ley|decreto|resolucion|norma|ordenanza)\s+(?:general(?: conjunta)?\s+)?(?:(provincial|territorial|nacional|municipal)\s+)?(?:de\s+(?:ushuaia|rio grande|tolhuin)\s+)?(?:n[°º.]?\s*)?(\d+)(?:\s*\/\s*(\d{4}))?\b/g;
  return [...n.matchAll(re)].map(m=>({type:m[1],scope:m[2],number:m[3],year:m[4]}));
 }
 function exactLaw(keys,item){
