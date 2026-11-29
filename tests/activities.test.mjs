@@ -67,6 +67,8 @@ test('Actividades: comunicación posterior y piezas completas aun con descripci�
  assert.match(activityScript,/Toda esta página se redacta desde la perspectiva posterior a la actividad/);
  assert.match(activityScript,/Incluso si la descripción está en futuro/);
  assert.match(activityScript,/publicar únicamente después de confirmar que ocurrió/);
+ assert.match(activityScript,/ya ocurrió, omití el rótulo/);
+ assert.match(activityScript,/no identifica al protagonista como participante/);
  assert.match(activityScript,/Narrá la actividad en pasado/);
  assert.match(activityScript,/texto oral completo, listo para decir frente a cámara/);
  assert.match(activityScript,/publicación terminada y autónoma/);

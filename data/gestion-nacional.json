@@ -1399,7 +1399,7 @@
       "sources": [
         "alfabetizacion"
       ],
-      "summary": "El Decreto 579/2024 aprobó el Plan Nacional de Alfabetización y creó el programa correspondiente.",
+      "summary": "El Poder Ejecutivo Nacional dictó el Decreto 579/2024 el 3 de julio de 2024. Publicado el 4 de julio, su artículo 1 creó el programa denominado Plan Nacional de Alfabetización. La Secretaría de Educación es la autoridad de aplicación (art. 5).",
       "limits": "La aprobación no mide implementación escolar ni mejoras de aprendizaje. El contraste requiere evaluaciones comparables por cohorte y jurisdicción.",
       "details": {
         "Instrumento": "Decreto 579/2024",
@@ -1518,7 +1518,7 @@
       "summary": "La OPC calculó $9,6 billones de superávit primario y $1,6 billones de déficit financiero en la Administración Pública Nacional.",
       "limits": "El déficit de la APN en devengado y el superávit del SPN en caja pueden coexistir. No son estimaciones de la misma serie. Para compararlos hace falta reconciliar cobertura y registro.",
       "details": {
-        "Período y universo": "Ejercicio 2025; Administración Pública Nacional, base devengado.",
+        "Período y universo": "Ejercicio 2025; Administración Pública Nacional. El cierre presupuestario considera recursos recaudados y gastos devengados (Ley 24.156, art. 41).",
         "Unidad": "Billones de pesos corrientes para los saldos citados.",
         "Evidencia externa al Ejecutivo": "Evaluación de la Oficina de Presupuesto del Congreso."
       },
