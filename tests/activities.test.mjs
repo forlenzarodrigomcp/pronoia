@@ -87,3 +87,24 @@ test('Actividades: el asunto explícito precede al contexto y conserva el relato
  assert.match(retrieval,/mode==='activity'&&record.kind==='discurso'/);
  assert.match(retrieval,/record.label,\.\.\.record.topics/);
 });
+
+test('Actividades: fichas de recursos públicos separadas por jurisdicción y con fuente',()=>{
+ const nodes=new Map(),providers=new Map();
+ const node=()=>({hidden:false,addEventListener(){},replaceChildren(){},append(){}});
+ const document={getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node};
+ vm.runInNewContext(activityScript,{document,localStorage:{getItem(){return null;}},registerAssistantSource:(id,provider)=>providers.set(id,provider)});
+ const provider=providers.get('recursos-publicos');
+ const rows=provider.enumerate();
+ assert.equal(rows.length,3);
+ assert.equal(new Set(rows.map(x=>x.recordId)).size,3);
+ assert.equal(Array.from(rows,x=>x.scopeLabel).sort().join(','),'nacional,prov,rg');
+ for(const row of rows){
+  assert.equal(row.documentKind,'programa');
+  assert.match(row.referenceText,/Consulta de la página: 29\/11\/2026/);
+  assert.match(row.referenceText,/https:\/\/[^\s]+/);
+  assert.match(row.referenceText,/Alcance:/);
+ }
+ assert.equal(provider.search('emprendedurismo').length,3);
+ assert.equal(provider.search('ornitorrinco').length,0);
+ assert.match(retrieval,/record.sourceId==='recursos-publicos'/);
+});
