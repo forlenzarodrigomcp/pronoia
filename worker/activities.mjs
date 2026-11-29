@@ -34,7 +34,7 @@ const productiveResources=[
   },
   {
     "id": "ar-registro-mipyme",
-    "label": "Registro y certificado MiPyME · Argentina",
+    "label": "Registro y certificado MiPyME para emprendimientos · Argentina",
     "scope": "nacional",
     "topics": [
       "emprendedurismo",
