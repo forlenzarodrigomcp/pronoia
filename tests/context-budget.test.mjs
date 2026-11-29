@@ -229,3 +229,19 @@ test('Atribución institucional: investigación y actividad no duplican instrucc
  box.prepareResearchPacket();
  assert.equal(box.packet.value,'');
 });
+
+test('Intención documental: distingue medidas, discursos solicitados y exclusiones explícitas',()=>{
+ const box=sandbox();
+ const measure={sourceId:'gestion-nacional',recordId:'m',documentKind:'medida',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Programa nacional de alfabetización',body:'Medida nacional aprobada de alfabetización y educación.',referenceText:'Programa nacional de alfabetización'};
+ const speech={sourceId:'gestion-nacional',recordId:'d',documentKind:'discurso',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Discurso sobre alfabetización',body:'Discurso y declaraciones sobre el programa nacional de alfabetización.',referenceText:'Discurso sobre alfabetización'};
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[measure,speech]}]]);
+ const ids=(q,mode='research')=>Array.from(box.searchAssistantSources(q,8,null,()=>true,()=>true,mode),x=>x.recordId);
+ const actual=ids('Medidas y programas nacionales de alfabetización');
+ assert.ok(actual.includes('m'));
+ assert.ok(!actual.includes('d'));
+ assert.ok(ids('Discurso sobre alfabetización').includes('d'));
+ assert.ok(!ids('Programa nacional de alfabetización sin discursos').includes('d'));
+ assert.ok(!ids('Alfabetización','activity').includes('d'));
+ assert.ok(ids('Discurso sobre alfabetización','activity').includes('d'));
+});
