@@ -1,0 +1,693 @@
+{
+  "candidate": "ac8c2fe3f1aacab7474a915a6fd12812e9c3025f",
+  "build": "0178f93b-395e-43e0-945a-7a64e6b08633",
+  "fixture": "71d0c01aaeb5a5a2b34a6891078c58dec58cefa6",
+  "summaryLines": [
+    "REGRESSION reserva-inedita desktop {\"cases\":20,\"selected\":20,\"judged\":15,\"labelCoverage\":0.75,\"recall\":0.9375,\"precisionJudged\":1,\"ndcgLower\":0.9144331095982161,\"criticalFailures\":0,\"promptMedian\":1478,\"promptP95\":3163,\"retrievalP95\":70.5}",
+    "REGRESSION FAILURES reserva-inedita desktop [{\"id\":\"cierre-b03\",\"recall\":0,\"criticalFailure\":false}]",
+    "REGRESSION reserva-inedita mobile {\"cases\":20,\"selected\":20,\"judged\":15,\"labelCoverage\":0.75,\"recall\":0.9375,\"precisionJudged\":1,\"ndcgLower\":0.9144331095982161,\"criticalFailures\":0,\"promptMedian\":1478,\"promptP95\":3163,\"retrievalP95\":70.79999999701977}",
+    "REGRESSION FAILURES reserva-inedita mobile [{\"id\":\"cierre-b03\",\"recall\":0,\"criticalFailure\":false}]"
+  ],
+  "rows": {
+    "desktop": [
+      {
+        "id": "cierre-n01",
+        "ids": [
+          "gestion-nacional:vacunas-anmat-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2014,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n02",
+        "ids": [
+          "gestion-nacional:transporte-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1422,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n03",
+        "ids": [
+          "gestion-nacional:exportacion-cueros-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1478,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n04",
+        "ids": [
+          "gestion-nacional:exporta-simple-2026",
+          "gestion-nacional:courier-exportaciones-2026"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2477,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n05",
+        "ids": [
+          "gestion-nacional:retenciones-industria-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2023,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n06",
+        "ids": [
+          "gestion-nacional:exporta-simple-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1660,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l01",
+        "ids": [
+          "normativa:Ley provincial 892 — Transformación de Tolhuin en municipio"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1717,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l02",
+        "ids": [
+          "normativa:Ley provincial 1370 — Modificación de Ley 470"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1384,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l03",
+        "ids": [
+          "normativa:Ley provincial 470 — Partidos políticos"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1341,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l04",
+        "ids": [
+          "normativa:Ley provincial 495 — Administración financiera"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1497,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b01",
+        "ids": [
+          "banco-legislativo:Seguridad de infraestructura deportiva y recreativa · Santa Cruz",
+          "banco-legislativo:Fiscalización de instalaciones eléctricas · Santa Cruz"
+        ],
+        "sources": [
+          "banco-legislativo",
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2171,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b02",
+        "ids": [
+          "banco-legislativo:Trayectorias educativas de estudiantes deportistas · Neuquén"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1426,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b03",
+        "ids": [
+          "unjudged-c951d84406955ef7569e925a"
+        ],
+        "sources": [
+          "marco"
+        ],
+        "recall": 0,
+        "critical": false,
+        "chars": 838,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b04",
+        "ids": [
+          "banco-legislativo:Evaluación del costo fiscal de las leyes · Corrientes",
+          "banco-legislativo:Código provincial de defensa del consumidor · Corrientes",
+          "banco-legislativo:Prevención de ludopatía en el ámbito escolar · Corrientes"
+        ],
+        "sources": [
+          "banco-legislativo",
+          "banco-legislativo",
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3055,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-a01",
+        "ids": [
+          "gestion-nacional:vacunas-anmat-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3163,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-a02",
+        "ids": [
+          "gestion-nacional:pnip-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3654,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-e01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1118,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-e02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1080,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-x01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 167,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-x02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 230,
+        "literal": true,
+        "material": true
+      }
+    ],
+    "mobile": [
+      {
+        "id": "cierre-n01",
+        "ids": [
+          "gestion-nacional:vacunas-anmat-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2014,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n02",
+        "ids": [
+          "gestion-nacional:transporte-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1422,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n03",
+        "ids": [
+          "gestion-nacional:exportacion-cueros-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1478,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n04",
+        "ids": [
+          "gestion-nacional:exporta-simple-2026",
+          "gestion-nacional:courier-exportaciones-2026"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2477,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n05",
+        "ids": [
+          "gestion-nacional:retenciones-industria-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2023,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-n06",
+        "ids": [
+          "gestion-nacional:exporta-simple-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1660,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l01",
+        "ids": [
+          "normativa:Ley provincial 892 — Transformación de Tolhuin en municipio"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1717,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l02",
+        "ids": [
+          "normativa:Ley provincial 1370 — Modificación de Ley 470"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1384,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l03",
+        "ids": [
+          "normativa:Ley provincial 470 — Partidos políticos"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1341,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-l04",
+        "ids": [
+          "normativa:Ley provincial 495 — Administración financiera"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1497,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b01",
+        "ids": [
+          "banco-legislativo:Seguridad de infraestructura deportiva y recreativa · Santa Cruz",
+          "banco-legislativo:Fiscalización de instalaciones eléctricas · Santa Cruz"
+        ],
+        "sources": [
+          "banco-legislativo",
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2171,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b02",
+        "ids": [
+          "banco-legislativo:Trayectorias educativas de estudiantes deportistas · Neuquén"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1426,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b03",
+        "ids": [
+          "unjudged-c951d84406955ef7569e925a"
+        ],
+        "sources": [
+          "marco"
+        ],
+        "recall": 0,
+        "critical": false,
+        "chars": 838,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-b04",
+        "ids": [
+          "banco-legislativo:Evaluación del costo fiscal de las leyes · Corrientes",
+          "banco-legislativo:Código provincial de defensa del consumidor · Corrientes",
+          "banco-legislativo:Prevención de ludopatía en el ámbito escolar · Corrientes"
+        ],
+        "sources": [
+          "banco-legislativo",
+          "banco-legislativo",
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3055,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-a01",
+        "ids": [
+          "gestion-nacional:vacunas-anmat-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3163,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-a02",
+        "ids": [
+          "gestion-nacional:pnip-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3654,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-e01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1118,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-e02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1080,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-x01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 167,
+        "literal": true,
+        "material": true
+      },
+      {
+        "id": "cierre-x02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 230,
+        "literal": true,
+        "material": true
+      }
+    ]
+  },
+  "judgments": [
+    {
+      "case": "cierre-n01",
+      "id": "gestion-nacional:vacunas-anmat-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-n02",
+      "id": "gestion-nacional:transporte-2024",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-n03",
+      "id": "gestion-nacional:exportacion-cueros-2025",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-n04",
+      "id": "gestion-nacional:exporta-simple-2026",
+      "judgment": 0,
+      "reason": "Régimen diferente al courier consultado."
+    },
+    {
+      "case": "cierre-n04",
+      "id": "gestion-nacional:courier-exportaciones-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-n05",
+      "id": "gestion-nacional:retenciones-industria-2025",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-n06",
+      "id": "gestion-nacional:exporta-simple-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-l01",
+      "id": "normativa:Ley provincial 892 — Transformación de Tolhuin en municipio",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-l02",
+      "id": "normativa:Ley provincial 1370 — Modificación de Ley 470",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-l03",
+      "id": "normativa:Ley provincial 470 — Partidos políticos",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-l04",
+      "id": "normativa:Ley provincial 495 — Administración financiera",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-b01",
+      "id": "banco-legislativo:Seguridad de infraestructura deportiva y recreativa · Santa Cruz",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-b01",
+      "id": "banco-legislativo:Fiscalización de instalaciones eléctricas · Santa Cruz",
+      "judgment": 0,
+      "reason": "Ficha no responde al objeto específico de la consulta."
+    },
+    {
+      "case": "cierre-b02",
+      "id": "banco-legislativo:Trayectorias educativas de estudiantes deportistas · Neuquén",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-b03",
+      "id": "unjudged-c951d84406955ef7569e925a",
+      "judgment": null,
+      "reason": "Identificador anonimizado; falta revisar texto del registro marco."
+    },
+    {
+      "case": "cierre-b04",
+      "id": "banco-legislativo:Evaluación del costo fiscal de las leyes · Corrientes",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-b04",
+      "id": "banco-legislativo:Código provincial de defensa del consumidor · Corrientes",
+      "judgment": 0,
+      "reason": "Ficha no responde al objeto específico de la consulta."
+    },
+    {
+      "case": "cierre-b04",
+      "id": "banco-legislativo:Prevención de ludopatía en el ámbito escolar · Corrientes",
+      "judgment": 0,
+      "reason": "Ficha no responde al objeto específico de la consulta."
+    },
+    {
+      "case": "cierre-a01",
+      "id": "gestion-nacional:vacunas-anmat-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    },
+    {
+      "case": "cierre-a02",
+      "id": "gestion-nacional:pnip-2026",
+      "judgment": 1,
+      "reason": "Ficha esencial preetiquetada y contrastada con datos originales."
+    }
+  ],
+  "count": {
+    "relevant": 15,
+    "irrelevant": 4,
+    "unjudged": 1
+  },
+  "precisionMicroBounds": [
+    0.75,
+    0.8
+  ],
+  "notes": "Muestra nueva antes de las correcciones. Juicios de fichas públicas por inspección de fuente local; un registro marco anonimizado no adjudicado. No certificar precisión completa. No confundir cero fallos automáticos con ausencia de errores de relevancia."
+}
