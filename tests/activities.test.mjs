@@ -114,3 +114,12 @@ test('Actividades: fichas de recursos públicos separadas por jurisdicción y co
  assert.match(activityScript,/distinguí medidas nuevas de continuidad de programas previos/);
  assert.match(activityScript,/No presentes iniciativas municipales o provinciales como logros, adhesiones o reivindicaciones del protagonista/);
  });
+
+test('Actividades: un asunto sin identificar no habilita búsqueda aleatoria',()=>{
+ const extract=activityScript.slice(activityScript.indexOf('function activitySearchTopic('),activityScript.indexOf('function renderSources('));
+ const run=vm.runInNewContext("let searchTopic='',description='';"+extract+";({focus:activitySearchTopic,run(value){description=value;return retrieve()}})",{searchAssistantSources:()=>{throw Error('No debe consultar sin asunto');}});
+ assert.equal(run.focus('Se presentó una ficha informativa sobre un programa municipal. No se informó participación en su ejecución.'),'');
+ assert.equal(run.run('Se presentó una ficha informativa sobre un programa municipal. No se informó participación en su ejecución.').length,0);
+ assert.equal(run.focus('Reunión sobre un programa provincial.'),'');
+ assert.equal(run.focus('Reunión sobre un programa provincial de salud.'),'un programa provincial de salud');
+});
