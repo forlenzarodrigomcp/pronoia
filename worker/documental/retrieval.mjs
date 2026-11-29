@@ -119,6 +119,14 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const record=evidenceRecord(item);
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
+  // Activity briefs are factual by default. A name is not a request for speeches.
+  if(mode==='activity'&&record.kind==='discurso'&&!/\b(?:discursos?|citas textuales|declaraciones originales|que dijo)\b/.test(p.n)){trace.scope++;continue;}
+  // For entrepreneurial activities, require the record itself to address the subject,
+  // not just the broad economy concept or an incidental name in its body.
+  if(mode==='activity'&&/\b(?:emprend\w*|pymes?|microempres\w*|microemprend\w*)\b/.test(p.n)){
+   const subject=normal([record.label,...record.topics].join(' '));
+   if(!/\b(?:emprend\w*|pymes?|microempres\w*|microemprend\w*|trabajo independiente|cuentaprop\w*)\b/.test(subject)){trace.scope++;continue;}
+  }
   if(priceTerms!==null&&!compatiblePrice(priceTerms,item)){trace.scope++;continue;}
   if(memoryYears.length&&!legal.length&&!(record.sourceId==='gestion-nacional'&&/^memoria-/.test(String(record.sourceRecordId))&&memoryYears.includes(String(record.period||'').slice(0,4)))){trace.scope++;continue;}
   if(charter&&!normal(item.label).includes('carta organica'))continue;
