@@ -52,8 +52,9 @@ function exactLaw(keys,item){
 // A price refers to a named good. A shared word such as "precio" cannot identify it.
 function priceObject(query){
  const match=query.match(/\b(?:precio|cotizacion|costo unitario)(?:\s+(?:medio|promedio|local|minorista|mayorista|actual))*\s+(?:del? |de la |de los |de las )(.+)/);
- if(!match)return [];
- const object=match[1].split(/[,;?.]|\b(?:segun|durante|entre|para|desde|hasta|en)\b/)[0];
+ const asked=query.match(/\bcuanto (?:cuesta|vale|sale)\s+(?:(?:el|la|un|una)\s+)?(?:\w+\s+de\s+)?(.+)/);
+ if(!match&&!asked)return [];
+ const object=(match||asked)[1].split(/[,;?.]|\b(?:segun|durante|entre|para|desde|hasta|en)\b/)[0];
  return lexemes(object).filter(t=>!/^\d+$/.test(t));
 }
 function compatiblePrice(terms,item){

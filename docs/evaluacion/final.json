@@ -5,7 +5,7 @@
   "fixtures": "7bf01ad3047624e0ec50f22c",
   "screens": {
     "desktop": {
-      "indexingMs": 5.600000023841858,
+      "indexingMs": 6.099999904632568,
       "summary": {
         "all": {
           "cases": 80,
@@ -18,7 +18,7 @@
           "criticalFailures": 0,
           "promptMedian": 2166,
           "promptP95": 6689,
-          "retrievalP95": 9.299999952316284
+          "retrievalP95": 10.300000071525574
         },
         "split": {
           "dev": {
@@ -32,7 +32,7 @@
             "criticalFailures": 0,
             "promptMedian": 2153,
             "promptP95": 6422,
-            "retrievalP95": 10.099999904632568
+            "retrievalP95": 10.100000023841858
           },
           "holdout": {
             "cases": 20,
@@ -45,7 +45,7 @@
             "criticalFailures": 0,
             "promptMedian": 2201,
             "promptP95": 6689,
-            "retrievalP95": 9.299999952316284
+            "retrievalP95": 13.399999976158142
           }
         },
         "category": {
@@ -60,7 +60,7 @@
             "criticalFailures": 0,
             "promptMedian": 2983,
             "promptP95": 6693,
-            "retrievalP95": 59.60000002384186
+            "retrievalP95": 57.199999928474426
           },
           "censo": {
             "cases": 10,
@@ -73,7 +73,7 @@
             "criticalFailures": 0,
             "promptMedian": 2931,
             "promptP95": 6861,
-            "retrievalP95": 5.900000095367432
+            "retrievalP95": 6.899999976158142
           },
           "normativa": {
             "cases": 10,
@@ -86,7 +86,7 @@
             "criticalFailures": 0,
             "promptMedian": 1450,
             "promptP95": 6422,
-            "retrievalP95": 8.799999952316284
+            "retrievalP95": 7.300000071525574
           },
           "gestion": {
             "cases": 10,
@@ -99,7 +99,7 @@
             "criticalFailures": 0,
             "promptMedian": 2145,
             "promptP95": 3739,
-            "retrievalP95": 9.299999952316284
+            "retrievalP95": 10.300000071525574
           },
           "comparacion": {
             "cases": 8,
@@ -112,7 +112,7 @@
             "criticalFailures": 0,
             "promptMedian": 4498,
             "promptP95": 8691,
-            "retrievalP95": 4.400000095367432
+            "retrievalP95": 5.800000071525574
           },
           "edicion": {
             "cases": 10,
@@ -138,7 +138,7 @@
             "criticalFailures": 0,
             "promptMedian": 3043,
             "promptP95": 5412,
-            "retrievalP95": 18.59999990463257
+            "retrievalP95": 22.399999976158142
           },
           "negativa": {
             "cases": 10,
@@ -166,7 +166,7 @@
             "criticalFailures": 0,
             "promptMedian": 2201,
             "promptP95": 6693,
-            "retrievalP95": 8.799999952316284
+            "retrievalP95": 10.100000023841858
           },
           "editorial": {
             "cases": 10,
@@ -192,7 +192,7 @@
             "criticalFailures": 0,
             "promptMedian": 3043,
             "promptP95": 5412,
-            "retrievalP95": 18.59999990463257
+            "retrievalP95": 22.399999976158142
           }
         }
       },
@@ -221,7 +221,7 @@
             461
           ],
           "duplicates": 0,
-          "latencyMs": 59.60000002384186,
+          "latencyMs": 57.199999928474426,
           "evidenceChars": 1736,
           "promptChars": 2995,
           "literal": true,
@@ -266,7 +266,7 @@
             451
           ],
           "duplicates": 0,
-          "latencyMs": 10.099999904632568,
+          "latencyMs": 10.100000023841858,
           "evidenceChars": 5500,
           "promptChars": 6693,
           "literal": true,
@@ -296,7 +296,7 @@
             794
           ],
           "duplicates": 0,
-          "latencyMs": 5.100000023841858,
+          "latencyMs": 5.399999976158142,
           "evidenceChars": 2403,
           "promptChars": 3111,
           "literal": true,
@@ -323,7 +323,7 @@
             423
           ],
           "duplicates": 0,
-          "latencyMs": 4.899999976158142,
+          "latencyMs": 5.399999976158142,
           "evidenceChars": 423,
           "promptChars": 1600,
           "literal": true,
@@ -353,7 +353,7 @@
             884
           ],
           "duplicates": 0,
-          "latencyMs": 5.899999976158142,
+          "latencyMs": 6.100000023841858,
           "evidenceChars": 1421,
           "promptChars": 2145,
           "literal": true,
@@ -386,7 +386,7 @@
             511
           ],
           "duplicates": 0,
-          "latencyMs": 6.799999952316284,
+          "latencyMs": 7.200000047683716,
           "evidenceChars": 1625,
           "promptChars": 2565,
           "literal": true,
@@ -434,7 +434,7 @@
             751
           ],
           "duplicates": 0,
-          "latencyMs": 5.300000071525574,
+          "latencyMs": 5.899999976158142,
           "evidenceChars": 4081,
           "promptChars": 5347,
           "literal": true,
@@ -470,7 +470,7 @@
             1247
           ],
           "duplicates": 0,
-          "latencyMs": 4.600000023841858,
+          "latencyMs": 6.600000023841858,
           "evidenceChars": 3581,
           "promptChars": 4798,
           "literal": true,
@@ -497,7 +497,7 @@
             1106
           ],
           "duplicates": 0,
-          "latencyMs": 4.700000047683716,
+          "latencyMs": 5,
           "evidenceChars": 1106,
           "promptChars": 1796,
           "literal": true,
@@ -527,7 +527,7 @@
             1106
           ],
           "duplicates": 0,
-          "latencyMs": 3.100000023841858,
+          "latencyMs": 3.5,
           "evidenceChars": 2747,
           "promptChars": 3640,
           "literal": true,
@@ -557,7 +557,7 @@
             1788
           ],
           "duplicates": 0,
-          "latencyMs": 4.799999952316284,
+          "latencyMs": 5.799999952316284,
           "evidenceChars": 3686,
           "promptChars": 4623,
           "literal": true,
@@ -584,7 +584,7 @@
             1288
           ],
           "duplicates": 0,
-          "latencyMs": 3.899999976158142,
+          "latencyMs": 7.299999952316284,
           "evidenceChars": 1288,
           "promptChars": 2201,
           "literal": true,
@@ -611,7 +611,7 @@
             1602
           ],
           "duplicates": 0,
-          "latencyMs": 3.8000000715255737,
+          "latencyMs": 5.800000071525574,
           "evidenceChars": 1602,
           "promptChars": 2297,
           "literal": true,
@@ -638,7 +638,7 @@
             1747
           ],
           "duplicates": 0,
-          "latencyMs": 3.700000047683716,
+          "latencyMs": 4.299999952316284,
           "evidenceChars": 1747,
           "promptChars": 2428,
           "literal": true,
@@ -668,7 +668,7 @@
             938
           ],
           "duplicates": 0,
-          "latencyMs": 5.100000023841858,
+          "latencyMs": 7.200000047683716,
           "evidenceChars": 1746,
           "promptChars": 2983,
           "literal": true,
@@ -710,7 +710,7 @@
             1116
           ],
           "duplicates": 0,
-          "latencyMs": 4.799999952316284,
+          "latencyMs": 13.399999976158142,
           "evidenceChars": 5431,
           "promptChars": 6689,
           "literal": true,
@@ -755,7 +755,7 @@
             689
           ],
           "duplicates": 0,
-          "latencyMs": 5.399999976158142,
+          "latencyMs": 6.899999976158142,
           "evidenceChars": 5595,
           "promptChars": 6861,
           "literal": true,
@@ -788,7 +788,7 @@
             861
           ],
           "duplicates": 0,
-          "latencyMs": 3.700000047683716,
+          "latencyMs": 4.799999952316284,
           "evidenceChars": 2414,
           "promptChars": 3619,
           "literal": true,
@@ -815,7 +815,7 @@
             869
           ],
           "duplicates": 0,
-          "latencyMs": 3.5,
+          "latencyMs": 3.799999952316284,
           "evidenceChars": 869,
           "promptChars": 2059,
           "literal": true,
@@ -848,7 +848,7 @@
             798
           ],
           "duplicates": 0,
-          "latencyMs": 4.899999976158142,
+          "latencyMs": 4.699999928474426,
           "evidenceChars": 2639,
           "promptChars": 3865,
           "literal": true,
@@ -875,7 +875,7 @@
             837
           ],
           "duplicates": 0,
-          "latencyMs": 3.899999976158142,
+          "latencyMs": 4.199999928474426,
           "evidenceChars": 837,
           "promptChars": 2030,
           "literal": true,
@@ -905,7 +905,7 @@
             798
           ],
           "duplicates": 0,
-          "latencyMs": 3.5,
+          "latencyMs": 4.199999928474426,
           "evidenceChars": 1720,
           "promptChars": 2931,
           "literal": true,
@@ -932,7 +932,7 @@
             914
           ],
           "duplicates": 0,
-          "latencyMs": 2.8000000715255737,
+          "latencyMs": 3.1999999284744263,
           "evidenceChars": 914,
           "promptChars": 2101,
           "literal": true,
@@ -965,7 +965,7 @@
             810
           ],
           "duplicates": 0,
-          "latencyMs": 0.8000000715255737,
+          "latencyMs": 0.7999999523162842,
           "evidenceChars": 2469,
           "promptChars": 3691,
           "literal": true,
@@ -992,7 +992,7 @@
             932
           ],
           "duplicates": 0,
-          "latencyMs": 3.8000000715255737,
+          "latencyMs": 4.100000023841858,
           "evidenceChars": 932,
           "promptChars": 2129,
           "literal": true,
@@ -1028,7 +1028,7 @@
             157
           ],
           "duplicates": 0,
-          "latencyMs": 5.900000095367432,
+          "latencyMs": 4.100000023841858,
           "evidenceChars": 2691,
           "promptChars": 3930,
           "literal": true,
@@ -1055,7 +1055,7 @@
             699
           ],
           "duplicates": 0,
-          "latencyMs": 4.799999952316284,
+          "latencyMs": 5.400000095367432,
           "evidenceChars": 699,
           "promptChars": 1592,
           "literal": true,
@@ -1109,7 +1109,7 @@
             670
           ],
           "duplicates": 0,
-          "latencyMs": 2.200000047683716,
+          "latencyMs": 2.3000000715255737,
           "evidenceChars": 670,
           "promptChars": 1328,
           "literal": true,
@@ -1136,7 +1136,7 @@
             776
           ],
           "duplicates": 0,
-          "latencyMs": 3,
+          "latencyMs": 4,
           "evidenceChars": 776,
           "promptChars": 1450,
           "literal": true,
@@ -1163,7 +1163,7 @@
             701
           ],
           "duplicates": 0,
-          "latencyMs": 4.700000047683716,
+          "latencyMs": 3.5999999046325684,
           "evidenceChars": 701,
           "promptChars": 1366,
           "literal": true,
@@ -1190,7 +1190,7 @@
             727
           ],
           "duplicates": 0,
-          "latencyMs": 3.9000000953674316,
+          "latencyMs": 4,
           "evidenceChars": 727,
           "promptChars": 1404,
           "literal": true,
@@ -1262,7 +1262,7 @@
             1166
           ],
           "duplicates": 0,
-          "latencyMs": 0.6000000238418579,
+          "latencyMs": 0.5,
           "evidenceChars": 1166,
           "promptChars": 1851,
           "literal": true,
@@ -1292,7 +1292,7 @@
             725
           ],
           "duplicates": 0,
-          "latencyMs": 0.6000000238418579,
+          "latencyMs": 0.6999999284744263,
           "evidenceChars": 1452,
           "promptChars": 2153,
           "literal": true,
@@ -1325,7 +1325,7 @@
             670
           ],
           "duplicates": 0,
-          "latencyMs": 8.799999952316284,
+          "latencyMs": 7.300000071525574,
           "evidenceChars": 2225,
           "promptChars": 2918,
           "literal": true,
@@ -1388,7 +1388,7 @@
             696
           ],
           "duplicates": 0,
-          "latencyMs": 4.299999952316284,
+          "latencyMs": 4.099999904632568,
           "evidenceChars": 2813,
           "promptChars": 3739,
           "literal": true,
@@ -1415,7 +1415,7 @@
             1123
           ],
           "duplicates": 0,
-          "latencyMs": 3.200000047683716,
+          "latencyMs": 2.899999976158142,
           "evidenceChars": 1123,
           "promptChars": 2028,
           "literal": true,
@@ -1469,7 +1469,7 @@
             752
           ],
           "duplicates": 0,
-          "latencyMs": 3.200000047683716,
+          "latencyMs": 2.8000000715255737,
           "evidenceChars": 752,
           "promptChars": 1418,
           "literal": true,
@@ -1496,7 +1496,7 @@
             1155
           ],
           "duplicates": 0,
-          "latencyMs": 2.600000023841858,
+          "latencyMs": 2.5,
           "evidenceChars": 1155,
           "promptChars": 1814,
           "literal": true,
@@ -1523,7 +1523,7 @@
             1464
           ],
           "duplicates": 0,
-          "latencyMs": 2.799999952316284,
+          "latencyMs": 2.9000000953674316,
           "evidenceChars": 1464,
           "promptChars": 2145,
           "literal": true,
@@ -1553,7 +1553,7 @@
             1697
           ],
           "duplicates": 0,
-          "latencyMs": 9.299999952316284,
+          "latencyMs": 10.300000071525574,
           "evidenceChars": 2784,
           "promptChars": 3472,
           "literal": true,
@@ -1583,7 +1583,7 @@
             1689
           ],
           "duplicates": 0,
-          "latencyMs": 3.5,
+          "latencyMs": 3.899999976158142,
           "evidenceChars": 2954,
           "promptChars": 3664,
           "literal": true,
@@ -1610,7 +1610,7 @@
             1621
           ],
           "duplicates": 0,
-          "latencyMs": 2,
+          "latencyMs": 2.200000047683716,
           "evidenceChars": 1621,
           "promptChars": 2515,
           "literal": true,
@@ -1646,7 +1646,7 @@
             752
           ],
           "duplicates": 0,
-          "latencyMs": 3.3000000715255737,
+          "latencyMs": 3.899999976158142,
           "evidenceChars": 3257,
           "promptChars": 4498,
           "literal": true,
@@ -1694,7 +1694,7 @@
             1284
           ],
           "duplicates": 0,
-          "latencyMs": 3.3000000715255737,
+          "latencyMs": 3.5999999046325684,
           "evidenceChars": 7425,
           "promptChars": 8691,
           "literal": true,
@@ -1724,7 +1724,7 @@
             1747
           ],
           "duplicates": 0,
-          "latencyMs": 4.400000095367432,
+          "latencyMs": 5.399999976158142,
           "evidenceChars": 3356,
           "promptChars": 4309,
           "literal": true,
@@ -1763,7 +1763,7 @@
             1010
           ],
           "duplicates": 0,
-          "latencyMs": 4.399999976158142,
+          "latencyMs": 5.300000071525574,
           "evidenceChars": 6491,
           "promptChars": 7629,
           "literal": true,
@@ -1802,7 +1802,7 @@
             696
           ],
           "duplicates": 0,
-          "latencyMs": 3.600000023841858,
+          "latencyMs": 5.800000071525574,
           "evidenceChars": 3943,
           "promptChars": 4908,
           "literal": true,
@@ -1850,7 +1850,7 @@
             1000
           ],
           "duplicates": 0,
-          "latencyMs": 4.100000023841858,
+          "latencyMs": 4.5,
           "evidenceChars": 3422,
           "promptChars": 4690,
           "literal": true,
@@ -1880,7 +1880,7 @@
             670
           ],
           "duplicates": 0,
-          "latencyMs": 3.299999952316284,
+          "latencyMs": 3.399999976158142,
           "evidenceChars": 1467,
           "promptChars": 2424,
           "literal": true,
@@ -1910,7 +1910,7 @@
             647
           ],
           "duplicates": 0,
-          "latencyMs": 0.8999999761581421,
+          "latencyMs": 1.100000023841858,
           "evidenceChars": 1358,
           "promptChars": 2433,
           "literal": true,
@@ -2216,7 +2216,7 @@
             444
           ],
           "duplicates": 0,
-          "latencyMs": 18.59999990463257,
+          "latencyMs": 22.399999976158142,
           "evidenceChars": 2995,
           "promptChars": 5412,
           "literal": true,
@@ -2243,7 +2243,7 @@
             703
           ],
           "duplicates": 0,
-          "latencyMs": 2.600000023841858,
+          "latencyMs": 2.799999952316284,
           "evidenceChars": 703,
           "promptChars": 3043,
           "literal": true,
@@ -2273,7 +2273,7 @@
             451
           ],
           "duplicates": 0,
-          "latencyMs": 3.299999952316284,
+          "latencyMs": 3.399999976158142,
           "evidenceChars": 1553,
           "promptChars": 3922,
           "literal": true,
@@ -2300,7 +2300,7 @@
             1155
           ],
           "duplicates": 0,
-          "latencyMs": 2.299999952316284,
+          "latencyMs": 2.600000023841858,
           "evidenceChars": 1155,
           "promptChars": 3487,
           "literal": true,
@@ -2321,7 +2321,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 2.5,
+          "latencyMs": 2.899999976158142,
           "evidenceChars": 0,
           "promptChars": 139,
           "literal": true,
@@ -2342,7 +2342,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 2.899999976158142,
+          "latencyMs": 3,
           "evidenceChars": 0,
           "promptChars": 128,
           "literal": true,
@@ -2363,7 +2363,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 0.8999999761581421,
+          "latencyMs": 0.8000000715255737,
           "evidenceChars": 0,
           "promptChars": 120,
           "literal": true,
@@ -2405,7 +2405,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 3,
+          "latencyMs": 2.600000023841858,
           "evidenceChars": 0,
           "promptChars": 111,
           "literal": true,
@@ -2447,7 +2447,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 2.8000000715255737,
+          "latencyMs": 2.899999976158142,
           "evidenceChars": 0,
           "promptChars": 144,
           "literal": true,
@@ -2468,7 +2468,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 1.2000000476837158,
+          "latencyMs": 1.600000023841858,
           "evidenceChars": 0,
           "promptChars": 150,
           "literal": true,
@@ -2510,7 +2510,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 1.2000000476837158,
+          "latencyMs": 1.2999999523162842,
           "evidenceChars": 0,
           "promptChars": 140,
           "literal": true,
@@ -2525,7 +2525,7 @@
       ]
     },
     "mobile": {
-      "indexingMs": 5.299999952316284,
+      "indexingMs": 5.600000023841858,
       "summary": {
         "all": {
           "cases": 80,
@@ -2538,7 +2538,7 @@
           "criticalFailures": 0,
           "promptMedian": 2166,
           "promptP95": 6689,
-          "retrievalP95": 9.5
+          "retrievalP95": 9.799999952316284
         },
         "split": {
           "dev": {
@@ -2552,7 +2552,7 @@
             "criticalFailures": 0,
             "promptMedian": 2153,
             "promptP95": 6422,
-            "retrievalP95": 9.699999928474426
+            "retrievalP95": 13.100000023841858
           },
           "holdout": {
             "cases": 20,
@@ -2565,7 +2565,7 @@
             "criticalFailures": 0,
             "promptMedian": 2201,
             "promptP95": 6689,
-            "retrievalP95": 9.5
+            "retrievalP95": 9.799999952316284
           }
         },
         "category": {
@@ -2580,7 +2580,7 @@
             "criticalFailures": 0,
             "promptMedian": 2983,
             "promptP95": 6693,
-            "retrievalP95": 55.5
+            "retrievalP95": 57.39999997615814
           },
           "censo": {
             "cases": 10,
@@ -2593,7 +2593,7 @@
             "criticalFailures": 0,
             "promptMedian": 2931,
             "promptP95": 6861,
-            "retrievalP95": 5.399999976158142
+            "retrievalP95": 6.100000023841858
           },
           "normativa": {
             "cases": 10,
@@ -2606,7 +2606,7 @@
             "criticalFailures": 0,
             "promptMedian": 1450,
             "promptP95": 6422,
-            "retrievalP95": 7
+            "retrievalP95": 7.300000071525574
           },
           "gestion": {
             "cases": 10,
@@ -2619,7 +2619,7 @@
             "criticalFailures": 0,
             "promptMedian": 2145,
             "promptP95": 3739,
-            "retrievalP95": 9.5
+            "retrievalP95": 9.799999952316284
           },
           "comparacion": {
             "cases": 8,
@@ -2632,7 +2632,7 @@
             "criticalFailures": 0,
             "promptMedian": 4498,
             "promptP95": 8691,
-            "retrievalP95": 4.600000023841858
+            "retrievalP95": 5
           },
           "edicion": {
             "cases": 10,
@@ -2658,7 +2658,7 @@
             "criticalFailures": 0,
             "promptMedian": 3043,
             "promptP95": 5412,
-            "retrievalP95": 18.40000009536743
+            "retrievalP95": 19
           },
           "negativa": {
             "cases": 10,
@@ -2671,7 +2671,7 @@
             "criticalFailures": 0,
             "promptMedian": 138,
             "promptP95": 169,
-            "retrievalP95": 3.100000023841858
+            "retrievalP95": 3.299999952316284
           }
         },
         "mode": {
@@ -2686,7 +2686,7 @@
             "criticalFailures": 0,
             "promptMedian": 2201,
             "promptP95": 6693,
-            "retrievalP95": 7
+            "retrievalP95": 8.700000047683716
           },
           "editorial": {
             "cases": 10,
@@ -2712,7 +2712,7 @@
             "criticalFailures": 0,
             "promptMedian": 3043,
             "promptP95": 5412,
-            "retrievalP95": 18.40000009536743
+            "retrievalP95": 19
           }
         }
       },
@@ -2741,7 +2741,7 @@
             461
           ],
           "duplicates": 0,
-          "latencyMs": 55.5,
+          "latencyMs": 57.39999997615814,
           "evidenceChars": 1736,
           "promptChars": 2995,
           "literal": true,
@@ -2786,7 +2786,7 @@
             451
           ],
           "duplicates": 0,
-          "latencyMs": 9.699999928474426,
+          "latencyMs": 13.100000023841858,
           "evidenceChars": 5500,
           "promptChars": 6693,
           "literal": true,
@@ -2816,7 +2816,7 @@
             794
           ],
           "duplicates": 0,
-          "latencyMs": 5.099999904632568,
+          "latencyMs": 6.800000071525574,
           "evidenceChars": 2403,
           "promptChars": 3111,
           "literal": true,
@@ -2843,7 +2843,7 @@
             423
           ],
           "duplicates": 0,
-          "latencyMs": 4.900000095367432,
+          "latencyMs": 5.600000023841858,
           "evidenceChars": 423,
           "promptChars": 1600,
           "literal": true,
@@ -2873,7 +2873,7 @@
             884
           ],
           "duplicates": 0,
-          "latencyMs": 5.899999976158142,
+          "latencyMs": 8.700000047683716,
           "evidenceChars": 1421,
           "promptChars": 2145,
           "literal": true,
@@ -2906,7 +2906,7 @@
             511
           ],
           "duplicates": 0,
-          "latencyMs": 6.900000095367432,
+          "latencyMs": 8.5,
           "evidenceChars": 1625,
           "promptChars": 2565,
           "literal": true,
@@ -2954,7 +2954,7 @@
             751
           ],
           "duplicates": 0,
-          "latencyMs": 5.299999952316284,
+          "latencyMs": 5.800000071525574,
           "evidenceChars": 4081,
           "promptChars": 5347,
           "literal": true,
@@ -2990,7 +2990,7 @@
             1247
           ],
           "duplicates": 0,
-          "latencyMs": 4.399999976158142,
+          "latencyMs": 5.600000023841858,
           "evidenceChars": 3581,
           "promptChars": 4798,
           "literal": true,
@@ -3017,7 +3017,7 @@
             1106
           ],
           "duplicates": 0,
-          "latencyMs": 4.699999928474426,
+          "latencyMs": 5,
           "evidenceChars": 1106,
           "promptChars": 1796,
           "literal": true,
@@ -3047,7 +3047,7 @@
             1106
           ],
           "duplicates": 0,
-          "latencyMs": 3.100000023841858,
+          "latencyMs": 5.199999928474426,
           "evidenceChars": 2747,
           "promptChars": 3640,
           "literal": true,
@@ -3077,7 +3077,7 @@
             1788
           ],
           "duplicates": 0,
-          "latencyMs": 4.5,
+          "latencyMs": 5.199999928474426,
           "evidenceChars": 3686,
           "promptChars": 4623,
           "literal": true,
@@ -3104,7 +3104,7 @@
             1288
           ],
           "duplicates": 0,
-          "latencyMs": 3.5,
+          "latencyMs": 4.200000047683716,
           "evidenceChars": 1288,
           "promptChars": 2201,
           "literal": true,
@@ -3131,7 +3131,7 @@
             1602
           ],
           "duplicates": 0,
-          "latencyMs": 3.700000047683716,
+          "latencyMs": 4.200000047683716,
           "evidenceChars": 1602,
           "promptChars": 2297,
           "literal": true,
@@ -3158,7 +3158,7 @@
             1747
           ],
           "duplicates": 0,
-          "latencyMs": 3.3000000715255737,
+          "latencyMs": 5.5,
           "evidenceChars": 1747,
           "promptChars": 2428,
           "literal": true,
@@ -3188,7 +3188,7 @@
             938
           ],
           "duplicates": 0,
-          "latencyMs": 4.899999976158142,
+          "latencyMs": 6.399999976158142,
           "evidenceChars": 1746,
           "promptChars": 2983,
           "literal": true,
@@ -3230,7 +3230,7 @@
             1116
           ],
           "duplicates": 0,
-          "latencyMs": 4.399999976158142,
+          "latencyMs": 5.299999952316284,
           "evidenceChars": 5431,
           "promptChars": 6689,
           "literal": true,
@@ -3275,7 +3275,7 @@
             689
           ],
           "duplicates": 0,
-          "latencyMs": 5.399999976158142,
+          "latencyMs": 6.100000023841858,
           "evidenceChars": 5595,
           "promptChars": 6861,
           "literal": true,
@@ -3308,7 +3308,7 @@
             861
           ],
           "duplicates": 0,
-          "latencyMs": 3.399999976158142,
+          "latencyMs": 3.700000047683716,
           "evidenceChars": 2414,
           "promptChars": 3619,
           "literal": true,
@@ -3368,7 +3368,7 @@
             798
           ],
           "duplicates": 0,
-          "latencyMs": 4,
+          "latencyMs": 4.100000023841858,
           "evidenceChars": 2639,
           "promptChars": 3865,
           "literal": true,
@@ -3395,7 +3395,7 @@
             837
           ],
           "duplicates": 0,
-          "latencyMs": 3.399999976158142,
+          "latencyMs": 3.600000023841858,
           "evidenceChars": 837,
           "promptChars": 2030,
           "literal": true,
@@ -3485,7 +3485,7 @@
             810
           ],
           "duplicates": 0,
-          "latencyMs": 0.6000000238418579,
+          "latencyMs": 0.8000000715255737,
           "evidenceChars": 2469,
           "promptChars": 3691,
           "literal": true,
@@ -3512,7 +3512,7 @@
             932
           ],
           "duplicates": 0,
-          "latencyMs": 3.700000047683716,
+          "latencyMs": 3.600000023841858,
           "evidenceChars": 932,
           "promptChars": 2129,
           "literal": true,
@@ -3548,7 +3548,7 @@
             157
           ],
           "duplicates": 0,
-          "latencyMs": 3.799999952316284,
+          "latencyMs": 4.299999952316284,
           "evidenceChars": 2691,
           "promptChars": 3930,
           "literal": true,
@@ -3575,7 +3575,7 @@
             699
           ],
           "duplicates": 0,
-          "latencyMs": 4.399999976158142,
+          "latencyMs": 4.600000023841858,
           "evidenceChars": 699,
           "promptChars": 1592,
           "literal": true,
@@ -3629,7 +3629,7 @@
             670
           ],
           "duplicates": 0,
-          "latencyMs": 2.4000000953674316,
+          "latencyMs": 2.100000023841858,
           "evidenceChars": 670,
           "promptChars": 1328,
           "literal": true,
@@ -3683,7 +3683,7 @@
             701
           ],
           "duplicates": 0,
-          "latencyMs": 2.799999952316284,
+          "latencyMs": 3.100000023841858,
           "evidenceChars": 701,
           "promptChars": 1366,
           "literal": true,
@@ -3710,7 +3710,7 @@
             727
           ],
           "duplicates": 0,
-          "latencyMs": 3.200000047683716,
+          "latencyMs": 3.399999976158142,
           "evidenceChars": 727,
           "promptChars": 1404,
           "literal": true,
@@ -3755,7 +3755,7 @@
             813
           ],
           "duplicates": 0,
-          "latencyMs": 2.399999976158142,
+          "latencyMs": 2.600000023841858,
           "evidenceChars": 5690,
           "promptChars": 6422,
           "literal": true,
@@ -3812,7 +3812,7 @@
             725
           ],
           "duplicates": 0,
-          "latencyMs": 0.6000000238418579,
+          "latencyMs": 0.6999999284744263,
           "evidenceChars": 1452,
           "promptChars": 2153,
           "literal": true,
@@ -3845,7 +3845,7 @@
             670
           ],
           "duplicates": 0,
-          "latencyMs": 7,
+          "latencyMs": 7.300000071525574,
           "evidenceChars": 2225,
           "promptChars": 2918,
           "literal": true,
@@ -3872,7 +3872,7 @@
             1479
           ],
           "duplicates": 0,
-          "latencyMs": 1,
+          "latencyMs": 1.2999999523162842,
           "evidenceChars": 1479,
           "promptChars": 2166,
           "literal": true,
@@ -3908,7 +3908,7 @@
             696
           ],
           "duplicates": 0,
-          "latencyMs": 3.5999999046325684,
+          "latencyMs": 4.100000023841858,
           "evidenceChars": 2813,
           "promptChars": 3739,
           "literal": true,
@@ -3935,7 +3935,7 @@
             1123
           ],
           "duplicates": 0,
-          "latencyMs": 2.899999976158142,
+          "latencyMs": 3.100000023841858,
           "evidenceChars": 1123,
           "promptChars": 2028,
           "literal": true,
@@ -3962,7 +3962,7 @@
             907
           ],
           "duplicates": 0,
-          "latencyMs": 3.3000000715255737,
+          "latencyMs": 3.5,
           "evidenceChars": 907,
           "promptChars": 1571,
           "literal": true,
@@ -3989,7 +3989,7 @@
             752
           ],
           "duplicates": 0,
-          "latencyMs": 3.100000023841858,
+          "latencyMs": 2.899999976158142,
           "evidenceChars": 752,
           "promptChars": 1418,
           "literal": true,
@@ -4016,7 +4016,7 @@
             1155
           ],
           "duplicates": 0,
-          "latencyMs": 2.6999999284744263,
+          "latencyMs": 2.600000023841858,
           "evidenceChars": 1155,
           "promptChars": 1814,
           "literal": true,
@@ -4043,7 +4043,7 @@
             1464
           ],
           "duplicates": 0,
-          "latencyMs": 2.9000000953674316,
+          "latencyMs": 2.8000000715255737,
           "evidenceChars": 1464,
           "promptChars": 2145,
           "literal": true,
@@ -4073,7 +4073,7 @@
             1697
           ],
           "duplicates": 0,
-          "latencyMs": 9.5,
+          "latencyMs": 9.799999952316284,
           "evidenceChars": 2784,
           "promptChars": 3472,
           "literal": true,
@@ -4103,7 +4103,7 @@
             1689
           ],
           "duplicates": 0,
-          "latencyMs": 3.700000047683716,
+          "latencyMs": 3.5,
           "evidenceChars": 2954,
           "promptChars": 3664,
           "literal": true,
@@ -4130,7 +4130,7 @@
             1621
           ],
           "duplicates": 0,
-          "latencyMs": 2.1999999284744263,
+          "latencyMs": 2.100000023841858,
           "evidenceChars": 1621,
           "promptChars": 2515,
           "literal": true,
@@ -4166,7 +4166,7 @@
             752
           ],
           "duplicates": 0,
-          "latencyMs": 3.399999976158142,
+          "latencyMs": 3.5,
           "evidenceChars": 3257,
           "promptChars": 4498,
           "literal": true,
@@ -4214,7 +4214,7 @@
             1284
           ],
           "duplicates": 0,
-          "latencyMs": 3.5,
+          "latencyMs": 3.200000047683716,
           "evidenceChars": 7425,
           "promptChars": 8691,
           "literal": true,
@@ -4244,7 +4244,7 @@
             1747
           ],
           "duplicates": 0,
-          "latencyMs": 4.299999952316284,
+          "latencyMs": 4.5,
           "evidenceChars": 3356,
           "promptChars": 4309,
           "literal": true,
@@ -4322,7 +4322,7 @@
             696
           ],
           "duplicates": 0,
-          "latencyMs": 3.8000000715255737,
+          "latencyMs": 3.799999952316284,
           "evidenceChars": 3943,
           "promptChars": 4908,
           "literal": true,
@@ -4370,7 +4370,7 @@
             1000
           ],
           "duplicates": 0,
-          "latencyMs": 4.200000047683716,
+          "latencyMs": 5,
           "evidenceChars": 3422,
           "promptChars": 4690,
           "literal": true,
@@ -4400,7 +4400,7 @@
             670
           ],
           "duplicates": 0,
-          "latencyMs": 3.5,
+          "latencyMs": 3.299999952316284,
           "evidenceChars": 1467,
           "promptChars": 2424,
           "literal": true,
@@ -4430,7 +4430,7 @@
             647
           ],
           "duplicates": 0,
-          "latencyMs": 1,
+          "latencyMs": 0.7999999523162842,
           "evidenceChars": 1358,
           "promptChars": 2433,
           "literal": true,
@@ -4667,7 +4667,7 @@
             467
           ],
           "duplicates": 0,
-          "latencyMs": 0.7999999523162842,
+          "latencyMs": 0.6999999284744263,
           "evidenceChars": 467,
           "promptChars": 2811,
           "literal": true,
@@ -4694,7 +4694,7 @@
             441
           ],
           "duplicates": 0,
-          "latencyMs": 0.7999999523162842,
+          "latencyMs": 0.5999999046325684,
           "evidenceChars": 441,
           "promptChars": 2781,
           "literal": true,
@@ -4736,7 +4736,7 @@
             444
           ],
           "duplicates": 0,
-          "latencyMs": 18.40000009536743,
+          "latencyMs": 19,
           "evidenceChars": 2995,
           "promptChars": 5412,
           "literal": true,
@@ -4763,7 +4763,7 @@
             703
           ],
           "duplicates": 0,
-          "latencyMs": 2.799999952316284,
+          "latencyMs": 3.6999999284744263,
           "evidenceChars": 703,
           "promptChars": 3043,
           "literal": true,
@@ -4820,7 +4820,7 @@
             1155
           ],
           "duplicates": 0,
-          "latencyMs": 2.299999952316284,
+          "latencyMs": 2.600000023841858,
           "evidenceChars": 1155,
           "promptChars": 3487,
           "literal": true,
@@ -4841,7 +4841,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 2.5,
+          "latencyMs": 2.600000023841858,
           "evidenceChars": 0,
           "promptChars": 139,
           "literal": true,
@@ -4862,7 +4862,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 3.100000023841858,
+          "latencyMs": 3.200000047683716,
           "evidenceChars": 0,
           "promptChars": 128,
           "literal": true,
@@ -4883,7 +4883,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 0.7999999523162842,
+          "latencyMs": 0.8000000715255737,
           "evidenceChars": 0,
           "promptChars": 120,
           "literal": true,
@@ -4904,7 +4904,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 0.20000004768371582,
+          "latencyMs": 0.5,
           "evidenceChars": 0,
           "promptChars": 125,
           "literal": true,
@@ -4925,7 +4925,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 2.600000023841858,
+          "latencyMs": 2.6999999284744263,
           "evidenceChars": 0,
           "promptChars": 111,
           "literal": true,
@@ -4967,7 +4967,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 3,
+          "latencyMs": 3.299999952316284,
           "evidenceChars": 0,
           "promptChars": 144,
           "literal": true,
@@ -4988,7 +4988,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 1.4000000953674316,
+          "latencyMs": 1.1999999284744263,
           "evidenceChars": 0,
           "promptChars": 150,
           "literal": true,
@@ -5009,7 +5009,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 0.30000007152557373,
+          "latencyMs": 0.20000004768371582,
           "evidenceChars": 0,
           "promptChars": 169,
           "literal": true,
@@ -5030,7 +5030,7 @@
           "sources": [],
           "lengths": [],
           "duplicates": 0,
-          "latencyMs": 1,
+          "latencyMs": 1.100000023841858,
           "evidenceChars": 0,
           "promptChars": 140,
           "literal": true,
