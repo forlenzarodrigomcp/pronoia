@@ -76,7 +76,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const anniversary=/\baniversarios?\b/.test(p.n)&&p.places.length;
  const priceTerms=priceObject(p.n);
  const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
- const namedBankJurisdiction=typeof document!=='undefined'&&Array.from(document.querySelectorAll('#leg-juris option')).some(o=>o.value&&(' '+p.n.replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+normal(o.value.split(' · ')[0])+' '));
+ const namedBankJurisdiction=typeof assistantSources!=='undefined'&&!!assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query);
  const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley|expedientes?|ordenanzas?)\b/.test(p.n)||namedBankJurisdiction&&/\bproyectos?\b/.test(p.n);
  const placeNames={rg:'Río Grande',ush:'Ushuaia',tol:'Tolhuin'};
  const source=only||(exactTable?'mesa-electoral':radio?'censo2022':null)||(anniversary?'agenda-fueguina':charter?'normativa':legislative&&!legal.length?'banco-legislativo':null);
@@ -117,7 +117,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const record=evidenceRecord(item);
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
-  if(!compatiblePrice(priceTerms,item)){trace.scope++;continue;}
+  if(priceTerms!==null&&!compatiblePrice(priceTerms,item)){trace.scope++;continue;}
   if(charter&&!normal(item.label).includes('carta organica'))continue;
   const labelText=normal(item.label);
   if((!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores'))||
