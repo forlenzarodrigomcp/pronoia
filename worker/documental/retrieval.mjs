@@ -119,8 +119,8 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const record=evidenceRecord(item);
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
-  // Activity briefs are factual by default. A name is not a request for speeches.
-  if(mode==='activity'&&record.kind==='discurso'&&!/\b(?:discursos?|citas textuales|declaraciones originales|que dijo)\b/.test(p.n)){trace.scope++;continue;}
+  // Evidence types follow explicit documentary intent; names are not requests for speeches.
+  if(record.kind==='discurso'&&(p.omitSpeeches||!p.speechEvidence&&(mode==='activity'||p.measureEvidence))){trace.scope++;continue;}
   // For entrepreneurial activities, require the record itself to address the subject,
   // not just the broad economy concept or an incidental name in its body.
   if(mode==='activity'&&/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*|microemprend\w*)\b/.test(p.n)){
