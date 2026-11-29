@@ -84,7 +84,7 @@ test('Actividades: el asunto explícito precede al contexto y conserva el relato
  assert.match(activityScript,/una atribución de responsabilidad o una percepción relatada no prueba causalidad/);
  assert.match(activityScript,/Tema de búsqueda documental/);
  assert.match(activityScript,/no la presentes como información del barrio/);
- assert.match(retrieval,/mode==='activity'&&record.kind==='discurso'/);
+ assert.match(retrieval,/record.kind==='discurso'&&\(p.omitSpeeches\|\|!p.speechEvidence&&\(mode==='activity'\|\|p.measureEvidence\)\)/);
  assert.match(retrieval,/record.label,\.\.\.record.topics/);
 });
 
