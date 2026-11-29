@@ -157,3 +157,15 @@ test('Contexto: identifica el objeto de un precio y no lo confunde con indicador
  assert.ok(!hits.includes(other));
  assert.ok(box.searchAssistantSources('Inflación y precios generales').includes(other));
 });
+
+test('Contexto: resoluciones generales y conjuntas preservan identidad del instrumento',()=>{
+ const box=sandbox();
+ const courier={sourceId:'gestion-nacional',recordId:'courier',label:'Courier: exportaciones',body:'Eliminación de tope de valor para exportaciones',instrumentText:'Resolución General 5883/2026',referenceText:'Resolución General 5883/2026'};
+ const simple={sourceId:'gestion-nacional',recordId:'simple',label:'Exporta Simple',body:'Eliminación de tope de valor para exportaciones',instrumentText:'Resolución General Conjunta 5846/2026',referenceText:'Resolución General Conjunta 5846/2026'};
+ box.getAssistantCorpus=()=>[];
+ box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[courier,simple]}]]);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General 5883/2026'),x=>x.recordId),['courier']);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General Conjunta 5846/2026'),x=>x.recordId),['simple']);
+ assert.equal(box.searchAssistantSources('Resolución General 5883/2025').length,0);
+});
