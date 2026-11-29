@@ -37,6 +37,19 @@ prepareResearchPacket=function(){
  byId('research-count').textContent=entries.length+' de '+researchMatches.length+' fragmentos';
  byId('work-status').textContent='Consulta preparada · '+packet.value.length.toLocaleString('es-AR')+' caracteres.'+(searchAssistantSources.trace?.budget>0?' Se omitieron antecedentes por extensión o duplicación.':'');
 };
+// Preserve the same factual attribution rules when no local evidence matches.
+if(typeof findResearch==='function'){
+ const previousFindResearch=findResearch;
+ findResearch=function(){
+  const result=previousFindResearch.apply(this,arguments);
+  if(!researchMatches.length&&preparedQuestion&&packet.value){
+   packet.value+='\n\nCRITERIOS DE ATRIBUCIÓN\n'+${JSON.stringify(institutionalContext)};
+   researchPacketSnapshot=packet.value;
+  }
+  return result;
+ };
+ if(typeof byId==='function'&&byId('research-find'))byId('research-find').onclick=findResearch;
+}
 // Editing a supplied text is not a research query. Only explicit enrichment needs evidence.
 function editOnly(material){
  const request=normal(String(material).trimStart().split('\n',1)[0]);
@@ -53,7 +66,13 @@ creatorPrompt=function(format,material,context=[]){
  const p=queryProfile(material),editing=editOnly(material);
  const chosen=editing?[]:selectComplete(context,p.budget,p.maxEach,x=>x).map(uniqueLines);
  const provider=typeof assistantSources!=='undefined'?assistantSources.get('conocimiento-pronoia'):null;
- if(!provider)return originalCreator(format,material,chosen);
+ if(!provider){
+  const fallback=originalCreator(format,material,chosen);
+  const heading='\n\nPEDIDO Y MATERIAL DEL USUARIO\n';
+  const pos=fallback.indexOf(heading);
+  const common=${JSON.stringify(institutionalContext)};
+  return pos>=0?fallback.slice(0,pos)+'\n'+common+fallback.slice(pos):fallback+'\n\nCRITERIOS DE ATRIBUCIÓN\n'+common;
+ }
  const rules={
   'Gacetilla de prensa':'Título informativo, bajada que sume información, cuerpo con el hecho primero y citas textuales intactas.',
   'Publicación para redes':'Una idea central, apertura directa, frases breves; sin hashtags automáticos ni cierre de relleno.',
