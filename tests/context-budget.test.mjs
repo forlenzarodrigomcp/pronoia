@@ -277,3 +277,16 @@ test('Identidad normativa: calificadores de incertidumbre no habilitan coinciden
  }
  assert.deepEqual(Array.from(box.searchAssistantSources('Decreto 579/2024'),x=>x.recordId),['alfabetizacion']);
 });
+
+test('Contexto: plan portuario específico y comparación explícita con intervención',()=>{
+ const box=sandbox();
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ const items=[
+  {sourceId:'gestion-nacional',recordId:'puerto-ushuaia',documentKind:'medida',scopeLabel:'tdf',documentTopics:['Infraestructura','Transporte'],label:'Puerto de Ushuaia: intervención administrativa nacional',body:'Resolución 4/2026 dispuso la intervención administrativa en materia de infraestructura portuaria del Puerto de Ushuaia.',referenceText:'Resolución 4/2026: intervención del Puerto de Ushuaia'},
+  {sourceId:'gestion-nacional',recordId:'puerto-plan',documentKind:'medida',scopeLabel:'tdf',documentTopics:['Infraestructura','Transporte'],label:'Plan de obras del Puerto de Ushuaia',body:'Resolución 69/2026 aprobó el plan de obras del Puerto de Ushuaia.',referenceText:'Resolución 69/2026: plan de obras del Puerto de Ushuaia'}
+ ];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>items}]]);
+ const ids=q=>Array.from(box.searchAssistantSources(q),x=>x.recordId).sort();
+ assert.deepEqual(ids('¿El plan de obras del puerto acredita obras terminadas?'),['puerto-plan']);
+ assert.deepEqual(ids('Poné lado a lado la intervención y el plan de obras del Puerto de Ushuaia. ¿Qué informa cada ficha?'),['puerto-plan','puerto-ushuaia']);
+});
