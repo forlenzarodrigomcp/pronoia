@@ -1,0 +1,564 @@
+{
+  "candidate": "ae3014b7f116b5f2ed4ceda0a7bab2aae391b8c5",
+  "build": "f9a75089-6635-4c59-a734-ee9e18f1c69a",
+  "qaCommit": "6313da25846a5eb8036d98283a89f5140ecae8f8",
+  "summaryLines": [
+    "escritorio: 28 rutas, persistencia, prompts, regresiones, CSP y desbordes OK",
+    "móvil: 28 rutas, persistencia, prompts, regresiones, CSP y desbordes OK",
+    "REGRESSION 80-casos desktop {\"cases\":80,\"selected\":133,\"judged\":73,\"labelCoverage\":0.5488721804511278,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":0.9396852619236822,\"criticalFailures\":0,\"promptMedian\":2101,\"promptP95\":5541,\"retrievalP95\":11.599999994039536}",
+    "REGRESSION FAILURES 80-casos desktop []",
+    "REGRESSION 80-casos mobile {\"cases\":80,\"selected\":133,\"judged\":73,\"labelCoverage\":0.5488721804511278,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":0.9396852619236822,\"criticalFailures\":0,\"promptMedian\":2101,\"promptP95\":5541,\"retrievalP95\":8.799999982118607}",
+    "REGRESSION FAILURES 80-casos mobile []",
+    "REGRESSION 20-replica desktop {\"cases\":20,\"selected\":21,\"judged\":17,\"labelCoverage\":0.8095238095238095,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":1437,\"promptP95\":3034,\"retrievalP95\":68.40000000596046}",
+    "REGRESSION FAILURES 20-replica desktop []",
+    "REGRESSION 20-replica mobile {\"cases\":20,\"selected\":21,\"judged\":17,\"labelCoverage\":0.8095238095238095,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":1437,\"promptP95\":3034,\"retrievalP95\":56.20000001788139}",
+    "REGRESSION FAILURES 20-replica mobile []",
+    "REGRESSION 20-cierre desktop {\"cases\":20,\"selected\":17,\"judged\":16,\"labelCoverage\":0.9411764705882353,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":1478,\"promptP95\":3163,\"retrievalP95\":95.7000000178814}",
+    "REGRESSION FAILURES 20-cierre desktop []",
+    "REGRESSION 20-cierre mobile {\"cases\":20,\"selected\":17,\"judged\":16,\"labelCoverage\":0.9411764705882353,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":1478,\"promptP95\":3163,\"retrievalP95\":66.30000001192093}",
+    "REGRESSION FAILURES 20-cierre mobile []",
+    "REGRESSION 20-confirmacion desktop {\"cases\":20,\"selected\":16,\"judged\":16,\"labelCoverage\":1,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":1557,\"promptP95\":3057,\"retrievalP95\":30.30000001192093}",
+    "REGRESSION FAILURES 20-confirmacion desktop []",
+    "REGRESSION 20-confirmacion mobile {\"cases\":20,\"selected\":16,\"judged\":16,\"labelCoverage\":1,\"recall\":1,\"precisionJudged\":1,\"ndcgLower\":1,\"criticalFailures\":0,\"promptMedian\":1557,\"promptP95\":3057,\"retrievalP95\":32.400000005960464}",
+    "REGRESSION FAILURES 20-confirmacion mobile []",
+    "✔ REAL CHROMIUM: estabilidad integral del bundle Wrangler (92071.11544ms)",
+    "ℹ tests 98",
+    "ℹ pass 97",
+    "ℹ fail 1",
+    "  Error: QA_ONLY_INTENTIONAL_DEPLOY_BLOCK"
+  ],
+  "rows": {
+    "desktop": [
+      {
+        "id": "confirmacion-n01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1384
+      },
+      {
+        "id": "confirmacion-n02",
+        "ids": [
+          "gestion-nacional:discapacidad-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1615
+      },
+      {
+        "id": "confirmacion-n03",
+        "ids": [
+          "gestion-nacional:procedimiento-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1853
+      },
+      {
+        "id": "confirmacion-n04",
+        "ids": [
+          "gestion-nacional:memoria-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1557
+      },
+      {
+        "id": "confirmacion-n05",
+        "ids": [
+          "gestion-nacional:laboral-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1724
+      },
+      {
+        "id": "confirmacion-b01",
+        "ids": [
+          "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1477
+      },
+      {
+        "id": "confirmacion-b02",
+        "ids": [
+          "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1670
+      },
+      {
+        "id": "confirmacion-b03",
+        "ids": [
+          "banco-legislativo:Red provincial de salud mental comunitaria · Chaco"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1453
+      },
+      {
+        "id": "confirmacion-b04",
+        "ids": [
+          "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1493
+      },
+      {
+        "id": "confirmacion-l01",
+        "ids": [
+          "normativa:Ley provincial 201 — Ley Electoral"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1659
+      },
+      {
+        "id": "confirmacion-l02",
+        "ids": [
+          "normativa:Constitución provincial"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1671
+      },
+      {
+        "id": "confirmacion-c01",
+        "ids": [
+          "censo2022:Hogares inquilinos · Departamento Tolhuin"
+        ],
+        "sources": [
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2072
+      },
+      {
+        "id": "confirmacion-c02",
+        "ids": [
+          "censo2022:Hogares con NBI · Departamento Río Grande"
+        ],
+        "sources": [
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2099
+      },
+      {
+        "id": "confirmacion-m01",
+        "ids": [
+          "gestion-nacional:memoria-2024",
+          "gestion-nacional:memoria-2023"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3166
+      },
+      {
+        "id": "confirmacion-a01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3057
+      },
+      {
+        "id": "confirmacion-e01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1399
+      },
+      {
+        "id": "confirmacion-e02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1086
+      },
+      {
+        "id": "confirmacion-x01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 180
+      },
+      {
+        "id": "confirmacion-x02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 208
+      },
+      {
+        "id": "confirmacion-x03",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 164
+      }
+    ],
+    "mobile": [
+      {
+        "id": "confirmacion-n01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1384
+      },
+      {
+        "id": "confirmacion-n02",
+        "ids": [
+          "gestion-nacional:discapacidad-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1615
+      },
+      {
+        "id": "confirmacion-n03",
+        "ids": [
+          "gestion-nacional:procedimiento-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1853
+      },
+      {
+        "id": "confirmacion-n04",
+        "ids": [
+          "gestion-nacional:memoria-2024"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1557
+      },
+      {
+        "id": "confirmacion-n05",
+        "ids": [
+          "gestion-nacional:laboral-2026"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1724
+      },
+      {
+        "id": "confirmacion-b01",
+        "ids": [
+          "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1477
+      },
+      {
+        "id": "confirmacion-b02",
+        "ids": [
+          "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1670
+      },
+      {
+        "id": "confirmacion-b03",
+        "ids": [
+          "banco-legislativo:Red provincial de salud mental comunitaria · Chaco"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1453
+      },
+      {
+        "id": "confirmacion-b04",
+        "ids": [
+          "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba"
+        ],
+        "sources": [
+          "banco-legislativo"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1493
+      },
+      {
+        "id": "confirmacion-l01",
+        "ids": [
+          "normativa:Ley provincial 201 — Ley Electoral"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1659
+      },
+      {
+        "id": "confirmacion-l02",
+        "ids": [
+          "normativa:Constitución provincial"
+        ],
+        "sources": [
+          "normativa"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 1671
+      },
+      {
+        "id": "confirmacion-c01",
+        "ids": [
+          "censo2022:Hogares inquilinos · Departamento Tolhuin"
+        ],
+        "sources": [
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2072
+      },
+      {
+        "id": "confirmacion-c02",
+        "ids": [
+          "censo2022:Hogares con NBI · Departamento Río Grande"
+        ],
+        "sources": [
+          "censo2022"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 2099
+      },
+      {
+        "id": "confirmacion-m01",
+        "ids": [
+          "gestion-nacional:memoria-2024",
+          "gestion-nacional:memoria-2023"
+        ],
+        "sources": [
+          "gestion-nacional",
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3166
+      },
+      {
+        "id": "confirmacion-a01",
+        "ids": [
+          "gestion-nacional:retenciones-granos-2025"
+        ],
+        "sources": [
+          "gestion-nacional"
+        ],
+        "recall": 1,
+        "critical": false,
+        "chars": 3057
+      },
+      {
+        "id": "confirmacion-e01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1399
+      },
+      {
+        "id": "confirmacion-e02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 1086
+      },
+      {
+        "id": "confirmacion-x01",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 180
+      },
+      {
+        "id": "confirmacion-x02",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 208
+      },
+      {
+        "id": "confirmacion-x03",
+        "ids": [],
+        "sources": [],
+        "recall": null,
+        "critical": false,
+        "chars": 164
+      }
+    ]
+  },
+  "judgments": [
+    {
+      "case": "confirmacion-n01",
+      "id": "gestion-nacional:retenciones-granos-2025",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-n02",
+      "id": "gestion-nacional:discapacidad-2026",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-n03",
+      "id": "gestion-nacional:procedimiento-2024",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-n04",
+      "id": "gestion-nacional:memoria-2024",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-n05",
+      "id": "gestion-nacional:laboral-2026",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-b01",
+      "id": "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-b02",
+      "id": "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-b03",
+      "id": "banco-legislativo:Red provincial de salud mental comunitaria · Chaco",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-b04",
+      "id": "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-l01",
+      "id": "normativa:Ley provincial 201 — Ley Electoral",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-l02",
+      "id": "normativa:Constitución provincial",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-c01",
+      "id": "censo2022:Hogares inquilinos · Departamento Tolhuin",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-c02",
+      "id": "censo2022:Hogares con NBI · Departamento Río Grande",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-m01",
+      "id": "gestion-nacional:memoria-2024",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-m01",
+      "id": "gestion-nacional:memoria-2023",
+      "judgment": 1
+    },
+    {
+      "case": "confirmacion-a01",
+      "id": "gestion-nacional:retenciones-granos-2025",
+      "judgment": 1
+    }
+  ],
+  "precisionMicro": 1,
+  "notes": "Regresión conocida tras correcciones. 96 pruebas ordinarias y Chromium aprobados; única falla deliberada de no publicación. No certifica precisión en consultas nuevas ni calidad de respuestas de IA externa."
+}

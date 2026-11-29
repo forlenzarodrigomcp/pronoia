@@ -52,7 +52,7 @@ function nextDate(r,now){const [year,month,day]=now,m=r.months[0],y=year+(m<mont
 function upcoming(now=today()){return rows.filter(r=>r.day!==null).map(r=>nextDate(r,now)).sort((a,b)=>a.ts-b.ts||a.r.title.localeCompare(b.r.title,'es'));}
 function showUpcoming(node,limit){if(!node)return;for(const v of upcoming().slice(0,limit)){const p=document.createElement('p');p.textContent=date(v.r)+' de '+v.year+' · '+v.r.title+' ('+v.r.type+')';node.append(p);}}
 showUpcoming(q('next'),4);showUpcoming(q('home-next'),2);
-function item(r){const body=r.title+'\nFecha anual: '+date(r)+'\nÁmbito: '+r.scope+'\nTema: '+r.category+'\nTipo: '+r.type+'\n'+r.summary;return {title:'Agenda y efemérides de Tierra del Fuego',label:r.title+' · '+date(r),body,referenceText:body+'\nFuente: '+r.source+' — '+r.url+'\nRelevamiento: '+data.checked+'. Fecha histórica o período orientativo; comprobar disposiciones y programa del año. Sección: #agenda'};}
+function item(r){const body=r.title+'\nFecha anual: '+date(r)+'\nÁmbito: '+r.scope+'\nTema: '+r.category+'\nTipo: '+r.type+'\n'+r.summary;return {nativeId:r.id,scopeLabel:r.scope,title:'Agenda y efemérides de Tierra del Fuego',label:r.title+' · '+date(r),body,referenceText:body+'\nFuente: '+r.source+' — '+r.url+'\nRelevamiento: '+data.checked+'. Fecha histórica o período orientativo; comprobar disposiciones y programa del año. Sección: #agenda'};}
 function search(query,limit=8){
  const n=norm(query);
  if(!/\b(agenda|calendario|efemerides?|feriados?|asuetos?|aniversarios?|fechas?|cuando|fiestas?|conmemoraciones?|celebra|conmemora|dia del|dia de la|dia de los)\b/.test(n))return [];

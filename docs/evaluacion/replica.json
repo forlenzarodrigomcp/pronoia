@@ -1,0 +1,1573 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32 x64",
+  "cpu": "AMD Ryzen 5 1600 Six-Core Processor            ",
+  "fixtures": "018862e410467c4a4b630616",
+  "screens": {
+    "desktop": {
+      "indexingMs": 6.400000095367432,
+      "summary": {
+        "all": {
+          "cases": 20,
+          "selected": 44,
+          "judged": 25,
+          "labelCoverage": 0.5681818181818182,
+          "recall": 1,
+          "precisionJudged": 0.9375,
+          "ndcgLower": 1,
+          "criticalFailures": 1,
+          "promptMedian": 2107,
+          "promptP95": 6992,
+          "retrievalP95": 56.5
+        },
+        "split": {
+          "holdout": {
+            "cases": 20,
+            "selected": 44,
+            "judged": 25,
+            "labelCoverage": 0.5681818181818182,
+            "recall": 1,
+            "precisionJudged": 0.9375,
+            "ndcgLower": 1,
+            "criticalFailures": 1,
+            "promptMedian": 2107,
+            "promptP95": 6992,
+            "retrievalP95": 56.5
+          }
+        },
+        "category": {
+          "censo": {
+            "cases": 3,
+            "selected": 11,
+            "judged": 3,
+            "labelCoverage": 0.2727272727272727,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 3629,
+            "promptP95": 6481,
+            "retrievalP95": 56.5
+          },
+          "comparacion": {
+            "cases": 2,
+            "selected": 13,
+            "judged": 4,
+            "labelCoverage": 0.3076923076923077,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 6134,
+            "promptP95": 7248,
+            "retrievalP95": 5.699999928474426
+          },
+          "normativa": {
+            "cases": 4,
+            "selected": 5,
+            "judged": 4,
+            "labelCoverage": 0.8,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 1354,
+            "promptP95": 2178,
+            "retrievalP95": 4
+          },
+          "gestion": {
+            "cases": 3,
+            "selected": 4,
+            "judged": 3,
+            "labelCoverage": 0.75,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 1960,
+            "promptP95": 2456,
+            "retrievalP95": 5.300000071525574
+          },
+          "estadistica": {
+            "cases": 1,
+            "selected": 1,
+            "judged": 1,
+            "labelCoverage": 1,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 2107,
+            "promptP95": 2107,
+            "retrievalP95": 4.600000023841858
+          },
+          "actividad": {
+            "cases": 2,
+            "selected": 2,
+            "judged": 2,
+            "labelCoverage": 1,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 2767,
+            "promptP95": 3034,
+            "retrievalP95": 20
+          },
+          "edicion": {
+            "cases": 2,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1075,
+            "promptP95": 1087,
+            "retrievalP95": null
+          },
+          "negativa": {
+            "cases": 3,
+            "selected": 8,
+            "judged": 8,
+            "labelCoverage": 1,
+            "recall": null,
+            "precisionJudged": 0,
+            "ndcgLower": null,
+            "criticalFailures": 1,
+            "promptMedian": 162,
+            "promptP95": 6992,
+            "retrievalP95": 6.899999976158142
+          }
+        },
+        "mode": {
+          "research": {
+            "cases": 16,
+            "selected": 42,
+            "judged": 23,
+            "labelCoverage": 0.5476190476190477,
+            "recall": 1,
+            "precisionJudged": 0.9285714285714286,
+            "ndcgLower": 1,
+            "criticalFailures": 1,
+            "promptMedian": 2107,
+            "promptP95": 7248,
+            "retrievalP95": 56.5
+          },
+          "activity": {
+            "cases": 2,
+            "selected": 2,
+            "judged": 2,
+            "labelCoverage": 1,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 2767,
+            "promptP95": 3034,
+            "retrievalP95": 20
+          },
+          "editorial": {
+            "cases": 2,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1075,
+            "promptP95": 1087,
+            "retrievalP95": null
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "replica-01",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Programas o planes estatales de salud · Departamento Río Grande",
+            "unjudged-4ded68864894f70d997d57d2",
+            "unjudged-36fbbf883fa386b375926be8",
+            "unjudged-988756bfdf6c5715d4059bfa",
+            "unjudged-00817acd6212e544d8b2b9b2",
+            "unjudged-d8b1f3c865fa640515009551"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "salud",
+            "salud",
+            "salud",
+            "salud"
+          ],
+          "lengths": [
+            939,
+            801,
+            689,
+            1291,
+            981,
+            469
+          ],
+          "duplicates": 0,
+          "latencyMs": 56.5,
+          "evidenceChars": 5205,
+          "promptChars": 6481,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-02",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Sin cielorraso · Departamento Ushuaia",
+            "unjudged-2f777f98a158e47e1cb175a4",
+            "unjudged-c5dce0d121829718e50e139e"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            850,
+            798,
+            749
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.800000071525574,
+          "evidenceChars": 2411,
+          "promptChars": 3629,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-03",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Garrafa o leña como combustible principal de cocina · Departamento Tolhuin",
+            "unjudged-ba0c4233c1638ba9fb9c7a6f"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            936,
+            794
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.600000023841858,
+          "evidenceChars": 1737,
+          "promptChars": 2968,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-04",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares propietarios · Departamento Tolhuin",
+            "censo2022:Hogares propietarios · Departamento Río Grande",
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "unjudged-4ded68864894f70d997d57d2",
+            "unjudged-5b023f67ea3f2afaebd3f73f",
+            "unjudged-392b7b8a37f948c31aa909bd"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            866,
+            873,
+            794,
+            801,
+            745,
+            752
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.699999928474426,
+          "evidenceChars": 4866,
+          "promptChars": 6134,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-05",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Bienestar y salud laboral docente · Santa Cruz",
+            "banco-legislativo:Restricción de celulares en el aula · Chubut",
+            "unjudged-38f95e6fb73c21fc70aebdc3",
+            "unjudged-62e35b3bdded0acedfd6974c",
+            "unjudged-a4629f42e1a5c4e1ec3cea38",
+            "unjudged-e95dcffb5ccd1e9ea08e6b01",
+            "unjudged-8d55000b2ce9f652d3306ed4"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            689,
+            817,
+            835,
+            1166,
+            855,
+            847,
+            841
+          ],
+          "duplicates": 0,
+          "latencyMs": 2,
+          "evidenceChars": 6092,
+          "promptChars": 7248,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-06",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 50 — Tribunal de Cuentas"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            667
+          ],
+          "duplicates": 0,
+          "latencyMs": 4,
+          "evidenceChars": 667,
+          "promptChars": 1354,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-07",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 141 — Procedimiento administrativo"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            639
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.899999976158142,
+          "evidenceChars": 639,
+          "promptChars": 1321,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-08",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Adhesión al régimen de recetas electrónicas · Santa Fe"
+          ],
+          "sources": [
+            "banco-legislativo"
+          ],
+          "lengths": [
+            680
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.5,
+          "evidenceChars": 680,
+          "promptChars": 1378,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-09",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Atención pediátrica especializada y derivaciones · Neuquén",
+            "unjudged-472a1955443edf8fc71677b9"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            751,
+            725
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.6999999284744263,
+          "evidenceChars": 1483,
+          "promptChars": 2178,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-10",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:protocolo-2023"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            674
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.599999904632568,
+          "evidenceChars": 674,
+          "promptChars": 1359,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-11",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:plan-bandera"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1278
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.100000023841858,
+          "evidenceChars": 1278,
+          "promptChars": 1960,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-12",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:memoria-2025",
+            "unjudged-0bf1844edb3be942821a65d4"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            916,
+            844
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.300000071525574,
+          "evidenceChars": 1767,
+          "promptChars": 2456,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-13",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:snic-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1430
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.600000023841858,
+          "evidenceChars": 1430,
+          "promptChars": 2107,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-14",
+          "category": "actividad",
+          "split": "holdout",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:protocolo-2023"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            674
+          ],
+          "duplicates": 0,
+          "latencyMs": 20,
+          "evidenceChars": 674,
+          "promptChars": 3034,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-15",
+          "category": "actividad",
+          "split": "holdout",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Día del Periodismo Fueguino · 26 de septiembre"
+          ],
+          "sources": [
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            427
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.700000047683716,
+          "evidenceChars": 427,
+          "promptChars": 2767,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-16",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1075,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-17",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1087,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-18",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 3.3000000715255737,
+          "evidenceChars": 0,
+          "promptChars": 162,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-19",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.2999999523162842,
+          "evidenceChars": 0,
+          "promptChars": 146,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-20",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "unjudged-448db346e7b226f0ab46f63b",
+            "unjudged-e452c3b7fd42b3ac3be38ad0",
+            "unjudged-a1d9ac347238370e3b5e0bfd",
+            "unjudged-be2d30cb56c6117a812070ee",
+            "unjudged-62698b53e8924849b3002df6",
+            "unjudged-c681e22cc12dc09ab0b97161",
+            "unjudged-e0c9eecb9bd1408cd8395408",
+            "unjudged-69f3a8cdf037c70263478121"
+          ],
+          "sources": [
+            "indicadores",
+            "salud",
+            "marco",
+            "estado",
+            "trabajo",
+            "territorio",
+            "hidrocarburos",
+            "salud"
+          ],
+          "lengths": [
+            581,
+            1402,
+            293,
+            451,
+            1117,
+            500,
+            1136,
+            161
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.899999976158142,
+          "evidenceChars": 5690,
+          "promptChars": 6992,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": 0,
+          "judged": 8,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": true
+        }
+      ]
+    },
+    "mobile": {
+      "indexingMs": 5.099999904632568,
+      "summary": {
+        "all": {
+          "cases": 20,
+          "selected": 44,
+          "judged": 25,
+          "labelCoverage": 0.5681818181818182,
+          "recall": 1,
+          "precisionJudged": 0.9375,
+          "ndcgLower": 1,
+          "criticalFailures": 1,
+          "promptMedian": 2107,
+          "promptP95": 6992,
+          "retrievalP95": 60.5
+        },
+        "split": {
+          "holdout": {
+            "cases": 20,
+            "selected": 44,
+            "judged": 25,
+            "labelCoverage": 0.5681818181818182,
+            "recall": 1,
+            "precisionJudged": 0.9375,
+            "ndcgLower": 1,
+            "criticalFailures": 1,
+            "promptMedian": 2107,
+            "promptP95": 6992,
+            "retrievalP95": 60.5
+          }
+        },
+        "category": {
+          "censo": {
+            "cases": 3,
+            "selected": 11,
+            "judged": 3,
+            "labelCoverage": 0.2727272727272727,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 3629,
+            "promptP95": 6481,
+            "retrievalP95": 60.5
+          },
+          "comparacion": {
+            "cases": 2,
+            "selected": 13,
+            "judged": 4,
+            "labelCoverage": 0.3076923076923077,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 6134,
+            "promptP95": 7248,
+            "retrievalP95": 6.100000023841858
+          },
+          "normativa": {
+            "cases": 4,
+            "selected": 5,
+            "judged": 4,
+            "labelCoverage": 0.8,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 1354,
+            "promptP95": 2178,
+            "retrievalP95": 3.8000000715255737
+          },
+          "gestion": {
+            "cases": 3,
+            "selected": 4,
+            "judged": 3,
+            "labelCoverage": 0.75,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 1960,
+            "promptP95": 2456,
+            "retrievalP95": 5
+          },
+          "estadistica": {
+            "cases": 1,
+            "selected": 1,
+            "judged": 1,
+            "labelCoverage": 1,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 2107,
+            "promptP95": 2107,
+            "retrievalP95": 4.200000047683716
+          },
+          "actividad": {
+            "cases": 2,
+            "selected": 2,
+            "judged": 2,
+            "labelCoverage": 1,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 2767,
+            "promptP95": 3034,
+            "retrievalP95": 18.300000071525574
+          },
+          "edicion": {
+            "cases": 2,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1075,
+            "promptP95": 1087,
+            "retrievalP95": null
+          },
+          "negativa": {
+            "cases": 3,
+            "selected": 8,
+            "judged": 8,
+            "labelCoverage": 1,
+            "recall": null,
+            "precisionJudged": 0,
+            "ndcgLower": null,
+            "criticalFailures": 1,
+            "promptMedian": 162,
+            "promptP95": 6992,
+            "retrievalP95": 7
+          }
+        },
+        "mode": {
+          "research": {
+            "cases": 16,
+            "selected": 42,
+            "judged": 23,
+            "labelCoverage": 0.5476190476190477,
+            "recall": 1,
+            "precisionJudged": 0.9285714285714286,
+            "ndcgLower": 1,
+            "criticalFailures": 1,
+            "promptMedian": 2107,
+            "promptP95": 7248,
+            "retrievalP95": 60.5
+          },
+          "activity": {
+            "cases": 2,
+            "selected": 2,
+            "judged": 2,
+            "labelCoverage": 1,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 2767,
+            "promptP95": 3034,
+            "retrievalP95": 18.300000071525574
+          },
+          "editorial": {
+            "cases": 2,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1075,
+            "promptP95": 1087,
+            "retrievalP95": null
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "replica-01",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Programas o planes estatales de salud · Departamento Río Grande",
+            "unjudged-4ded68864894f70d997d57d2",
+            "unjudged-36fbbf883fa386b375926be8",
+            "unjudged-988756bfdf6c5715d4059bfa",
+            "unjudged-00817acd6212e544d8b2b9b2",
+            "unjudged-d8b1f3c865fa640515009551"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "salud",
+            "salud",
+            "salud",
+            "salud"
+          ],
+          "lengths": [
+            939,
+            801,
+            689,
+            1291,
+            981,
+            469
+          ],
+          "duplicates": 0,
+          "latencyMs": 60.5,
+          "evidenceChars": 5205,
+          "promptChars": 6481,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-02",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Sin cielorraso · Departamento Ushuaia",
+            "unjudged-2f777f98a158e47e1cb175a4",
+            "unjudged-c5dce0d121829718e50e139e"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            850,
+            798,
+            749
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.100000023841858,
+          "evidenceChars": 2411,
+          "promptChars": 3629,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-03",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Garrafa o leña como combustible principal de cocina · Departamento Tolhuin",
+            "unjudged-ba0c4233c1638ba9fb9c7a6f"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            936,
+            794
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.5,
+          "evidenceChars": 1737,
+          "promptChars": 2968,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-04",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares propietarios · Departamento Tolhuin",
+            "censo2022:Hogares propietarios · Departamento Río Grande",
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "unjudged-4ded68864894f70d997d57d2",
+            "unjudged-5b023f67ea3f2afaebd3f73f",
+            "unjudged-392b7b8a37f948c31aa909bd"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            866,
+            873,
+            794,
+            801,
+            745,
+            752
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.100000023841858,
+          "evidenceChars": 4866,
+          "promptChars": 6134,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-05",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Bienestar y salud laboral docente · Santa Cruz",
+            "banco-legislativo:Restricción de celulares en el aula · Chubut",
+            "unjudged-38f95e6fb73c21fc70aebdc3",
+            "unjudged-62e35b3bdded0acedfd6974c",
+            "unjudged-a4629f42e1a5c4e1ec3cea38",
+            "unjudged-e95dcffb5ccd1e9ea08e6b01",
+            "unjudged-8d55000b2ce9f652d3306ed4"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            689,
+            817,
+            835,
+            1166,
+            855,
+            847,
+            841
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.100000023841858,
+          "evidenceChars": 6092,
+          "promptChars": 7248,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-06",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 50 — Tribunal de Cuentas"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            667
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.8000000715255737,
+          "evidenceChars": 667,
+          "promptChars": 1354,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-07",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 141 — Procedimiento administrativo"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            639
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.5,
+          "evidenceChars": 639,
+          "promptChars": 1321,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-08",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Adhesión al régimen de recetas electrónicas · Santa Fe"
+          ],
+          "sources": [
+            "banco-legislativo"
+          ],
+          "lengths": [
+            680
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.3999999761581421,
+          "evidenceChars": 680,
+          "promptChars": 1378,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-09",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Atención pediátrica especializada y derivaciones · Neuquén",
+            "unjudged-472a1955443edf8fc71677b9"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            751,
+            725
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.6000000238418579,
+          "evidenceChars": 1483,
+          "promptChars": 2178,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-10",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:protocolo-2023"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            674
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.399999976158142,
+          "evidenceChars": 674,
+          "promptChars": 1359,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-11",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:plan-bandera"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1278
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.899999976158142,
+          "evidenceChars": 1278,
+          "promptChars": 1960,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-12",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:memoria-2025",
+            "unjudged-0bf1844edb3be942821a65d4"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            916,
+            844
+          ],
+          "duplicates": 0,
+          "latencyMs": 5,
+          "evidenceChars": 1767,
+          "promptChars": 2456,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-13",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:snic-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1430
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.200000047683716,
+          "evidenceChars": 1430,
+          "promptChars": 2107,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-14",
+          "category": "actividad",
+          "split": "holdout",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:protocolo-2023"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            674
+          ],
+          "duplicates": 0,
+          "latencyMs": 18.300000071525574,
+          "evidenceChars": 674,
+          "promptChars": 3034,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-15",
+          "category": "actividad",
+          "split": "holdout",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Día del Periodismo Fueguino · 26 de septiembre"
+          ],
+          "sources": [
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            427
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.100000023841858,
+          "evidenceChars": 427,
+          "promptChars": 2767,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-16",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1075,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-17",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1087,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-18",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 3.399999976158142,
+          "evidenceChars": 0,
+          "promptChars": 162,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-19",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.19999992847442627,
+          "evidenceChars": 0,
+          "promptChars": 146,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "replica-20",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "unjudged-448db346e7b226f0ab46f63b",
+            "unjudged-e452c3b7fd42b3ac3be38ad0",
+            "unjudged-a1d9ac347238370e3b5e0bfd",
+            "unjudged-be2d30cb56c6117a812070ee",
+            "unjudged-62698b53e8924849b3002df6",
+            "unjudged-c681e22cc12dc09ab0b97161",
+            "unjudged-e0c9eecb9bd1408cd8395408",
+            "unjudged-69f3a8cdf037c70263478121"
+          ],
+          "sources": [
+            "indicadores",
+            "salud",
+            "marco",
+            "estado",
+            "trabajo",
+            "territorio",
+            "hidrocarburos",
+            "salud"
+          ],
+          "lengths": [
+            581,
+            1402,
+            293,
+            451,
+            1117,
+            500,
+            1136,
+            161
+          ],
+          "duplicates": 0,
+          "latencyMs": 7,
+          "evidenceChars": 5690,
+          "promptChars": 6992,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": 0,
+          "judged": 8,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": true
+        }
+      ]
+    }
+  },
+  "chromium": "158.0.4370.45"
+}

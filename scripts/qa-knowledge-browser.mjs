@@ -1,48 +1,5 @@
-// Real Chromium against the production entry point, confined to loopback.
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { createRequire, registerHooks } from 'node:module';
-import { pathToFileURL } from 'node:url';
-import { dirname } from 'node:path';
-
-const require = createRequire(import.meta.url);
-const { chromium, devices } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const appRoot = new URL('../', import.meta.url).href;
-const bundle = process.env.PRONOIA_QA_BUNDLE;
-const bundleRoot = bundle ? pathToFileURL(dirname(bundle)+'/').href : null;
-registerHooks({
-  load(url, context, nextLoad) {
-    if ((url.startsWith(appRoot) || (bundleRoot && url.startsWith(bundleRoot))) && /\.(html|json)$/.test(url)) {
-      const raw = JSON.stringify(readFileSync(new URL(url), 'utf8'));
-      const source = url.endsWith('.json') ? 'JSON.parse('+raw+')' : raw;
-      return {format:'module', shortCircuit:true, source:'export default '+source+';'};
-    }
-    return nextLoad(url, context);
-  }
-});
-const { default: app } = await import(bundle ? pathToFileURL(bundle).href : '../worker/entry.mjs');
-const { default: dataset } = await import('../data/knowledge-criteria.json');
-const bindings = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url),'utf8')).vars;
-const username = 'rodrigo';
-const password = randomBytes(24).toString('hex');
-const server = createServer(async (req, res) => {
-  try {
-    const request = new Request(new URL(req.url, 'http://127.0.0.1'), {method:req.method, headers:req.headers});
-    const response = await app.fetch(request, {...bindings, OWNER_PASSWORD:password});
-    res.writeHead(response.status, Object.fromEntries(response.headers));
-    res.end(Buffer.from(await response.arrayBuffer()));
-  } catch {
-    res.writeHead(500).end();
-  }
-});
-await new Promise((resolve,reject) => {
-  server.once('error',reject);
-  server.listen(0,'127.0.0.1',resolve);
-});
-const base = 'http://127.0.0.1:'+server.address().port;
-const contextOptions = {httpCredentials:{username,password,origin:base},serviceWorkers:'block'};
+import {chromium,devices,dataset,app,username,password,server,base,contextOptions} from './qa-loopback.mjs';
 let browser;
 try {
   for (const route of ['/', '/index.html', '/calles-base.json', '/logo-lla.png', '/mapa-hidrocarburos.webp']) {
@@ -172,7 +129,7 @@ try {
       await coreCard.locator('.kc-ai').click();
       await page.locator('#cuaderno.active').waitFor();
       prompt=await readPacket();
-      assert.match(prompt,/PAUTAS METODOLÓGICAS ACTIVAS/);
+      // An explicitly selected criterion is sufficient; no redundant generic guidance is required.
       assert.match(prompt,/CRITERIO CONSULTADO 1/);
       assert.equal(prompt.split(core.body).length-1,1);
       await go('conocimiento');
@@ -310,6 +267,114 @@ try {
       await page.locator('#cuaderno.active').waitFor();
       assert.match(await readPacket(),/Sin coincidencias seleccionadas/);
       await page.locator('#research-map-clear').click();
+
+      // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.
+      await go('cuaderno');
+      const compactQuestion='¿Cómo evolucionó el empleo privado en Tierra del Fuego?';
+      let compactPacket=await searchResearch(compactQuestion);
+      assert.ok(compactPacket.length>compactQuestion.length,'Consulta vacía');
+      assert.ok(compactPacket.length<=15000,'Contexto desproporcionado: '+compactPacket.length);
+      const briefQuestion='¿Cuál es la situación económica y laboral de la provincia?';
+      compactPacket=await searchResearch(briefQuestion);
+      assert.ok(compactPacket.length>briefQuestion.length,'Consulta vacía');
+      assert.ok(compactPacket.length<=8500,'Consulta breve desproporcionada: '+compactPacket.length);
+      assert.doesNotMatch(compactPacket,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
+      assert.doesNotMatch(compactPacket,/Direcciones de sedes:/);
+      console.log(label+': prompt breve '+compactPacket.length+' caracteres');
+      const regression='Tengo una reunión en Río Grande y necesito entender la situación económica, el empleo y los emprendimientos de la ciudad.';
+      const focused=await searchResearch(regression);
+      assert.ok(focused.length>regression.length);
+      assert.ok(focused.length<=14500,'Exceso de contexto: '+focused.length);
+      assert.match(focused,/empleo|trabajo|econom[ií]a|laboral/i);
+      assert.doesNotMatch(focused,/Direcciones de sedes:|recuento provisorio DINE|narcomenudeo|F-16/);
+      assert.match(focused,/INDEC|IPIEC|Fuente:/i);
+      console.log(label+': consulta económica localizada '+focused.length+' caracteres');
+      const exact=await searchResearch('Ley 1018 educación');
+      assert.match(exact,/1018|1\.018/);
+      const census=await searchResearch('Censo 2022: cuántas personas tienen obra social en Ushuaia');
+      assert.match(census,/60\.414|60414/);
+      assert.doesNotMatch(census,/Direcciones de sedes:/);
+      const corpusStats=await page.evaluate(()=>({records:getAssistantCorpus().length,largest:Math.max(0,...getAssistantCorpus().map(r=>r.body.length)),structured:getAssistantCorpus().filter(r=>['legislativo','gestion-nacional','perfil-sociodemografico'].includes(r.page.id)).length}));
+      assert.equal(corpusStats.structured,0);
+      console.log(label+': índice factual '+JSON.stringify(corpusStats));
+      const libraryStats=await page.evaluate(()=>{
+       const result={};
+       for(const id of ['legislativo','gestion-nacional','agenda']){
+        const entries=records.filter(r=>r.page.id===id&&r.atomicLibrary);
+        result[id]={count:entries.length,max:Math.max(0,...entries.map(r=>reference(r).length))};
+       }
+       return result;
+      });
+      assert.ok(libraryStats.legislativo.count>=60);
+      assert.ok(libraryStats['gestion-nacional'].count>=40);
+      assert.ok(libraryStats.agenda.count>=40);
+      assert.ok(Object.values(libraryStats).every(x=>x.max<8000));
+      console.log(label+': fichas individuales del cuaderno '+JSON.stringify(libraryStats));
+      const marg=await searchResearch('¿Qué información económica oficial existe para Margen Sur y Río Grande?');
+      assert.ok(marg.length>0&&marg.length<=8500);
+      assert.doesNotMatch(marg,/Direcciones de sedes:|recuento provisorio DINE/);
+      assert.match(marg,/INDEC|IPIEC|Fuente:/i);
+      console.log(label+': consulta territorial factual '+marg.length+' caracteres');
+      await go('editorial');
+      await page.locator('#creator-context').check();
+      const editorialContext=await creator('Gacetilla de prensa','Prepará una nota informativa sobre estadísticas de empleo privado en Tierra del Fuego.');
+      assert.ok(editorialContext.length<=15500);
+      assert.doesNotMatch(editorialContext,/Direcciones de sedes:|CiudadaníaCódigo provincial|Fichas relacionadas2026/);
+      await go('cuaderno');
+
+
+      assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
+      const unrelated=await searchResearch('ornitorrincos cuánticos');
+      assert.match(unrelated,/Sin evidencia local recuperada/);
+      assert.equal(await page.locator('#research-sources input:checked').count(),0);
+      assert.doesNotMatch(unrelated,/FUENTE \d/);
+      assert.equal(await page.locator('#research-map-context').isVisible(),false);
+
+      // Cross-topic retrieval audit with public-data fixtures; inspect evidence, not the query text.
+      const audit = [
+        ['¿Qué información económica y de emprendimientos hay en Río Grande?',8500,/empleo|trabajo|econom[ií]a|comercio|productiv|emprend/i],
+        ['¿Qué datos hay sobre salud pública en Tierra del Fuego?',8500,/salud|hospital|osef|sanitari/i],
+        ['¿Cómo evolucionó la educación en Tierra del Fuego?',15000,/educaci[oó]n|escolar|docent/i],
+        ['Ley 1018 educación',8500,/1018/]
+      ];
+      for (const [query,max,expected] of audit) {
+        const value=await searchResearch(query);
+        const evidence=value.slice(value.indexOf('\n\nFUENTE 1\n')+1);
+        assert.ok(value.includes('FUENTE 1'),query+': sin fuentes');
+        assert.ok(value.length<=max,query+': '+value.length+' caracteres');
+        assert.match(evidence,expected);
+        assert.doesNotMatch(evidence,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
+        assert.doesNotMatch(evidence,/#geolocalizacion|#geografia-electoral/);
+        console.log(label+': auditoría '+query+' · '+value.length+' caracteres');
+      }
+      // Release regression: product identity and explicit legislative jurisdiction.
+      for(const query of ['¿Cuánto sale comprar una tonelada de asterionita en Ushuaia?','¿Cuánto se paga por el vibranio en Río Grande?','¿A cuánto se vende la unobtanita en Tolhuin?','Ordenanza de Río Grande sobre ornitorrincos']){
+        const value=await searchResearch(query);
+        assert.doesNotMatch(value,/FUENTE \d+/);
+        assert.equal(await page.locator('#research-sources input:checked').count(),0,query);
+      }
+      const corrientesAudit=await searchResearch('Localizá el proyecto correntino de prevención de ludopatía escolar.');
+      assert.match(corrientesAudit,/Prevención de ludopatía en el ámbito escolar/);
+      const scopes=await page.evaluate(()=>researchMatches.filter(r=>researchSelected.has(r)).map(r=>({source:r.sourceId,scope:r.scopeLabel})));
+      assert.ok(scopes.length>0);
+      assert.ok(scopes.every(x=>x.source==='banco-legislativo'&&x.scope==='Corrientes'),JSON.stringify(scopes));
+      console.log(label+': regresiones de identidad del producto y jurisdicción OK');
+      const censusAudit=await searchResearch('cuántas personas tienen obra social en Ushuaia según el censo');
+      assert.match(censusAudit,/60\.414/);
+      assert.match(censusAudit,/#perfil-sociodemografico/);
+      const electionAudit=await searchResearch('¿Cuántos votos hubo en la mesa número 00001?');
+      assert.match(electionAudit,/Mesa 1 ·/);
+      assert.match(electionAudit,/recuento provisorio DINE/);
+      const corpusAudit=await page.evaluate(()=>({total:getAssistantCorpus().length,tableChunks:getAssistantCorpus().filter(r=>r.compactReference).length,oversized:getAssistantCorpus().filter(r=>r.body.length>8000).length}));
+      assert.equal(corpusAudit.oversized,0);
+      console.log(label+': corpus '+JSON.stringify(corpusAudit));
+      const exactMaterial='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal de QA.';
+      const editorialAudit=await creator('Libre',exactMaterial);
+      assert.ok(editorialAudit.includes(exactMaterial));
+      assert.ok(editorialAudit.length<=4000,'Edición textual: '+editorialAudit.length+' caracteres');
+      assert.doesNotMatch(editorialAudit,/ANTECEDENTES DOCUMENTALES DE PRONOIA/);
+      console.log(label+': edición textual '+editorialAudit.length+' caracteres');
+      await go('cuaderno');
 
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]

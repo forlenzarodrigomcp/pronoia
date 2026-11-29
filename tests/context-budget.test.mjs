@@ -1,0 +1,184 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
+import {serve} from '../worker/serve.mjs';
+function sandbox(){
+ const fake=[
+  {page:{id:'legislativo'},body:'biblioteca completa'},
+  {page:{id:'gestion-nacional'},body:'biblioteca completa'},
+  {page:{id:'trabajo'},body:'x'.repeat(60000)},
+  {page:{id:'trabajo'},body:'dato individual',referenceText:'Dato con fuente y período'},
+  {page:{id:'geolocalizacion'},kind:'zone',body:'zona',referenceText:'Zona de referencia'}
+ ];
+ const box={
+  getAssistantCorpus:()=>fake,
+  searchAssistantSources:(q,l,o,include)=>box.getAssistantCorpus().filter(include),
+  rankResearch:(q,items,l)=>items.slice(0,l),
+  researchReference:r=>r.referenceText,
+  prepareResearchPacket:()=>{},
+  creatorPrompt:(format,material,context)=>[material,...context].join('\n'),
+  researchTerms:()=>[],packet:{value:''}
+ };
+ vm.createContext(box);vm.runInContext(contextScript,box);return box;
+}
+test('Contexto: excluye contenedores duplicados y bloques grandes, mantiene fichas individuales',()=>{
+ const box=sandbox();
+ assert.equal(box.getAssistantCorpus().length,2);
+ assert.equal(box.searchAssistantSources('Consulta económica',8).length,1);
+ assert.equal(box.searchAssistantSources('Mapa de la provincia',8).length,2);
+});
+test('Contexto: presupuesto de evidencia completa, deduplicación y preservación de material',()=>{
+ const box=sandbox();
+ const records=[{s:'A'.repeat(63000)},{s:'B'.repeat(2000)},{s:'B'.repeat(2000)},{s:'C'.repeat(2000)},{s:'D'.repeat(2000)}];
+ const selected=box.pronoiaCompactEvidence(records,'Consulta sencilla',r=>r.s);
+ assert.equal(selected.length,2);
+ assert.equal(selected[0].s.length,2000);
+ assert.equal(box.researchReference({referenceText:'Dato\nFuente: A\nFuente: A'}),'Dato\nFuente: A');
+ const original='material del usuario '+ 'm'.repeat(16000);
+ const prompt=box.creatorPrompt('Libre',original,records.map(r=>r.s));
+ assert.ok(prompt.startsWith(original));
+ assert.ok(prompt.length<original.length+6000);
+});
+test('Contexto: script estático válido y CSP exacta',async()=>{
+ const html=renderContextBudget('<html><body></body></html>');
+ assert.ok(html.includes('<script>'+contextScript+'</script>'));
+ const response=await serve(new Request('https://example.invalid/'),{},html);
+ assert.ok(response.headers.get('Content-Security-Policy').includes("'sha256-"+createHash('sha256').update(contextScript).digest('base64')+"'"));
+ assert.match(response.headers.get('Content-Security-Policy'),/connect-src 'none'/);
+ assert.doesNotMatch(contextScript,/\bfetch\s*\(|__name\s*\(/);
+});
+
+test('Contexto: combina fuentes estructuradas y estadísticas sin coincidencias genéricas',()=>{
+ const box=sandbox();
+ const local={page:{id:'trabajo'},title:'Trabajo provincial',label:'Empleo y actividad económica',body:'Indicador laboral publicado',referenceText:'Dato laboral · fuente y período'};
+ const other={title:'Biblioteca normativa',label:'Salud escolar',body:'Normativa de vacunación',referenceText:'Ficha sobre vacunas'};
+ const economic={title:'Datos nacionales',label:'Comercio y empresas',body:'Actividad económica y comercio',referenceText:'Dato de comercio nacional'};
+ box.getAssistantCorpus=()=>[local];
+ box.registeredResearch=()=>[other,economic];
+ box.assistantSources=new Map();
+ box.researchTerms=()=>['actividad','economica','laboral','provincia'];
+ const result=box.searchAssistantSources('Actividad económica y laboral provincial',8);
+ assert.equal(result.length,2);
+ assert.ok(result.includes(local));
+ assert.ok(result.includes(economic));
+ assert.ok(!result.includes(other));
+});
+
+test('Contexto: no elimina filas de datos repetidas ni modifica material del usuario',()=>{
+ const box=sandbox();
+ const ref='Indicador | Cantidad\nA | 0\nA | 0\nFuente: A\nFuente: A';
+ assert.equal(box.researchReference({referenceText:ref}),'Indicador | Cantidad\nA | 0\nA | 0\nFuente: A');
+ const text='Texto literal\nFUENTE 1\nNo modificar\n'+'X'.repeat(24000);
+ assert.ok(box.creatorPrompt('Libre',text,['Documento']).startsWith(text));
+});
+test('Contexto: no confunde reunión de trabajo con mesa electoral',()=>{
+ const box=sandbox();
+ const doc={page:{id:'trabajo'},title:'Trabajo',label:'Empleo',body:'Datos laborales',referenceText:'Serie de empleo'};
+ const geo={page:{id:'geolocalizacion'},kind:'zone',body:'Ubicación de mesas de votación',referenceText:'Mesa electoral'};
+ box.getAssistantCorpus=()=>[doc,geo];
+ assert.equal(box.searchAssistantSources('mesa de trabajo sobre empleo',8).length,1);
+ assert.equal(box.searchAssistantSources('mesas electorales',8).length,2);
+});
+test('Contexto: presupuestos por intención y protección frente a duplicados masivos',()=>{
+ const box=sandbox();
+ const entries=Array.from({length:24},(_,i)=>('Ficha '+i+'\n'+'A'.repeat(1950)));
+ for(const [q,max] of [['consulta simple',6000],['cómo evolucionó el empleo',12000],['investigación profunda',25000]]){
+  const chosen=box.pronoiaCompactEvidence(entries,q,x=>x);
+  assert.ok(chosen.length>0);
+  assert.ok(chosen.reduce((sum,x)=>sum+x.length+40,0)<=max);
+ }
+ assert.equal(box.pronoiaCompactEvidence(Array(30).fill(entries[0]),'consulta',x=>x).length,1);
+});
+
+test('Contexto v3: evita contaminación electoral y coincidencias territoriales sin tema',()=>{
+ const box=sandbox();
+ const economy={page:{id:'trabajo'},title:'Trabajo',label:'Mercado laboral',body:'Empleo privado y cuentapropistas, 2026',referenceText:'Indicador laboral · 2026 · INDEC'};
+ const electoral={page:{id:'geografia-electoral'},title:'Geografía electoral',label:'Río Grande',body:'Empleo de datos electorales, votos y mesas',referenceText:'Tabla electoral'};
+ const survey={page:{id:'encuestas'},title:'Opinión pública',label:'Encuesta de Río Grande',body:'Economía y empleo',referenceText:'Encuesta'};
+ const generic={page:{id:'territorio'},title:'Territorio',label:'Río Grande',body:'Localización de la ciudad',referenceText:'Ubicación'};
+ box.getAssistantCorpus=()=>[economy,electoral,survey,generic];
+ box.registeredResearch=()=>[];
+ box.assistantSources=new Map();
+ const r=box.searchAssistantSources('Situación económica y empleo en Río Grande');
+ assert.deepEqual(Array.from(r,x=>x.label),['Mercado laboral']);
+ assert.equal(box.searchAssistantSources('ornitorrincos cuánticos').length,0);
+});
+test('Contexto v3: conserva filas repetidas y no altera selección explícita',()=>{
+ const box=sandbox();
+ const r={referenceText:'Categoría A\n0 | 0\n0 | 0\nFuente: A\nFuente: A'};
+ assert.equal(box.researchReference(r),'Categoría A\n0 | 0\n0 | 0\nFuente: A');
+ box.mapResearchContext=r;
+ assert.equal(box.researchReference(r),r.referenceText);
+});
+test('Contexto v3: conserva material íntegro y permite documentos completos en consultas complejas',()=>{
+ const box=sandbox(),r={s:'x'.repeat(5500)};
+ assert.equal(box.pronoiaCompactEvidence([r],'Consulta breve',r=>r.s).length,0);
+ assert.equal(box.pronoiaCompactEvidence([r],'Comparación histórica',r=>r.s).length,1);
+});
+
+test('Contexto v3: edición textual no añade documentos y conserva material literal y criterio activo',()=>{
+ const box=sandbox();
+ box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[
+  {recordId:'e01',label:'Edición mínima',body:'Criterio editado por usuario'},
+  {recordId:'e04',label:'Gacetilla informativa',body:'Regla de prensa'},
+  {recordId:'e11',label:'Copy breve',body:'Regla de redes'}
+ ]}]]);
+ const material='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal.';
+ const prompt=box.creatorPrompt('Libre',material,['Dato documental innecesario']);
+ assert.ok(prompt.includes(material));
+ assert.match(prompt,/Criterio editado por usuario/);
+ assert.doesNotMatch(prompt,/Dato documental innecesario|Regla de prensa|Regla de redes/);
+ assert.ok(prompt.length<1500);
+ const enriched=box.creatorPrompt('Gacetilla de prensa','Corregí y verificá los datos de este texto.',['Fuente relevante']);
+ assert.match(enriched,/Fuente relevante/);
+ assert.match(enriched,/Regla de prensa/);
+ assert.doesNotMatch(enriched,/Regla de redes/);
+});
+
+test('Contexto: identifica el objeto de un precio y no lo confunde con indicadores generales',()=>{
+ const box=sandbox();
+ const petroleum={page:{id:'hidrocarburos'},label:'Precio del petróleo',title:'Hidrocarburos',body:'Precio del petróleo y evolución del barril',referenceText:'Precio del petróleo · fuente'};
+ const gas={page:{id:'hidrocarburos'},label:'Precio del gas',title:'Hidrocarburos',body:'Precio del gas y producción',referenceText:'Precio del gas · fuente'};
+ const other={page:{id:'indicadores'},label:'IPC',title:'Indicadores',body:'Inflación y precios generales',referenceText:'IPC'};
+ box.getAssistantCorpus=()=>[petroleum,gas,other];
+ box.registeredResearch=()=>[];
+ box.assistantSources=new Map();
+ for(const q of [
+  '¿Cuánto sale comprar una tonelada de asterionita en Ushuaia?',
+  '¿Cuánto se paga por el vibranio en Río Grande?',
+  '¿A cuánto se vende la unobtanita en Tolhuin?',
+  'Precio promedio de la ficticia sustancia de prueba en Ushuaia',
+  '¿Cuál es el precio promedio por litro de criostalina azul en Tolhuin?',
+  '¿Cuál es la cotización mayorista por tonelada de sustancia ficticia?'
+ ])assert.equal(box.searchAssistantSources(q).length,0,q);
+ assert.ok(box.searchAssistantSources('Precio promedio por litro de petróleo').includes(petroleum));
+ const hits=box.searchAssistantSources('Precio del petróleo');
+ assert.ok(hits.includes(petroleum));
+ assert.ok(!hits.includes(gas));
+ assert.ok(!hits.includes(other));
+ assert.ok(box.searchAssistantSources('Inflación y precios generales').includes(other));
+});
+
+test('Contexto: resoluciones generales y conjuntas preservan identidad del instrumento',()=>{
+ const box=sandbox();
+ const courier={sourceId:'gestion-nacional',recordId:'courier',label:'Courier: exportaciones',body:'Eliminación de tope de valor para exportaciones',instrumentText:'Resolución General 5883/2026',referenceText:'Resolución General 5883/2026'};
+ const simple={sourceId:'gestion-nacional',recordId:'simple',label:'Exporta Simple',body:'Eliminación de tope de valor para exportaciones',instrumentText:'Resolución General Conjunta 5846/2026',referenceText:'Resolución General Conjunta 5846/2026'};
+ box.getAssistantCorpus=()=>[];
+ box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[courier,simple]}]]);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General 5883/2026'),x=>x.recordId),['courier']);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General Conjunta 5846/2026'),x=>x.recordId),['simple']);
+ assert.equal(box.searchAssistantSources('Resolución General 5883/2025').length,0);
+});
+
+test('Contexto: identifica memorias anuales solicitadas sin añadir otros años o indicadores',()=>{
+ const box=sandbox();
+ const memories=[2023,2024,2025].map(y=>({sourceId:'gestion-nacional',recordId:'memoria-'+y,documentDate:y+'-12-31',documentKind:'documento',label:'Memoria detallada del estado de la Nación '+y,body:'Memoria anual de gestión',referenceText:'Memoria anual '+y}));
+ const ipc={sourceId:'gestion-nacional',recordId:'ipc-2025',documentDate:'2025-12-31',label:'IPC',body:'Indicadores de 2023 y 2024',referenceText:'IPC nacional'};
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[...memories,ipc]}]]);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Memoria detallada del estado de la Nación de 2024'),x=>x.recordId),['memoria-2024']);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas del estado de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
+});

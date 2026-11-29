@@ -20,7 +20,8 @@ import { renderNationalManagement } from './national-management.mjs';
 
 const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
 import { renderActivities } from './activities.mjs';
-const page=renderActivities(renderNationalManagement(localPage,national));
+import { renderContextBudget } from './context-budget.mjs';
+const page=renderContextBudget(renderActivities(renderNationalManagement(localPage,national)));
 export default { fetch: (request, env) => withAuth(request, env, () => {
   if (env.PRONOIA_INSTANCE !== 'tdf') {
     return new Response(null, {status:503, headers:{'Cache-Control':'private, no-store'}});

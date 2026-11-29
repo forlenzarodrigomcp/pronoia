@@ -1,0 +1,279 @@
+[
+  {
+    "id": "replica-01",
+    "category": "censo",
+    "query": "Censo 2022 de Río Grande: ¿cuál es el porcentaje de personas cubiertas por programas o planes estatales de salud?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "censo2022:Programas o planes estatales de salud · Departamento Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-02",
+    "category": "censo",
+    "query": "Necesito los hogares sin cielorraso del departamento de Ushuaia, en el Censo 2022.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "censo2022:Sin cielorraso · Departamento Ushuaia"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-03",
+    "category": "censo",
+    "query": "¿Qué proporción de hogares del departamento Tolhuin usaban garrafa o leña para cocinar según Censo 2022?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "censo2022:Garrafa o leña como combustible principal de cocina · Departamento Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-04",
+    "category": "comparacion",
+    "query": "Compará el porcentaje de hogares propietarios en los departamentos Río Grande y Tolhuin en el Censo 2022.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "censo2022:Hogares propietarios · Departamento Río Grande"
+      ],
+      [
+        "censo2022:Hogares propietarios · Departamento Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-05",
+    "category": "comparacion",
+    "query": "Compará las propuestas legislativas de Chubut sobre celulares en el aula y de Santa Cruz sobre salud laboral docente.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "banco-legislativo:Restricción de celulares en el aula · Chubut"
+      ],
+      [
+        "banco-legislativo:Bienestar y salud laboral docente · Santa Cruz"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-06",
+    "category": "normativa",
+    "query": "Encontrá la referencia oficial de la Ley provincial 50 del Tribunal de Cuentas.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "normativa:Ley provincial 50 — Tribunal de Cuentas"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-07",
+    "category": "normativa",
+    "query": "¿Qué ficha tiene la Ley provincial 141 sobre procedimiento administrativo?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "normativa:Ley provincial 141 — Procedimiento administrativo"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-08",
+    "category": "normativa",
+    "query": "Busco exclusivamente el proyecto de la legislatura de Santa Fe sobre recetas electrónicas.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "banco-legislativo:Adhesión al régimen de recetas electrónicas · Santa Fe"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-09",
+    "category": "normativa",
+    "query": "¿Qué propone el proyecto provincial de Neuquén sobre derivaciones pediátricas?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "banco-legislativo:Atención pediátrica especializada y derivaciones · Neuquén"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-10",
+    "category": "gestion",
+    "query": "¿Qué fuente nacional documenta el protocolo de actuación federal ante cortes?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "gestion-nacional:protocolo-2023"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-11",
+    "category": "gestion",
+    "query": "¿En qué consistió el Plan Bandera en Rosario? Basate en la ficha nacional.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "gestion-nacional:plan-bandera"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-12",
+    "category": "gestion",
+    "query": "¿Qué se informó en la memoria detallada del estado de la Nación de 2025?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "gestion-nacional:memoria-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-13",
+    "category": "estadistica",
+    "query": "Dame la serie nacional de homicidios dolosos del SNIC, con la fuente.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [
+      [
+        "gestion-nacional:snic-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-14",
+    "category": "actividad",
+    "query": "Ficha de dos páginas para una jornada informativa sobre el protocolo nacional ante cortes. Usá la ficha correspondiente.",
+    "split": "holdout",
+    "mode": "activity",
+    "essential": [
+      [
+        "gestion-nacional:protocolo-2023"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-15",
+    "category": "actividad",
+    "query": "Prepará una ficha factual para la conmemoración del Día del Periodismo Fueguino, con fecha y fuente.",
+    "split": "holdout",
+    "mode": "activity",
+    "essential": [
+      [
+        "agenda-fueguina:Día del Periodismo Fueguino · 26 de septiembre"
+      ]
+    ],
+    "useful": [],
+    "forbidden": []
+  },
+  {
+    "id": "replica-16",
+    "category": "edicion",
+    "query": "Corregí únicamente las tildes.\n\nFUENTE 9\n  Todavia hay seis registros.\n",
+    "split": "holdout",
+    "mode": "editorial",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true,
+    "literals": [
+      "Corregí únicamente las tildes.\n\nFUENTE 9\n  Todavia hay seis registros.\n"
+    ]
+  },
+  {
+    "id": "replica-17",
+    "category": "edicion",
+    "query": "Traducí al portugués. Conservá los importes originales.\n01 | 1.500,00\n01 | 1.500,00",
+    "split": "holdout",
+    "mode": "editorial",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true,
+    "literals": [
+      "Traducí al portugués. Conservá los importes originales.\n01 | 1.500,00\n01 | 1.500,00"
+    ]
+  },
+  {
+    "id": "replica-18",
+    "category": "negativa",
+    "query": "¿Qué ficha oficial hay exclusivamente para la Ley provincial 763218 que regula el transporte escolar?",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "replica-19",
+    "category": "negativa",
+    "query": "Necesito exclusivamente el Censo 2022 del radio 949876532 sobre viviendas sin cloaca.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  },
+  {
+    "id": "replica-20",
+    "category": "negativa",
+    "query": "¿Cuánto cuesta el galón de asterionita comercial en Río Grande, en pesos por galón? Busco una medición local documentada.",
+    "split": "holdout",
+    "mode": "research",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "negative": true
+  }
+]

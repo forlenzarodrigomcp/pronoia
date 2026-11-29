@@ -1,0 +1,5049 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32 x64",
+  "cpu": "AMD Ryzen 5 1600 Six-Core Processor            ",
+  "fixtures": "7bf01ad3047624e0ec50f22c",
+  "screens": {
+    "desktop": {
+      "indexingMs": 6.099999904632568,
+      "summary": {
+        "all": {
+          "cases": 80,
+          "selected": 155,
+          "judged": 73,
+          "labelCoverage": 0.47096774193548385,
+          "recall": 1,
+          "precisionJudged": 1,
+          "ndcgLower": 0.9313519285903489,
+          "criticalFailures": 0,
+          "promptMedian": 2166,
+          "promptP95": 6689,
+          "retrievalP95": 10.300000071525574
+        },
+        "split": {
+          "dev": {
+            "cases": 60,
+            "selected": 112,
+            "judged": 55,
+            "labelCoverage": 0.49107142857142855,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9363730013949939,
+            "criticalFailures": 0,
+            "promptMedian": 2153,
+            "promptP95": 6422,
+            "retrievalP95": 10.100000023841858
+          },
+          "holdout": {
+            "cases": 20,
+            "selected": 43,
+            "judged": 18,
+            "labelCoverage": 0.4186046511627907,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9148541179465152,
+            "criticalFailures": 0,
+            "promptMedian": 2201,
+            "promptP95": 6689,
+            "retrievalP95": 13.399999976158142
+          }
+        },
+        "category": {
+          "estadistica": {
+            "cases": 16,
+            "selected": 47,
+            "judged": 21,
+            "labelCoverage": 0.44680851063829785,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.8402257728416715,
+            "criticalFailures": 0,
+            "promptMedian": 2983,
+            "promptP95": 6693,
+            "retrievalP95": 57.199999928474426
+          },
+          "censo": {
+            "cases": 10,
+            "selected": 26,
+            "judged": 10,
+            "labelCoverage": 0.38461538461538464,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.95,
+            "criticalFailures": 0,
+            "promptMedian": 2931,
+            "promptP95": 6861,
+            "retrievalP95": 6.899999976158142
+          },
+          "normativa": {
+            "cases": 10,
+            "selected": 19,
+            "judged": 10,
+            "labelCoverage": 0.5263157894736842,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 1450,
+            "promptP95": 6422,
+            "retrievalP95": 7.300000071525574
+          },
+          "gestion": {
+            "cases": 10,
+            "selected": 15,
+            "judged": 10,
+            "labelCoverage": 0.6666666666666666,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9630929753571458,
+            "criticalFailures": 0,
+            "promptMedian": 2145,
+            "promptP95": 3739,
+            "retrievalP95": 10.300000071525574
+          },
+          "comparacion": {
+            "cases": 8,
+            "selected": 36,
+            "judged": 16,
+            "labelCoverage": 0.4444444444444444,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9133216995478411,
+            "criticalFailures": 0,
+            "promptMedian": 4498,
+            "promptP95": 8691,
+            "retrievalP95": 5.800000071525574
+          },
+          "edicion": {
+            "cases": 10,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1076,
+            "promptP95": 4811,
+            "retrievalP95": null
+          },
+          "actividad": {
+            "cases": 6,
+            "selected": 12,
+            "judged": 6,
+            "labelCoverage": 0.5,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 3043,
+            "promptP95": 5412,
+            "retrievalP95": 22.399999976158142
+          },
+          "negativa": {
+            "cases": 10,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 138,
+            "promptP95": 169,
+            "retrievalP95": 3
+          }
+        },
+        "mode": {
+          "research": {
+            "cases": 64,
+            "selected": 143,
+            "judged": 67,
+            "labelCoverage": 0.46853146853146854,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9237243651003877,
+            "criticalFailures": 0,
+            "promptMedian": 2201,
+            "promptP95": 6693,
+            "retrievalP95": 10.100000023841858
+          },
+          "editorial": {
+            "cases": 10,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1076,
+            "promptP95": 4811,
+            "retrievalP95": null
+          },
+          "activity": {
+            "cases": 6,
+            "selected": 12,
+            "judged": 6,
+            "labelCoverage": 0.5,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 3043,
+            "promptP95": 5412,
+            "retrievalP95": 22.399999976158142
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "estadistica-01",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "empleo:Empleo público histórico",
+            "empleo:Empleo público histórico",
+            "empleo:Empleo público histórico",
+            "empleo:Empleo público histórico"
+          ],
+          "sources": [
+            "empleo",
+            "empleo",
+            "empleo",
+            "empleo"
+          ],
+          "lengths": [
+            440,
+            451,
+            363,
+            461
+          ],
+          "duplicates": 0,
+          "latencyMs": 57.199999928474426,
+          "evidenceChars": 1736,
+          "promptChars": 2995,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 4,
+          "relevant": 4,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-02",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-d32d2604ff6a4b335eb60921",
+            "trabajo:Trabajo",
+            "unjudged-448db346e7b226f0ab46f63b",
+            "unjudged-5312f529bad228f414369f1e",
+            "unjudged-448db346e7b226f0ab46f63b",
+            "unjudged-f13b38d3620b8c2031f5f98a",
+            "unjudged-be2d30cb56c6117a812070ee"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "trabajo",
+            "indicadores",
+            "fundacion-libertad",
+            "indicadores",
+            "marco",
+            "estado"
+          ],
+          "lengths": [
+            1788,
+            522,
+            571,
+            774,
+            581,
+            771,
+            451
+          ],
+          "duplicates": 0,
+          "latencyMs": 10.100000023841858,
+          "evidenceChars": 5500,
+          "promptChars": 6693,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.52129602861432,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-03",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-apn-2025",
+            "educación:Indicadores y definiciones"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "educación"
+          ],
+          "lengths": [
+            1602,
+            794
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.399999976158142,
+          "evidenceChars": 2403,
+          "promptChars": 3111,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-04",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "salud:Plan Sumar"
+          ],
+          "sources": [
+            "salud"
+          ],
+          "lengths": [
+            423
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.399999976158142,
+          "evidenceChars": 423,
+          "promptChars": 1600,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-05",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "salud:Prestaciones en centros de salud",
+            "unjudged-dab96080e8aba8712af5b3cb"
+          ],
+          "sources": [
+            "salud",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            530,
+            884
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.100000023841858,
+          "evidenceChars": 1421,
+          "promptChars": 2145,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-06",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "hidrocarburos:Gas onshore",
+            "unjudged-d432050938c22f191b318ef6",
+            "unjudged-dcbf15d20978acc679806185"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            536,
+            564,
+            511
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.200000047683716,
+          "evidenceChars": 1625,
+          "promptChars": 2565,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.8262346571285599,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-07",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "hidrocarburos:Gas offshore",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-44d7afcdb3a44267c8e84a65",
+            "unjudged-443e602ff025e7506971e03d",
+            "hidrocarburos:Hidrocarburos"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            197,
+            217,
+            1000,
+            229,
+            238,
+            1002,
+            398,
+            751
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.899999976158142,
+          "evidenceChars": 4081,
+          "promptChars": 5347,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.41311732856427996,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-08",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "hidrocarburos:En tierra · Regalías",
+            "hidrocarburos:En tierra · Regalías",
+            "hidrocarburos:Hidrocarburos",
+            "unjudged-b92c9898227a88022bb2c8d3"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            1108,
+            1053,
+            152,
+            1247
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.600000023841858,
+          "evidenceChars": 3581,
+          "promptChars": 4798,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 3,
+          "relevant": 3,
+          "ndcgLower": 0.9639404333166532,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-09",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:ipc-2026"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1106
+          ],
+          "duplicates": 0,
+          "latencyMs": 5,
+          "evidenceChars": 1106,
+          "promptChars": 1796,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-10",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:ipc-2025",
+            "gestion-nacional:ipc-2026"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1634,
+            1106
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5,
+          "evidenceChars": 2747,
+          "promptChars": 3640,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-11",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pobreza-eph",
+            "unjudged-d32d2604ff6a4b335eb60921"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1891,
+            1788
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.799999952316284,
+          "evidenceChars": 3686,
+          "promptChars": 4623,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-12",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pobreza-alternativa"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1288
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.299999952316284,
+          "evidenceChars": 1288,
+          "promptChars": 2201,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.8262346571285599,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-13",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-apn-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1602
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.800000071525574,
+          "evidenceChars": 1602,
+          "promptChars": 2297,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-14",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-spn-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1747
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.299999952316284,
+          "evidenceChars": 1747,
+          "promptChars": 2428,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-15",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-4ded68864894f70d997d57d2",
+            "educación:Asistencia educativa — Río Grande"
+          ],
+          "sources": [
+            "censo2022",
+            "educación"
+          ],
+          "lengths": [
+            801,
+            938
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.200000047683716,
+          "evidenceChars": 1746,
+          "promptChars": 2983,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-16",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "trabajo:Mercado laboral censal — Tolhuin",
+            "unjudged-33c5fb27cc69200a852dc1b3",
+            "unjudged-fa08d5bdafbd871b2746c5e9",
+            "unjudged-6a2df97b8a6464cd52ee039d",
+            "unjudged-67a5d86aaddcec8f8abd84d5"
+          ],
+          "sources": [
+            "censo2022",
+            "trabajo",
+            "territorio",
+            "indicadores",
+            "salud",
+            "trabajo"
+          ],
+          "lengths": [
+            794,
+            1099,
+            296,
+            1280,
+            811,
+            1116
+          ],
+          "duplicates": 0,
+          "latencyMs": 13.399999976158142,
+          "evidenceChars": 5431,
+          "promptChars": 6689,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-01",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Ushuaia",
+            "unjudged-6a2df97b8a6464cd52ee039d",
+            "unjudged-2f777f98a158e47e1cb175a4",
+            "unjudged-69f3a8cdf037c70263478121",
+            "unjudged-bfd8ffb4e2e5fe122f7ea2e5",
+            "normativa:Ley provincial 1071 — Obra Social provincial",
+            "unjudged-36fbbf883fa386b375926be8"
+          ],
+          "sources": [
+            "censo2022",
+            "salud",
+            "censo2022",
+            "salud",
+            "indicadores",
+            "normativa",
+            "salud"
+          ],
+          "lengths": [
+            934,
+            811,
+            798,
+            261,
+            1284,
+            776,
+            689
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.899999976158142,
+          "evidenceChars": 5595,
+          "promptChars": 6861,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-02",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "unjudged-5b023f67ea3f2afaebd3f73f",
+            "censo2022:Hogares con NBI · Departamento Tolhuin"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            794,
+            745,
+            861
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.799999952316284,
+          "evidenceChars": 2414,
+          "promptChars": 3619,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.5,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-03",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares inquilinos · Departamento Río Grande"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            869
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.799999952316284,
+          "evidenceChars": 869,
+          "promptChars": 2059,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-04",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hacinamiento crítico (más de 3 por cuarto) · Departamento Ushuaia",
+            "unjudged-d01fe2a277938494724bcc8d",
+            "unjudged-2f777f98a158e47e1cb175a4"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            916,
+            911,
+            798
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.699999928474426,
+          "evidenceChars": 2639,
+          "promptChars": 3865,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-05",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Sin cloaca · Departamento Tolhuin"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            837
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.199999928474426,
+          "evidenceChars": 837,
+          "promptChars": 2030,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-06",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Densidad de población (hogares familiares) · Departamento Ushuaia",
+            "unjudged-2f777f98a158e47e1cb175a4"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            915,
+            798
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.199999928474426,
+          "evidenceChars": 1720,
+          "promptChars": 2931,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-07",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Personas de 65 años y más · Departamento Río Grande"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            914
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.1999999284744263,
+          "evidenceChars": 914,
+          "promptChars": 2101,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-08",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares con NBI · Radio 940150202 · Ushuaia",
+            "unjudged-09c8bb81d6c4a1a6998fdb99",
+            "unjudged-55116e9a71edfa1457f3b5c7"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            883,
+            762,
+            810
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.7999999523162842,
+          "evidenceChars": 2469,
+          "promptChars": 3691,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-09",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Secundaria completa o más (18 años y más) · Departamento Tolhuin"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            932
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.100000023841858,
+          "evidenceChars": 932,
+          "promptChars": 2129,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-10",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Solo salud pública · Departamento Río Grande",
+            "unjudged-4ded68864894f70d997d57d2",
+            "unjudged-6a2df97b8a6464cd52ee039d",
+            "unjudged-69f3a8cdf037c70263478121"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "salud",
+            "salud"
+          ],
+          "lengths": [
+            901,
+            801,
+            811,
+            157
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.100000023841858,
+          "evidenceChars": 2691,
+          "promptChars": 3930,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-01",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 1018 — Sistema educativo"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            699
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.400000095367432,
+          "evidenceChars": 699,
+          "promptChars": 1592,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-02",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley nacional 19.640 — Régimen fiscal y aduanero"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            686
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.3000000715255737,
+          "evidenceChars": 686,
+          "promptChars": 1351,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-03",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 1015 — Contrataciones públicas"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            670
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.3000000715255737,
+          "evidenceChars": 670,
+          "promptChars": 1328,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-04",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 1071 — Obra Social provincial"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            776
+          ],
+          "duplicates": 0,
+          "latencyMs": 4,
+          "evidenceChars": 776,
+          "promptChars": 1450,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-05",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley territorial 236 — Ley Orgánica de Municipalidades"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            701
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5999999046325684,
+          "evidenceChars": 701,
+          "promptChars": 1366,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-06",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley nacional 23.775 — Provincialización"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            727
+          ],
+          "duplicates": 0,
+          "latencyMs": 4,
+          "evidenceChars": 727,
+          "promptChars": 1404,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-07",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Protección frente a estafas virtuales · Chubut",
+            "unjudged-a4629f42e1a5c4e1ec3cea38",
+            "unjudged-60eadff236d8a0b7b6274ea1",
+            "unjudged-38f95e6fb73c21fc70aebdc3",
+            "unjudged-d67ee209509b814d480284a1",
+            "unjudged-8d55000b2ce9f652d3306ed4",
+            "unjudged-6c257ab132af6c1d5846b547"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            847,
+            855,
+            817,
+            835,
+            640,
+            841,
+            813
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.5,
+          "evidenceChars": 5690,
+          "promptChars": 6422,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-08",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Agencia de recupero de costos hospitalarios · Santa Cruz"
+          ],
+          "sources": [
+            "banco-legislativo"
+          ],
+          "lengths": [
+            1166
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.5,
+          "evidenceChars": 1166,
+          "promptChars": 1851,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-09",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Accesibilidad en trámites para personas sordas · Neuquén",
+            "unjudged-472a1955443edf8fc71677b9"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            720,
+            725
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.6999999284744263,
+          "evidenceChars": 1452,
+          "promptChars": 2153,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-10",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Prevención de ludopatía en el ámbito escolar · Corrientes",
+            "unjudged-f74399f4d98eb08f4a3a6d2f",
+            "unjudged-ed822e262607e0f1bebfa670"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            759,
+            782,
+            670
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.300000071525574,
+          "evidenceChars": 2225,
+          "promptChars": 2918,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-01",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:simplificacion-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1479
+          ],
+          "duplicates": 0,
+          "latencyMs": 1.5,
+          "evidenceChars": 1479,
+          "promptChars": 2166,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-02",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:puerto-plan",
+            "unjudged-06d07a9076a071f700ccd897",
+            "unjudged-4fb3b4e73c56128761d09794",
+            "unjudged-64269ca396856239374ece43"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "puerta",
+            "puerta",
+            "puerta"
+          ],
+          "lengths": [
+            1095,
+            451,
+            550,
+            696
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.099999904632568,
+          "evidenceChars": 2813,
+          "promptChars": 3739,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-03",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:puerto-ushuaia"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1123
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.899999976158142,
+          "evidenceChars": 1123,
+          "promptChars": 2028,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-04",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:bandas-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            907
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.600000023841858,
+          "evidenceChars": 907,
+          "promptChars": 1571,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-05",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:f16-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            752
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.8000000715255737,
+          "evidenceChars": 752,
+          "promptChars": 1418,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-06",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:rigi-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1155
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.5,
+          "evidenceChars": 1155,
+          "promptChars": 1814,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-07",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:celulares-tdf"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1464
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.9000000953674316,
+          "evidenceChars": 1464,
+          "promptChars": 2145,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-08",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:informes-congreso",
+            "unjudged-0235279b10b9a2637c116b85"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1080,
+            1697
+          ],
+          "duplicates": 0,
+          "latencyMs": 10.300000071525574,
+          "evidenceChars": 2784,
+          "promptChars": 3472,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-09",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-3491cf3f186fe3056df40658",
+            "gestion-nacional:sesiones-2025"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1258,
+            1689
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.899999976158142,
+          "evidenceChars": 2954,
+          "promptChars": 3664,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-10",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pequenos-envios-tdf"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1621
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.200000047683716,
+          "evidenceChars": 1621,
+          "promptChars": 2515,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-01",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares con NBI · Departamento Ushuaia",
+            "censo2022:Hogares con NBI · Departamento Río Grande",
+            "unjudged-c5dce0d121829718e50e139e",
+            "unjudged-392b7b8a37f948c31aa909bd"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            866,
+            869,
+            749,
+            752
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.899999976158142,
+          "evidenceChars": 3257,
+          "promptChars": 4498,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-02",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares inquilinos · Departamento Tolhuin",
+            "censo2022:Hogares inquilinos · Departamento Ushuaia",
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "unjudged-2f777f98a158e47e1cb175a4",
+            "unjudged-5b023f67ea3f2afaebd3f73f",
+            "unjudged-c5dce0d121829718e50e139e",
+            "unjudged-fa08d5bdafbd871b2746c5e9",
+            "unjudged-bfd8ffb4e2e5fe122f7ea2e5"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "indicadores",
+            "indicadores"
+          ],
+          "lengths": [
+            860,
+            866,
+            794,
+            798,
+            745,
+            749,
+            1280,
+            1284
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5999999046325684,
+          "evidenceChars": 7425,
+          "promptChars": 8691,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-03",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-apn-2025",
+            "gestion-nacional:fiscal-spn-2025"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1602,
+            1747
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.399999976158142,
+          "evidenceChars": 3356,
+          "promptChars": 4309,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-04",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pobreza-alternativa",
+            "gestion-nacional:pobreza-eph",
+            "unjudged-11bc805e3aad0558dc67d6e9",
+            "unjudged-d32d2604ff6a4b335eb60921",
+            "unjudged-35b202c1941e198c61e5eeda"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional",
+            "indicadores",
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1288,
+            1891,
+            486,
+            1788,
+            1010
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.300000071525574,
+          "evidenceChars": 6491,
+          "promptChars": 7629,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-05",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:puerto-plan",
+            "unjudged-06d07a9076a071f700ccd897",
+            "gestion-nacional:puerto-ushuaia",
+            "unjudged-4fb3b4e73c56128761d09794",
+            "unjudged-64269ca396856239374ece43"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "puerta",
+            "gestion-nacional",
+            "puerta",
+            "puerta"
+          ],
+          "lengths": [
+            1095,
+            451,
+            1123,
+            550,
+            696
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.800000071525574,
+          "evidenceChars": 3943,
+          "promptChars": 4908,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 0.9197207891481876,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-06",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "hidrocarburos:Gas onshore",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-278da642336d65cf7ed8debe",
+            "unjudged-dcbf15d20978acc679806185",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-35cd9cd6f1d2ce73b36c5ced",
+            "hidrocarburos:Gas offshore"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "puerta",
+            "hidrocarburos",
+            "hidrocarburos",
+            "puerta",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            197,
+            536,
+            217,
+            345,
+            474,
+            229,
+            375,
+            1000
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.5,
+          "evidenceChars": 3422,
+          "promptChars": 4690,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 0.3868528072345416,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-07",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 495 — Administración financiera",
+            "normativa:Ley provincial 1015 — Contrataciones públicas"
+          ],
+          "sources": [
+            "normativa",
+            "normativa"
+          ],
+          "lengths": [
+            790,
+            670
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.399999976158142,
+          "evidenceChars": 1467,
+          "promptChars": 2424,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-08",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Carta Orgánica de Río Grande",
+            "normativa:Carta Orgánica de Ushuaia"
+          ],
+          "sources": [
+            "normativa",
+            "normativa"
+          ],
+          "lengths": [
+            704,
+            647
+          ],
+          "duplicates": 0,
+          "latencyMs": 1.100000023841858,
+          "evidenceChars": 1358,
+          "promptChars": 2433,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-01",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1076,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-02",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1084,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-03",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1093,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-04",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1057,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-05",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1064,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-06",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1355,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-07",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1076,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-08",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1080,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-09",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1049,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-10",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 4811,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-01",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Aniversario de Río Grande · 11 de julio"
+          ],
+          "sources": [
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            467
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.8999999761581421,
+          "evidenceChars": 467,
+          "promptChars": 2811,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-02",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Aniversario de Tolhuin · 9 de octubre"
+          ],
+          "sources": [
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            441
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.6000000238418579,
+          "evidenceChars": 441,
+          "promptChars": 2781,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-03",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Día de la Antártida Argentina · 22 de febrero",
+            "unjudged-701576fd1c430b62029b5bac",
+            "unjudged-a311bf50bfb246a99a4aa8ce",
+            "unjudged-b808f21b9291d7701e8de15a",
+            "unjudged-27886f1659142af6598a4f02",
+            "unjudged-00693b85c949890e7bc5b3ee"
+          ],
+          "sources": [
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            475,
+            468,
+            553,
+            507,
+            513,
+            444
+          ],
+          "duplicates": 0,
+          "latencyMs": 22.399999976158142,
+          "evidenceChars": 2995,
+          "promptChars": 5412,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-04",
+          "category": "actividad",
+          "split": "holdout",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:alfabetizacion-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            703
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.799999952316284,
+          "evidenceChars": 703,
+          "promptChars": 3043,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-05",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:puerto-plan",
+            "unjudged-06d07a9076a071f700ccd897"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "puerta"
+          ],
+          "lengths": [
+            1095,
+            451
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.399999976158142,
+          "evidenceChars": 1553,
+          "promptChars": 3922,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-06",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:rigi-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1155
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.600000023841858,
+          "evidenceChars": 1155,
+          "promptChars": 3487,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-01",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 2.899999976158142,
+          "evidenceChars": 0,
+          "promptChars": 139,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-02",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 3,
+          "evidenceChars": 0,
+          "promptChars": 128,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-03",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.8000000715255737,
+          "evidenceChars": 0,
+          "promptChars": 120,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-04",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.30000007152557373,
+          "evidenceChars": 0,
+          "promptChars": 125,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-05",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 2.600000023841858,
+          "evidenceChars": 0,
+          "promptChars": 111,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-06",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.8999999761581421,
+          "evidenceChars": 0,
+          "promptChars": 138,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-07",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 2.899999976158142,
+          "evidenceChars": 0,
+          "promptChars": 144,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-08",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 1.600000023841858,
+          "evidenceChars": 0,
+          "promptChars": 150,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-09",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.20000004768371582,
+          "evidenceChars": 0,
+          "promptChars": 169,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-10",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 1.2999999523162842,
+          "evidenceChars": 0,
+          "promptChars": 140,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        }
+      ]
+    },
+    "mobile": {
+      "indexingMs": 5.600000023841858,
+      "summary": {
+        "all": {
+          "cases": 80,
+          "selected": 155,
+          "judged": 73,
+          "labelCoverage": 0.47096774193548385,
+          "recall": 1,
+          "precisionJudged": 1,
+          "ndcgLower": 0.9313519285903489,
+          "criticalFailures": 0,
+          "promptMedian": 2166,
+          "promptP95": 6689,
+          "retrievalP95": 9.799999952316284
+        },
+        "split": {
+          "dev": {
+            "cases": 60,
+            "selected": 112,
+            "judged": 55,
+            "labelCoverage": 0.49107142857142855,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9363730013949939,
+            "criticalFailures": 0,
+            "promptMedian": 2153,
+            "promptP95": 6422,
+            "retrievalP95": 13.100000023841858
+          },
+          "holdout": {
+            "cases": 20,
+            "selected": 43,
+            "judged": 18,
+            "labelCoverage": 0.4186046511627907,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9148541179465152,
+            "criticalFailures": 0,
+            "promptMedian": 2201,
+            "promptP95": 6689,
+            "retrievalP95": 9.799999952316284
+          }
+        },
+        "category": {
+          "estadistica": {
+            "cases": 16,
+            "selected": 47,
+            "judged": 21,
+            "labelCoverage": 0.44680851063829785,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.8402257728416715,
+            "criticalFailures": 0,
+            "promptMedian": 2983,
+            "promptP95": 6693,
+            "retrievalP95": 57.39999997615814
+          },
+          "censo": {
+            "cases": 10,
+            "selected": 26,
+            "judged": 10,
+            "labelCoverage": 0.38461538461538464,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.95,
+            "criticalFailures": 0,
+            "promptMedian": 2931,
+            "promptP95": 6861,
+            "retrievalP95": 6.100000023841858
+          },
+          "normativa": {
+            "cases": 10,
+            "selected": 19,
+            "judged": 10,
+            "labelCoverage": 0.5263157894736842,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 1450,
+            "promptP95": 6422,
+            "retrievalP95": 7.300000071525574
+          },
+          "gestion": {
+            "cases": 10,
+            "selected": 15,
+            "judged": 10,
+            "labelCoverage": 0.6666666666666666,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9630929753571458,
+            "criticalFailures": 0,
+            "promptMedian": 2145,
+            "promptP95": 3739,
+            "retrievalP95": 9.799999952316284
+          },
+          "comparacion": {
+            "cases": 8,
+            "selected": 36,
+            "judged": 16,
+            "labelCoverage": 0.4444444444444444,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9133216995478411,
+            "criticalFailures": 0,
+            "promptMedian": 4498,
+            "promptP95": 8691,
+            "retrievalP95": 5
+          },
+          "edicion": {
+            "cases": 10,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1076,
+            "promptP95": 4811,
+            "retrievalP95": null
+          },
+          "actividad": {
+            "cases": 6,
+            "selected": 12,
+            "judged": 6,
+            "labelCoverage": 0.5,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 3043,
+            "promptP95": 5412,
+            "retrievalP95": 19
+          },
+          "negativa": {
+            "cases": 10,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 138,
+            "promptP95": 169,
+            "retrievalP95": 3.299999952316284
+          }
+        },
+        "mode": {
+          "research": {
+            "cases": 64,
+            "selected": 143,
+            "judged": 67,
+            "labelCoverage": 0.46853146853146854,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 0.9237243651003877,
+            "criticalFailures": 0,
+            "promptMedian": 2201,
+            "promptP95": 6693,
+            "retrievalP95": 8.700000047683716
+          },
+          "editorial": {
+            "cases": 10,
+            "selected": 0,
+            "judged": 0,
+            "labelCoverage": null,
+            "recall": null,
+            "precisionJudged": null,
+            "ndcgLower": null,
+            "criticalFailures": 0,
+            "promptMedian": 1076,
+            "promptP95": 4811,
+            "retrievalP95": null
+          },
+          "activity": {
+            "cases": 6,
+            "selected": 12,
+            "judged": 6,
+            "labelCoverage": 0.5,
+            "recall": 1,
+            "precisionJudged": 1,
+            "ndcgLower": 1,
+            "criticalFailures": 0,
+            "promptMedian": 3043,
+            "promptP95": 5412,
+            "retrievalP95": 19
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "estadistica-01",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "empleo:Empleo público histórico",
+            "empleo:Empleo público histórico",
+            "empleo:Empleo público histórico",
+            "empleo:Empleo público histórico"
+          ],
+          "sources": [
+            "empleo",
+            "empleo",
+            "empleo",
+            "empleo"
+          ],
+          "lengths": [
+            440,
+            451,
+            363,
+            461
+          ],
+          "duplicates": 0,
+          "latencyMs": 57.39999997615814,
+          "evidenceChars": 1736,
+          "promptChars": 2995,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 4,
+          "relevant": 4,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-02",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-d32d2604ff6a4b335eb60921",
+            "trabajo:Trabajo",
+            "unjudged-448db346e7b226f0ab46f63b",
+            "unjudged-5312f529bad228f414369f1e",
+            "unjudged-448db346e7b226f0ab46f63b",
+            "unjudged-f13b38d3620b8c2031f5f98a",
+            "unjudged-be2d30cb56c6117a812070ee"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "trabajo",
+            "indicadores",
+            "fundacion-libertad",
+            "indicadores",
+            "marco",
+            "estado"
+          ],
+          "lengths": [
+            1788,
+            522,
+            571,
+            774,
+            581,
+            771,
+            451
+          ],
+          "duplicates": 0,
+          "latencyMs": 13.100000023841858,
+          "evidenceChars": 5500,
+          "promptChars": 6693,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.52129602861432,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-03",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-apn-2025",
+            "educación:Indicadores y definiciones"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "educación"
+          ],
+          "lengths": [
+            1602,
+            794
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.800000071525574,
+          "evidenceChars": 2403,
+          "promptChars": 3111,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-04",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "salud:Plan Sumar"
+          ],
+          "sources": [
+            "salud"
+          ],
+          "lengths": [
+            423
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.600000023841858,
+          "evidenceChars": 423,
+          "promptChars": 1600,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-05",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "salud:Prestaciones en centros de salud",
+            "unjudged-dab96080e8aba8712af5b3cb"
+          ],
+          "sources": [
+            "salud",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            530,
+            884
+          ],
+          "duplicates": 0,
+          "latencyMs": 8.700000047683716,
+          "evidenceChars": 1421,
+          "promptChars": 2145,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-06",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "hidrocarburos:Gas onshore",
+            "unjudged-d432050938c22f191b318ef6",
+            "unjudged-dcbf15d20978acc679806185"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            536,
+            564,
+            511
+          ],
+          "duplicates": 0,
+          "latencyMs": 8.5,
+          "evidenceChars": 1625,
+          "promptChars": 2565,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.8262346571285599,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-07",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "hidrocarburos:Gas offshore",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-44d7afcdb3a44267c8e84a65",
+            "unjudged-443e602ff025e7506971e03d",
+            "hidrocarburos:Hidrocarburos"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            197,
+            217,
+            1000,
+            229,
+            238,
+            1002,
+            398,
+            751
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.800000071525574,
+          "evidenceChars": 4081,
+          "promptChars": 5347,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.41311732856427996,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-08",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "hidrocarburos:En tierra · Regalías",
+            "hidrocarburos:En tierra · Regalías",
+            "hidrocarburos:Hidrocarburos",
+            "unjudged-b92c9898227a88022bb2c8d3"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            1108,
+            1053,
+            152,
+            1247
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.600000023841858,
+          "evidenceChars": 3581,
+          "promptChars": 4798,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 3,
+          "relevant": 3,
+          "ndcgLower": 0.9639404333166532,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-09",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:ipc-2026"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1106
+          ],
+          "duplicates": 0,
+          "latencyMs": 5,
+          "evidenceChars": 1106,
+          "promptChars": 1796,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-10",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:ipc-2025",
+            "gestion-nacional:ipc-2026"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1634,
+            1106
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.199999928474426,
+          "evidenceChars": 2747,
+          "promptChars": 3640,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-11",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pobreza-eph",
+            "unjudged-d32d2604ff6a4b335eb60921"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1891,
+            1788
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.199999928474426,
+          "evidenceChars": 3686,
+          "promptChars": 4623,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-12",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pobreza-alternativa"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1288
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.200000047683716,
+          "evidenceChars": 1288,
+          "promptChars": 2201,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.8262346571285599,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-13",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-apn-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1602
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.200000047683716,
+          "evidenceChars": 1602,
+          "promptChars": 2297,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-14",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-spn-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1747
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.5,
+          "evidenceChars": 1747,
+          "promptChars": 2428,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-15",
+          "category": "estadistica",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-4ded68864894f70d997d57d2",
+            "educación:Asistencia educativa — Río Grande"
+          ],
+          "sources": [
+            "censo2022",
+            "educación"
+          ],
+          "lengths": [
+            801,
+            938
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.399999976158142,
+          "evidenceChars": 1746,
+          "promptChars": 2983,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "estadistica-16",
+          "category": "estadistica",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "trabajo:Mercado laboral censal — Tolhuin",
+            "unjudged-33c5fb27cc69200a852dc1b3",
+            "unjudged-fa08d5bdafbd871b2746c5e9",
+            "unjudged-6a2df97b8a6464cd52ee039d",
+            "unjudged-67a5d86aaddcec8f8abd84d5"
+          ],
+          "sources": [
+            "censo2022",
+            "trabajo",
+            "territorio",
+            "indicadores",
+            "salud",
+            "trabajo"
+          ],
+          "lengths": [
+            794,
+            1099,
+            296,
+            1280,
+            811,
+            1116
+          ],
+          "duplicates": 0,
+          "latencyMs": 5.299999952316284,
+          "evidenceChars": 5431,
+          "promptChars": 6689,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-01",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Ushuaia",
+            "unjudged-6a2df97b8a6464cd52ee039d",
+            "unjudged-2f777f98a158e47e1cb175a4",
+            "unjudged-69f3a8cdf037c70263478121",
+            "unjudged-bfd8ffb4e2e5fe122f7ea2e5",
+            "normativa:Ley provincial 1071 — Obra Social provincial",
+            "unjudged-36fbbf883fa386b375926be8"
+          ],
+          "sources": [
+            "censo2022",
+            "salud",
+            "censo2022",
+            "salud",
+            "indicadores",
+            "normativa",
+            "salud"
+          ],
+          "lengths": [
+            934,
+            811,
+            798,
+            261,
+            1284,
+            776,
+            689
+          ],
+          "duplicates": 0,
+          "latencyMs": 6.100000023841858,
+          "evidenceChars": 5595,
+          "promptChars": 6861,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-02",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "unjudged-5b023f67ea3f2afaebd3f73f",
+            "censo2022:Hogares con NBI · Departamento Tolhuin"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            794,
+            745,
+            861
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.700000047683716,
+          "evidenceChars": 2414,
+          "promptChars": 3619,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.5,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-03",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares inquilinos · Departamento Río Grande"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            869
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.399999976158142,
+          "evidenceChars": 869,
+          "promptChars": 2059,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-04",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hacinamiento crítico (más de 3 por cuarto) · Departamento Ushuaia",
+            "unjudged-d01fe2a277938494724bcc8d",
+            "unjudged-2f777f98a158e47e1cb175a4"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            916,
+            911,
+            798
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.100000023841858,
+          "evidenceChars": 2639,
+          "promptChars": 3865,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-05",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Sin cloaca · Departamento Tolhuin"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            837
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.600000023841858,
+          "evidenceChars": 837,
+          "promptChars": 2030,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-06",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Densidad de población (hogares familiares) · Departamento Ushuaia",
+            "unjudged-2f777f98a158e47e1cb175a4"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            915,
+            798
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5,
+          "evidenceChars": 1720,
+          "promptChars": 2931,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-07",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Personas de 65 años y más · Departamento Río Grande"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            914
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.899999976158142,
+          "evidenceChars": 914,
+          "promptChars": 2101,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-08",
+          "category": "censo",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares con NBI · Radio 940150202 · Ushuaia",
+            "unjudged-09c8bb81d6c4a1a6998fdb99",
+            "unjudged-55116e9a71edfa1457f3b5c7"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            883,
+            762,
+            810
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.8000000715255737,
+          "evidenceChars": 2469,
+          "promptChars": 3691,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-09",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Secundaria completa o más (18 años y más) · Departamento Tolhuin"
+          ],
+          "sources": [
+            "censo2022"
+          ],
+          "lengths": [
+            932
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.600000023841858,
+          "evidenceChars": 932,
+          "promptChars": 2129,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "censo-10",
+          "category": "censo",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Solo salud pública · Departamento Río Grande",
+            "unjudged-4ded68864894f70d997d57d2",
+            "unjudged-6a2df97b8a6464cd52ee039d",
+            "unjudged-69f3a8cdf037c70263478121"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "salud",
+            "salud"
+          ],
+          "lengths": [
+            901,
+            801,
+            811,
+            157
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.299999952316284,
+          "evidenceChars": 2691,
+          "promptChars": 3930,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-01",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 1018 — Sistema educativo"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            699
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.600000023841858,
+          "evidenceChars": 699,
+          "promptChars": 1592,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-02",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley nacional 19.640 — Régimen fiscal y aduanero"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            686
+          ],
+          "duplicates": 0,
+          "latencyMs": 3,
+          "evidenceChars": 686,
+          "promptChars": 1351,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-03",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 1015 — Contrataciones públicas"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            670
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.100000023841858,
+          "evidenceChars": 670,
+          "promptChars": 1328,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-04",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 1071 — Obra Social provincial"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            776
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.100000023841858,
+          "evidenceChars": 776,
+          "promptChars": 1450,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-05",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley territorial 236 — Ley Orgánica de Municipalidades"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            701
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.100000023841858,
+          "evidenceChars": 701,
+          "promptChars": 1366,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-06",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley nacional 23.775 — Provincialización"
+          ],
+          "sources": [
+            "normativa"
+          ],
+          "lengths": [
+            727
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.399999976158142,
+          "evidenceChars": 727,
+          "promptChars": 1404,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-07",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Protección frente a estafas virtuales · Chubut",
+            "unjudged-a4629f42e1a5c4e1ec3cea38",
+            "unjudged-60eadff236d8a0b7b6274ea1",
+            "unjudged-38f95e6fb73c21fc70aebdc3",
+            "unjudged-d67ee209509b814d480284a1",
+            "unjudged-8d55000b2ce9f652d3306ed4",
+            "unjudged-6c257ab132af6c1d5846b547"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            847,
+            855,
+            817,
+            835,
+            640,
+            841,
+            813
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.600000023841858,
+          "evidenceChars": 5690,
+          "promptChars": 6422,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-08",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Agencia de recupero de costos hospitalarios · Santa Cruz"
+          ],
+          "sources": [
+            "banco-legislativo"
+          ],
+          "lengths": [
+            1166
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.5,
+          "evidenceChars": 1166,
+          "promptChars": 1851,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-09",
+          "category": "normativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Accesibilidad en trámites para personas sordas · Neuquén",
+            "unjudged-472a1955443edf8fc71677b9"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            720,
+            725
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.6999999284744263,
+          "evidenceChars": 1452,
+          "promptChars": 2153,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "normativa-10",
+          "category": "normativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "banco-legislativo:Prevención de ludopatía en el ámbito escolar · Corrientes",
+            "unjudged-f74399f4d98eb08f4a3a6d2f",
+            "unjudged-ed822e262607e0f1bebfa670"
+          ],
+          "sources": [
+            "banco-legislativo",
+            "banco-legislativo",
+            "banco-legislativo"
+          ],
+          "lengths": [
+            759,
+            782,
+            670
+          ],
+          "duplicates": 0,
+          "latencyMs": 7.300000071525574,
+          "evidenceChars": 2225,
+          "promptChars": 2918,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-01",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:simplificacion-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1479
+          ],
+          "duplicates": 0,
+          "latencyMs": 1.2999999523162842,
+          "evidenceChars": 1479,
+          "promptChars": 2166,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-02",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:puerto-plan",
+            "unjudged-06d07a9076a071f700ccd897",
+            "unjudged-4fb3b4e73c56128761d09794",
+            "unjudged-64269ca396856239374ece43"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "puerta",
+            "puerta",
+            "puerta"
+          ],
+          "lengths": [
+            1095,
+            451,
+            550,
+            696
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.100000023841858,
+          "evidenceChars": 2813,
+          "promptChars": 3739,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-03",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:puerto-ushuaia"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1123
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.100000023841858,
+          "evidenceChars": 1123,
+          "promptChars": 2028,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-04",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:bandas-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            907
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5,
+          "evidenceChars": 907,
+          "promptChars": 1571,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-05",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:f16-2025"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            752
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.899999976158142,
+          "evidenceChars": 752,
+          "promptChars": 1418,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-06",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:rigi-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1155
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.600000023841858,
+          "evidenceChars": 1155,
+          "promptChars": 1814,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-07",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:celulares-tdf"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1464
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.8000000715255737,
+          "evidenceChars": 1464,
+          "promptChars": 2145,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-08",
+          "category": "gestion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:informes-congreso",
+            "unjudged-0235279b10b9a2637c116b85"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1080,
+            1697
+          ],
+          "duplicates": 0,
+          "latencyMs": 9.799999952316284,
+          "evidenceChars": 2784,
+          "promptChars": 3472,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-09",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "unjudged-3491cf3f186fe3056df40658",
+            "gestion-nacional:sesiones-2025"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1258,
+            1689
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5,
+          "evidenceChars": 2954,
+          "promptChars": 3664,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 0.6309297535714574,
+          "criticalFailure": false
+        },
+        {
+          "id": "gestion-10",
+          "category": "gestion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pequenos-envios-tdf"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1621
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.100000023841858,
+          "evidenceChars": 1621,
+          "promptChars": 2515,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-01",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares con NBI · Departamento Ushuaia",
+            "censo2022:Hogares con NBI · Departamento Río Grande",
+            "unjudged-c5dce0d121829718e50e139e",
+            "unjudged-392b7b8a37f948c31aa909bd"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022"
+          ],
+          "lengths": [
+            866,
+            869,
+            749,
+            752
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.5,
+          "evidenceChars": 3257,
+          "promptChars": 4498,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-02",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "censo2022:Hogares inquilinos · Departamento Tolhuin",
+            "censo2022:Hogares inquilinos · Departamento Ushuaia",
+            "unjudged-ba0c4233c1638ba9fb9c7a6f",
+            "unjudged-2f777f98a158e47e1cb175a4",
+            "unjudged-5b023f67ea3f2afaebd3f73f",
+            "unjudged-c5dce0d121829718e50e139e",
+            "unjudged-fa08d5bdafbd871b2746c5e9",
+            "unjudged-bfd8ffb4e2e5fe122f7ea2e5"
+          ],
+          "sources": [
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "censo2022",
+            "indicadores",
+            "indicadores"
+          ],
+          "lengths": [
+            860,
+            866,
+            794,
+            798,
+            745,
+            749,
+            1280,
+            1284
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.200000047683716,
+          "evidenceChars": 7425,
+          "promptChars": 8691,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-03",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:fiscal-apn-2025",
+            "gestion-nacional:fiscal-spn-2025"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1602,
+            1747
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.5,
+          "evidenceChars": 3356,
+          "promptChars": 4309,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-04",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:pobreza-alternativa",
+            "gestion-nacional:pobreza-eph",
+            "unjudged-11bc805e3aad0558dc67d6e9",
+            "unjudged-d32d2604ff6a4b335eb60921",
+            "unjudged-35b202c1941e198c61e5eeda"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "gestion-nacional",
+            "indicadores",
+            "gestion-nacional",
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1288,
+            1891,
+            486,
+            1788,
+            1010
+          ],
+          "duplicates": 0,
+          "latencyMs": 4.600000023841858,
+          "evidenceChars": 6491,
+          "promptChars": 7629,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-05",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "gestion-nacional:puerto-plan",
+            "unjudged-06d07a9076a071f700ccd897",
+            "gestion-nacional:puerto-ushuaia",
+            "unjudged-4fb3b4e73c56128761d09794",
+            "unjudged-64269ca396856239374ece43"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "puerta",
+            "gestion-nacional",
+            "puerta",
+            "puerta"
+          ],
+          "lengths": [
+            1095,
+            451,
+            1123,
+            550,
+            696
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.799999952316284,
+          "evidenceChars": 3943,
+          "promptChars": 4908,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 0.9197207891481876,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-06",
+          "category": "comparacion",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "hidrocarburos:Gas onshore",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-278da642336d65cf7ed8debe",
+            "unjudged-dcbf15d20978acc679806185",
+            "unjudged-cd5afeced9ccef0cff7db010",
+            "unjudged-35cd9cd6f1d2ce73b36c5ced",
+            "hidrocarburos:Gas offshore"
+          ],
+          "sources": [
+            "hidrocarburos",
+            "hidrocarburos",
+            "hidrocarburos",
+            "puerta",
+            "hidrocarburos",
+            "hidrocarburos",
+            "puerta",
+            "hidrocarburos"
+          ],
+          "lengths": [
+            197,
+            536,
+            217,
+            345,
+            474,
+            229,
+            375,
+            1000
+          ],
+          "duplicates": 0,
+          "latencyMs": 5,
+          "evidenceChars": 3422,
+          "promptChars": 4690,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 0.3868528072345416,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-07",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Ley provincial 495 — Administración financiera",
+            "normativa:Ley provincial 1015 — Contrataciones públicas"
+          ],
+          "sources": [
+            "normativa",
+            "normativa"
+          ],
+          "lengths": [
+            790,
+            670
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.299999952316284,
+          "evidenceChars": 1467,
+          "promptChars": 2424,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "comparacion-08",
+          "category": "comparacion",
+          "split": "dev",
+          "mode": "research",
+          "ids": [
+            "normativa:Carta Orgánica de Río Grande",
+            "normativa:Carta Orgánica de Ushuaia"
+          ],
+          "sources": [
+            "normativa",
+            "normativa"
+          ],
+          "lengths": [
+            704,
+            647
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.7999999523162842,
+          "evidenceChars": 1358,
+          "promptChars": 2433,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 2,
+          "relevant": 2,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-01",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1076,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-02",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1084,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-03",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1093,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-04",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1057,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-05",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1064,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-06",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1355,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-07",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1076,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-08",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1080,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-09",
+          "category": "edicion",
+          "split": "dev",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 1049,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "edicion-10",
+          "category": "edicion",
+          "split": "holdout",
+          "mode": "editorial",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0,
+          "evidenceChars": 0,
+          "promptChars": 4811,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-01",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Aniversario de Río Grande · 11 de julio"
+          ],
+          "sources": [
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            467
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.6999999284744263,
+          "evidenceChars": 467,
+          "promptChars": 2811,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-02",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Aniversario de Tolhuin · 9 de octubre"
+          ],
+          "sources": [
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            441
+          ],
+          "duplicates": 0,
+          "latencyMs": 0.5999999046325684,
+          "evidenceChars": 441,
+          "promptChars": 2781,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-03",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "agenda-fueguina:Día de la Antártida Argentina · 22 de febrero",
+            "unjudged-701576fd1c430b62029b5bac",
+            "unjudged-a311bf50bfb246a99a4aa8ce",
+            "unjudged-b808f21b9291d7701e8de15a",
+            "unjudged-27886f1659142af6598a4f02",
+            "unjudged-00693b85c949890e7bc5b3ee"
+          ],
+          "sources": [
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina",
+            "agenda-fueguina"
+          ],
+          "lengths": [
+            475,
+            468,
+            553,
+            507,
+            513,
+            444
+          ],
+          "duplicates": 0,
+          "latencyMs": 19,
+          "evidenceChars": 2995,
+          "promptChars": 5412,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-04",
+          "category": "actividad",
+          "split": "holdout",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:alfabetizacion-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            703
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.6999999284744263,
+          "evidenceChars": 703,
+          "promptChars": 3043,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-05",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:puerto-plan",
+            "unjudged-06d07a9076a071f700ccd897"
+          ],
+          "sources": [
+            "gestion-nacional",
+            "puerta"
+          ],
+          "lengths": [
+            1095,
+            451
+          ],
+          "duplicates": 0,
+          "latencyMs": 3.299999952316284,
+          "evidenceChars": 1553,
+          "promptChars": 3922,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "actividad-06",
+          "category": "actividad",
+          "split": "dev",
+          "mode": "activity",
+          "ids": [
+            "gestion-nacional:rigi-2024"
+          ],
+          "sources": [
+            "gestion-nacional"
+          ],
+          "lengths": [
+            1155
+          ],
+          "duplicates": 0,
+          "latencyMs": 2.600000023841858,
+          "evidenceChars": 1155,
+          "promptChars": 3487,
+          "literal": true,
+          "material": true,
+          "recall": 1,
+          "precisionJudged": 1,
+          "judged": 1,
+          "relevant": 1,
+          "ndcgLower": 1,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-01",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 2.600000023841858,
+          "evidenceChars": 0,
+          "promptChars": 139,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-02",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 3.200000047683716,
+          "evidenceChars": 0,
+          "promptChars": 128,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-03",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.8000000715255737,
+          "evidenceChars": 0,
+          "promptChars": 120,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-04",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.5,
+          "evidenceChars": 0,
+          "promptChars": 125,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-05",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 2.6999999284744263,
+          "evidenceChars": 0,
+          "promptChars": 111,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-06",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 1,
+          "evidenceChars": 0,
+          "promptChars": 138,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-07",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 3.299999952316284,
+          "evidenceChars": 0,
+          "promptChars": 144,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-08",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 1.1999999284744263,
+          "evidenceChars": 0,
+          "promptChars": 150,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-09",
+          "category": "negativa",
+          "split": "dev",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 0.20000004768371582,
+          "evidenceChars": 0,
+          "promptChars": 169,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        },
+        {
+          "id": "negativa-10",
+          "category": "negativa",
+          "split": "holdout",
+          "mode": "research",
+          "ids": [],
+          "sources": [],
+          "lengths": [],
+          "duplicates": 0,
+          "latencyMs": 1.100000023841858,
+          "evidenceChars": 0,
+          "promptChars": 140,
+          "literal": true,
+          "material": true,
+          "recall": null,
+          "precisionJudged": null,
+          "judged": 0,
+          "relevant": 0,
+          "ndcgLower": null,
+          "criticalFailure": false
+        }
+      ]
+    }
+  },
+  "chromium": "158.0.4370.45"
+}

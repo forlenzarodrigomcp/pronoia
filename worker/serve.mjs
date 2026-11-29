@@ -3,6 +3,15 @@ import mapBase64 from './hidrocarburos-map.mjs';
 
 import { nationalScript } from './national-management.mjs';
 import { activityScript } from './activities.mjs';
+import { contextScript } from './context-budget.mjs';
+import { bankScript } from './legislative-bank.mjs';
+import { censusScript } from './census2022-view.mjs';
+let censusHashPromise;
+function censusHash(){return censusHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(censusScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
+let bankHashPromise;
+function bankHash(){return bankHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(bankScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
+let contextHashPromise;
+function contextHash(){return contextHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(contextScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
 
 // Hash del script exacto emitido por el mismo módulo, incluso tras el bundling de Wrangler.
 let nationalHashPromise;
@@ -22,7 +31,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-s9Vanit2V9cT/Jrtb+G5mI8LWXnWFKd97E3g/2LQhzY=' 'sha256-QFIVmm2DLTZ5H8O0EYexC0TklfbBYUnimAuH8goNTu8=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-31HoubYb6DaqbDQoa8FJlPBH+tPh6JM2W9BHubfuEGE=' 'sha256-v3gByfeCNkirJY9JdOZtQdHyws5CinB0h9to3coKOZg=' 'sha256-lNhpQccDivosH7gzTXNrRWsUsjACdqdkQ9X6zQRoZYQ=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4=' "+(await nationalHash())+" "+(await activityHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-joBecH5M3pGr/guyqaWnmuQB10yNev0C5k1/yeO7ukA=' 'sha256-YRc55uQb5KOmsNdyMWoNPwwguTMhd3lVUZVKqrDcOc0=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4=' "+(await nationalHash())+" "+(await activityHash())+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });

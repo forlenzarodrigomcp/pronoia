@@ -53,7 +53,7 @@ export const bankScript=String.raw`(()=>{
 const page=document.getElementById('legislativo');if(!page)return;
 const normBank=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const words=s=>normBank(s).match(/[a-z0-9]+/g)||[];
-const stop=new Set('que cuales cual como hay existe existen hubo quien quienes el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca proyecto proyectos ley leyes legislacion legislativo legislativa legislatura legislaturas provincia provincias provincial provinciales antecedentes antecedente banco presentado presentados presentacion'.split(' '));
+const stop=new Set('que cuales cual como hay existe existen hubo quien quienes el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca proyecto proyectos iniciativa iniciativas propuesta propuestas ley leyes legislacion legislativo legislativa legislatura legislaturas provincia provincias provincial provinciales antecedentes antecedente banco presentado presentados presentacion busco busca localiza localizá necesito plantea plantean propone proponen'.split(' '));
 const terms=s=>words(s).filter(x=>!stop.has(x));
 const q=id=>document.getElementById('leg-'+id), records=[...page.querySelectorAll('.leg-record')], groups=[...page.querySelectorAll('.leg-group')];
 const docs=records.map(r=>{
@@ -61,22 +61,66 @@ const docs=records.map(r=>{
  return {r,title,label,body,words:words(body+' '+r.dataset.theme+' '+r.dataset.source)};
 });
 function has(doc,t){return doc.words.some(w=>w===t||(t.length>=4&&(w.startsWith(t)||t.startsWith(w)&&w.length>=4)));}
-function item(d){return {title:'Banco legislativo federal',label:d.title+' · '+d.r.dataset.juris,body:d.body,referenceText:d.body+'\nTipo de fuente: '+d.r.dataset.source+'. Ámbito: '+(d.r.dataset.level||'Provincial')+'. Estado a la fecha de la fuente; no acredita vigencia actual.\nSección: #legislativo'};}
+function item(d){return {nativeId:d.r.dataset.bankId||null,scopeLabel:d.r.dataset.juris,title:'Banco legislativo federal',label:d.title+' · '+d.r.dataset.juris,body:d.body,referenceText:d.body+'\nTipo de fuente: '+d.r.dataset.source+'. Ámbito: '+(d.r.dataset.level||'Provincial')+'. Estado a la fecha de la fuente; no acredita vigencia actual.\nSección: #legislativo'};}
 const jurisdiction=[...new Set(docs.map(d=>d.r.dataset.juris))];
+// Jurisdiction is an explicit eligibility constraint, not a word that raises a score.
+// Recognize Argentine provinces even when the catalog has no records for one.
+const provinceAliases={
+ 'Buenos Aires':['bonaerense','bonaerenses','provincia de buenos aires'],
+ 'CABA':['caba','ciudad autonoma de buenos aires','ciudad de buenos aires','porteno','portena','portenos','portenas'],
+ 'Catamarca':['catamarqueno','catamarquena','catamarquenos','catamarquenas'],
+ 'Chaco':['chaqueno','chaquena','chaquenos','chaquenas'],
+ 'Chubut':['chubutense','chubutenses'],
+ 'Córdoba':['cordobes','cordobesa','cordobeses','cordobesas'],
+ 'Corrientes':['correntino','correntina','correntinos','correntinas'],
+ 'Entre Ríos':['entrerriano','entrerriana','entrerrianos','entrerrianas'],
+ 'Formosa':['formoseno','formosena','formosenos','formosenas'],
+ 'Jujuy':['jujeno','jujena','jujenos','jujenas'],
+ 'La Pampa':['pampeano','pampeana','pampeanos','pampeanas'],
+ 'La Rioja':['riojano','riojana','riojanos','riojanas'],
+ 'Mendoza':['mendocino','mendocina','mendocinos','mendocinas'],
+ 'Misiones':['misionero','misionera','misioneros','misioneras'],
+ 'Neuquén':['neuquino','neuquina','neuquinos','neuquinas'],
+ 'Río Negro':['rionegrino','rionegrina','rionegrinos','rionegrinas'],
+ 'Salta':['salteno','saltena','saltenos','saltenas'],
+ 'San Juan':['sanjuanino','sanjuanina','sanjuaninos','sanjuaninas'],
+ 'San Luis':['puntano','puntana','puntanos','puntanas','sanluiseno','sanluisena'],
+ 'Santa Cruz':['santacruceno','santacrucena','santacrucenos','santacrucenas'],
+ 'Santa Fe':['santafesino','santafesina','santafesinos','santafesinas'],
+ 'Santiago del Estero':['santiagueno','santiaguena','santiaguenos','santiaguenas'],
+ 'Tierra del Fuego':['tdf','fueguino','fueguina','fueguinos','fueguinas'],
+ 'Tucumán':['tucumano','tucumana','tucumanos','tucumanas']
+};
+const cityScopes=[...new Set([...jurisdiction.filter(j=>{const p=j.split(' · ');return p.length===2&&p[0]!==p[1]&&p[1]!=='Modelo municipal';}),'Tierra del Fuego · Río Grande','Tierra del Fuego · Tolhuin'])];
+function jurisdictionProfile(query,level=''){
+ let n=' '+words(query).join(' ')+' ';
+ n=n.replace(/\b(?:ciudad autonoma de buenos aires|ciudad de buenos aires)\b/g,'caba');
+ const contains=p=>n.includes(' '+words(p).join(' ')+' ');
+ const provinces=Object.keys(provinceAliases).filter(p=>[p,...provinceAliases[p]].some(contains));
+ const specific=cityScopes.filter(j=>contains(j.split(' · ')[1]));
+ const parent=j=>j.split(' · ')[0];
+ const chosen=level==='Provincial'?[]:specific;
+ const provinceMatches=provinces.filter(p=>!chosen.some(j=>parent(j)===p));
+ if(level==='Provincial')for(const j of specific)if(!provinceMatches.includes(parent(j)))provinceMatches.push(parent(j));
+ const ignored=new Set([...provinces.flatMap(p=>[p,...provinceAliases[p]]),...specific.flatMap(j=>j.split(' · '))].flatMap(words));
+ return {specified:!!(provinces.length||specific.length),ignored,allows:j=>!provinces.length&&!specific.length||chosen.includes(j)||provinceMatches.includes(level==='Municipal'?parent(j):j)};
+}
 function search(query,limit=8){
  const n=normBank(query);
- if(!/\b(proyectos?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|ordenanzas?|concejales?|concejos?|antecedentes? normativos?|banco)\b/.test(n))return [];
- const contains=p=>(' '+n+' ').includes(' '+normBank(p)+' ');
- const specific=jurisdiction.filter(j=>{const p=j.split(' · ');return p.length===2&&p[0]!==p[1]&&contains(p[1]);});
- const named=specific.length?specific:jurisdiction.filter(j=>contains(j.split(' · ')[0]));
- const ignored=new Set(named.flatMap(words));
+ if(!/\b(proyectos?|iniciativas?|propuestas?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|ordenanzas?|concejales?|concejos?|antecedentes? normativos?|banco)\b/.test(n))return [];
  const level=/\b(municipal(?:es)?|ordenanzas?|concejales?|concejos?)\b/.test(n)?'Municipal':/\bprovincial(?:es)?\b/.test(n)?'Provincial':'';
+ const scope=jurisdictionProfile(query,level);
+ const ignored=scope.ignored;
  const party=/\blla\b|\bla libertad avanza\b/.test(n);
  const ts=terms(query).filter(t=>!ignored.has(t)&&!['municipal','municipales','ordenanza','ordenanzas','concejo','concejos','concejal','concejales','deliberante','deliberantes','lla','libertad','avanza'].includes(t));
- if(!ts.length&&!named.length&&!level&&!party){if(!/\bbanco legislativo\b/.test(n))return [];return docs.filter(d=>d.r.dataset.source==='Oficial').slice(0,limit).map(item);}
- return docs.filter(d=>(!named.length||named.includes(d.r.dataset.juris))&&(!level||(d.r.dataset.level||'Provincial')===level)&&(!party||d.r.dataset.party==='La Libertad Avanza'||/\blla\b|\bla libertad avanza\b/.test(normBank(d.body)))).map(d=>({d,score:ts.reduce((n,t)=>n+(has(d,t)?1+(words(d.title).includes(t)?2:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>item(x.d));
+ if(!ts.length&&!scope.specified&&!level&&!party){if(!/\bbanco legislativo\b/.test(n))return [];return docs.filter(d=>d.r.dataset.source==='Oficial').slice(0,limit).map(item);}
+ const ranked=docs.filter(d=>scope.allows(d.r.dataset.juris)&&(!level||(d.r.dataset.level||'Provincial')===level)&&(!party||d.r.dataset.party==='La Libertad Avanza'||/\blla\b|\bla libertad avanza\b/.test(normBank(d.body)))).map(d=>({d,score:ts.reduce((n,t)=>n+(has(d,t)?1+(words(d.title).includes(t)?2:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score);
+ // For a named jurisdiction, retain topical matches relative to its own strongest result.
+ // A cross-jurisdiction comparison must not suppress the weaker jurisdiction.
+ const best=new Map();for(const x of ranked)if(!best.has(x.d.r.dataset.juris))best.set(x.d.r.dataset.juris,x.score);
+ return ranked.filter(x=>!scope.specified||!ts.length||x.score>=Math.max(1,best.get(x.d.r.dataset.juris)*.5)).slice(0,limit).map(x=>item(x.d));
 }
-if(typeof registerAssistantSource==='function')registerAssistantSource('banco-legislativo',{search});
+if(typeof registerAssistantSource==='function')registerAssistantSource('banco-legislativo',{search,matchesJurisdiction:query=>jurisdictionProfile(query).specified});
 if(typeof researchReference==='function'){const old=researchReference;researchReference=function(entry){return entry?.sourceId==='banco-legislativo'?entry.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#legislativo':old(entry);};}
 const ids=['theme','juris','status','source','level'];
 function filter(){const ts=terms(q('search').value);let visible=0;for(const d of docs){const match=ts.every(t=>has(d,t))&&ids.every(k=>!q(k).value||(k==='level'?(d.r.dataset.level||'Provincial'):d.r.dataset[k])===q(k).value);d.r.hidden=!match;if(match)visible++;}for(const g of groups)g.hidden=![...g.querySelectorAll('.leg-record')].some(r=>!r.hidden);if(q('municipal-heading'))q('municipal-heading').hidden=!docs.some(d=>d.r.dataset.level==='Municipal'&&!d.r.hidden);q('count').textContent=visible+' de '+docs.length+' antecedentes';q('empty').hidden=visible!==0;}
