@@ -53,9 +53,14 @@ if(typeof findResearch==='function'){
 }
 // Editing a supplied text is not a research query. Only explicit enrichment needs evidence.
 function editOnly(material){
- const request=normal(String(material).trimStart().split('\n',1)[0]);
- return /^(?:por favor[,\s]+)?(?:correg[ií]|corregir|corrige|corrigeme|puli|pulir|pulime|reescribi|reescribir|revisa|revisame|ajusta|ajustame|mejora|mejorame|edita|editame|ortografia|traduce|traduci)\b/.test(request)
- &&!/\b(verific\w*|contrast\w*|investig\w*|busc\w*|actualiz\w*|incorpor\w*|agreg\w*)\b/.test(request);
+ const first=normal(String(material).trimStart().split('\n',1)[0]);
+ // A colon separates a transformation instruction from its supplied text.
+ const request=first.split(':',1)[0];
+ const explicitEnrichment=request.replace(/\b(?:sin|no)\s+(?:agregar|agregues|incorporar|incorpores|buscar|busques|actualizar|actualices|verificar|verifiques)\b(?:\s+(?:informacion|datos|fuentes|antecedentes|contenido))?/g,'');
+ if(/\b(verific\w*|contrast\w*|investig\w*|busc\w*|actualiz\w*|incorpor\w*|agreg\w*)\b/.test(explicitEnrichment))return false;
+ if(/^(?:por favor[,\s]+)?(?:correg[ií]|corregir|corrige|corrigeme|puli|pulir|pulime|reescribi|reescribir|revisa|revisame|ajusta|ajustame|mejora|mejorame|edita|editame|ortografia|traduce|traduci)\b/.test(request))return true;
+ // Summaries and plain-language transformations of supplied material need no added evidence.
+ return first.includes(':')&&/^(?:por favor[,\s]+)?(?:resumi|resumir|resume|sintetiza|sintetizar|pasa a un lenguaje claro|simplifica|simplificar|prepara una sintesis informativa de la siguiente actividad)\b/.test(request);
 }
 if(typeof creatorSearchQuery==='function'){
  const priorCreatorQuery=creatorSearchQuery;
