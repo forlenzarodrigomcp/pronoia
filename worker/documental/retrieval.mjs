@@ -75,6 +75,8 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const exactTable=typeof electoralTableNumber==='function'&&electoralTableNumber(query);
  const anniversary=/\baniversarios?\b/.test(p.n)&&p.places.length;
  const priceTerms=priceObject(p.n);
+ const memoryYears=/\bmemorias?(?: detalladas?)? (?:del estado de la nacion|de (?:19|20)\d{2})\b/.test(p.n)?[...new Set(p.n.match(/\b(?:19|20)\d{2}\b/g)||[])]:[];
+
  const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
  const namedBankJurisdiction=typeof assistantSources!=='undefined'&&!!assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query);
  const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley|expedientes?|ordenanzas?)\b/.test(p.n)||namedBankJurisdiction&&/\b(proyectos?|iniciativas?|propuestas?)\b/.test(p.n);
@@ -118,6 +120,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
   if(priceTerms!==null&&!compatiblePrice(priceTerms,item)){trace.scope++;continue;}
+  if(memoryYears.length&&!legal.length&&!(record.sourceId==='gestion-nacional'&&/^memoria-/.test(String(record.sourceRecordId))&&memoryYears.includes(String(record.period||'').slice(0,4)))){trace.scope++;continue;}
   if(charter&&!normal(item.label).includes('carta organica'))continue;
   const labelText=normal(item.label);
   if((!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores'))||
