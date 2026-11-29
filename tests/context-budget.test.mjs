@@ -265,3 +265,14 @@ test('Integración editorial: transformaciones literales no incorporan evidencia
  const enrichment='Corregí y verificá el nombre del instrumento: Decreto 695/2024.';
  assert.ok(box.creatorPrompt('Libre',enrichment,['EVIDENCIA PERTINENTE']).includes('EVIDENCIA PERTINENTE'));
 });
+
+test('Identidad normativa: calificadores de incertidumbre no habilitan coincidencias temáticas',()=>{
+ const box=sandbox();
+ const measure={sourceId:'gestion-nacional',recordId:'alfabetizacion',documentKind:'medida',documentTopics:['Educación','Alfabetización'],label:'Programa nacional de alfabetización',instrumentText:'Decreto 579/2024',body:'Programa nacional de alfabetización.',referenceText:'Decreto 579/2024'};
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[measure]}]]);
+ for(const q of ['Resolución ficticia 999999/1872 sobre alfabetización','Decreto hipotético 999999/1872 sobre alfabetización','Decreto supuesto 999999/1872 sobre alfabetización','Decreto inexistente 999999/1872 sobre alfabetización']){
+  assert.equal(box.searchAssistantSources(q).length,0,q);
+ }
+ assert.deepEqual(Array.from(box.searchAssistantSources('Decreto 579/2024'),x=>x.recordId),['alfabetizacion']);
+});
