@@ -347,6 +347,18 @@ try {
         assert.doesNotMatch(evidence,/#geolocalizacion|#geografia-electoral/);
         console.log(label+': auditoría '+query+' · '+value.length+' caracteres');
       }
+      // Release regression: product identity and explicit legislative jurisdiction.
+      for(const query of ['¿Cuánto sale comprar una tonelada de asterionita en Ushuaia?','¿Cuánto se paga por el vibranio en Río Grande?','¿A cuánto se vende la unobtanita en Tolhuin?','Ordenanza de Río Grande sobre ornitorrincos']){
+        const value=await searchResearch(query);
+        assert.doesNotMatch(value,/FUENTE \d+/);
+        assert.equal(await page.locator('#research-sources input:checked').count(),0,query);
+      }
+      const corrientesAudit=await searchResearch('Localizá el proyecto correntino de prevención de ludopatía escolar.');
+      assert.match(corrientesAudit,/Prevención de ludopatía en el ámbito escolar/);
+      const scopes=await page.evaluate(()=>researchMatches.filter(r=>researchSelected.has(r)).map(r=>({source:r.sourceId,scope:r.scopeLabel})));
+      assert.ok(scopes.length>0);
+      assert.ok(scopes.every(x=>x.source==='banco-legislativo'&&x.scope==='Corrientes'),JSON.stringify(scopes));
+      console.log(label+': regresiones de identidad del producto y jurisdicción OK');
       const censusAudit=await searchResearch('cuántas personas tienen obra social en Ushuaia según el censo');
       assert.match(censusAudit,/60\.414/);
       assert.match(censusAudit,/#perfil-sociodemografico/);
