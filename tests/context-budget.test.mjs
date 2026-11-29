@@ -136,3 +136,24 @@ test('Contexto v3: edición textual no añade documentos y conserva material lit
  assert.match(enriched,/Regla de prensa/);
  assert.doesNotMatch(enriched,/Regla de redes/);
 });
+
+test('Contexto: identifica el objeto de un precio y no lo confunde con indicadores generales',()=>{
+ const box=sandbox();
+ const petroleum={page:{id:'hidrocarburos'},label:'Precio del petróleo',title:'Hidrocarburos',body:'Precio del petróleo y evolución del barril',referenceText:'Precio del petróleo · fuente'};
+ const gas={page:{id:'hidrocarburos'},label:'Precio del gas',title:'Hidrocarburos',body:'Precio del gas y producción',referenceText:'Precio del gas · fuente'};
+ const other={page:{id:'indicadores'},label:'IPC',title:'Indicadores',body:'Inflación y precios generales',referenceText:'IPC'};
+ box.getAssistantCorpus=()=>[petroleum,gas,other];
+ box.registeredResearch=()=>[];
+ box.assistantSources=new Map();
+ for(const q of [
+  '¿Cuánto sale comprar una tonelada de asterionita en Ushuaia?',
+  '¿Cuánto se paga por el vibranio en Río Grande?',
+  '¿A cuánto se vende la unobtanita en Tolhuin?',
+  'Precio promedio de la ficticia sustancia de prueba en Ushuaia'
+ ])assert.equal(box.searchAssistantSources(q).length,0,q);
+ const hits=box.searchAssistantSources('Precio del petróleo');
+ assert.ok(hits.includes(petroleum));
+ assert.ok(!hits.includes(gas));
+ assert.ok(!hits.includes(other));
+ assert.ok(box.searchAssistantSources('Inflación y precios generales').includes(other));
+});
