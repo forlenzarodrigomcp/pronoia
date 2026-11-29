@@ -75,6 +75,12 @@ test('Banco federal: búsqueda, filtros y traspaso explícito de contexto con fu
  assert.ok(provider.search('proyecto sobre costo fiscal en Corrientes.').every(x=>x.scopeLabel==='Corrientes'));
  assert.deepEqual(provider.search('proyecto de ley en Tucumán sobre ornitorrincos'),[]);
  assert.deepEqual(provider.search('ordenanza de Río Grande sobre escuelas'),[]);
+ const initiative=provider.search('¿Qué iniciativa provincial de Catamarca digitaliza la inscripción y reinscripción docente?');
+ assert.equal(initiative.length,1);
+ assert.match(initiative[0].label,/Digitalización de inscripción/);
+ const fiscal=provider.search('¿Qué propuesta legislativa provincial de Corrientes plantea evaluar el costo fiscal de las leyes?');
+ assert.equal(fiscal.length,1);
+ assert.match(fiscal[0].label,/Evaluación del costo fiscal/);
  const comparison=provider.search('Compará las propuestas legislativas de Chubut sobre celulares en el aula y de Santa Cruz sobre salud laboral docente.',16);
  assert.ok(comparison.every(x=>['Chubut','Santa Cruz'].includes(x.scopeLabel)));
  assert.ok(comparison.some(x=>x.scopeLabel==='Chubut'));
