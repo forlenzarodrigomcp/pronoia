@@ -68,7 +68,7 @@ try {
           material:c.mode!=='editorial'||prompt.includes(c.query)};
       },c);
       const metrics=score(c,result);
-      result.ids=result.ids.map(id=>known.has(id)?id:'unjudged-'+digest(id));
+      result.ids=result.ids.map(id=>known.has(id)||/^(gestion-nacional|normativa|banco-legislativo|agenda-fueguina):/.test(id)?id:'unjudged-'+digest(id));
       rows.push({id:c.id,category:c.category,split:c.split,mode:c.mode,...result,...metrics});
     }
     if(errors.length)throw Error('Excepciones de aplicación durante la evaluación: '+errors.join(','));
