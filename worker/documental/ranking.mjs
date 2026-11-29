@@ -51,14 +51,18 @@ function exactLaw(keys,item){
 }
 // A price refers to a named good. A shared word such as "precio" cannot identify it.
 function priceObject(query){
- const match=query.match(/\b(?:precio|cotizacion|costo unitario)(?:\s+(?:medio|promedio|local|minorista|mayorista|actual))*\s+(?:del? |de la |de los |de las )(.+)/);
- const asked=query.match(/\bcuanto (?:cuesta|vale|sale)\s+(?:(?:el|la|un|una)\s+)?(?:\w+\s+de\s+)?(.+)/);
- if(!match&&!asked)return [];
- const object=(match||asked)[1].split(/[,;?.]|\b(?:segun|durante|entre|para|desde|hasta|en)\b/)[0];
+ const n=normal(query);
+ // Match explicit prices, not a general question about inflation or public spending.
+ const named=n.match(/\b(?:precio|cotizacion|costo unitario)(?:\s+(?:medio|promedio|local|minorista|mayorista|actual))*\s+(?:del? |de la |de los |de las )(.+)/);
+ const asked=n.match(/\b(?:cuanto (?:cuesta|vale|sale|se paga por)|a cuanto se vende)\s+(.+)/);
+ if(!named&&!asked)return null;
+ let object=(named||asked)[1].split(/[,;?.]|\b(?:segun|durante|entre|para|desde|hasta|en)\b/)[0].trim();
+ object=object.replace(/^(?:(?:comprar|adquirir|pagar por)\s+)?(?:(?:el|la|los|las|un|una)\s+)?(?:(?:kilo|kilogramo|litro|galon|tonelada|metro cubico|unidad|docena)\s+de\s+)?/,'');
  return lexemes(object).filter(t=>!/^\d+$/.test(t));
 }
 function compatiblePrice(terms,item){
- if(!terms.length)return true;
+ if(terms===null)return true;
+ if(!terms.length)return false;
  const v=vector(item);
  return terms.every(t=>v.tf.has(t))&&/\b(precio|precios|cotiza\w*|costo unitario)\b/.test(normal(item.label+' '+item.body));
 }
