@@ -1,0 +1,3554 @@
+{
+  "auditDate": "2026-11-29",
+  "snapshot": "e6878039626c6c03fb879286b801505e257cda9a",
+  "scope": "Inventario descriptivo de contenido existente; no revalidación externa, evaluación causal ni medición de calidad de respuesta.",
+  "inputs": [
+    {
+      "path": "data/gestion-nacional.json",
+      "blob": "cc0bde43ffb66da7d5a1d33be7bce7b07e5d94a2"
+    },
+    {
+      "path": "data/banco-legislativo-federal.json",
+      "blob": "ede27b289f6110eb5d770e586c3519bc9fd025d6"
+    },
+    {
+      "path": "data/agenda-fueguina.json",
+      "blob": "75d41fa5ca839accb6306c659f387b2a27df5883"
+    },
+    {
+      "path": "data/knowledge-criteria.json",
+      "blob": "de8f00c88776f20ead14d141bf89f276a8461100"
+    },
+    {
+      "path": "data/censo2022-tdf.json",
+      "blob": "5ce82a60e59d2260a0a47791f75cf693a868fe2e"
+    },
+    {
+      "path": "data/barrios_sspe.json",
+      "blob": "ed6df24182517e09a23b2eef5eab82f0909d158c"
+    }
+  ],
+  "national": {
+    "total": 54,
+    "sourceCount": 75,
+    "unresolvedSourceIds": [],
+    "byKind": {
+      "discurso": 12,
+      "documento": 8,
+      "medida": 26,
+      "indicador": 8
+    },
+    "byStatus": {
+      "discurso": 12,
+      "documento": 8,
+      "aprobada": 14,
+      "reglamentada": 3,
+      "implementada": 5,
+      "anuncio": 1,
+      "oficial": 3,
+      "estadistico": 8
+    },
+    "byScope": {
+      "nacional": 49,
+      "tdf": 5
+    },
+    "byYear": {
+      "2023": 5,
+      "2024": 14,
+      "2025": 17,
+      "2026": 18
+    },
+    "topics": [
+      {
+        "topic": "Economía",
+        "total": 22,
+        "byKind": {
+          "discurso": 7,
+          "documento": 4,
+          "medida": 4,
+          "indicador": 7
+        },
+        "byScope": {
+          "nacional": 22
+        },
+        "byStatus": {
+          "discurso": 7,
+          "documento": 4,
+          "aprobada": 3,
+          "implementada": 1,
+          "estadistico": 7
+        },
+        "ids": [
+          "asuncion-2023",
+          "cadena-2023",
+          "sesiones-2025",
+          "bitacora-inicio",
+          "memoria-2024",
+          "memoria-2025",
+          "dnu-70",
+          "presupuesto-2026",
+          "bandas-2025",
+          "fiscal-spn-2025",
+          "fiscal-apn-2025",
+          "ipc-2025",
+          "ipc-2026",
+          "empleo-serie",
+          "pobreza-eph",
+          "pobreza-alternativa",
+          "memoria-2023",
+          "retenciones-granos-2025",
+          "davos-2024",
+          "davos-2025",
+          "davos-2026",
+          "wef-buenos-aires-2024"
+        ]
+      },
+      {
+        "topic": "Inflación",
+        "total": 5,
+        "byKind": {
+          "discurso": 2,
+          "medida": 1,
+          "indicador": 2
+        },
+        "byScope": {
+          "nacional": 5
+        },
+        "byStatus": {
+          "discurso": 2,
+          "implementada": 1,
+          "estadistico": 2
+        },
+        "ids": [
+          "asuncion-2023",
+          "sesiones-2026",
+          "bandas-2025",
+          "ipc-2025",
+          "ipc-2026"
+        ]
+      },
+      {
+        "topic": "Equilibrio fiscal",
+        "total": 10,
+        "byKind": {
+          "discurso": 6,
+          "medida": 2,
+          "indicador": 2
+        },
+        "byScope": {
+          "nacional": 10
+        },
+        "byStatus": {
+          "discurso": 6,
+          "anuncio": 1,
+          "aprobada": 1,
+          "estadistico": 2
+        },
+        "ids": [
+          "asuncion-2023",
+          "sesiones-2024",
+          "pacto-2024",
+          "sesiones-2025",
+          "sesiones-2026",
+          "gabinete-2026",
+          "regla-fiscal-propuesta",
+          "presupuesto-2026",
+          "fiscal-spn-2025",
+          "fiscal-apn-2025"
+        ]
+      },
+      {
+        "topic": "Política monetaria",
+        "total": 2,
+        "byKind": {
+          "medida": 1,
+          "indicador": 1
+        },
+        "byScope": {
+          "nacional": 2
+        },
+        "byStatus": {
+          "implementada": 1,
+          "estadistico": 1
+        },
+        "ids": [
+          "bandas-2025",
+          "ipc-2025"
+        ]
+      },
+      {
+        "topic": "Empleo y salarios",
+        "total": 3,
+        "byKind": {
+          "medida": 2,
+          "indicador": 1
+        },
+        "byScope": {
+          "nacional": 3
+        },
+        "byStatus": {
+          "aprobada": 2,
+          "estadistico": 1
+        },
+        "ids": [
+          "bases-2024",
+          "laboral-2026",
+          "empleo-serie"
+        ]
+      },
+      {
+        "topic": "Pobreza e ingresos",
+        "total": 4,
+        "byKind": {
+          "indicador": 3,
+          "discurso": 1
+        },
+        "byScope": {
+          "nacional": 4
+        },
+        "byStatus": {
+          "estadistico": 3,
+          "discurso": 1
+        },
+        "ids": [
+          "empleo-serie",
+          "pobreza-eph",
+          "pobreza-alternativa",
+          "davos-2024"
+        ]
+      },
+      {
+        "topic": "Seguridad",
+        "total": 4,
+        "byKind": {
+          "discurso": 1,
+          "medida": 2,
+          "indicador": 1
+        },
+        "byScope": {
+          "nacional": 4
+        },
+        "byStatus": {
+          "discurso": 1,
+          "aprobada": 1,
+          "implementada": 1,
+          "estadistico": 1
+        },
+        "ids": [
+          "gabinete-2026",
+          "protocolo-2023",
+          "plan-bandera",
+          "snic-2025"
+        ]
+      },
+      {
+        "topic": "Defensa",
+        "total": 4,
+        "byKind": {
+          "discurso": 1,
+          "documento": 2,
+          "medida": 1
+        },
+        "byScope": {
+          "nacional": 4
+        },
+        "byStatus": {
+          "discurso": 1,
+          "documento": 2,
+          "oficial": 1
+        },
+        "ids": [
+          "malvinas-2024",
+          "memoria-2024",
+          "memoria-2025",
+          "f16-2025"
+        ]
+      },
+      {
+        "topic": "Educación",
+        "total": 4,
+        "byKind": {
+          "documento": 2,
+          "medida": 1,
+          "discurso": 1
+        },
+        "byScope": {
+          "nacional": 4
+        },
+        "byStatus": {
+          "documento": 2,
+          "aprobada": 1,
+          "discurso": 1
+        },
+        "ids": [
+          "memoria-2024",
+          "memoria-2025",
+          "alfabetizacion-2024",
+          "davos-2026"
+        ]
+      },
+      {
+        "topic": "Salud",
+        "total": 4,
+        "byKind": {
+          "documento": 2,
+          "medida": 2
+        },
+        "byScope": {
+          "nacional": 4
+        },
+        "byStatus": {
+          "documento": 2,
+          "oficial": 2
+        },
+        "ids": [
+          "memoria-2024",
+          "memoria-2025",
+          "vacunas-anmat-2026",
+          "discapacidad-2026"
+        ]
+      },
+      {
+        "topic": "Discapacidad",
+        "total": 1,
+        "byKind": {
+          "medida": 1
+        },
+        "byScope": {
+          "nacional": 1
+        },
+        "byStatus": {
+          "oficial": 1
+        },
+        "ids": [
+          "discapacidad-2026"
+        ]
+      },
+      {
+        "topic": "Desregulación",
+        "total": 11,
+        "byKind": {
+          "discurso": 1,
+          "medida": 10
+        },
+        "byScope": {
+          "nacional": 11
+        },
+        "byStatus": {
+          "discurso": 1,
+          "aprobada": 7,
+          "reglamentada": 2,
+          "implementada": 1
+        },
+        "ids": [
+          "cadena-2023",
+          "dnu-70",
+          "bases-2024",
+          "procedimiento-2024",
+          "simplificacion-2024",
+          "transporte-2024",
+          "retenciones-industria-2025",
+          "exportacion-cueros-2025",
+          "exporta-simple-2026",
+          "courier-exportaciones-2026",
+          "reorganizacion-estatal-2025"
+        ]
+      },
+      {
+        "topic": "Modernización del Estado",
+        "total": 12,
+        "byKind": {
+          "discurso": 1,
+          "documento": 6,
+          "medida": 5
+        },
+        "byScope": {
+          "nacional": 12
+        },
+        "byStatus": {
+          "discurso": 1,
+          "documento": 6,
+          "aprobada": 2,
+          "reglamentada": 1,
+          "implementada": 1,
+          "oficial": 1
+        },
+        "ids": [
+          "gabinete-2026",
+          "bitacora-inicio",
+          "bitacora-mensual",
+          "memoria-2024",
+          "memoria-2025",
+          "informes-congreso",
+          "bases-2024",
+          "procedimiento-2024",
+          "simplificacion-2024",
+          "vacunas-anmat-2026",
+          "memoria-2023",
+          "reorganizacion-estatal-2025"
+        ]
+      },
+      {
+        "topic": "Reducción de burocracia",
+        "total": 8,
+        "byKind": {
+          "discurso": 2,
+          "medida": 6
+        },
+        "byScope": {
+          "nacional": 8
+        },
+        "byStatus": {
+          "discurso": 2,
+          "reglamentada": 1,
+          "implementada": 1,
+          "aprobada": 4
+        },
+        "ids": [
+          "cadena-2023",
+          "gabinete-2026",
+          "procedimiento-2024",
+          "simplificacion-2024",
+          "exportacion-cueros-2025",
+          "exporta-simple-2026",
+          "courier-exportaciones-2026",
+          "reorganizacion-estatal-2025"
+        ]
+      },
+      {
+        "topic": "Infraestructura",
+        "total": 5,
+        "byKind": {
+          "medida": 3,
+          "documento": 2
+        },
+        "byScope": {
+          "nacional": 2,
+          "tdf": 3
+        },
+        "byStatus": {
+          "reglamentada": 1,
+          "documento": 2,
+          "aprobada": 2
+        },
+        "ids": [
+          "transporte-2024",
+          "rn3-inventario",
+          "puerto-ushuaia",
+          "puerto-plan",
+          "pnip-2026"
+        ]
+      },
+      {
+        "topic": "Energía e hidrocarburos",
+        "total": 1,
+        "byKind": {
+          "medida": 1
+        },
+        "byScope": {
+          "nacional": 1
+        },
+        "byStatus": {
+          "reglamentada": 1
+        },
+        "ids": [
+          "rigi-2024"
+        ]
+      },
+      {
+        "topic": "Industria",
+        "total": 5,
+        "byKind": {
+          "medida": 5
+        },
+        "byScope": {
+          "nacional": 3,
+          "tdf": 2
+        },
+        "byStatus": {
+          "reglamentada": 1,
+          "implementada": 2,
+          "aprobada": 2
+        },
+        "ids": [
+          "rigi-2024",
+          "celulares-tdf",
+          "pequenos-envios-tdf",
+          "retenciones-industria-2025",
+          "exportacion-cueros-2025"
+        ]
+      },
+      {
+        "topic": "Comercio exterior",
+        "total": 7,
+        "byKind": {
+          "medida": 7
+        },
+        "byScope": {
+          "tdf": 2,
+          "nacional": 5
+        },
+        "byStatus": {
+          "implementada": 2,
+          "aprobada": 5
+        },
+        "ids": [
+          "celulares-tdf",
+          "pequenos-envios-tdf",
+          "retenciones-industria-2025",
+          "retenciones-granos-2025",
+          "exportacion-cueros-2025",
+          "exporta-simple-2026",
+          "courier-exportaciones-2026"
+        ]
+      },
+      {
+        "topic": "Inversiones",
+        "total": 4,
+        "byKind": {
+          "discurso": 1,
+          "medida": 2,
+          "documento": 1
+        },
+        "byScope": {
+          "nacional": 4
+        },
+        "byStatus": {
+          "discurso": 1,
+          "aprobada": 1,
+          "reglamentada": 1,
+          "documento": 1
+        },
+        "ids": [
+          "sesiones-2026",
+          "bases-2024",
+          "rigi-2024",
+          "pnip-2026"
+        ]
+      },
+      {
+        "topic": "Desarrollo productivo",
+        "total": 10,
+        "byKind": {
+          "discurso": 2,
+          "documento": 2,
+          "medida": 6
+        },
+        "byScope": {
+          "nacional": 8,
+          "tdf": 2
+        },
+        "byStatus": {
+          "discurso": 2,
+          "documento": 2,
+          "reglamentada": 1,
+          "implementada": 2,
+          "aprobada": 3
+        },
+        "ids": [
+          "pacto-2024",
+          "bitacora-mensual",
+          "rigi-2024",
+          "celulares-tdf",
+          "pequenos-envios-tdf",
+          "pnip-2026",
+          "retenciones-industria-2025",
+          "retenciones-granos-2025",
+          "exporta-simple-2026",
+          "davos-2026"
+        ]
+      },
+      {
+        "topic": "Política exterior",
+        "total": 11,
+        "byKind": {
+          "discurso": 6,
+          "documento": 3,
+          "medida": 2
+        },
+        "byScope": {
+          "nacional": 10,
+          "tdf": 1
+        },
+        "byStatus": {
+          "discurso": 6,
+          "documento": 3,
+          "oficial": 1,
+          "aprobada": 1
+        },
+        "ids": [
+          "pacto-2024",
+          "malvinas-2024",
+          "bitacora-mensual",
+          "memoria-2024",
+          "memoria-2025",
+          "f16-2025",
+          "puerto-ushuaia",
+          "davos-2024",
+          "davos-2025",
+          "davos-2026",
+          "wef-buenos-aires-2024"
+        ]
+      },
+      {
+        "topic": "Transporte",
+        "total": 5,
+        "byKind": {
+          "medida": 3,
+          "documento": 2
+        },
+        "byScope": {
+          "nacional": 2,
+          "tdf": 3
+        },
+        "byStatus": {
+          "reglamentada": 1,
+          "documento": 2,
+          "aprobada": 2
+        },
+        "ids": [
+          "transporte-2024",
+          "rn3-inventario",
+          "puerto-ushuaia",
+          "puerto-plan",
+          "pnip-2026"
+        ]
+      },
+      {
+        "topic": "Justicia",
+        "total": 5,
+        "byKind": {
+          "medida": 4,
+          "discurso": 1
+        },
+        "byScope": {
+          "nacional": 5
+        },
+        "byStatus": {
+          "aprobada": 3,
+          "reglamentada": 1,
+          "discurso": 1
+        },
+        "ids": [
+          "dnu-70",
+          "procedimiento-2024",
+          "laboral-2026",
+          "protocolo-2023",
+          "davos-2025"
+        ]
+      },
+      {
+        "topic": "Federalismo",
+        "total": 10,
+        "byKind": {
+          "discurso": 2,
+          "documento": 1,
+          "medida": 7
+        },
+        "byScope": {
+          "nacional": 7,
+          "tdf": 3
+        },
+        "byStatus": {
+          "discurso": 2,
+          "documento": 1,
+          "anuncio": 1,
+          "implementada": 2,
+          "aprobada": 3,
+          "oficial": 1
+        },
+        "ids": [
+          "sesiones-2024",
+          "pacto-2024",
+          "informes-congreso",
+          "regla-fiscal-propuesta",
+          "plan-bandera",
+          "alfabetizacion-2024",
+          "pequenos-envios-tdf",
+          "discapacidad-2026",
+          "puerto-ushuaia",
+          "puerto-plan"
+        ]
+      },
+      {
+        "topic": "Reformas legislativas",
+        "total": 9,
+        "byKind": {
+          "discurso": 3,
+          "documento": 1,
+          "medida": 5
+        },
+        "byScope": {
+          "nacional": 9
+        },
+        "byStatus": {
+          "discurso": 3,
+          "documento": 1,
+          "aprobada": 4,
+          "anuncio": 1
+        },
+        "ids": [
+          "sesiones-2024",
+          "sesiones-2025",
+          "sesiones-2026",
+          "informes-congreso",
+          "dnu-70",
+          "bases-2024",
+          "regla-fiscal-propuesta",
+          "presupuesto-2026",
+          "laboral-2026"
+        ]
+      },
+      {
+        "topic": "Políticas públicas",
+        "total": 2,
+        "byKind": {
+          "medida": 1,
+          "indicador": 1
+        },
+        "byScope": {
+          "nacional": 2
+        },
+        "byStatus": {
+          "aprobada": 1,
+          "estadistico": 1
+        },
+        "ids": [
+          "alfabetizacion-2024",
+          "snic-2025"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "asuncion-2023",
+        "title": "Asunción: diagnóstico y ajuste fiscal",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2023-12-10",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Economía",
+          "Equilibrio fiscal",
+          "Inflación"
+        ],
+        "sourceIds": [
+          "asuncion"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50258-palabras-del-presidente-de-la-nacion-javier-milei-luego-del-acto-de-jura-y-asuncion-presidencial-desde-las-escalinatas-del-honorable-congreso-de-la-nacion"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "cadena-2023",
+        "title": "Cadena nacional: presentación del DNU de desregulación",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2023-12-20",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Desregulación",
+          "Reducción de burocracia",
+          "Economía"
+        ],
+        "sourceIds": [
+          "cadena-dnu"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50266-anuncios-delpresidente-de-la-nacion-javier-milei-por-cadena-nacional-desde-el-salon-blanco-de-la-casa-rosada"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "sesiones-2024",
+        "title": "Apertura 2024: equilibrio fiscal y convocatoria federal",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2024-03-01",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Equilibrio fiscal",
+          "Federalismo",
+          "Reformas legislativas"
+        ],
+        "sourceIds": [
+          "apertura24"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50380-el-presidente-inaugura-el-142-periodo-de-sesiones-ordinarias-del-congreso"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "pacto-2024",
+        "title": "Firma del Pacto de Mayo",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2024-07-09",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Federalismo",
+          "Política exterior",
+          "Desarrollo productivo",
+          "Equilibrio fiscal"
+        ],
+        "sourceIds": [
+          "pacto-discurso"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50568-palabras-del-presidente-javier-milei-en-la-firma-del-pacto-de-mayo"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "malvinas-2024",
+        "title": "Discurso del 2 de abril sobre Malvinas",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2024-04-02",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Política exterior",
+          "Defensa"
+        ],
+        "sourceIds": [
+          "malvinas-discurso"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50420-palabras-del-presidente-javier-milei-en-el-acto-en-conmemoracion-del-42-aniversario-del-dia-de-veterano-y-de-los-caidos-en-la-guerra-de-malvinas"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "sesiones-2025",
+        "title": "Apertura 2025: propuesta de una regla de equilibrio fiscal",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2025-03-01",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Equilibrio fiscal",
+          "Economía",
+          "Reformas legislativas"
+        ],
+        "sourceIds": [
+          "apertura25"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50873-discurso-del-presidente-milei-en-apertura-del-143-periodo-de-sesiones-ordinarias-del-congreso"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "sesiones-2026",
+        "title": "Apertura 2026: presupuesto, inflación e inversiones",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2026-03-01",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Equilibrio fiscal",
+          "Inflación",
+          "Inversiones",
+          "Reformas legislativas"
+        ],
+        "sourceIds": [
+          "apertura26"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/slider-principal/51181-discurso-del-presidente-de-la-nacion-javier-milei-en-la-apertura-del-144-periodo-de-sesiones-ordinarias-del-congreso-de-la-nacion"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La transcripción acredita la declaración. Su contenido requiere contraste con normas, ejecución y series."
+      },
+      {
+        "id": "gabinete-2026",
+        "title": "Exposición de Jefatura de Gabinete al Congreso",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2026-04-29",
+        "org": "Jefatura de Gabinete",
+        "topics": [
+          "Equilibrio fiscal",
+          "Modernización del Estado",
+          "Seguridad",
+          "Reducción de burocracia"
+        ],
+        "sourceIds": [
+          "informe145",
+          "informes-hcdn"
+        ],
+        "sourceUrls": [
+          "https://www3.hcdn.gob.ar/dependencias/prensa/archivos/InformedeGestion29042026.pdf",
+          "https://www.hcdn.gob.ar/secparl/dgral_info_parlamentaria/informes/index.html"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Es la exposición del Ejecutivo ante el Congreso. Las cifras de gestión tienen que cotejarse con los registros y sus definiciones."
+      },
+      {
+        "id": "bitacora-inicio",
+        "title": "Bitácora de gestión: relevamiento inicial",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2024-02-18",
+        "org": "Gobierno nacional",
+        "topics": [
+          "Modernización del Estado",
+          "Economía"
+        ],
+        "sourceIds": [
+          "bitacora-inicial",
+          "bitacora"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/bitacora-gestion-2024-02-18.pdf",
+          "https://www.argentina.gob.ar/bitacora"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Una entrada de la bitácora acredita el tipo de comunicación y su alcance documental. Cada medida se contrasta con normas y registros."
+      },
+      {
+        "id": "bitacora-mensual",
+        "title": "Bitácora 2025 y archivo mensual vigente",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2025-09-22",
+        "org": "Gobierno nacional",
+        "topics": [
+          "Modernización del Estado",
+          "Desarrollo productivo",
+          "Política exterior"
+        ],
+        "sourceIds": [
+          "bitacora-2025",
+          "bitacora"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/bitacora-gestion-2025-09-22.pdf",
+          "https://www.argentina.gob.ar/bitacora"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El archivo es dinámico. Un anuncio o resultado informado necesita contraste específico."
+      },
+      {
+        "id": "memoria-2024",
+        "title": "Memoria detallada del estado de la Nación 2024",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2024-12-31",
+        "org": "Jefatura de Gabinete",
+        "topics": [
+          "Modernización del Estado",
+          "Economía",
+          "Salud",
+          "Educación",
+          "Defensa",
+          "Política exterior"
+        ],
+        "sourceIds": [
+          "memoria2024",
+          "memorias"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2024.pdf",
+          "https://www.argentina.gob.ar/node/1522"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El cierre del año es el período de referencia de la ficha. Las cifras ministeriales no constituyen evaluación independiente."
+      },
+      {
+        "id": "memoria-2025",
+        "title": "Memoria detallada del estado de la Nación 2025",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2025-12-31",
+        "org": "Jefatura de Gabinete",
+        "topics": [
+          "Modernización del Estado",
+          "Economía",
+          "Salud",
+          "Educación",
+          "Defensa",
+          "Política exterior"
+        ],
+        "sourceIds": [
+          "memoria2025",
+          "memorias"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2025_-_documento_oficial.pdf",
+          "https://www.argentina.gob.ar/node/1522"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El cierre del período es la fecha de referencia. Los resultados por área requieren contrastarse con ejecución e indicadores."
+      },
+      {
+        "id": "informes-congreso",
+        "title": "Archivo de informes de Jefatura de Gabinete al Congreso",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2026-04-29",
+        "org": "Cámara de Diputados",
+        "topics": [
+          "Modernización del Estado",
+          "Federalismo",
+          "Reformas legislativas"
+        ],
+        "sourceIds": [
+          "informes-hcdn",
+          "informe145"
+        ],
+        "sourceUrls": [
+          "https://www.hcdn.gob.ar/secparl/dgral_info_parlamentaria/informes/index.html",
+          "https://www3.hcdn.gob.ar/dependencias/prensa/archivos/InformedeGestion29042026.pdf"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Las respuestas escritas y la exposición de una sesión son productos distintos. Una respuesta gubernamental se coteja con la documentación que cita."
+      },
+      {
+        "id": "dnu-70",
+        "title": "DNU 70/2023: desregulación económica",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2023-12-21",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Desregulación",
+          "Economía",
+          "Reformas legislativas",
+          "Justicia"
+        ],
+        "sourceIds": [
+          "dnu70",
+          "cadena-dnu"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-70-2023-395521/texto",
+          "https://www.casarosada.gob.ar/informacion/discursos/50266-anuncios-delpresidente-de-la-nacion-javier-milei-por-cadena-nacional-desde-el-salon-blanco-de-la-casa-rosada"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La publicación del DNU no acredita por sí misma la vigencia actual de cada artículo. Verificar modificaciones, reglamentaciones y decisiones judiciales por materia."
+      },
+      {
+        "id": "bases-2024",
+        "title": "Ley de Bases: reforma estatal y marco de inversiones",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2024-07-08",
+        "org": "Congreso de la Nación",
+        "topics": [
+          "Reformas legislativas",
+          "Modernización del Estado",
+          "Desregulación",
+          "Inversiones",
+          "Empleo y salarios"
+        ],
+        "sourceIds": [
+          "bases"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/ley-27742-401266/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Sanción y publicación son hitos distintos de la reglamentación o la ejecución de cada título."
+      },
+      {
+        "id": "rigi-2024",
+        "title": "Reglamentación del Régimen de Incentivo para Grandes Inversiones",
+        "kind": "medida",
+        "status": "reglamentada",
+        "scope": "nacional",
+        "date": "2024-08-23",
+        "org": "Ministerio de Economía",
+        "topics": [
+          "Inversiones",
+          "Energía e hidrocarburos",
+          "Desarrollo productivo",
+          "Industria"
+        ],
+        "sourceIds": [
+          "bases",
+          "rigi"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/ley-27742-401266/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-749-2024-403230/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Un proyecto presentado, admitido, aprobado o puesto en marcha corresponde a etapas distintas. No se adjudica alcance fueguino sin resolución específica."
+      },
+      {
+        "id": "procedimiento-2024",
+        "title": "Reglamentación de cambios al procedimiento administrativo",
+        "kind": "medida",
+        "status": "reglamentada",
+        "scope": "nacional",
+        "date": "2024-08-05",
+        "org": "Jefatura de Gabinete",
+        "topics": [
+          "Desregulación",
+          "Modernización del Estado",
+          "Reducción de burocracia",
+          "Justicia"
+        ],
+        "sourceIds": [
+          "procedimiento",
+          "bases"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/ley-27742-401266/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La aplicación debe verificarse por expediente, jurisdicción y procedimiento alcanzado."
+      },
+      {
+        "id": "simplificacion-2024",
+        "title": "Inicio del silencio positivo en trámites de la Administración central",
+        "kind": "medida",
+        "status": "implementada",
+        "scope": "nacional",
+        "date": "2024-11-01",
+        "org": "Jefatura de Gabinete",
+        "topics": [
+          "Desregulación",
+          "Modernización del Estado",
+          "Reducción de burocracia"
+        ],
+        "sourceIds": [
+          "silencio",
+          "procedimiento",
+          "desreg"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-971-2024-405911/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+          "https://www.argentina.gob.ar/desregulacion/desregulacion-en-numeros"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El mecanismo tiene supuestos y excepciones. Los conteos de desregulación publicados por el ejecutor no miden por sí solos ahorro de tiempo ni impactos económicos."
+      },
+      {
+        "id": "regla-fiscal-propuesta",
+        "title": "Propuesta de regla de equilibrio fiscal para presupuestos",
+        "kind": "medida",
+        "status": "anuncio",
+        "scope": "nacional",
+        "date": "2025-03-01",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Equilibrio fiscal",
+          "Federalismo",
+          "Reformas legislativas"
+        ],
+        "sourceIds": [
+          "apertura25"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50873-discurso-del-presidente-milei-en-apertura-del-143-periodo-de-sesiones-ordinarias-del-congreso"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La ficha verifica el anuncio de marzo de 2025. El estado jurídico posterior de una regla general como la formulada queda pendiente de cotejo específico."
+      },
+      {
+        "id": "presupuesto-2026",
+        "title": "Presupuesto general de la Administración Nacional 2026",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2026-01-02",
+        "org": "Congreso de la Nación",
+        "topics": [
+          "Equilibrio fiscal",
+          "Economía",
+          "Reformas legislativas"
+        ],
+        "sourceIds": [
+          "presupuesto26"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/ley-27798-2025-422000/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Los créditos y estimaciones aprobados no equivalen a ejecución ni acreditan por sí solos el resultado fiscal anual."
+      },
+      {
+        "id": "laboral-2026",
+        "title": "Ley de Modernización Laboral",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2026-03-06",
+        "org": "Congreso de la Nación",
+        "topics": [
+          "Empleo y salarios",
+          "Reformas legislativas",
+          "Justicia"
+        ],
+        "sourceIds": [
+          "laboral26"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/ley-27802-423680/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La aplicabilidad y vigencia deben comprobarse por artículo. El mercado laboral observado no mide automáticamente el efecto de la reforma."
+      },
+      {
+        "id": "bandas-2025",
+        "title": "Puesta en marcha del régimen de bandas cambiarias",
+        "kind": "medida",
+        "status": "implementada",
+        "scope": "nacional",
+        "date": "2025-04-11",
+        "org": "BCRA",
+        "topics": [
+          "Política monetaria",
+          "Economía",
+          "Inflación"
+        ],
+        "sourceIds": [
+          "bandas",
+          "bcra26"
+        ],
+        "sourceUrls": [
+          "https://www.bcra.gob.ar/regimen-de-bandas-cambiarias/",
+          "https://www.bcra.gob.ar/publicaciones/informe-monetario-mensual-octubre-de-2026/"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La banda inicial, los límites vigentes y la cotización efectiva son datos distintos. No usar rangos históricos como precios actuales."
+      },
+      {
+        "id": "protocolo-2023",
+        "title": "Protocolo de actuación federal ante cortes",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2023-12-15",
+        "org": "Ministerio de Seguridad",
+        "topics": [
+          "Seguridad",
+          "Justicia"
+        ],
+        "sourceIds": [
+          "protocolo"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-943-2023-395359/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Comprobar el texto actualizado y el contexto de aplicación de cada intervención. Su aprobación no acredita resultados de seguridad."
+      },
+      {
+        "id": "plan-bandera",
+        "title": "Plan Bandera: operativo federal en Rosario",
+        "kind": "medida",
+        "status": "implementada",
+        "scope": "nacional",
+        "date": "2024-12-31",
+        "org": "Ministerio de Seguridad",
+        "topics": [
+          "Seguridad",
+          "Federalismo"
+        ],
+        "sourceIds": [
+          "bandera",
+          "rosario24",
+          "seguridad"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/seguridad/plan-bandera",
+          "https://www.santafe.gob.ar/ms/osp/informs/infografia-anual-sobre-homicidios-dolosos-ocurridos-en-la-ciudad-de-rosario-2024/",
+          "https://www.argentina.gob.ar/seguridad/estadisticascriminales"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El cierre del año es el corte de la ficha. El operativo coincide con políticas provinciales y otras condiciones. Las observaciones no aíslan su efecto causal."
+      },
+      {
+        "id": "f16-2025",
+        "title": "Llegada de las primeras seis aeronaves F-16",
+        "kind": "medida",
+        "status": "oficial",
+        "scope": "nacional",
+        "date": "2025-12-11",
+        "org": "Ministerio de Defensa",
+        "topics": [
+          "Defensa",
+          "Política exterior"
+        ],
+        "sourceIds": [
+          "f16"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/noticias/mision-cumplida-las-primeras-6-aeronaves-f-16-fighting-falcon-pisaron-suelo-argentino"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El arribo es un hito logístico comunicado por el ejecutor. No equivale a verificar disponibilidad operativa, planes de mantenimiento ni toda la compra."
+      },
+      {
+        "id": "alfabetizacion-2024",
+        "title": "Programa y Plan Nacional de Alfabetización",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2024-07-04",
+        "org": "Secretaría de Educación",
+        "topics": [
+          "Educación",
+          "Federalismo",
+          "Políticas públicas"
+        ],
+        "sourceIds": [
+          "alfabetizacion"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La aprobación no mide implementación escolar ni mejoras de aprendizaje. El contraste requiere evaluaciones comparables por cohorte y jurisdicción."
+      },
+      {
+        "id": "celulares-tdf",
+        "title": "Arancel cero para posiciones de teléfonos celulares",
+        "kind": "medida",
+        "status": "implementada",
+        "scope": "tdf",
+        "date": "2026-01-15",
+        "org": "Ministerio de Economía",
+        "topics": [
+          "Comercio exterior",
+          "Industria",
+          "Desarrollo productivo"
+        ],
+        "sourceIds": [
+          "celulares",
+          "celulares-vigencia",
+          "ley19640"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-333-2025-412953/texto",
+          "https://www.argentina.gob.ar/noticias/ya-rige-el-arancel-cero-para-celulares-importados",
+          "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El cambio arancelario es nacional. No se cuantifica un impacto sobre producción, salarios, empleo o precios de Tierra del Fuego a partir de la norma."
+      },
+      {
+        "id": "pequenos-envios-tdf",
+        "title": "Régimen simplificado de pequeños envíos desde Tierra del Fuego",
+        "kind": "medida",
+        "status": "implementada",
+        "scope": "tdf",
+        "date": "2025-07-18",
+        "org": "Ministerio de Economía",
+        "topics": [
+          "Industria",
+          "Comercio exterior",
+          "Desarrollo productivo",
+          "Federalismo"
+        ],
+        "sourceIds": [
+          "envios-tdf",
+          "ley19640",
+          "envios-norma",
+          "envios-arca"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/noticias/entra-en-vigencia-el-regimen-simplificado-para-compras-de-pequenos-envios-desde-tierra-del",
+          "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-286-2025-415281/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La entrada en vigor no mide cuántas empresas, consumidores, envíos o ventas usaron el régimen."
+      },
+      {
+        "id": "fiscal-spn-2025",
+        "title": "Resultado fiscal 2025 del Sector Público Nacional",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2025-12-31",
+        "org": "Ministerio de Economía",
+        "topics": [
+          "Equilibrio fiscal",
+          "Economía"
+        ],
+        "sourceIds": [
+          "fiscal25",
+          "hacienda",
+          "opc25"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/node/489944",
+          "https://www.argentina.gob.ar/economia/sechacienda/infoestadistica",
+          "https://opc.gob.ar/ejecucion-presupuestaria/ejecucion-mensual-base-devengado/analisis-de-la-ejecucion-presupuestaria-de-la-administracion-nacional-diciembre-2025/"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Perímetro SPN y base caja. El saldo de la APN en base devengado de la OPC responde a otra cobertura y a otro momento contable."
+      },
+      {
+        "id": "fiscal-apn-2025",
+        "title": "Ejecución 2025: saldo de la Administración Pública Nacional",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2025-12-31",
+        "org": "Oficina de Presupuesto del Congreso",
+        "topics": [
+          "Equilibrio fiscal",
+          "Economía"
+        ],
+        "sourceIds": [
+          "opc25",
+          "opc-inversion",
+          "fiscal25"
+        ],
+        "sourceUrls": [
+          "https://opc.gob.ar/ejecucion-presupuestaria/ejecucion-mensual-base-devengado/analisis-de-la-ejecucion-presupuestaria-de-la-administracion-nacional-diciembre-2025/",
+          "https://opc.gob.ar/cuenta-de-inversion/informe-sobre-la-cuenta-de-inversion-2025/",
+          "https://www.argentina.gob.ar/node/489944"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El déficit de la APN en devengado y el superávit del SPN en caja pueden coexistir. No son estimaciones de la misma serie. Para compararlos hace falta reconciliar cobertura y registro."
+      },
+      {
+        "id": "ipc-2025",
+        "title": "Inflación nacional: cierres 2023, 2024 y 2025",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2025-12-31",
+        "org": "INDEC",
+        "topics": [
+          "Inflación",
+          "Economía",
+          "Política monetaria"
+        ],
+        "sourceIds": [
+          "ipc23",
+          "ipc24",
+          "ipc25"
+        ],
+        "sourceUrls": [
+          "https://biblioteca.indec.gob.ar/bases/minde/ipc_01_24.pdf",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_2517A7124C09.pdf",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_266741F036E8.pdf"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El cierre de 2023 contiene en su mayor parte meses previos al mandato. Desinflación significa un menor ritmo de suba, y no demuestra la causa del cambio."
+      },
+      {
+        "id": "ipc-2026",
+        "title": "Inflación nacional a octubre de 2026",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2026-10-31",
+        "org": "INDEC",
+        "topics": [
+          "Inflación",
+          "Economía"
+        ],
+        "sourceIds": [
+          "ipc26",
+          "ipc25"
+        ],
+        "sourceUrls": [
+          "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_266741F036E8.pdf"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El acumulado de diez meses no es el cierre anual. El IPC nacional o patagónico no mide por sí solo la evolución de precios de Tierra del Fuego."
+      },
+      {
+        "id": "empleo-serie",
+        "title": "Empleo y desocupación: referencias de la EPH desde 2023",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2026-06-30",
+        "org": "INDEC",
+        "topics": [
+          "Empleo y salarios",
+          "Economía",
+          "Pobreza e ingresos"
+        ],
+        "sourceIds": [
+          "eph23",
+          "eph26",
+          "trabajo",
+          "srt"
+        ],
+        "sourceUrls": [
+          "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_4trim23BB05224E02.pdf",
+          "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf",
+          "https://www.argentina.gob.ar/trabajo/estadisticas/situacion-y-evolucion-del-trabajo-registrado",
+          "https://www.argentina.gob.ar/srt/estadisticas"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Los extremos son trimestres distintos y pueden tener estacionalidad. El trimestre de 2023 contiene meses previos al cambio de gobierno. La EPH no equivale al SIPA ni autoriza atribuir cambios a una política."
+      },
+      {
+        "id": "pobreza-eph",
+        "title": "Pobreza por ingresos: evolución y repunte en la EPH",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2026-06-30",
+        "org": "INDEC",
+        "topics": [
+          "Pobreza e ingresos",
+          "Economía"
+        ],
+        "sourceIds": [
+          "pob24",
+          "pob25",
+          "pob26",
+          "pobreza-utdt"
+        ],
+        "sourceUrls": [
+          "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_241C2355AD3A.pdf",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_03_269225CA3217.pdf",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf",
+          "https://mrozada.github.io/assets/pdf/Reporte_pobreza_q2_2026.pdf"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Serie referida a 31 aglomerados, sujeta a error muestral y revisión. El dato del primer semestre de 2026 es provisorio. No se extrapola a Tierra del Fuego ni se atribuye una causalidad a partir de la secuencia."
+      },
+      {
+        "id": "snic-2025",
+        "title": "Homicidios dolosos: serie nacional SNIC",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2025-12-31",
+        "org": "Ministerio de Seguridad",
+        "topics": [
+          "Seguridad",
+          "Políticas públicas"
+        ],
+        "sourceIds": [
+          "seguridad",
+          "seguridad25",
+          "rosario24"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/seguridad/estadisticascriminales",
+          "https://www.argentina.gob.ar/noticias/monteoliva-presento-las-estadisticas-criminales-2025-argentina-registro-la-menor-tasa-de",
+          "https://www.santafe.gob.ar/ms/osp/informs/infografia-anual-sobre-homicidios-dolosos-ocurridos-en-la-ciudad-de-rosario-2024/"
+        ],
+        "checked": "2026-11-28",
+        "limits": "El SNIC usa registros administrativos y puede actualizar series. El informe de Rosario tiene alcance territorial distinto. El cambio observado no prueba el efecto aislado de un operativo."
+      },
+      {
+        "id": "vacunas-anmat-2026",
+        "title": "Evaluación y liberación de lotes de vacunas",
+        "kind": "medida",
+        "status": "oficial",
+        "scope": "nacional",
+        "date": "2026-09-11",
+        "org": "ANMAT",
+        "topics": [
+          "Salud",
+          "Modernización del Estado"
+        ],
+        "sourceIds": [
+          "salud-anmat"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/noticias/anmat-evaluo-y-libero-mas-de-430-lotes-de-vacunas-entre-junio-de-2025-y-mayo-de-2026"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Se cuenta actividad de control de lotes. El valor no representa dosis aplicadas, cobertura de vacunación ni resultados sanitarios."
+      },
+      {
+        "id": "discapacidad-2026",
+        "title": "Discapacidad: exposición sobre prestaciones y aranceles",
+        "kind": "medida",
+        "status": "oficial",
+        "scope": "nacional",
+        "date": "2026-09-02",
+        "org": "Ministerio de Salud",
+        "topics": [
+          "Discapacidad",
+          "Salud",
+          "Federalismo"
+        ],
+        "sourceIds": [
+          "discapacidad"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/noticias/el-ministerio-de-salud-de-la-nacion-expuso-ante-el-congreso-sobre-las-medidas-implementadas"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Los montos devengados no equivalen a pagos ni a cobertura efectiva. La exposición agrega provincias patagónicas y no desglosa un resultado para Tierra del Fuego."
+      },
+      {
+        "id": "transporte-2024",
+        "title": "Reglamentación de acceso al mercado del transporte aéreo",
+        "kind": "medida",
+        "status": "reglamentada",
+        "scope": "nacional",
+        "date": "2024-07-10",
+        "org": "Poder Ejecutivo Nacional",
+        "topics": [
+          "Transporte",
+          "Infraestructura",
+          "Desregulación"
+        ],
+        "sourceIds": [
+          "aviacion"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/decreto-599-2024-401320/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La norma nacional no demuestra mayor conectividad o movimiento de pasajeros de un aeropuerto específico. Para efectos territoriales se necesitan series de tráfico y rutas."
+      },
+      {
+        "id": "rn3-inventario",
+        "title": "Ruta Nacional 3: inventario de tramos para el seguimiento provincial",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "tdf",
+        "date": "2025-12-31",
+        "org": "Vialidad Nacional",
+        "topics": [
+          "Infraestructura",
+          "Transporte"
+        ],
+        "sourceIds": [
+          "rn3"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/2018/07/tramos-por-rutas-2025.pdf"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Un tramo inventariado no acredita obra licitada, ejecutada ni concluida. El cierre del año representa la edición del documento."
+      },
+      {
+        "id": "puerto-ushuaia",
+        "title": "Puerto de Ushuaia: intervención administrativa nacional",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "tdf",
+        "date": "2026-01-22",
+        "org": "Agencia Nacional de Puertos y Navegación",
+        "topics": [
+          "Infraestructura",
+          "Transporte",
+          "Federalismo",
+          "Política exterior"
+        ],
+        "sourceIds": [
+          "puerto4",
+          "puerto69"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/norma-422506/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/norma-432379/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La ficha acredita el acto administrativo original. El estado de impugnaciones, convenios y avance material requiere verificación por separado."
+      },
+      {
+        "id": "puerto-plan",
+        "title": "Plan de obras del Puerto de Ushuaia",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "tdf",
+        "date": "2026-11-19",
+        "org": "Agencia Nacional de Puertos y Navegación",
+        "topics": [
+          "Infraestructura",
+          "Transporte",
+          "Federalismo"
+        ],
+        "sourceIds": [
+          "puerto69",
+          "puerto4"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/normativa/nacional/norma-432379/texto",
+          "https://www.argentina.gob.ar/normativa/nacional/norma-422506/texto"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La aprobación del plan no mide obras ejecutadas, gastos devengados ni mejora operativa."
+      },
+      {
+        "id": "pnip-2026",
+        "title": "Plan Nacional de Inversiones Públicas 2026–2028",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2026-01-01",
+        "org": "Dirección Nacional de Inversión Pública",
+        "topics": [
+          "Infraestructura",
+          "Inversiones",
+          "Transporte",
+          "Desarrollo productivo"
+        ],
+        "sourceIds": [
+          "pnip",
+          "presupuesto26",
+          "opc-inversion"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/pnip_2026-2028.pdf",
+          "https://www.argentina.gob.ar/normativa/nacional/ley-27798-2025-422000/texto",
+          "https://opc.gob.ar/cuenta-de-inversion/informe-sobre-la-cuenta-de-inversion-2025/"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La fecha de la ficha corresponde al inicio del período cubierto. Proyectos planificados y ejecución física o financiera requieren evidencias por separado."
+      },
+      {
+        "id": "pobreza-alternativa",
+        "title": "Pobreza: contraste con una canasta alternativa en el segundo trimestre de 2026",
+        "kind": "indicador",
+        "status": "estadistico",
+        "scope": "nacional",
+        "date": "2026-06-30",
+        "org": "Universidad Torcuato Di Tella",
+        "topics": [
+          "Pobreza e ingresos",
+          "Economía"
+        ],
+        "sourceIds": [
+          "pobreza-utdt",
+          "pob26"
+        ],
+        "sourceUrls": [
+          "https://mrozada.github.io/assets/pdf/Reporte_pobreza_q2_2026.pdf",
+          "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La estimación usa un trimestre y otra canasta. El 32,3 % publicado por INDEC corresponde al semestre y a su propio método. No se restan ambas cifras como si fueran una serie homogénea."
+      },
+      {
+        "id": "memoria-2023",
+        "title": "Memoria de 2023: referencia del año de transición",
+        "kind": "documento",
+        "status": "documento",
+        "scope": "nacional",
+        "date": "2023-12-31",
+        "org": "Jefatura de Gabinete",
+        "topics": [
+          "Modernización del Estado",
+          "Economía"
+        ],
+        "sourceIds": [
+          "memoria2023",
+          "memorias"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/sites/default/files/memoria_del_estado_de_la_nacion_2023.pdf",
+          "https://www.argentina.gob.ar/node/1522"
+        ],
+        "checked": "2026-11-28",
+        "limits": "No atribuir al gobierno que asumió el 10 de diciembre hechos del año completo. Separar los actos de diciembre por fecha y autoridad."
+      },
+      {
+        "id": "retenciones-industria-2025",
+        "title": "Eliminación de derechos de exportación industriales",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2025-05-07",
+        "org": "Ministerio de Economía",
+        "topics": [
+          "Comercio exterior",
+          "Industria",
+          "Desarrollo productivo",
+          "Desregulación"
+        ],
+        "sourceIds": [
+          "fuente-retenciones-industria-2025"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/node/464345"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado."
+      },
+      {
+        "id": "retenciones-granos-2025",
+        "title": "Reducción de derechos de exportación de granos y derivados",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2025-12-12",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Comercio exterior",
+          "Economía",
+          "Desarrollo productivo"
+        ],
+        "sourceIds": [
+          "fuente-retenciones-granos-2025"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/node/487353"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado."
+      },
+      {
+        "id": "exportacion-cueros-2025",
+        "title": "Eliminación de visado previo para exportación de cueros y digitalización aduanera",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2025-03-21",
+        "org": "Ministerio de Desregulación y Transformación del Estado",
+        "topics": [
+          "Comercio exterior",
+          "Desregulación",
+          "Reducción de burocracia",
+          "Industria"
+        ],
+        "sourceIds": [
+          "fuente-exportacion-cueros-2025"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/node/460470"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado."
+      },
+      {
+        "id": "exporta-simple-2026",
+        "title": "Exporta Simple: eliminación de topes para exportaciones",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2026-05-14",
+        "org": "Ministerio de Desregulación y Transformación del Estado",
+        "topics": [
+          "Comercio exterior",
+          "Desregulación",
+          "Reducción de burocracia",
+          "Desarrollo productivo"
+        ],
+        "sourceIds": [
+          "fuente-exporta-simple-2026"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/noticias/el-gobierno-flexibiliza-el-regimen-exporta-simple-para-que-mas-pymes-y-emprendedores-puedan"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado."
+      },
+      {
+        "id": "courier-exportaciones-2026",
+        "title": "Courier: supresión del límite de valor para exportar",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2026-07-29",
+        "org": "Ministerio de Desregulación y Transformación del Estado",
+        "topics": [
+          "Comercio exterior",
+          "Desregulación",
+          "Reducción de burocracia"
+        ],
+        "sourceIds": [
+          "fuente-courier-exportaciones-2026"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/noticias/el-gobierno-elimina-los-limites-de-valor-para-exportar-por-courier"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado."
+      },
+      {
+        "id": "reorganizacion-estatal-2025",
+        "title": "Reorganización de organismos nacionales",
+        "kind": "medida",
+        "status": "aprobada",
+        "scope": "nacional",
+        "date": "2025-05-22",
+        "org": "Ministerio de Desregulación y Transformación del Estado",
+        "topics": [
+          "Modernización del Estado",
+          "Desregulación",
+          "Reducción de burocracia"
+        ],
+        "sourceIds": [
+          "fuente-reorganizacion-estatal-2025"
+        ],
+        "sourceUrls": [
+          "https://www.argentina.gob.ar/node/466388"
+        ],
+        "checked": "2026-11-28",
+        "limits": "Verificar texto normativo, vigencia y resultados efectivos por separado."
+      },
+      {
+        "id": "davos-2024",
+        "title": "Davos 2024: capitalismo, libertad y cooperación social",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2024-01-17",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Economía",
+          "Política exterior",
+          "Pobreza e ingresos"
+        ],
+        "sourceIds": [
+          "fuente-davos-2024"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50299-palabras-del-presidente-de-la-nacion-javier-milei-en-el-54-reunion-anual-del-foro-economico-mundial-de-davos"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original."
+      },
+      {
+        "id": "davos-2025",
+        "title": "Davos 2025: libertad individual y crítica cultural",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2025-01-23",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Política exterior",
+          "Justicia",
+          "Economía"
+        ],
+        "sourceIds": [
+          "fuente-davos-2025"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50848-discurso-del-presidente-de-la-nacion-javier-milei-desde-el-foro-de-davos-suiza"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original."
+      },
+      {
+        "id": "davos-2026",
+        "title": "Davos 2026: ética, mercados y eficiencia dinámica",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2026-01-21",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Economía",
+          "Política exterior",
+          "Educación",
+          "Desarrollo productivo"
+        ],
+        "sourceIds": [
+          "fuente-davos-2026"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/51153-palabras-del-presidente-javier-milei-en-el-foro-economico-de-davos-2026"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original."
+      },
+      {
+        "id": "wef-buenos-aires-2024",
+        "title": "Foro Económico Mundial en Buenos Aires: orientación de la gestión",
+        "kind": "discurso",
+        "status": "discurso",
+        "scope": "nacional",
+        "date": "2024-10-23",
+        "org": "Presidencia de la Nación",
+        "topics": [
+          "Economía",
+          "Política exterior"
+        ],
+        "sourceIds": [
+          "fuente-wef-buenos-aires-2024"
+        ],
+        "sourceUrls": [
+          "https://www.casarosada.gob.ar/informacion/discursos/50736-palabras-del-presidente-de-la-nacion-javier-milei-en-el-evento-del-foro-economico-mundial-buenos-aires"
+        ],
+        "checked": "2026-11-28",
+        "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original."
+      }
+    ]
+  },
+  "legislative": {
+    "total": 69,
+    "byTheme": {
+      "Educación": 12,
+      "Trabajo y economía": 7,
+      "Ciudadanía": 8,
+      "Salud": 9,
+      "Seguridad": 6,
+      "Estado": 20,
+      "Instituciones": 7
+    },
+    "byJurisdiction": {
+      "Chubut": 5,
+      "Santa Cruz": 4,
+      "Santa Fe": 4,
+      "Salta": 3,
+      "Neuquén": 5,
+      "Corrientes": 7,
+      "Córdoba": 3,
+      "San Juan": 1,
+      "Jujuy": 2,
+      "Catamarca": 2,
+      "Chaco": 3,
+      "La Pampa": 1,
+      "Buenos Aires": 1,
+      "La Rioja": 2,
+      "Misiones": 2,
+      "Río Negro": 1,
+      "Santiago del Estero": 3,
+      "Formosa": 1,
+      "Mendoza": 3,
+      "CABA": 3,
+      "Buenos Aires · General Pueyrredón": 1,
+      "Buenos Aires · La Plata": 1,
+      "Buenos Aires · Modelo municipal": 1,
+      "Santa Fe · Santa Fe": 1,
+      "Mendoza · Malargüe": 1,
+      "Corrientes · Corrientes": 1,
+      "Buenos Aires · Patagones": 3,
+      "Buenos Aires · Benito Juárez": 1,
+      "Tierra del Fuego · Ushuaia": 3
+    },
+    "bySourceType": {
+      "Oficial": 31,
+      "Prensa": 38
+    },
+    "byStatus": {
+      "Proyecto registrado": 15,
+      "Ley sancionada": 9,
+      "En comisión": 1,
+      "Media sanción": 3,
+      "Aprobación de cámara": 1,
+      "En revisión": 1,
+      "Presentación informada": 32,
+      "Media sanción informada": 2,
+      "Anteproyecto informado": 1,
+      "Propuesta difundida": 4
+    },
+    "records": [
+      {
+        "id": "federal-20261126-01",
+        "title": "Salud mental adolescente en las escuelas",
+        "theme": "Educación",
+        "jurisdiction": "Chubut",
+        "date": "2026-11-13",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Chubut",
+        "url": "https://legislaturadelchubut.gob.ar/2026/11/13/colinir-presento-un-proyecto-sobre-salud-mental-adolescente-pedir-ayuda-tiene-que-ser-mas-facil/",
+        "limits": "Ingreso informado oficialmente; no se verificó el expediente ni sanción posterior."
+      },
+      {
+        "id": "federal-20261126-02",
+        "title": "Fomento de la economía del conocimiento",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "Chubut",
+        "date": "2026-11-12",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Chubut",
+        "url": "https://legislaturadelchubut.gob.ar/2026/11/12/la-legislatura-del-chubut-aprobo-la-ley-de-fomento-a-la-economia-del-conocimiento-y-la-innovacion-tecnologica/",
+        "limits": "Aprobación legislativa informada; número de ley, promulgación y vigencia no comprobados."
+      },
+      {
+        "id": "federal-20261126-03",
+        "title": "Protección frente a estafas virtuales",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Chubut",
+        "date": "2025-05-22",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Chubut",
+        "url": "https://legislaturadelchubut.gob.ar/2025/05/22/la-legislatura-aprobo-la-creacion-del-programa-cucai-chubut-y-un-marco-normativo-para-la-proteccion-de-los-consumidores-ante-estafas-virtuales/",
+        "limits": "Aprobación legislativa informada; texto promulgado no cotejado."
+      },
+      {
+        "id": "federal-20261126-04",
+        "title": "Programa provincial de donación y trasplantes",
+        "theme": "Salud",
+        "jurisdiction": "Chubut",
+        "date": "2025-05-22",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Chubut",
+        "url": "https://legislaturadelchubut.gob.ar/2025/05/22/la-legislatura-aprobo-la-creacion-del-programa-cucai-chubut-y-un-marco-normativo-para-la-proteccion-de-los-consumidores-ante-estafas-virtuales/",
+        "limits": "Aprobación legislativa informada; texto promulgado no cotejado."
+      },
+      {
+        "id": "federal-20261126-05",
+        "title": "Restricción de celulares en el aula",
+        "theme": "Educación",
+        "jurisdiction": "Chubut",
+        "date": "2026-06-04",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Chubut",
+        "url": "https://legislaturadelchubut.gob.ar/2026/06/04/la-legislatura-del-chubut-aprobo-un-proyecto-para-restringir-el-uso-de-los-celulares-en-las-escuelas/",
+        "limits": "Aprobación legislativa informada; número de ley y texto promulgado no cotejados."
+      },
+      {
+        "id": "federal-20261126-06",
+        "title": "Bienestar y salud laboral docente",
+        "theme": "Educación",
+        "jurisdiction": "Santa Cruz",
+        "date": "2026-08-28",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputados de Santa Cruz",
+        "url": "https://diputadosdesantacruz.gob.ar/?p=10059",
+        "limits": "Aprobación por mayoría; número de ley y promulgación no comprobados."
+      },
+      {
+        "id": "federal-20261126-07",
+        "title": "Seguridad de infraestructura deportiva y recreativa",
+        "theme": "Seguridad",
+        "jurisdiction": "Santa Cruz",
+        "date": "2026-09",
+        "status": "En comisión",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputados de Santa Cruz",
+        "url": "https://diputadosdesantacruz.gob.ar/?p=10293",
+        "limits": "La fuente señala continuidad del análisis en Educación; fecha exacta y trámite posterior no cotejados."
+      },
+      {
+        "id": "federal-20261126-08",
+        "title": "Fiscalización de instalaciones eléctricas",
+        "theme": "Estado",
+        "jurisdiction": "Santa Cruz",
+        "date": "2026-08-28",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputados de Santa Cruz",
+        "url": "https://diputadosdesantacruz.gob.ar/?p=10059",
+        "limits": "Ingreso documentado; no se comprobó aprobación posterior."
+      },
+      {
+        "id": "federal-20261126-09",
+        "title": "Agencia de recupero de costos hospitalarios",
+        "theme": "Salud",
+        "jurisdiction": "Santa Cruz",
+        "date": "2026-04-30",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputados de Santa Cruz · proyecto original, arts. 1–4",
+        "url": "https://diputadosdesantacruz.gob.ar/wp-content/uploads/2026/05/186.pdf",
+        "limits": "Ingreso sellado el 30/04/2026; excluye a la Caja de Servicios Sociales del régimen general (convenios propios). TiempoSur informó giro a comisiones el 23/05; no se verificó sanción posterior."
+      },
+      {
+        "id": "federal-20261126-10",
+        "title": "Promoción de bonos sociales, verdes y sustentables",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "Santa Fe",
+        "date": "2026-09-03",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputadas y Diputados de Santa Fe",
+        "url": "https://diputadossantafe.gov.ar/web/sesiones/view/233",
+        "limits": "Sanción definitiva registrada en sesión; número de ley y promulgación no cotejados."
+      },
+      {
+        "id": "federal-20261126-11",
+        "title": "Adhesión al régimen de recetas electrónicas",
+        "theme": "Salud",
+        "jurisdiction": "Santa Fe",
+        "date": "2026-09-03",
+        "status": "Media sanción",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputadas y Diputados de Santa Fe",
+        "url": "https://diputadossantafe.gov.ar/web/sesiones/view/233",
+        "limits": "Media sanción registrada; trámite posterior no verificado."
+      },
+      {
+        "id": "federal-20261126-12",
+        "title": "Comisión para elaborar la ley provincial de educación",
+        "theme": "Educación",
+        "jurisdiction": "Santa Fe",
+        "date": "2026-06",
+        "status": "Aprobación de cámara",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputadas y Diputados de Santa Fe",
+        "url": "https://diputadossantafe.gov.ar/web/sesiones/view/228",
+        "limits": "Aprobación informada por la Cámara; no se acredita sanción definitiva."
+      },
+      {
+        "id": "federal-20261126-13",
+        "title": "Administración y traspaso de activos digitales públicos",
+        "theme": "Estado",
+        "jurisdiction": "Salta",
+        "date": "2026-10-01",
+        "status": "En revisión",
+        "sourceType": "Oficial",
+        "source": "Senado de Salta",
+        "url": "https://senadosalta.gob.ar/boletin-de-asuntos-entrados/boletin-de-asuntos-entrados-2026/01-de-octubre-2026/",
+        "limits": "Ingreso en revisión al Senado documentado; sanción posterior no verificada."
+      },
+      {
+        "id": "federal-20261126-14",
+        "title": "Homologación de cursos de salud y educación",
+        "theme": "Educación",
+        "jurisdiction": "Salta",
+        "date": "2025-03-27",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Digesto de Diputados de Salta",
+        "url": "https://leg.diputadosalta.gob.ar/web/seccion_dig?id=4",
+        "limits": "Ley identificada en digesto; vigencia consolidada y reglamentación no cotejadas."
+      },
+      {
+        "id": "federal-20261126-15",
+        "title": "Accesibilidad en trámites para personas sordas",
+        "theme": "Estado",
+        "jurisdiction": "Neuquén",
+        "date": "2026-04-21",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Neuquén",
+        "url": "https://www.legislaturaneuquen.gob.ar/NoticiaDetalle?idNoticia=16608",
+        "limits": "Ingreso por Mesa de Entradas informado; trámite posterior no verificado."
+      },
+      {
+        "id": "federal-20261126-16",
+        "title": "Atención pediátrica especializada y derivaciones",
+        "theme": "Salud",
+        "jurisdiction": "Neuquén",
+        "date": "2026-11-16",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Neuquén",
+        "url": "https://legislaturaneuquen.gob.ar/NoticiaDetalle?idNoticia=17168",
+        "limits": "Ingreso documentado el 16/11; nota del 17/11. Sanción posterior no verificada."
+      },
+      {
+        "id": "federal-20261126-17",
+        "title": "Riesgos psicosociales en el empleo público",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "Neuquén",
+        "date": "2026-11-12",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Neuquén",
+        "url": "https://legislaturaneuquen.gob.ar/NoticiaDetalle?idNoticia=17157",
+        "limits": "Ingreso informado en extracto oficial indexado; texto íntegro y trámite posterior pendientes."
+      },
+      {
+        "id": "federal-20261126-18",
+        "title": "Agencia de evaluación de tecnologías sanitarias",
+        "theme": "Salud",
+        "jurisdiction": "Neuquén",
+        "date": "2026-03",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Neuquén",
+        "url": "https://www.legislaturaneuquen.gob.ar/NoticiaDetalle?idNoticia=16477",
+        "limits": "Ingreso informado oficialmente; número y estado posterior no cotejados."
+      },
+      {
+        "id": "federal-20261126-19",
+        "title": "Trayectorias educativas de estudiantes deportistas",
+        "theme": "Educación",
+        "jurisdiction": "Neuquén",
+        "date": "2026-03",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Neuquén",
+        "url": "https://www.legislaturaneuquen.gob.ar/NoticiaDetalle?idNoticia=16477",
+        "limits": "Ingreso informado oficialmente; número y estado posterior no cotejados."
+      },
+      {
+        "id": "federal-20261126-20",
+        "title": "Evaluación del costo fiscal de las leyes",
+        "theme": "Estado",
+        "jurisdiction": "Corrientes",
+        "date": "2026-05-19",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "El Litoral",
+        "url": "https://www.ellitoral.com.ar/actualidad/2026-5-19-0-50-0-cuanto-cuesta-cada-ley-la-pregunta-que-quieren-responder-antes-de-votar",
+        "limits": "Presentación informada por la nota; expediente y trámite posterior no corroborados."
+      },
+      {
+        "id": "federal-20261126-21",
+        "title": "Legajo único digital de la administración pública",
+        "theme": "Estado",
+        "jurisdiction": "Corrientes",
+        "date": "2026-09-23",
+        "status": "Media sanción",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputados de Corrientes · expediente y comunicación al Senado",
+        "url": "https://hcdcorrientes.gov.ar/wp-content/uploads/2026/05/Expte-19915.pdf",
+        "limits": "Media sanción documentada el 23/09/2026 y remitida al Senado; trámite posterior no cotejado. El expediente contiene una discrepancia de numeración en una actuación, pero el despacho y la comunicación final identifican 19915/26."
+      },
+      {
+        "id": "federal-20261126-22",
+        "title": "Mecenazgo educativo",
+        "theme": "Educación",
+        "jurisdiction": "Corrientes",
+        "date": "2026-05-27",
+        "status": "Media sanción informada",
+        "sourceType": "Prensa",
+        "source": "El Litoral",
+        "url": "https://www.ellitoral.com.ar/sociedad/2026-5-27-15-40-0-diputados-dio-media-sancion-a-la-ley-de-mecenazgo-educativo-en-corrientes",
+        "limits": "Media sanción reportada por prensa; articulado, autoría y trámite posterior no cotejados."
+      },
+      {
+        "id": "federal-20261126-23",
+        "title": "Prevención de ludopatía en el ámbito escolar",
+        "theme": "Educación",
+        "jurisdiction": "Corrientes",
+        "date": "2026-10-28",
+        "status": "Media sanción informada",
+        "sourceType": "Prensa",
+        "source": "El Litoral",
+        "url": "https://www.ellitoral.com.ar/actualidad/2026-10-28-21-22-0-diputados-media-sancion-para-el-plan-de-prevencion-de-la-ludopatia-online",
+        "limits": "Media sanción informada; trámite posterior no verificado."
+      },
+      {
+        "id": "federal-20261126-24",
+        "title": "Código provincial de defensa del consumidor",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Corrientes",
+        "date": "2026-05-04",
+        "status": "Anteproyecto informado",
+        "sourceType": "Prensa",
+        "source": "El Litoral",
+        "url": "https://www.ellitoral.com.ar/actualidad/2026-5-4-17-19-0-presentan-un-anteproyecto-para-crear-el-codigo-de-defensa-del-consumidor-de-corrientes",
+        "limits": "Recepción de un anteproyecto informada; no equivale a proyecto ingresado."
+      },
+      {
+        "id": "federal-20261126-25",
+        "title": "Simplificación contable para asociaciones y fundaciones pequeñas",
+        "theme": "Estado",
+        "jurisdiction": "Córdoba",
+        "date": "2026-09-22",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Gestión Legislativa Digital de Córdoba",
+        "url": "https://gld.legislaturacba.gob.ar/Publics/LeyesResoluciones.aspx?id=Glw-PuCHSOc%3D",
+        "limits": "Texto aprobado identificado en registro oficial; vigencia y reglamentación no comprobadas."
+      },
+      {
+        "id": "federal-20261126-26",
+        "title": "Prevención y abordaje del acoso escolar",
+        "theme": "Educación",
+        "jurisdiction": "San Juan",
+        "date": "2026-04-10",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Diario de Cuyo",
+        "url": "https://www.diariodecuyo.com.ar/politica/multa-20-millones-y-trabajo-comunitario-las-claves-del-programa-prevenir-y-erradicar-el-acoso-escolar-que-busca-ser-ley-san-juan-n6570664",
+        "limits": "Ingreso del 10/04 informado en nota del 16/04; texto y trámite posterior no comprobados."
+      },
+      {
+        "id": "federal-20261126-27",
+        "title": "Protección del personal educativo frente a agresiones",
+        "theme": "Educación",
+        "jurisdiction": "Jujuy",
+        "date": "2026-08-12",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Somos Jujuy",
+        "url": "https://www.somosjujuy.com.ar/jujuy/federico-canedi-presento-proyecto-ley-proteger-docentes-jujenos-hechos-violencia-escolar-n122291",
+        "limits": "Ingreso informado por prensa; expediente y estado posterior pendientes."
+      },
+      {
+        "id": "federal-20261126-28",
+        "title": "Digitalización de inscripción y reinscripción docente",
+        "theme": "Educación",
+        "jurisdiction": "Catamarca",
+        "date": "2026-10-14",
+        "status": "Media sanción",
+        "sourceType": "Oficial",
+        "source": "Cámara de Diputados de Catamarca · 16.ª sesión ordinaria",
+        "url": "https://diputadoscatamarca.gob.ar/decimo-sexta-sesion-ordinaria-de-la-camara-de-diputados-presidida-por-la-diputada-paola-fedeli/",
+        "limits": "Media sanción corroborada en comunicación de la Cámara y nota local; expediente y trámite posterior pendientes."
+      },
+      {
+        "id": "federal-20261126-29",
+        "title": "Red provincial de salud mental comunitaria",
+        "theme": "Salud",
+        "jurisdiction": "Chaco",
+        "date": "2026-09-10",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Diario Norte",
+        "url": "https://www.diarionorte.com/333173-diputados-impulsan-una-red-con-atencion-de-salud-mental-las-24-horas-en-todo-el-chaco",
+        "limits": "Presentación informada; expediente citado por prensa, no cotejado con original."
+      },
+      {
+        "id": "federal-20261126-30",
+        "title": "Apadrinamiento de entidades sanitarias",
+        "theme": "Salud",
+        "jurisdiction": "Chaco",
+        "date": "2026-07-08",
+        "status": "Ley sancionada",
+        "sourceType": "Oficial",
+        "source": "Legislatura del Chaco",
+        "url": "https://legislaturachaco.gov.ar/noticia-la-legislatura-aprobo-leyes-sobre-salud-deporte-y-modernizacion-del-estado-2026-07-08-14-19",
+        "limits": "Sanción informada oficialmente; texto consolidado no cotejado."
+      },
+      {
+        "id": "federal-20261126-31",
+        "title": "Uso transitorio de recursos afectados para servicios esenciales",
+        "theme": "Estado",
+        "jurisdiction": "La Pampa",
+        "date": "2026-10-05",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "La Pampa 24",
+        "url": "https://lapampa24.com.ar/la-pampa-hoy/el-ejecutivo-provincial-envia-a-diputados-proyecto-de-ley-para-garantizar-servicios-de-salud-educacion-y-el-aguinaldo-a-jubilados-y-empleados/",
+        "limits": "Remisión informada por prensa; sanción posterior no corroborada."
+      },
+      {
+        "id": "lla-20261126-01",
+        "title": "Legislatura unicameral",
+        "theme": "Instituciones",
+        "jurisdiction": "Buenos Aires",
+        "date": "2026-04",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "LU24",
+        "url": "https://www.lu24.com.ar/provinciales/la-libertad-avanza-presento-un-proyecto-para-eliminar-el-senado-bonaerense",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-02",
+        "title": "Reforma del reglamento legislativo",
+        "theme": "Instituciones",
+        "jurisdiction": "Córdoba",
+        "date": "2024-05-11",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Canal C",
+        "url": "https://canalc.com.ar/legislatura-un-legislador-modificaria-el-reglamento/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-03",
+        "title": "Boleta única de papel provincial",
+        "theme": "Estado",
+        "jurisdiction": "Salta",
+        "date": "2026-09-25",
+        "status": "Presentación informada",
+        "sourceType": "Oficial",
+        "source": "Diputados Salta",
+        "url": "https://digesto.diputadosalta.gob.ar/web/noticia?id=737",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-04",
+        "title": "Boleta única de papel provincial",
+        "theme": "Estado",
+        "jurisdiction": "La Rioja",
+        "date": "2026-04-04",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Nueva Rioja",
+        "url": "https://nuevarioja.com.ar/politica/la-libertad-avanza-presento-el-proyecto-de-la-boleta-unica-papel.htm",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-06",
+        "title": "Límites a reelecciones consecutivas",
+        "theme": "Instituciones",
+        "jurisdiction": "Chaco",
+        "date": "2026-05-05",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "La Voz del Chaco",
+        "url": "https://www.diariolavozdelchaco.com/2026/05/05/la-libertad-avanza-propone-restringir-mandatos-de-intendentes-y-diputados/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-07",
+        "title": "Reforma electoral: boleta única y ley de lemas",
+        "theme": "Instituciones",
+        "jurisdiction": "Misiones",
+        "date": "2026-04-05",
+        "status": "Propuesta difundida",
+        "sourceType": "Prensa",
+        "source": "El Territorio",
+        "url": "https://www.elterritorio.com.ar/noticias/2026/04/05/878469-lla-presento-paquete-de-proyectos-en-la-legislatura",
+        "limits": "No se acredita ingreso formal. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-08",
+        "title": "Plazos de tratamiento de proyectos legislativos",
+        "theme": "Instituciones",
+        "jurisdiction": "Río Negro",
+        "date": "2026-07-28",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "El Mentor Digital",
+        "url": "https://elmentordiariodigital.com/la-oposicion-impulsa-una-reforma-para-frenar-el-cajoneo-de-proyectos-en-la-legislatura-de-rio-negro/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-09",
+        "title": "Acceso a información pública",
+        "theme": "Estado",
+        "jurisdiction": "Corrientes",
+        "date": "2026-03-20",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "Diputados Corrientes",
+        "url": "https://www.hcdcorrientes.gov.ar/boletin/Expte%2019752.pdf",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-10",
+        "title": "Control legislativo de ejecución presupuestaria",
+        "theme": "Estado",
+        "jurisdiction": "Corrientes",
+        "date": "2026-03-15",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "El Libertador",
+        "url": "https://www.diarioellibertador.com.ar/proyecto-libertario-apunta-a-una-mayor-transparencia-en-las-cuentas/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-11",
+        "title": "Controles toxicológicos de funcionarios",
+        "theme": "Estado",
+        "jurisdiction": "Santiago del Estero",
+        "date": "2026-10-08",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Prensa del Estero",
+        "url": "https://prensadelestero.com/noticias/politica/por-que-no-avanza-el-proyecto-de-test-toxicologicos-para-funcionarios-en-santiago-del-estero/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-12",
+        "title": "Exámenes psicofísicos y toxicológicos en el Estado",
+        "theme": "Estado",
+        "jurisdiction": "Formosa",
+        "date": "2026-03-05",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Diario Exprés",
+        "url": "https://www.expresdiario.com.ar/naricotest-en-formosa-el-bloque-de-la-libertad-avanza-busca-implementar-examenes-antidoping-obligatorios-para-funcionarios/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-13",
+        "title": "Eliminación gradual de Ingresos Brutos",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "Catamarca",
+        "date": "2026-06-18",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Inforama",
+        "url": "https://inforama.com.ar/politica/2026/06/18/la-libertad-avanza-presento-un-proyecto-para-eliminar-progresivamente-ingresos-brutos-en-catamarca/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-14",
+        "title": "Exención tributaria para vehículos eléctricos",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "Mendoza",
+        "date": "2026-08",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "MediaMendoza",
+        "url": "https://mediamendoza.com/mendoza/251913-Impulsan-exencion-total-de-impuestos-para-autos-electricos-en-Mendoza",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-15",
+        "title": "Apertura del sistema de revisión técnica vehicular",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "Mendoza",
+        "date": "2026-06",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Mendoza Today",
+        "url": "https://mendozatoday.com.ar/sociedad/impulsan-reforma-en-mendoza-para-ampliar-la-red-de-talleres-de-la-revision-tecnica-obligatoria-488/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-16",
+        "title": "Controles toxicológicos viales",
+        "theme": "Seguridad",
+        "jurisdiction": "Mendoza",
+        "date": "2026-08-07",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "MDZ",
+        "url": "https://www.mdzol.com/politica/2026/8/7/proponen-que-haya-narcotest-conductores-mendoza-penas-mas-duras-1972211.html",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-18",
+        "title": "Desfederalización del narcomenudeo",
+        "theme": "Seguridad",
+        "jurisdiction": "Misiones",
+        "date": "2026-10-23",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Misiones Online",
+        "url": "https://misionesonline.net/2026/10/23/la-libertad-avanza-presento-seis-proyectos-para-combatir-el-narcomenudeo-y-reforzar-la-seguridad-en-misiones/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-20",
+        "title": "Tribunal de Casación provincial",
+        "theme": "Seguridad",
+        "jurisdiction": "Córdoba",
+        "date": "2024-12",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Cba24n",
+        "url": "https://www.cba24n.com.ar/cordoba/legislatura--presentaron-un-proyecto-para-crear-un-tribunal-de-casacion_a6764a93eba209ed89d093c2f",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-21",
+        "title": "Protección y resguardo de la función docente",
+        "theme": "Educación",
+        "jurisdiction": "Santiago del Estero",
+        "date": "2026-09-25",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Prensa del Estero",
+        "url": "https://prensadelestero.com/noticias/locales/marcelo-figueroa-presento-en-la-legislatura-santiaguena-el-proyecto-de-ley-proteccion-y-resguardo-de-la-funcion-docente/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-22",
+        "title": "Recupero de costos sanitarios de no residentes",
+        "theme": "Salud",
+        "jurisdiction": "Santa Fe",
+        "date": "2026-07",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Cadena 3",
+        "url": "https://www.cadena3.com/noticia/siempre-juntos-rosario/proponen-cobrar-la-atencion-sanitaria-a-extranjeros-un-ahorro-en-pesos-siempre-viene-bien_576144",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-23",
+        "title": "Modernización de procedimientos administrativos",
+        "theme": "Estado",
+        "jurisdiction": "Jujuy",
+        "date": "2026-09-01",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Jujuy al Momento",
+        "url": "https://www.jujuyalmomento.com/proyecto/presentaron-un-proyecto-modernizacion-del-estado-la-legislatura-n206678/amp",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-24",
+        "title": "Ficha limpia provincial",
+        "theme": "Instituciones",
+        "jurisdiction": "Santiago del Estero",
+        "date": "2026-10-10",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Exclusiva",
+        "url": "https://exclusiva.com.ar/locales/la-libertad-avanza-presento-el-proyecto-de-ficha-limpia-en-la-camara-de-diputados-de-santiago-del-estero/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-25",
+        "title": "Suspensión de las PASO",
+        "theme": "Instituciones",
+        "jurisdiction": "CABA",
+        "date": "2026-11-20",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Infobae",
+        "url": "https://www.infobae.com/politica/2026/11/20/en-sintonia-con-el-dictamen-del-congreso-la-libertad-avanza-volvio-a-pedir-la-suspension-de-las-paso-en-caba/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-26",
+        "title": "Eliminación de pauta oficial",
+        "theme": "Estado",
+        "jurisdiction": "CABA",
+        "date": "2026-02-26",
+        "status": "Propuesta difundida",
+        "sourceType": "Prensa",
+        "source": "Infobae",
+        "url": "https://www.infobae.com/politica/2026/02/26/el-detalle-de-los-66-proyectos-que-diseno-la-libertad-avanza-para-impulsar-en-la-legislatura-portena/",
+        "limits": "No se acredita ingreso formal. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-27",
+        "title": "Actualización del régimen de faltas",
+        "theme": "Ciudadanía",
+        "jurisdiction": "CABA",
+        "date": "2026-02-26",
+        "status": "Propuesta difundida",
+        "sourceType": "Prensa",
+        "source": "Infobae",
+        "url": "https://www.infobae.com/politica/2026/02/26/el-detalle-de-los-66-proyectos-que-diseno-la-libertad-avanza-para-impulsar-en-la-legislatura-portena/",
+        "limits": "No se acredita ingreso formal. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-28",
+        "title": "Adhesión provincial al RIGI",
+        "theme": "Trabajo y economía",
+        "jurisdiction": "La Rioja",
+        "date": "2026-06-24",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Rioja Política",
+        "url": "https://riojapolitica.com.ar/2026/06/24/la-libertad-avanza-vuelve-a-impulsar-la-adhesion-de-la-rioja-al-rigi-y-advierte-que-la-provincia-puede-perder-inversiones/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-29",
+        "title": "Equilibrio y transparencia fiscal municipal",
+        "theme": "Estado",
+        "jurisdiction": "Buenos Aires · General Pueyrredón",
+        "date": "2026-10-23",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "HCD Mar del Plata",
+        "url": "https://www.concejomdp.gob.ar/expedientes/ficha_expediente.php?anio=2026&numero=1882&tipo=E",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-30",
+        "title": "Programa Ojos en Alerta",
+        "theme": "Seguridad",
+        "jurisdiction": "Buenos Aires · La Plata",
+        "date": "2026-11-07",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "El Portal de La Plata",
+        "url": "https://www.elportaldelaplata.com.ar/un-proyecto-de-ordenanza-de-concejales-de-la-libertad-avanza-busca-crear-el-programa-en-el-distrito/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-31",
+        "title": "Portal de transparencia y ficha limpia municipal",
+        "theme": "Estado",
+        "jurisdiction": "Buenos Aires · Modelo municipal",
+        "date": "2026-11",
+        "status": "Propuesta difundida",
+        "sourceType": "Prensa",
+        "source": "DataConurbano",
+        "url": "https://dataconurbano.net/sinretorno/la-juventud-de-la-libertad-avanza-impulsa-un-paquete-anti-casta-en-concejos-deliberantes-bonaerenses/",
+        "limits": "No se acredita ingreso formal. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-32",
+        "title": "Registro de asistencia de funcionarios municipales",
+        "theme": "Estado",
+        "jurisdiction": "Santa Fe · Santa Fe",
+        "date": "2026-10-07",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Aire de Santa Fe",
+        "url": "https://www.airedesantafe.com.ar/santa-fe/fichaje-obligatorio-funcionarios-politicos-santa-fe-el-proyecto-que-ingreso-al-concejo-municipal-n672492",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-33",
+        "title": "Sistema de acceso a información del Concejo",
+        "theme": "Estado",
+        "jurisdiction": "Mendoza · Malargüe",
+        "date": "2026-07-15",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "HCD Malargüe",
+        "url": "https://hcd.malargue.gov.ar/?p=41060",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-34",
+        "title": "Mecenazgo deportivo municipal",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Corrientes · Corrientes",
+        "date": "2026-05-10",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "El Libertador",
+        "url": "https://www.diarioellibertador.com.ar/impulsan-regimen-de-mecenazgo-deportivo/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-35",
+        "title": "Relevamiento de reductores de velocidad",
+        "theme": "Seguridad",
+        "jurisdiction": "Buenos Aires · Patagones",
+        "date": "2026-09",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Argensur",
+        "url": "https://argensur.com.ar/publicacion/27286/proyectos-presentados-por-el-bloque-la-libertad-avanza",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-36",
+        "title": "Implementación local del plan de abordaje del TEA",
+        "theme": "Salud",
+        "jurisdiction": "Buenos Aires · Patagones",
+        "date": "2026-09",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Argensur",
+        "url": "https://argensur.com.ar/publicacion/27286/proyectos-presentados-por-el-bloque-la-libertad-avanza",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-37",
+        "title": "Recuperación de juegos infantiles y espacios públicos",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Buenos Aires · Patagones",
+        "date": "2026-09",
+        "status": "Presentación informada",
+        "sourceType": "Prensa",
+        "source": "Argensur",
+        "url": "https://argensur.com.ar/publicacion/27286/proyectos-presentados-por-el-bloque-la-libertad-avanza",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-38",
+        "title": "Habilitación del servicio de cremación",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Buenos Aires · Benito Juárez",
+        "date": "2026-04",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "HCD Benito Juárez",
+        "url": "https://hcdbenitojuarez.com.ar/sesion/sesion-ordinaria-del-dia-9-de-abril-de-2026/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-39",
+        "title": "Información sobre iniciativas privadas municipales",
+        "theme": "Estado",
+        "jurisdiction": "Tierra del Fuego · Ushuaia",
+        "date": "2026-03",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "HCD Ushuaia",
+        "url": "https://concejoushuaia.sytes.net/sistema/files/OrdenDelDia/2026/OrdenDiaNumero_1.pdf",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-40",
+        "title": "Nomenclatura de calles y barrios",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Tierra del Fuego · Ushuaia",
+        "date": "2025",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "HCD Ushuaia",
+        "url": "https://sistemalegislativo.concejoushuaia.gob.ar/debate/detalle.php?id=7",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      },
+      {
+        "id": "lla-20261126-41",
+        "title": "Reparación de alumbrado público",
+        "theme": "Ciudadanía",
+        "jurisdiction": "Tierra del Fuego · Ushuaia",
+        "date": "2026-11-24",
+        "status": "Proyecto registrado",
+        "sourceType": "Oficial",
+        "source": "HCD Ushuaia",
+        "url": "https://sistemalegislativo.concejoushuaia.gob.ar/",
+        "limits": "Estado posterior no comprobado. Fecha de presentación o publicación según la información disponible; consultar la fuente."
+      }
+    ]
+  },
+  "agenda": {
+    "total": 49,
+    "byScope": {
+      "Provincial": 32,
+      "Río Grande": 9,
+      "Tolhuin": 3,
+      "Ushuaia": 5
+    },
+    "byCategory": {
+      "Malvinas y Antártida": 13,
+      "Identidad e historia": 10,
+      "Trabajo y comunidad": 13,
+      "Fiestas y eventos": 13
+    },
+    "records": [
+      {
+        "id": "agenda-f-01",
+        "title": "Aniversario de la ocupación británica de Malvinas",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Gobierno de Tierra del Fuego",
+        "url": "https://www.tierradelfuego.gob.ar/blog/2025/01/03/se-conmemora-el-192-aniversario-de-la-ocupacion-ilegal-de-las-islas-malvinas-por-parte-del-reino-unido/",
+        "type": "Duelo provincial"
+      },
+      {
+        "id": "agenda-f-02",
+        "title": "Día de la Antártida Argentina",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Normativa nacional",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-20827-231346/texto",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-03",
+        "title": "Día del Enfermero Antártico",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://www.legistdf.gob.ar/index.php/2024/04/26/sesion-se-instituyo-el-15-de-marzo-como-dia-del-enfermero-antartico/",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-04",
+        "title": "Vigilia por Malvinas",
+        "scope": "Río Grande",
+        "category": "Malvinas y Antártida",
+        "source": "Gobierno de Tierra del Fuego",
+        "url": "https://www.tierradelfuego.gob.ar/blog/2026/03/31/la-television-publica-fueguina-transmitira-en-vivo-la-vigilia-por-los-44-anos-de-la-guerra-de-malvinas/",
+        "type": "Conmemoración"
+      },
+      {
+        "id": "agenda-f-05",
+        "title": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Normativa nacional",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835/texto",
+        "type": "Feriado nacional"
+      },
+      {
+        "id": "agenda-f-06",
+        "title": "Día del Veterano de Guerra Fueguino",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://www.legistdf.gob.ar/index.php/2022/04/17/malvinas-hoy-se-conmemora-el-dia-del-veterano-de-guerra-fueguino/",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-07",
+        "title": "Provincialización de Tierra del Fuego",
+        "scope": "Provincial",
+        "category": "Identidad e historia",
+        "source": "Gobierno de Tierra del Fuego",
+        "url": "https://www.tierradelfuego.gob.ar/provincializacion-tdf-2/",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-08",
+        "title": "Duelo por el accidente del Lear Jet de 1984",
+        "scope": "Provincial",
+        "category": "Identidad e historia",
+        "source": "Indicadores legislativos",
+        "url": "https://indicadores.ar/legislacion/tierra-del-fuego/ley-1418",
+        "type": "Duelo provincial"
+      },
+      {
+        "id": "agenda-f-09",
+        "title": "Aniversario de la Ley 19.640",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Normativa nacional",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-19640-28185/texto",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-10",
+        "title": "Sanción de la Constitución provincial",
+        "scope": "Provincial",
+        "category": "Identidad e historia",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://www.legistdf.gob.ar/index.php/la-legislatura/",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-11",
+        "title": "Día de la Provincia",
+        "scope": "Provincial",
+        "category": "Identidad e historia",
+        "source": "Normativa provincial",
+        "url": "https://www.argentina.gob.ar/normativa/provincial/ley-7-123456789-0abc-defg-751-0000vvorpyel/actualizacion",
+        "type": "Feriado provincial"
+      },
+      {
+        "id": "agenda-f-12",
+        "title": "Día Nacional del Bombero Voluntario",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Normativa nacional",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25425-67002/texto",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-13",
+        "title": "Día de la Afirmación de los Derechos Argentinos sobre las Malvinas, Islas y Sector Antártico",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Presidencia de la Nación",
+        "url": "https://www.casarosada.gob.ar/informacion/actividad-oficial/9-noticias/51278-dia-de-la-afirmacion-de-los-derechos-argentinos-sobre-las-islas-malvinas-islas-del-atlantico-sur-y-sector-antartico",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-14",
+        "title": "Día del Petróleo y Gas Fueguino",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://www.legistdf.gob.ar/index.php/2025/04/30/sesion-myriam-martinez-presidio-la-2a-sesion-ordinaria-del-parlamento/",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-15",
+        "title": "Entrada en vigencia del Tratado Antártico",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Gobierno nacional",
+        "url": "https://www.argentina.gob.ar/noticias/se-cumplen-64-anos-de-la-entrada-en-vigencia-del-tratado-antartico",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-16",
+        "title": "Día del Trabajador del Estado",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Gobierno de Tierra del Fuego",
+        "url": "https://www.tierradelfuego.gob.ar/blog/2018/06/25/el-miercoles-27-sera-feriado-para-los-agentes-de-la-administracion-central-y-personal-pomys/",
+        "type": "Descanso sectorial"
+      },
+      {
+        "id": "agenda-f-17",
+        "title": "Aniversario de Río Grande",
+        "scope": "Río Grande",
+        "category": "Identidad e historia",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Aniversario local"
+      },
+      {
+        "id": "agenda-f-18",
+        "title": "Día Provincial de la Integridad Territorial Argentina",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Biblioteca del Poder Judicial",
+        "url": "https://legislacion.justierradelfuego.gov.ar/cgi-bin/koha/opac-detail.pl?biblionumber=31",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-19",
+        "title": "Día de la Industria",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Gobierno nacional",
+        "url": "https://www.argentina.gob.ar/noticias/2-de-septiembre-de-1941-dia-de-la-industria",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-20",
+        "title": "Día Provincial del Montañista y Escalador Fueguino",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Indicadores legislativos",
+        "url": "https://indicadores.ar/legislacion/tierra-del-fuego/ley-1610",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-21",
+        "title": "Día del Maestro",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Gobierno nacional",
+        "url": "https://www.argentina.gob.ar/noticias/11-septiembre-dia-del-maestro",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-22",
+        "title": "Día del Espíritu Antártico",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://buscar.legistdf.gob.ar/?doc=111481",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-23",
+        "title": "Día del Periodismo Fueguino",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Indicadores legislativos",
+        "url": "https://indicadores.ar/legislacion/tierra-del-fuego/ley-1564",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-24",
+        "title": "Día Mundial del Turismo",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Gobierno nacional",
+        "url": "https://www.argentina.gob.ar/noticias/27-de-septiembre-dia-mundial-del-turismo",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-25",
+        "title": "Día del Antiguo Poblador",
+        "scope": "Tolhuin",
+        "category": "Identidad e historia",
+        "source": "Concejo Deliberante de Tolhuin",
+        "url": "https://concejodeliberantetolhuin.gob.ar/ordenanza-municipal-2017/",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-26",
+        "title": "Aniversario de Tolhuin",
+        "scope": "Tolhuin",
+        "category": "Identidad e historia",
+        "source": "Turismo Tierra del Fuego",
+        "url": "https://develop.findelmundo.tur.ar/es/eventos",
+        "type": "Aniversario local"
+      },
+      {
+        "id": "agenda-f-27",
+        "title": "Aniversario de Ushuaia",
+        "scope": "Ushuaia",
+        "category": "Identidad e historia",
+        "source": "Museo Roca",
+        "url": "https://museoroca.cultura.gob.ar/noticia/como-se-formo-la-provincia-de-tierra-del-fuego/",
+        "type": "Aniversario local"
+      },
+      {
+        "id": "agenda-f-28",
+        "title": "Primer izamiento de la bandera argentina en Malvinas",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Normativa provincial",
+        "url": "https://www.argentina.gob.ar/normativa/provincial/ley-841-123456789-0abc-defg-833-1000vvorpyel/actualizacion",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-29",
+        "title": "Día de las Bibliotecas Fueguinas",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://buscar.legistdf.gob.ar/?doc=153744",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-30",
+        "title": "Día del Trabajador Municipal",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Municipio de Tolhuin",
+        "url": "https://tolhuin.gob.ar/comunicado-5/",
+        "type": "Descanso sectorial"
+      },
+      {
+        "id": "agenda-f-31",
+        "title": "Adopción de la bandera provincial",
+        "scope": "Provincial",
+        "category": "Identidad e historia",
+        "source": "Legislatura de Tierra del Fuego",
+        "url": "https://legistdf.gob.ar/lp/leyes/Provinciales/LEYP458.pdf",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-32",
+        "title": "Día del Trabajador Público Provincial",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Radio Fueguina",
+        "url": "https://www.radiofueguina.com/2025/11/el-18-de-noviembre-vuelve-a-ser-feriado-para-la-administracion-publica-provincial/",
+        "type": "Descanso sectorial"
+      },
+      {
+        "id": "agenda-f-33",
+        "title": "Día de la Soberanía Nacional",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Normativa nacional",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835/texto",
+        "type": "Fecha histórica trasladable"
+      },
+      {
+        "id": "agenda-f-34",
+        "title": "Día del Genocidio Selk'nam",
+        "scope": "Provincial",
+        "category": "Identidad e historia",
+        "source": "Normativa provincial",
+        "url": "https://www.argentina.gob.ar/normativa/provincial/ley-1389-123456789-0abc-defg-588-1000vvorpyel/actualizacion",
+        "type": "Feriado provincial"
+      },
+      {
+        "id": "agenda-f-35",
+        "title": "Firma del Tratado Antártico",
+        "scope": "Provincial",
+        "category": "Malvinas y Antártida",
+        "source": "Normativa nacional",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-15802-25713/texto",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-f-36",
+        "title": "Día Nacional del Petróleo",
+        "scope": "Provincial",
+        "category": "Trabajo y comunidad",
+        "source": "Gobierno nacional",
+        "url": "https://www.argentina.gob.ar/noticias/13-de-diciembre-descubrimiento-de-petroleo-en-comodoro-rivadavia-0",
+        "type": "Efeméride"
+      },
+      {
+        "id": "agenda-v-01",
+        "title": "Fiesta Provincial del Ovejero",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-02",
+        "title": "Exposición Ganadera, Comercial, Industrial y Artesanal",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-03",
+        "title": "Vuelta a la Tierra del Fuego",
+        "scope": "Provincial",
+        "category": "Fiestas y eventos",
+        "source": "Municipalidad de Ushuaia",
+        "url": "https://www.ushuaia.gob.ar/noticias/el-intendente-vuoto-se-reunio-con-los-organizadores-de-la-vuelta-a-la-tierra-del-fuego",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-04",
+        "title": "Fiesta Nacional de la Noche Más Larga",
+        "scope": "Ushuaia",
+        "category": "Fiestas y eventos",
+        "source": "Municipalidad de Ushuaia",
+        "url": "https://www.ushuaia.gob.ar/noticias/la-municipalidad-de-ushuaia-se-prepara-para-celebrar-la-fiesta-nacional-de-la-noche-mas-larga-2026",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-05",
+        "title": "Fiesta Nacional del Invierno",
+        "scope": "Ushuaia",
+        "category": "Fiestas y eventos",
+        "source": "Ente Patagonia Argentina",
+        "url": "https://patagonia.gob.ar/organice-su-viaje/calendario-anual-patagonia/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-06",
+        "title": "Río Grande se Prende",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-07",
+        "title": "Gran Premio de la Hermandad",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-08",
+        "title": "Marcha Blanca",
+        "scope": "Ushuaia",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Tierra del Fuego",
+        "url": "https://fdm.tierradelfuego.org.ar/es/eventos",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-09",
+        "title": "Festival de Aves Playeras",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-10",
+        "title": "Feria de Colectividades Extranjeras",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-11",
+        "title": "Fiesta de las Provincianías",
+        "scope": "Ushuaia",
+        "category": "Fiestas y eventos",
+        "source": "Radio Provincia",
+        "url": "https://radioprovinciatdf.com.ar/provincial-2/2026/11/09/la-fiesta-de-las-provincianias-llegara-al-centro-cultural-esther-fadul-el-sabado-14-de-noviembre",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-12",
+        "title": "Fiesta Provincial de la Lenga Fueguina",
+        "scope": "Tolhuin",
+        "category": "Fiestas y eventos",
+        "source": "Municipio de Tolhuin",
+        "url": "https://tolhuin.gob.ar/se-conocio-el-cronograma-de-la-22-fiesta-provincial-de-la-lenga-fueguina-en-tolhuin/",
+        "type": "Fecha variable"
+      },
+      {
+        "id": "agenda-v-13",
+        "title": "Fiesta del Róbalo",
+        "scope": "Río Grande",
+        "category": "Fiestas y eventos",
+        "source": "Turismo Río Grande",
+        "url": "https://turismo.riogrande.gob.ar/agenda/",
+        "type": "Fecha variable"
+      }
+    ]
+  },
+  "census": {
+    "year": 2022,
+    "coverage": {
+      "radios": 238,
+      "matched": 235,
+      "missing": [
+        "940150202",
+        "940210101",
+        "940280101"
+      ]
+    },
+    "byDepartment": {
+      "Río Grande": 113,
+      "Tolhuin": 17,
+      "Ushuaia": 106,
+      "Islas del Atlántico Sur": 1,
+      "Antártida Argentina": 1
+    },
+    "indicators": [
+      {
+        "group": "Población",
+        "label": "Población en hogares familiares",
+        "unit": "personas",
+        "source": "Población total (en hogares familiares).",
+        "denominator": null
+      },
+      {
+        "group": "Población",
+        "label": "Densidad de población (hogares familiares)",
+        "unit": "personas/km²",
+        "source": "Población total (en hogares familiares).",
+        "denominator": "Superficie en km² de Poblaciones"
+      },
+      {
+        "group": "Población",
+        "label": "Personas de 0 a 17 años",
+        "unit": "% de personas en hogares familiares",
+        "source": "Población de 0 a 17 años.",
+        "denominator": "Población total (en hogares familiares)."
+      },
+      {
+        "group": "Población",
+        "label": "Personas de 18 a 29 años",
+        "unit": "% de personas en hogares familiares",
+        "source": "Población de 18 a 29 años.",
+        "denominator": "Población total (en hogares familiares)."
+      },
+      {
+        "group": "Población",
+        "label": "Personas de 65 años y más",
+        "unit": "% de personas en hogares familiares",
+        "source": "Población de 65 años y más",
+        "denominator": "Población total (en hogares familiares)."
+      },
+      {
+        "group": "Hogares y vivienda",
+        "label": "Hogares",
+        "unit": "hogares",
+        "source": "Total de hogares",
+        "denominator": null
+      },
+      {
+        "group": "Hogares y vivienda",
+        "label": "Hogares con NBI",
+        "unit": "% de hogares",
+        "source": "Hogares con al menos un indicador NBI",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Hogares y vivienda",
+        "label": "Hacinamiento (más de 2 personas por cuarto)",
+        "unit": "% de hogares",
+        "source": "Hogares con hacinamiento (más de 2 personas por cuarto)",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Hogares y vivienda",
+        "label": "Hacinamiento crítico (más de 3 por cuarto)",
+        "unit": "% de hogares",
+        "source": "Hogares con hacinamiento crítico (más de 3 personas por cuarto)",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Hogares y vivienda",
+        "label": "Hogares inquilinos",
+        "unit": "% de hogares",
+        "source": "Hogares inquilinos de la vivienda",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Hogares y vivienda",
+        "label": "Hogares propietarios",
+        "unit": "% de hogares",
+        "source": "Hogares propietarios de la vivienda",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Servicios",
+        "label": "Sin agua de red pública para beber y cocinar",
+        "unit": "% de hogares",
+        "source": "Hogares sin agua para beber y cocinar proveniente de red pública",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Servicios",
+        "label": "Sin cañería de agua en la vivienda",
+        "unit": "% de hogares",
+        "source": "Hogares sin cañería de agua en la vivienda",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Servicios",
+        "label": "Sin cloaca",
+        "unit": "% de hogares",
+        "source": "Hogares sin cloaca",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Servicios",
+        "label": "Sin cielorraso",
+        "unit": "% de hogares",
+        "source": "Hogares sin cielorraso",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Servicios",
+        "label": "Garrafa o leña como combustible principal de cocina",
+        "unit": "% de hogares",
+        "source": "Hogares con garrafa o leña como combustible usado principalmente para cocinar",
+        "denominator": "Total de hogares"
+      },
+      {
+        "group": "Educación",
+        "label": "Secundaria completa o más (18 años y más)",
+        "unit": "% de personas de 18 años y más",
+        "source": "Población de 18 y más con secundaria completa o más",
+        "denominator": "Población de 18 años y más."
+      },
+      {
+        "group": "Educación",
+        "label": "Primaria incompleta o menos (18 años y más)",
+        "unit": "% de personas de 18 años y más",
+        "source": "Población de 18 y más con primaria incompleta o menos",
+        "denominator": "Población de 18 años y más."
+      },
+      {
+        "group": "Educación",
+        "label": "Asistencia escolar (6 a 12 años)",
+        "unit": "% de personas de 6 a 12 años",
+        "source": "Población de 6 a 12 que asiste",
+        "denominator": "Población de 6 a 12 años."
+      },
+      {
+        "group": "Educación",
+        "label": "Asistencia escolar (13 a 17 años sin secundaria completa)",
+        "unit": "% de personas de 13 a 17 años sin secundaria completa",
+        "source": "Población de 13 a 17 sin secundaria completa que asiste",
+        "denominator": "Población de 13 a 17 sin secundaria completa"
+      },
+      {
+        "group": "Salud",
+        "label": "Obra social o prepaga (incluye PAMI)",
+        "unit": "% de personas en hogares familiares",
+        "source": "Obra social o prepaga (incluye PAMI)",
+        "denominator": "Población total (en hogares familiares)."
+      },
+      {
+        "group": "Salud",
+        "label": "Programas o planes estatales de salud",
+        "unit": "% de personas en hogares familiares",
+        "source": "Programas o planes estatales de salud",
+        "denominator": "Población total (en hogares familiares)."
+      },
+      {
+        "group": "Salud",
+        "label": "Solo salud pública",
+        "unit": "% de personas en hogares familiares",
+        "source": "Solo salud pública",
+        "denominator": "Población total (en hogares familiares)."
+      }
+    ],
+    "source": {
+      "title": "De Grande, Pablo y Salvia, Agustín. Indicadores del Censo Nacional de Población, Hogares y Viviendas, 2022",
+      "url": "https://poblaciones.org/@257701",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "updated": "29/04/2025",
+      "method": "Procesamiento de REDATAM INDEC por Poblaciones, según Metadatos.docx."
+    },
+    "geography": {
+      "title": "INDEC, radios censales 2022, capa geonode:radios_censales2",
+      "url": "https://geonode.indec.gob.ar/layers/geonode:radios_censales2/metadata_detail",
+      "license": "Licencia específica no indicada en GeoNode. Los metadatos oficiales contemplan publicación con atribución a INDEC (2022), Cartografía y códigos geográficos del Sistema Estadístico Nacional; cartografía para fines estadísticos."
+    }
+  },
+  "neighborhoodReference": {
+    "rawFeatures": 293,
+    "sourceTimestamp": "2026-11-26T04:34:39.841Z",
+    "limits": "Conteo bruto antes de deduplicación y exclusiones; geometrías de referencia, no unidad estadística certificada."
+  },
+  "criteria": {
+    "total": 23,
+    "byCategory": {
+      "Editorial": 15,
+      "Core": 8
+    },
+    "limits": "Pautas editoriales y metodológicas; no evidencia externa."
+  }
+}
