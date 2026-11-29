@@ -11,9 +11,9 @@ const report={node:process.version,platform:platform()+' '+arch(),cpu:cpus()[0].
   fixtures:digest(JSON.stringify(fixtures)),screens:{}};
 let browser;
 try {
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
-  report.chromium=browser.version();
   for(const [screen,options] of Object.entries({desktop:{viewport:{width:1440,height:900}},mobile:{...devices['Pixel 7'],viewport:{width:390,height:844}}})){
+    browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:JSON.parse(process.env.PRONOIA_CHROMIUM_ARGS||'[]')});
+    report.chromium=browser.version();
     const context=await browser.newContext({...options,...contextOptions});
     await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
     const page=await context.newPage();
@@ -74,6 +74,7 @@ try {
     if(errors.length)throw Error('Excepciones de aplicación durante la evaluación: '+errors.join(','));
     report.screens[screen]={indexingMs,summary:summary(rows),rows};
     await context.close();
+    await browser.close();browser=undefined;
   }
   writeFileSync(process.argv[2]||'eval-retrieval.json',JSON.stringify(report,null,2)+'\n');
 }finally{
