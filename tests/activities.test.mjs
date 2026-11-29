@@ -61,3 +61,15 @@ test('Actividades: ruta independiente y CSP exacta, sin relajar seguridad',async
  assert.match(csp,/connect-src 'none'/);
  assert.doesNotMatch(csp,/script-src[^;]*unsafe-inline/);
 });
+
+test('Actividades: comunicación posterior y piezas completas aun con descripción futura',()=>{
+ assert.match(activityScript,/Toda esta página se redacta desde la perspectiva posterior a la actividad/);
+ assert.match(activityScript,/Incluso si la descripción está en futuro/);
+ assert.match(activityScript,/publicar únicamente después de confirmar que ocurrió/);
+ assert.match(activityScript,/Narrá la actividad en pasado/);
+ assert.match(activityScript,/texto oral completo, listo para decir frente a cámara/);
+ assert.match(activityScript,/publicación terminada y autónoma/);
+ assert.match(activityScript,/No inventes declaraciones, cifras, asistentes, acuerdos, reclamos, compromisos ni resultados/);
+ assert.match(activityScript,/No adaptar mensajes políticos a perfiles demográficos ni preferencias electorales/);
+ assert.doesNotMatch(activityScript,/el tiempo verbal correspondiente/);
+});
