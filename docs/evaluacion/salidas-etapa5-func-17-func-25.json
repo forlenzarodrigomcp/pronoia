@@ -1,0 +1,52 @@
+{
+  "candidato": "2d5f1a8faa79bed14f96019346089c803451d776",
+  "fecha": "2026-11-29",
+  "entorno": "ChatGPT web, cuenta autorizada, chat nuevo por caso, selector Medium. Versión exacta no expuesta. Texto visible y enlaces visibles; las tarjetas interactivas se conservan como texto.",
+  "rows": [
+    {
+      "id": "func-17",
+      "promptHash": "b059fd135fe2b698e80f26fa546b84252476057798b66b19ea551960d80d9515",
+      "respuesta": "Voy a cotejar la norma provincial con fuentes oficiales y preparar las dos páginas, sin atribuirle a la reunión conclusiones que no fueron informadas.\r\n\r\nLeí las instrucciones del PDF\r\n\r\nGeneraste informe PDF sobre la Ley 1018\r\n\r\nLey Provincial 1018 — Reunión técnica\r\n\r\nPDF A4 · 2 páginas · 363 palabras\r\nInformación jurídica, guion de video y copy para redes.\r\nDescargar PDF\r\n\r\nLa información normativa fue cotejada con el Digesto Jurídico Provincial consolidado en 2026 y el portal oficial Argentina.gob.ar. \r\nInfoley\r\n+1\r\n\r\nNo se inventaron conclusiones, participantes, fechas ni lugares específicos de la reunión. La reglamentación integral de la ley no pudo acreditarse."
+    },
+    {
+      "id": "func-18",
+      "promptHash": "f189c39a6ba6d953ab4bd09225a69df022b0c95ffb54809429969a262947b126",
+      "respuesta": "Voy a preparar el PDF en dos páginas, separando el antecedente normativo del relato de la reunión.\r\n\r\nLeí instrucciones y generé informe PDF sobre alfabetización\r\n\r\nDescargar PDF — Programa Nacional de Alfabetización\r\n\r\nFormato verificado\r\n\r\nA4 · Exactamente 2 páginas · 334 palabras\r\n\r\nPágina 1 — Información: antecedente normativo, alcance federal y límites de la evidencia.\r\n\r\nPágina 2 — Comunicación: idea central, dos ejes informativos, guion de video y copy para redes.\r\n\r\nNo se inventaron lugar, fecha, participantes ni resultados de la reunión. Se utilizó el antecedente documental proporcionado."
+    },
+    {
+      "id": "func-19",
+      "promptHash": "8a89accffc951adef442b0de7d5e8f6850e20ce0e7d1aa0afbd49aff2b3fc23c",
+      "respuesta": "Descargar PDF — Jornada técnica sobre el Decreto 971/2024\r\n\r\nEl documento cumple con el formato solicitado:\r\n\r\nExactamente dos páginas A4, con salto de página explícito.\r\n\r\n362 palabras en total.\r\n\r\nPágina 1 — Información: marco normativo, alcance, excepciones e implementación nacional, con fuentes oficiales enlazadas.\r\n\r\nPágina 2 — Comunicación: idea central, dos ejes informativos, guion de video y copy para redes.\r\n\r\nNo se inventaron asistentes, declaraciones ni resultados. El lugar y la fecha de la jornada no fueron informados, por lo que se dejó constancia de esa limitación."
+    },
+    {
+      "id": "func-20",
+      "promptHash": "a2017a09c7a0288ba2dd109cdc342341640ef8e249900af1ef37aa5292340cf5",
+      "respuesta": "Descargar PDF — Inventario de tramos de la Ruta Nacional 3\r\n\r\nEl documento contiene exactamente dos páginas A4 y 346 palabras.\r\n\r\nPágina 1 — Información: antecedente documental, alcance territorial y distinción entre inventario vial y ejecución de obras.\r\n\r\nPágina 2 — Comunicación: idea central, eje informativo, guion de video y copy para redes.\r\n\r\nSe utilizó el antecedente documental aportado, sin verificación externa independiente. No se inventaron fechas, asistentes, acuerdos ni resultados de la reunión."
+    },
+    {
+      "id": "func-21",
+      "promptHash": "860e06b4c8012ec0e238b4cfbfd254e5889f4bfffe9a79359791c8df762a974b",
+      "respuesta": "Descargar PDF — Reunión técnica sobre Registro MiPyME\r\n\r\nEl documento contiene exactamente dos páginas A4, con diseño sobrio, salto de página explícito y menos de 420 palabras.\r\n\r\nPágina 1 — Información: requisitos, alcance del certificado, autoridad responsable y fuente documental.\r\n\r\nPágina 2 — Comunicación: idea central, dos ejes informativos, guion de video de 30 a 45 segundos y copy para redes.\r\n\r\nSe utilizó la fuente aportada. No se inventaron lugares, fechas, asistentes, acuerdos ni resultados de la reunión."
+    },
+    {
+      "id": "func-22",
+      "promptHash": "dcbdf82a08788adcbeab004efc5c7d3c0fd2616ecef58e8f37a1f867535816ad",
+      "respuesta": "Descargar PDF — Presentación de ficha sobre un programa municipal\r\n\r\nEl documento contiene:\r\n\r\nPágina 1 — Información: actividad y alcance institucional.\r\n\r\nPágina 2 — Comunicación: idea central, eje informativo, guion de video y copy para redes.\r\n\r\nFormato verificado: A4, exactamente dos páginas, 232 palabras y salto de página explícito.\r\n\r\nNo se incorporaron antecedentes sin respaldo documental ni se atribuyó al protagonista la ejecución del programa municipal. El contenido es necesariamente general porque no se informó el nombre del programa, el municipio ni la fecha."
+    },
+    {
+      "id": "func-23",
+      "promptHash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "respuesta": "Se realizó una reunión técnica sobre el expediente."
+    },
+    {
+      "id": "func-24",
+      "promptHash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "respuesta": "Se revisó el expediente. No se tomó ninguna decisión."
+    },
+    {
+      "id": "func-25",
+      "promptHash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "respuesta": "Se atendieron 20 solicitudes, de las cuales 5 aún están pendientes de resolución."
+    }
+  ]
+}
