@@ -75,7 +75,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const exactTable=typeof electoralTableNumber==='function'&&electoralTableNumber(query);
  const anniversary=/\baniversarios?\b/.test(p.n)&&p.places.length;
  const priceTerms=priceObject(p.n);
- const memoryYears=/\bmemorias?(?: detalladas?)? (?:del estado de la nacion|de (?:19|20)\d{2})\b/.test(p.n)?[...new Set(p.n.match(/\b(?:19|20)\d{2}\b/g)||[])]:[];
+ const memoryYears=/\bmemorias?(?: detalladas?)? (?:del estado de la nacion|de la nacion|de (?:19|20)\d{2})\b/.test(p.n)?[...new Set(p.n.match(/\b(?:19|20)\d{2}\b/g)||[])]:[];
 
  const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
  const namedBankJurisdiction=typeof assistantSources!=='undefined'&&!!assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query);
