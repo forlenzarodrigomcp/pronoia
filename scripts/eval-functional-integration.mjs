@@ -52,5 +52,5 @@ try{
   await context.close();await browser.close();browser=undefined;
  }
  writeFileSync(process.argv[2]||'functional-integration.json',JSON.stringify(report,null,2)+'\n');
- if(Object.values(report.screens).some(s=>s.appErrors.length||s.rows.some(r=>!r.checks.contract||!r.checks.material||!r.checks.uniqueEvidence||!r.checks.resolved)))throw Error('Functional integration invariants failed; inspect metadata.');
+ if(Object.values(report.screens).some(s=>s.appErrors.length||s.rows.some(r=>Object.values(r.checks).some(ok=>!ok))))throw Error('Functional integration checks failed; inspect metadata.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
