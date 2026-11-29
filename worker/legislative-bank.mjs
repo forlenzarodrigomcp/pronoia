@@ -53,7 +53,7 @@ export const bankScript=String.raw`(()=>{
 const page=document.getElementById('legislativo');if(!page)return;
 const normBank=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const words=s=>normBank(s).match(/[a-z0-9]+/g)||[];
-const stop=new Set('que cuales cual como hay existe existen hubo quien quienes el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca proyecto proyectos ley leyes legislacion legislativo legislativa legislatura legislaturas provincia provincias provincial provinciales antecedentes antecedente banco presentado presentados presentacion'.split(' '));
+const stop=new Set('que cuales cual como hay existe existen hubo quien quienes el la los las en de del y o a un una unos unas por para se sobre con al me quiero saber buscar ver dame acerca proyecto proyectos iniciativa iniciativas propuesta propuestas ley leyes legislacion legislativo legislativa legislatura legislaturas provincia provincias provincial provinciales antecedentes antecedente banco presentado presentados presentacion busco busca localiza localizá necesito plantea plantean propone proponen'.split(' '));
 const terms=s=>words(s).filter(x=>!stop.has(x));
 const q=id=>document.getElementById('leg-'+id), records=[...page.querySelectorAll('.leg-record')], groups=[...page.querySelectorAll('.leg-group')];
 const docs=records.map(r=>{
@@ -107,14 +107,18 @@ function jurisdictionProfile(query,level=''){
 }
 function search(query,limit=8){
  const n=normBank(query);
- if(!/\b(proyectos?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|ordenanzas?|concejales?|concejos?|antecedentes? normativos?|banco)\b/.test(n))return [];
+ if(!/\b(proyectos?|iniciativas?|propuestas?|legislativ[oa]s?|legislaturas?|expedientes?|leyes|ley|ordenanzas?|concejales?|concejos?|antecedentes? normativos?|banco)\b/.test(n))return [];
  const level=/\b(municipal(?:es)?|ordenanzas?|concejales?|concejos?)\b/.test(n)?'Municipal':/\bprovincial(?:es)?\b/.test(n)?'Provincial':'';
  const scope=jurisdictionProfile(query,level);
  const ignored=scope.ignored;
  const party=/\blla\b|\bla libertad avanza\b/.test(n);
  const ts=terms(query).filter(t=>!ignored.has(t)&&!['municipal','municipales','ordenanza','ordenanzas','concejo','concejos','concejal','concejales','deliberante','deliberantes','lla','libertad','avanza'].includes(t));
  if(!ts.length&&!scope.specified&&!level&&!party){if(!/\bbanco legislativo\b/.test(n))return [];return docs.filter(d=>d.r.dataset.source==='Oficial').slice(0,limit).map(item);}
- return docs.filter(d=>scope.allows(d.r.dataset.juris)&&(!level||(d.r.dataset.level||'Provincial')===level)&&(!party||d.r.dataset.party==='La Libertad Avanza'||/\blla\b|\bla libertad avanza\b/.test(normBank(d.body)))).map(d=>({d,score:ts.reduce((n,t)=>n+(has(d,t)?1+(words(d.title).includes(t)?2:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>item(x.d));
+ const ranked=docs.filter(d=>scope.allows(d.r.dataset.juris)&&(!level||(d.r.dataset.level||'Provincial')===level)&&(!party||d.r.dataset.party==='La Libertad Avanza'||/\blla\b|\bla libertad avanza\b/.test(normBank(d.body)))).map(d=>({d,score:ts.reduce((n,t)=>n+(has(d,t)?1+(words(d.title).includes(t)?2:0):0),0)})).filter(x=>!ts.length||x.score>0).sort((a,b)=>b.score-a.score);
+ // For a named jurisdiction, retain topical matches relative to its own strongest result.
+ // A cross-jurisdiction comparison must not suppress the weaker jurisdiction.
+ const best=new Map();for(const x of ranked)if(!best.has(x.d.r.dataset.juris))best.set(x.d.r.dataset.juris,x.score);
+ return ranked.filter(x=>!scope.specified||!ts.length||x.score>=Math.max(1,best.get(x.d.r.dataset.juris)*.5)).slice(0,limit).map(x=>item(x.d));
 }
 if(typeof registerAssistantSource==='function')registerAssistantSource('banco-legislativo',{search,matchesJurisdiction:query=>jurisdictionProfile(query).specified});
 if(typeof researchReference==='function'){const old=researchReference;researchReference=function(entry){return entry?.sourceId==='banco-legislativo'?entry.referenceText+'\nSección de Pronoia: '+location.origin+location.pathname+'#legislativo':old(entry);};}
