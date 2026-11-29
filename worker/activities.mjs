@@ -4,15 +4,25 @@ export const activityScript=String.raw`(()=>{
 
 const q=id=>document.getElementById('act-'+id);
 if(!document.getElementById('actividades'))return;
-const QUESTION='Elaborá un archivo descargable, preferentemente PDF A4 (o DOCX si no podés generar PDF), de exactamente dos páginas, con salto de página explícito y diseño sobrio, legible y escaneable. Máximo 420 palabras en total. Página 1 — INFORMACIÓN: contexto breve de la actividad, hasta tres datos relevantes con fuente y período en línea, antecedentes y problemáticas documentadas, propuestas e iniciativas relacionadas que consten en las fuentes. Página 2 — COMUNICACIÓN: idea central, hasta dos ejes informativos, guion informativo de video de 30 a 45 segundos y copy breve para redes. Toda esta página se redacta desde la perspectiva posterior a la actividad, nunca como convocatoria, agenda, plan de acción o recomendación sobre qué decir. Incluso si la descripción está en futuro, prepará un borrador anticipado para publicar únicamente después de confirmar que ocurrió; identificá ese carácter una sola vez fuera de las piezas, sin contaminar el guion ni el copy. Narrá la actividad en pasado y reservá el presente para hechos vigentes. No uses hoy, ayer ni fechas relativas si no están confirmadas. GUION: entregá el texto oral completo, listo para decir frente a cámara, en primera persona del protagonista según el relato del usuario; no escribas instrucciones de grabación, sugerencias, escenas, preguntas al usuario ni un esquema de frases. COPY: entregá una publicación terminada y autónoma, breve, en el mismo marco temporal, no una descripción de lo que debería publicarse. Empezá por el hecho concreto y explicá su relevancia con información pertinente; evitá fórmulas vacías, repeticiones, solemnidad y cierres de relleno. Diferenciá hechos confirmados de antecedentes generales y no atribuyas a la actividad hechos que solo figuran en las fuentes. No inventes declaraciones, cifras, asistentes, acuerdos, reclamos, compromisos ni resultados. Omití datos no sustentados. No incluyas apartados de verificación, listas de pendientes, advertencias metodológicas repetitivas ni marcadores de comprobación en el documento final. No adaptar mensajes políticos a perfiles demográficos ni preferencias electorales. Redacción argentina, clara y concisa. No agregues portada, introducción, anexos ni conclusión de relleno. Separá información aportada por el usuario de evidencia documental. Si no podés crear archivos, entregá los dos bloques claramente separados para copiar.';
-let description='',hits=[],selected=new Set();
+const QUESTION='Elaborá un archivo descargable, preferentemente PDF A4 (o DOCX si no podés generar PDF), de exactamente dos páginas, con salto de página explícito y diseño sobrio, legible y escaneable. Máximo 420 palabras en total. Página 1 — INFORMACIÓN: abrí con el tema concreto y el lugar de la actividad. Priorizá hasta tres antecedentes directamente vinculados al tema: datos con fuente, período, ámbito y universo; problemáticas documentadas y medidas, programas o iniciativas pertinentes que consten en las fuentes, distinguiendo vigencia y jurisdicción. Diferenciá el relato de los participantes de los hechos verificados: una atribución de responsabilidad o una percepción relatada no prueba causalidad ni representa a todo el barrio. No sustituyas evidencia por discursos, citas de dirigentes, consignas ni datos económicos generales ajenos al tema. Si solo existe información municipal, departamental, provincial o nacional, identificá ese alcance; no la presentes como información del barrio. Si faltan antecedentes pertinentes, indicá en una frase qué no está documentado en lugar de rellenar. No elabores recomendaciones para persuadir a participantes según sus opiniones políticas. Página 2 — COMUNICACIÓN: idea central, hasta dos ejes informativos, guion informativo de video de 30 a 45 segundos y copy breve para redes. Toda esta página se redacta desde la perspectiva posterior a la actividad, nunca como convocatoria, agenda, plan de acción o recomendación sobre qué decir. Incluso si la descripción está en futuro, prepará un borrador anticipado para publicar únicamente después de confirmar que ocurrió; identificá ese carácter una sola vez fuera de las piezas, sin contaminar el guion ni el copy. Narrá la actividad en pasado y reservá el presente para hechos vigentes. No uses hoy, ayer ni fechas relativas si no están confirmadas. GUION: entregá el texto oral completo, listo para decir frente a cámara, en primera persona del protagonista según el relato del usuario; no escribas instrucciones de grabación, sugerencias, escenas, preguntas al usuario ni un esquema de frases. COPY: entregá una publicación terminada y autónoma, breve, en el mismo marco temporal, no una descripción de lo que debería publicarse. Empezá por el hecho concreto y explicá su relevancia con información pertinente; evitá fórmulas vacías, repeticiones, solemnidad y cierres de relleno. Diferenciá hechos confirmados de antecedentes generales y no atribuyas a la actividad hechos que solo figuran en las fuentes. No inventes declaraciones, cifras, asistentes, acuerdos, reclamos, compromisos ni resultados. Omití datos no sustentados. No incluyas apartados de verificación, listas de pendientes, advertencias metodológicas repetitivas ni marcadores de comprobación en el documento final. No adaptar mensajes políticos a perfiles demográficos ni preferencias electorales. Redacción argentina, clara y concisa. No agregues portada, introducción, anexos ni conclusión de relleno. Separá información aportada por el usuario de evidencia documental. Si no podés crear archivos, entregá los dos bloques claramente separados para copiar.';
+let description='',searchTopic='',hits=[],selected=new Set();
 if(typeof registerAssistantSource==='function')registerAssistantSource('actividades-locales',{search:()=>[]});
 if(typeof researchReference==='function'){const previous=researchReference;researchReference=function(entry){return entry?.sourceId==='actividades-locales'?entry.referenceText:previous(entry);};}
 function node(tag,s){const e=document.createElement(tag);if(s!==undefined)e.textContent=s;return e;}
 function status(s){q('status').textContent=s;}
+function activitySearchTopic(value){
+ const n=String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const explicit=n.match(/\b(?:para (?:hablar|conversar|dialogar|discutir|trabajar|informar|debatir) (?:de|sobre|acerca de)|(?:reunion|encuentro|charla|visita|taller) (?:sobre|acerca de|de)|tema(?: principal)?\s*:)\s*([^.!?;\n]+)/);
+ if(!explicit)return value;
+ const subject=explicit[1].split(/[,;]|\b(?:pero|aunque|sin embargo|no obstante|estaban|estan|estuvieron|se quejaron|me dijeron|nos dijeron|porque creian|porque creen)\b/)[0].trim();
+ if(!subject||/^(?:vecinos|trabajo|equipo|prensa|la tarde|la manana)$/.test(subject))return value;
+ const places=['margen sur','rio grande','ushuaia','tolhuin','tierra del fuego'].filter(p=>n.includes(p));
+ return [...new Set([subject,...places])].join(' ');
+}
 function retrieve(){
  if(typeof searchAssistantSources!=='function')return [];
- const items=searchAssistantSources(description,6,null,()=>true,()=>true,'activity');
+ searchTopic=activitySearchTopic(description);
+ const items=searchAssistantSources(searchTopic,6,null,()=>true,()=>true,'activity');
  return items.map(item=>({label:item.title+' · '+item.label,reference:researchReference(item)}));
 }
 function renderSources(){
@@ -30,7 +40,7 @@ function send(){
  if(typeof setAssistantContext!=='function'){status('El asistente no está disponible.');return;}
  const sources=hits.filter((_,i)=>selected.has(i));
  const body='Descripción de la actividad, aportada por el usuario y no verificada:\n'+description;
- const referenceText=body+'\nNo constituye encuesta ni certificación territorial.\n\nANTECEDENTES DOCUMENTALES\n'+(sources.length?sources.map((r,i)=>'ANTECEDENTE '+(i+1)+'\n'+r.reference).join('\n\n---\n\n'):'Sin coincidencias seleccionadas. Omitir cifras y hechos no sustentados.');
+ const referenceText=body+'\nTema de búsqueda documental: '+searchTopic+'\nLa búsqueda no certifica la pertinencia de cada coincidencia. No constituye encuesta ni certificación territorial.\n\nANTECEDENTES DOCUMENTALES\n'+(sources.length?sources.map((r,i)=>'ANTECEDENTE '+(i+1)+'\n'+r.reference).join('\n\n---\n\n'):'Sin coincidencias seleccionadas. Omitir cifras y hechos no sustentados.');
  if(setAssistantContext({title:'Preparación de actividades',label:'Ficha de dos páginas',body,referenceText,sourceId:'actividades-locales'},QUESTION))status('Consulta preparada. Revisala y abrila en ChatGPT.');
 }
 q('generate').addEventListener('click',()=>{
@@ -40,7 +50,7 @@ q('generate').addEventListener('click',()=>{
  status(hits.length+' antecedentes encontrados.');send();
 });
 q('send').addEventListener('click',send);
-q('description').addEventListener('input',()=>{description='';hits=[];selected.clear();renderSources();status('');});
+q('description').addEventListener('input',()=>{description='';searchTopic='';hits=[];selected.clear();renderSources();status('');});
 const legacyKey='pronoia:tdf:activities:v1';
 try{q('archive').hidden=localStorage.getItem(legacyKey)===null;}catch(e){}
 q('export').addEventListener('click',()=>{
