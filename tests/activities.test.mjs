@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {activityModelScript} from '../worker/activity-model.mjs';
 import {activityScript,renderActivities} from '../worker/activities.mjs';
 import {serve} from '../worker/serve.mjs';
+import {retrieval} from '../worker/documental/retrieval.mjs';
 const model=vm.runInNewContext(activityModelScript+'\n;({actRecord,actDate,actLoad,actList,actContext})');
 const now='2026-11-28T10:00:00Z';
 const valid={title:'Visita de prueba',date:'2026-12-04',time:'10:30',place:'Ushuaia',type:'Visita a establecimiento',state:'Prevista',topic:'Educación',location:'Edificio ficticio',objective:'Relevar servicios',notes:'Observación de prueba'};
@@ -35,14 +36,14 @@ test('Actividades: contexto explícito distingue origen y no certifica territori
  assert.match(item.body,/pendientes de comprobación/);
  assert.match(activityScript,/setAssistantContext\(\{/);
  assert.match(activityScript,/registerAssistantSource\('actividades-locales',\{search:\(\)=>\[\]\}\)/);
- assert.match(activityScript,/searchAssistantSources\(description,6,null,\(\)=>true,\(\)=>true,'activity'\)/);
+ assert.match(activityScript,/searchAssistantSources\(searchTopic,6,null,\(\)=>true,\(\)=>true,'activity'\)/);
  assert.doesNotMatch(activityScript,/registeredResearch\(/);
  assert.match(activityScript,/exactamente dos páginas/);
  assert.match(activityScript,/Máximo 420 palabras/);
  assert.match(activityScript,/Página 1 — INFORMACIÓN/);
  assert.match(activityScript,/Página 2 — COMUNICACIÓN/);
  assert.match(activityScript,/No incluyas apartados de verificación/);
- assert.match(activityScript,/propuestas e iniciativas relacionadas/);
+ assert.match(activityScript,/medidas, programas o iniciativas pertinentes/);
  assert.match(activityScript,/idea central, hasta dos ejes informativos/);
  assert.doesNotMatch(activityScript,/dos preguntas o pendientes de verificación|usar marcadores de verificación|preguntas para verificar/);
  assert.doesNotMatch(activityScript,/\bfetch\s*\(|__name\s*\(/);
@@ -72,4 +73,17 @@ test('Actividades: comunicación posterior y piezas completas aun con descripci�
  assert.match(activityScript,/No inventes declaraciones, cifras, asistentes, acuerdos, reclamos, compromisos ni resultados/);
  assert.match(activityScript,/No adaptar mensajes políticos a perfiles demográficos ni preferencias electorales/);
  assert.doesNotMatch(activityScript,/el tiempo verbal correspondiente/);
+});
+
+test('Actividades: el asunto explícito precede al contexto y conserva el relato literal',()=>{
+ const extract=activityScript.slice(activityScript.indexOf('function activitySearchTopic('),activityScript.indexOf('function retrieve('));
+ const focus=vm.runInNewContext(extract+';activitySearchTopic');
+ assert.equal(focus('Tengo en Margen Sur una reunión con vecinos para hablar de emprendedurismo pero estaban enojados con Milei porque creían que era su culpa.'),'emprendedurismo margen sur');
+ assert.equal(focus('Reunión sobre educación en Ushuaia.'),'educacion en ushuaia ushuaia');
+ assert.equal(focus('Visito una escuela en Tolhuin.'),'Visito una escuela en Tolhuin.');
+ assert.match(activityScript,/una atribución de responsabilidad o una percepción relatada no prueba causalidad/);
+ assert.match(activityScript,/Tema de búsqueda documental/);
+ assert.match(activityScript,/no la presentes como información del barrio/);
+ assert.match(retrieval,/mode==='activity'&&record.kind==='discurso'/);
+ assert.match(retrieval,/record.label,\.\.\.record.topics/);
 });
