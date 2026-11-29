@@ -245,3 +245,23 @@ test('Intención documental: distingue medidas, discursos solicitados y exclusio
  assert.ok(!ids('Alfabetización','activity').includes('d'));
  assert.ok(ids('Discurso sobre alfabetización','activity').includes('d'));
 });
+
+test('Integración editorial: transformaciones literales no incorporan evidencia ajena',()=>{
+ const box=sandbox();
+ box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
+ const cases=[
+  'Corregí sin agregar información: Se realizó una reunion tecnica sobre el expediente.',
+  'Resumí este comunicado en dos oraciones: Se revisó un expediente. No se tomó una decisión.',
+  'Corregí esta frase sin cambiar las cifras: Se atendieron 20 solicitudes, de las cuales 5 siguen pendientes.',
+  'Pasá a un lenguaje claro: El proyecto fue presentado y su sanción no está acreditada.',
+  'Prepará una síntesis informativa de la siguiente actividad: Se realizó una reunión de trabajo. No se informaron asistentes.',
+  'Corregí: El equipo verificó los datos.'
+ ];
+ for(const material of cases){
+  const prompt=box.creatorPrompt('Libre',material,['EVIDENCIA AJENA']);
+  assert.ok(prompt.includes(material),material);
+  assert.ok(!prompt.includes('EVIDENCIA AJENA'),material);
+ }
+ const enrichment='Corregí y verificá el nombre del instrumento: Decreto 695/2024.';
+ assert.ok(box.creatorPrompt('Libre',enrichment,['EVIDENCIA PERTINENTE']).includes('EVIDENCIA PERTINENTE'));
+});
