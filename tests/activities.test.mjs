@@ -79,7 +79,7 @@ test('Actividades: el asunto explícito precede al contexto y conserva el relato
  const extract=activityScript.slice(activityScript.indexOf('function activitySearchTopic('),activityScript.indexOf('function retrieve('));
  const focus=vm.runInNewContext(extract+';activitySearchTopic');
  assert.equal(focus('Tengo en Margen Sur una reunión con vecinos para hablar de emprendedurismo pero estaban enojados con Milei porque creían que era su culpa.'),'emprendedurismo margen sur');
- assert.equal(focus('Reunión sobre educación en Ushuaia.'),'educacion en ushuaia ushuaia');
+ assert.equal(focus('Reunión sobre educación en Ushuaia.'),'educacion en ushuaia');
  assert.equal(focus('Visito una escuela en Tolhuin.'),'Visito una escuela en Tolhuin.');
  assert.match(activityScript,/una atribución de responsabilidad o una percepción relatada no prueba causalidad/);
  assert.match(activityScript,/Tema de búsqueda documental/);
