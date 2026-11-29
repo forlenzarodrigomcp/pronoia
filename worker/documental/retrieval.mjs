@@ -77,7 +77,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const priceTerms=priceObject(p.n);
  const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
  const namedBankJurisdiction=typeof assistantSources!=='undefined'&&!!assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query);
- const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley|expedientes?|ordenanzas?)\b/.test(p.n)||namedBankJurisdiction&&/\bproyectos?\b/.test(p.n);
+ const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley|expedientes?|ordenanzas?)\b/.test(p.n)||namedBankJurisdiction&&/\b(proyectos?|iniciativas?|propuestas?)\b/.test(p.n);
  const placeNames={rg:'Río Grande',ush:'Ushuaia',tol:'Tolhuin'};
  const source=only||(exactTable?'mesa-electoral':radio?'censo2022':null)||(anniversary?'agenda-fueguina':charter?'normativa':legislative&&!legal.length?'banco-legislativo':null);
  const budget=mode==='activity'?6000:p.budget;
