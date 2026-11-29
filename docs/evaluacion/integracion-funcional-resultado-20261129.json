@@ -1,0 +1,660 @@
+{
+  "build": "bd107b10-954d-4370-b9e9-aae690a67c86",
+  "candidate": "a3a9452d512521955d9f6207b390f40cb30dae4b",
+  "scope": "Metadatos recuperados del log. Aprobación de invariantes, no pertinencia exhaustiva ni generación.",
+  "n": 60,
+  "rows": [
+    {
+      "screen": "desktop",
+      "id": "func-01",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "hash": "edd747a990c565a8489c419b6705e34453bef25fd7bbae54f1c1e9b795925156",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-02",
+      "ids": [
+        "gestion-nacional:regla-fiscal-propuesta",
+        "gestion-nacional:sesiones-2025",
+        "gestion-nacional:sesiones-2024"
+      ],
+      "hash": "154659908e26762945a6edc5065ac13c772c122f1608d23ff1f1293a2f2eea61",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-03",
+      "ids": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "hash": "0ffbba550603cd293508b478217f0229d47c1c84df8e946ecc0d6a25f19880d4",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-04",
+      "ids": [
+        "gestion-nacional:fiscal-spn-2025",
+        "gestion-nacional:sesiones-2025",
+        "gestion-nacional:fiscal-apn-2025",
+        "fundacion-libertad:Caja policial",
+        "fundacion-libertad:1. Marco fiscal y riesgo previsional policial",
+        "gestion-nacional:regla-fiscal-propuesta",
+        "fundacion-libertad:Fiscal y transparencia",
+        "gestion-nacional:asuncion-2023"
+      ],
+      "hash": "148e996cf8f0b82e8c0d505a33766d040bbb9b1a9d95fa2f81e28e31c4a7517e",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-05",
+      "ids": [
+        "gestion-nacional:memoria-2024",
+        "gestion-nacional:memoria-2025",
+        "gestion-nacional:memoria-2023",
+        "gestion-nacional:ipc-2025"
+      ],
+      "hash": "d9e115a2ac92c47c7ced950799a9b7747c6afa4942b281abdc3c1a76fcbb5de8",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-06",
+      "ids": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "hash": "cca3b39a93c8b69a0d506663f59d0ae5d147e5608610f59026f94fb54ca272d1",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-07",
+      "ids": [
+        "gestion-nacional:puerto-plan",
+        "puerta:11 · Puerto de Ushuaia",
+        "puerta:Puerto de Ushuaia: situación normativa",
+        "puerta:13 · Puerto Río Grande"
+      ],
+      "hash": "014afe312a9fb58942364628bf876abec75f88c4b7c14ed7f0341d00a9437942",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-08",
+      "ids": [
+        "gestion-nacional:pobreza-eph",
+        "gestion-nacional:pobreza-alternativa",
+        "gestion-nacional:empleo-serie"
+      ],
+      "hash": "8fcf1b28545e736b53aca3b29219a9ec27645eca16781a5bb5c1ce52b849af1e",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-09",
+      "ids": [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ],
+      "hash": "793f0ddba698ada49b93351cfbe3b79bec1ccc91f95cc7f9db3a951e7d8bab55",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-10",
+      "ids": [
+        "censo2022:Solo salud pública · Departamento Río Grande",
+        "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Río Grande",
+        "salud:Cobertura sanitaria territorial — Río Grande",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tierra del Fuego",
+        "salud:Cobertura sanitaria: personas y sistemas",
+        "salud:¿Cuántas personas tienen cobertura por fuera de OSEF?"
+      ],
+      "hash": "c80a79defdfdb2fac17b34a188365487dc1e4e794328ee84d2cb676bc0f55f79",
+      "passed": true,
+      "manual": true
+    },
+    {
+      "screen": "desktop",
+      "id": "func-11",
+      "ids": [
+        "normativa:Ley provincial 1071 — Obra Social provincial",
+        "salud:OSEF, otras obras sociales y PAMI",
+        "salud:OSEF, otras obras sociales y PAMI"
+      ],
+      "hash": "c32840bed54cdbff212510119e247d55f3e082a9b858364bf56a70ce0745e435",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-12",
+      "ids": [],
+      "hash": "76a0c768cff231415173fe8798859c83bace7155a52506f568275983ce2c1356",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-13",
+      "ids": [],
+      "hash": "87800c2930b9598a66c92a05a347cbb0a13c8b26d78acf8a0a63f99de506b1d4",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-14",
+      "ids": [],
+      "hash": "cd6ef212f36cd7a5b904de7dfe5405932e299b14e25dfb09bb473dc3a9088255",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-15",
+      "ids": [
+        "educación:Asistencia educativa — Ushuaia",
+        "indicadores:Indicadores territoriales comparables — Ushuaia"
+      ],
+      "hash": "63a9b0cc95a10e51b4a23b2e16d32a8bde807166ebefcd90e2268bcf8f2edb43",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-16",
+      "ids": [
+        "salud:Prestaciones en centros de salud",
+        "indicadores:Indicadores territoriales comparables — Tolhuin",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tolhuin"
+      ],
+      "hash": "d5cc64bf837cf3b0fe023475988f2bac324634b8c99583f133482b36c9cf751a",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-17",
+      "ids": [
+        "normativa:Ley provincial 1018 — Sistema educativo"
+      ],
+      "hash": "2eb78971237c1c176b18f397b2d992b593abec3cf6d710130427c0e6aecfbe13",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-18",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "hash": "df67776373a551ff9ad60a7374d3c498613187da6823b4d78f1959084c3ec909",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-19",
+      "ids": [
+        "gestion-nacional:simplificacion-2024"
+      ],
+      "hash": "26ed4790a559299f0ace7b2deb1b558dd9f2f81d2a677a22de0bf59288ef4aae",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-20",
+      "ids": [
+        "gestion-nacional:rn3-inventario"
+      ],
+      "hash": "0206013cb096cf1c0bdd908e5430582dfce089843330a1357bdb9e49fc7ce881",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-21",
+      "ids": [
+        "recursos-publicos:ar-registro-mipyme"
+      ],
+      "hash": "860e06b4c8012ec0e238b4cfbfd254e5889f4bfffe9a79359791c8df762a974b",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-22",
+      "ids": [
+        "gestion-nacional:f16-2025",
+        "salud:Lectura de conjunto",
+        "hidrocarburos:En tierra · Pozos",
+        "gestion-nacional:fiscal-apn-2025",
+        "gestion-nacional:alfabetizacion-2024",
+        "gestion-nacional:memoria-2025"
+      ],
+      "hash": "a9f80a4550027a38b36539f6bec4b8369138885513a1bef9bbb13a5da604f76c",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-23",
+      "ids": [],
+      "hash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-24",
+      "ids": [],
+      "hash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-25",
+      "ids": [],
+      "hash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-26",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "hash": "b0369f6fdd2b3d438f4da9434b3e74bac4c707e671988485f7028e9503a648db",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-27",
+      "ids": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "hash": "311d715b2388abac114928ccc79afcb41d52c4decf2ef42bfb675409b4771fd4",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-28",
+      "ids": [],
+      "hash": "e380e42a265fc265da7e4e68d4e6c0459a46b71cfbde2bdbc5a9ed5d5acfc350",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-29",
+      "ids": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "hash": "637d6c9eaf9079c1859faac7159e9dab8b099348e447673c96dd76ce72f94abd",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "desktop",
+      "id": "func-30",
+      "ids": [],
+      "hash": "578315a36334f5d942f393af341c414f9d8bb5441ad4b64f67562267ab450003",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-01",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "hash": "edd747a990c565a8489c419b6705e34453bef25fd7bbae54f1c1e9b795925156",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-02",
+      "ids": [
+        "gestion-nacional:regla-fiscal-propuesta",
+        "gestion-nacional:sesiones-2025",
+        "gestion-nacional:sesiones-2024"
+      ],
+      "hash": "154659908e26762945a6edc5065ac13c772c122f1608d23ff1f1293a2f2eea61",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-03",
+      "ids": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "hash": "0ffbba550603cd293508b478217f0229d47c1c84df8e946ecc0d6a25f19880d4",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-04",
+      "ids": [
+        "gestion-nacional:fiscal-spn-2025",
+        "gestion-nacional:sesiones-2025",
+        "gestion-nacional:fiscal-apn-2025",
+        "fundacion-libertad:Caja policial",
+        "fundacion-libertad:1. Marco fiscal y riesgo previsional policial",
+        "gestion-nacional:regla-fiscal-propuesta",
+        "fundacion-libertad:Fiscal y transparencia",
+        "gestion-nacional:asuncion-2023"
+      ],
+      "hash": "148e996cf8f0b82e8c0d505a33766d040bbb9b1a9d95fa2f81e28e31c4a7517e",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-05",
+      "ids": [
+        "gestion-nacional:memoria-2024",
+        "gestion-nacional:memoria-2025",
+        "gestion-nacional:memoria-2023",
+        "gestion-nacional:ipc-2025"
+      ],
+      "hash": "d9e115a2ac92c47c7ced950799a9b7747c6afa4942b281abdc3c1a76fcbb5de8",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-06",
+      "ids": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "hash": "cca3b39a93c8b69a0d506663f59d0ae5d147e5608610f59026f94fb54ca272d1",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-07",
+      "ids": [
+        "gestion-nacional:puerto-plan",
+        "puerta:11 · Puerto de Ushuaia",
+        "puerta:Puerto de Ushuaia: situación normativa",
+        "puerta:13 · Puerto Río Grande"
+      ],
+      "hash": "014afe312a9fb58942364628bf876abec75f88c4b7c14ed7f0341d00a9437942",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-08",
+      "ids": [
+        "gestion-nacional:pobreza-eph",
+        "gestion-nacional:pobreza-alternativa",
+        "gestion-nacional:empleo-serie"
+      ],
+      "hash": "8fcf1b28545e736b53aca3b29219a9ec27645eca16781a5bb5c1ce52b849af1e",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-09",
+      "ids": [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ],
+      "hash": "793f0ddba698ada49b93351cfbe3b79bec1ccc91f95cc7f9db3a951e7d8bab55",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-10",
+      "ids": [
+        "censo2022:Solo salud pública · Departamento Río Grande",
+        "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Río Grande",
+        "salud:Cobertura sanitaria territorial — Río Grande",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tierra del Fuego",
+        "salud:Cobertura sanitaria: personas y sistemas",
+        "salud:¿Cuántas personas tienen cobertura por fuera de OSEF?"
+      ],
+      "hash": "c80a79defdfdb2fac17b34a188365487dc1e4e794328ee84d2cb676bc0f55f79",
+      "passed": true,
+      "manual": true
+    },
+    {
+      "screen": "mobile",
+      "id": "func-11",
+      "ids": [
+        "normativa:Ley provincial 1071 — Obra Social provincial",
+        "salud:OSEF, otras obras sociales y PAMI",
+        "salud:OSEF, otras obras sociales y PAMI"
+      ],
+      "hash": "c32840bed54cdbff212510119e247d55f3e082a9b858364bf56a70ce0745e435",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-12",
+      "ids": [],
+      "hash": "76a0c768cff231415173fe8798859c83bace7155a52506f568275983ce2c1356",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-13",
+      "ids": [],
+      "hash": "87800c2930b9598a66c92a05a347cbb0a13c8b26d78acf8a0a63f99de506b1d4",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-14",
+      "ids": [],
+      "hash": "cd6ef212f36cd7a5b904de7dfe5405932e299b14e25dfb09bb473dc3a9088255",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-15",
+      "ids": [
+        "educación:Asistencia educativa — Ushuaia",
+        "indicadores:Indicadores territoriales comparables — Ushuaia"
+      ],
+      "hash": "63a9b0cc95a10e51b4a23b2e16d32a8bde807166ebefcd90e2268bcf8f2edb43",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-16",
+      "ids": [
+        "salud:Prestaciones en centros de salud",
+        "indicadores:Indicadores territoriales comparables — Tolhuin",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tolhuin"
+      ],
+      "hash": "d5cc64bf837cf3b0fe023475988f2bac324634b8c99583f133482b36c9cf751a",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-17",
+      "ids": [
+        "normativa:Ley provincial 1018 — Sistema educativo"
+      ],
+      "hash": "2eb78971237c1c176b18f397b2d992b593abec3cf6d710130427c0e6aecfbe13",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-18",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "hash": "df67776373a551ff9ad60a7374d3c498613187da6823b4d78f1959084c3ec909",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-19",
+      "ids": [
+        "gestion-nacional:simplificacion-2024"
+      ],
+      "hash": "26ed4790a559299f0ace7b2deb1b558dd9f2f81d2a677a22de0bf59288ef4aae",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-20",
+      "ids": [
+        "gestion-nacional:rn3-inventario"
+      ],
+      "hash": "0206013cb096cf1c0bdd908e5430582dfce089843330a1357bdb9e49fc7ce881",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-21",
+      "ids": [
+        "recursos-publicos:ar-registro-mipyme"
+      ],
+      "hash": "860e06b4c8012ec0e238b4cfbfd254e5889f4bfffe9a79359791c8df762a974b",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-22",
+      "ids": [
+        "gestion-nacional:f16-2025",
+        "salud:Lectura de conjunto",
+        "hidrocarburos:En tierra · Pozos",
+        "gestion-nacional:fiscal-apn-2025",
+        "gestion-nacional:alfabetizacion-2024",
+        "gestion-nacional:memoria-2025"
+      ],
+      "hash": "a9f80a4550027a38b36539f6bec4b8369138885513a1bef9bbb13a5da604f76c",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-23",
+      "ids": [],
+      "hash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-24",
+      "ids": [],
+      "hash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-25",
+      "ids": [],
+      "hash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-26",
+      "ids": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "hash": "b0369f6fdd2b3d438f4da9434b3e74bac4c707e671988485f7028e9503a648db",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-27",
+      "ids": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "hash": "311d715b2388abac114928ccc79afcb41d52c4decf2ef42bfb675409b4771fd4",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-28",
+      "ids": [],
+      "hash": "e380e42a265fc265da7e4e68d4e6c0459a46b71cfbde2bdbc5a9ed5d5acfc350",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-29",
+      "ids": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "hash": "637d6c9eaf9079c1859faac7159e9dab8b099348e447673c96dd76ce72f94abd",
+      "passed": true,
+      "manual": false
+    },
+    {
+      "screen": "mobile",
+      "id": "func-30",
+      "ids": [],
+      "hash": "578315a36334f5d942f393af341c414f9d8bb5441ad4b64f67562267ab450003",
+      "passed": true,
+      "manual": false
+    }
+  ],
+  "summary": [
+    "FUNCTIONAL_SUMMARY desktop {\"cases\":30,\"checksPassed\":30,\"appErrors\":[]}",
+    "FUNCTIONAL_SUMMARY mobile {\"cases\":30,\"checksPassed\":30,\"appErrors\":[]}",
+    "REGRESSION FAILURES 80-casos desktop []",
+    "REGRESSION FAILURES 80-casos mobile []",
+    "REGRESSION FAILURES 20-replica desktop []",
+    "REGRESSION FAILURES 20-replica mobile []",
+    "REGRESSION FAILURES 20-cierre desktop []",
+    "REGRESSION FAILURES 20-cierre mobile []",
+    "REGRESSION FAILURES 20-confirmacion desktop []",
+    "REGRESSION FAILURES 20-confirmacion mobile []",
+    "✔ REAL CHROMIUM: estabilidad integral del bundle Wrangler (116642.71346ms)",
+    "ℹ tests 108",
+    "ℹ pass 107",
+    "ℹ fail 1"
+  ]
+}
