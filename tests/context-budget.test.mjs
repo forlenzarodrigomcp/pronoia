@@ -149,8 +149,11 @@ test('Contexto: identifica el objeto de un precio y no lo confunde con indicador
   '¿Cuánto sale comprar una tonelada de asterionita en Ushuaia?',
   '¿Cuánto se paga por el vibranio en Río Grande?',
   '¿A cuánto se vende la unobtanita en Tolhuin?',
-  'Precio promedio de la ficticia sustancia de prueba en Ushuaia'
+  'Precio promedio de la ficticia sustancia de prueba en Ushuaia',
+  '¿Cuál es el precio promedio por litro de criostalina azul en Tolhuin?',
+  '¿Cuál es la cotización mayorista por tonelada de sustancia ficticia?'
  ])assert.equal(box.searchAssistantSources(q).length,0,q);
+ assert.ok(box.searchAssistantSources('Precio promedio por litro de petróleo').includes(petroleum));
  const hits=box.searchAssistantSources('Precio del petróleo');
  assert.ok(hits.includes(petroleum));
  assert.ok(!hits.includes(gas));
@@ -168,4 +171,14 @@ test('Contexto: resoluciones generales y conjuntas preservan identidad del instr
  assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General 5883/2026'),x=>x.recordId),['courier']);
  assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General Conjunta 5846/2026'),x=>x.recordId),['simple']);
  assert.equal(box.searchAssistantSources('Resolución General 5883/2025').length,0);
+});
+
+test('Contexto: identifica memorias anuales solicitadas sin añadir otros años o indicadores',()=>{
+ const box=sandbox();
+ const memories=[2023,2024,2025].map(y=>({sourceId:'gestion-nacional',recordId:'memoria-'+y,documentDate:y+'-12-31',documentKind:'documento',label:'Memoria detallada del estado de la Nación '+y,body:'Memoria anual de gestión',referenceText:'Memoria anual '+y}));
+ const ipc={sourceId:'gestion-nacional',recordId:'ipc-2025',documentDate:'2025-12-31',label:'IPC',body:'Indicadores de 2023 y 2024',referenceText:'IPC nacional'};
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[...memories,ipc]}]]);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Memoria detallada del estado de la Nación de 2024'),x=>x.recordId),['memoria-2024']);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas del estado de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
 });
