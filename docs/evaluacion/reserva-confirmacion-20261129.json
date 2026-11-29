@@ -1,0 +1,313 @@
+[
+  {
+    "id": "confirmacion-n01",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué alícuotas de derechos de exportación para soja, trigo y maíz modificó el Decreto 877/2025?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:retenciones-granos-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "24%",
+      "7,5%",
+      "8,5%"
+    ],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-n02",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué información nacional hay sobre las actualizaciones arancelarias de discapacidad en 2026 y los adicionales patagónicos?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:discapacidad-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-n03",
+    "category": "nacional",
+    "mode": "research",
+    "query": "Localizá el Decreto 695/2024 y explicá qué reglamentó en materia de procedimientos administrativos.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:procedimiento-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "695/2024"
+    ],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-n04",
+    "category": "nacional",
+    "mode": "research",
+    "query": "Busco la Memoria detallada del estado de la Nación del año calendario 2024, con su referencia documental.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:memoria-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-n05",
+    "category": "nacional",
+    "mode": "research",
+    "query": "¿Qué registra la ficha de la Ley nacional 27.802 de modernización laboral?",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:laboral-2026"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [
+      "27.802"
+    ],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-b01",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "¿Qué iniciativa legislativa de Salta busca regular el resguardo y traspaso de activos digitales públicos?",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Administración y traspaso de activos digitales públicos · Salta"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-b02",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "¿Qué proyecto neuquino aborda riesgos psicosociales del empleo público en organismos provinciales?",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Riesgos psicosociales en el empleo público · Neuquén"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-b03",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "Busco el antecedente legislativo de Chaco sobre la red de atención comunitaria de salud mental.",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Red provincial de salud mental comunitaria · Chaco"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-b04",
+    "category": "legislativo",
+    "mode": "research",
+    "query": "¿Qué ley de Córdoba contempla exigencias contables simplificadas para asociaciones y fundaciones pequeñas?",
+    "split": "holdout",
+    "essential": [
+      [
+        "banco-legislativo:Simplificación contable para asociaciones y fundaciones pequeñas · Córdoba"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-l01",
+    "category": "normativa",
+    "mode": "research",
+    "query": "¿Dónde puedo consultar la referencia de la Ley provincial 201, la Ley Electoral de Tierra del Fuego?",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Ley provincial 201 — Ley Electoral"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-l02",
+    "category": "normativa",
+    "mode": "research",
+    "query": "Necesito una referencia documental sobre la Constitución provincial fueguina y la organización de sus poderes.",
+    "split": "holdout",
+    "essential": [
+      [
+        "normativa:Constitución provincial"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-c01",
+    "category": "censo",
+    "mode": "research",
+    "query": "Según el Censo 2022, ¿qué proporción de hogares eran inquilinos en el departamento de Tolhuin?",
+    "split": "holdout",
+    "essential": [
+      [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-c02",
+    "category": "censo",
+    "mode": "research",
+    "query": "En el departamento de Río Grande, ¿cuántos hogares tenían necesidades básicas insatisfechas según el Censo 2022?",
+    "split": "holdout",
+    "essential": [
+      [
+        "censo2022:Hogares con NBI · Departamento Río Grande"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-m01",
+    "category": "multidisciplinaria",
+    "mode": "research",
+    "query": "Compará las fichas de las memorias detalladas del estado de la Nación de los años 2023 y 2024, diferenciando sus períodos.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:memoria-2023"
+      ],
+      [
+        "gestion-nacional:memoria-2024"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-a01",
+    "category": "actividad",
+    "mode": "activity",
+    "query": "Prepará una ficha informativa de dos páginas para una reunión técnica sobre el Decreto 877/2025 y los derechos de exportación de granos.",
+    "split": "holdout",
+    "essential": [
+      [
+        "gestion-nacional:retenciones-granos-2025"
+      ]
+    ],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": false
+  },
+  {
+    "id": "confirmacion-e01",
+    "category": "editorial",
+    "mode": "editorial",
+    "query": "Corregí solamente la ortografía y los signos.\n\nEl acta dice: todavia no se recibio el informe.\nImporte: 13,20.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "confirmacion-e02",
+    "category": "editorial",
+    "mode": "editorial",
+    "query": "Traducí al inglés, conservando las cantidades y los saltos.\n1 | 0\n1 | 0\nPendiente.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "confirmacion-x01",
+    "category": "negativa",
+    "mode": "research",
+    "query": "¿Cuál es el precio promedio por litro de criostalina azul en Tolhuin? Necesito únicamente una medición local publicada.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "confirmacion-x02",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Necesito exclusivamente un proyecto de la legislatura de Formosa sobre digitalización de inscripción docente, sin antecedentes de otras provincias.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  },
+  {
+    "id": "confirmacion-x03",
+    "category": "negativa",
+    "mode": "research",
+    "query": "Busco exclusivamente el Decreto 695/1983 sobre procedimiento administrativo, no su equivalente de 2024.",
+    "split": "holdout",
+    "essential": [],
+    "useful": [],
+    "forbidden": [],
+    "literals": [],
+    "negative": true
+  }
+]
