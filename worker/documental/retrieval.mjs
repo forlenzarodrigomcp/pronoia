@@ -123,9 +123,9 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(mode==='activity'&&record.kind==='discurso'&&!/\b(?:discursos?|citas textuales|declaraciones originales|que dijo)\b/.test(p.n)){trace.scope++;continue;}
   // For entrepreneurial activities, require the record itself to address the subject,
   // not just the broad economy concept or an incidental name in its body.
-  if(mode==='activity'&&/\b(?:emprend\w*|pymes?|microempres\w*|microemprend\w*)\b/.test(p.n)){
+  if(mode==='activity'&&/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*|microemprend\w*)\b/.test(p.n)){
    const subject=normal([record.label,...record.topics].join(' '));
-   if(!/\b(?:emprend\w*|pymes?|microempres\w*|microemprend\w*|trabajo independiente|cuentaprop\w*)\b/.test(subject)){trace.scope++;continue;}
+   if(!/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*|microemprend\w*|trabajo independiente|cuentaprop\w*)\b/.test(subject)){trace.scope++;continue;}
   }
   if(record.sourceId==='recursos-publicos'){
    if(!/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*)\b/.test(p.n)){trace.scope++;continue;}
@@ -162,7 +162,11 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const pref=p.terms.filter(t=>t.length>3&&label.includes(t)).length;
   let score=lexical+Math.min(30,thematic)*.32+pref*1.8+(descriptive?6:0)+(scopeHit?3:0);
   if(specialized)score+=5;
-  if(record.sourceId==='recursos-publicos'&&p.places.includes(record.scope))score+=2;
+  if(record.sourceId==='recursos-publicos'){
+   if(p.places.includes(record.scope))score+=2;
+   // Curated subject tags are evidence of a direct thematic match, independent of wording in a title.
+   if(record.topics.some(topic=>lexemes(topic).some(term=>terms.includes(term))))score+=8;
+  }
   if(record.kind==='statistic'&&/\b(censo|departamento|hogares)\b/.test(p.n))score+=12;
   if(record.period&&p.n.includes(record.period.slice(0,4)))score+=4;
   if(record.sourceId==='gestion-nacional'&&((spn&&label.includes('sector publico nacional'))||(apn&&label.includes('administracion publica nacional'))))score+=12;
