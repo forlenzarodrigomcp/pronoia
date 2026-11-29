@@ -61,7 +61,7 @@ const docs=records.map(r=>{
  return {r,title,label,body,words:words(body+' '+r.dataset.theme+' '+r.dataset.source)};
 });
 function has(doc,t){return doc.words.some(w=>w===t||(t.length>=4&&(w.startsWith(t)||t.startsWith(w)&&w.length>=4)));}
-function item(d){return {title:'Banco legislativo federal',label:d.title+' · '+d.r.dataset.juris,body:d.body,referenceText:d.body+'\nTipo de fuente: '+d.r.dataset.source+'. Ámbito: '+(d.r.dataset.level||'Provincial')+'. Estado a la fecha de la fuente; no acredita vigencia actual.\nSección: #legislativo'};}
+function item(d){return {nativeId:d.r.dataset.bankId||null,scopeLabel:d.r.dataset.juris,title:'Banco legislativo federal',label:d.title+' · '+d.r.dataset.juris,body:d.body,referenceText:d.body+'\nTipo de fuente: '+d.r.dataset.source+'. Ámbito: '+(d.r.dataset.level||'Provincial')+'. Estado a la fecha de la fuente; no acredita vigencia actual.\nSección: #legislativo'};}
 const jurisdiction=[...new Set(docs.map(d=>d.r.dataset.juris))];
 function search(query,limit=8){
  const n=normBank(query);

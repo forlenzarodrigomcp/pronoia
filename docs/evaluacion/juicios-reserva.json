@@ -1,0 +1,975 @@
+{
+  "baseCommit": "34b6e70f45490cf5fbc2ceb6cc772451e0b77a0e",
+  "candidateCommit": "a7cf1c7865791c1ee83c33157740ffc9ed9d820f",
+  "fingerprint": "SHA-256(researchReference con location.origin reemplazado por http://localhost, UTF-8), primeros 16 caracteres hexadecimales",
+  "cases": [
+    {
+      "id": "estadistica-04",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [
+        {
+          "source": "salud",
+          "ref": "d35e71c73d51233d",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "puerta",
+          "ref": "21df61f6ba2e9f13",
+          "grade": 0
+        },
+        {
+          "source": "marco",
+          "ref": "d8f83d7fb9c12ff3",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "15878b406349e5a0",
+          "grade": 0
+        },
+        {
+          "source": "educación",
+          "ref": "a3f3cdc513ddf90d",
+          "grade": 0
+        },
+        {
+          "source": "estado",
+          "ref": "df9c956d34ee8b55",
+          "grade": 0
+        },
+        {
+          "source": "actores",
+          "ref": "b243cdbada31ed5a",
+          "grade": 0
+        },
+        {
+          "source": "empleo",
+          "ref": "9c744bdbfdd2c81a",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "salud",
+          "ref": "d35e71c73d51233d",
+          "grade": 2,
+          "group": "E1"
+        }
+      ]
+    },
+    {
+      "id": "estadistica-08",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2,
+        1,
+        1
+      ],
+      "base": [
+        {
+          "source": "puerta",
+          "ref": "058b78077921d3f2",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "1fcd4b9387d2acdc",
+          "grade": 1,
+          "group": "hidrocarburos:Hidrocarburos:1fcd4b9387d2acdc"
+        },
+        {
+          "source": "puerta",
+          "ref": "f4a09756e6518ee9",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "01ad64f6b46f635a",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "02f75c4fe19606ed",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "d3d847c85d6b43c2",
+          "grade": 0
+        },
+        {
+          "source": "indicadores",
+          "ref": "fa52c87986ffe351",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "85ee2db69edd4a80",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "hidrocarburos",
+          "ref": "00175b9faa83c508",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "6a6b687b17e03f68",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "1fcd4b9387d2acdc",
+          "grade": 1,
+          "group": "hidrocarburos:Hidrocarburos:1fcd4b9387d2acdc"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "6182c86efb17c931",
+          "grade": 1,
+          "group": "hidrocarburos:En el mar · Regalías"
+        }
+      ]
+    },
+    {
+      "id": "estadistica-12",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2,
+        1
+      ],
+      "base": [
+        {
+          "source": "gestion-nacional",
+          "ref": "20af928ee85f9973",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "gestion-nacional",
+          "ref": "a5b7ee988d3f870c",
+          "grade": 1,
+          "group": "gestion-nacional:pobreza-eph"
+        }
+      ],
+      "candidate": [
+        {
+          "source": "gestion-nacional",
+          "ref": "20af928ee85f9973",
+          "grade": 2,
+          "group": "E1"
+        }
+      ]
+    },
+    {
+      "id": "estadistica-16",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [
+        {
+          "source": "territorio",
+          "ref": "e2f04f2e732aa896",
+          "grade": 0
+        },
+        {
+          "source": "censo2022",
+          "ref": "bdbeebf30a74b615",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "38a3ba5cb7dce454",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "indicadores",
+          "ref": "b2b930fb0c08b95f",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "e119cedf04d9b10a",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "5ebfcdfc8c86b0ff",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "6c9811820ee6b590",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "censo2022",
+          "ref": "bdbeebf30a74b615",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "38a3ba5cb7dce454",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "territorio",
+          "ref": "5ebfcdfc8c86b0ff",
+          "grade": 0
+        },
+        {
+          "source": "indicadores",
+          "ref": "b2b930fb0c08b95f",
+          "grade": 0
+        },
+        {
+          "source": "salud",
+          "ref": "f43e065a1dd9da93",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "36d5c0f1a109b7a1",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "id": "censo-04",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [
+        {
+          "source": "censo2022",
+          "ref": "1d2048fd86879211",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "censo2022",
+          "ref": "753ce7d285a3fda9",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "52dc05e978f1ef3e",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "9aa3bcf74f92cc71",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "e119cedf04d9b10a",
+          "grade": 0
+        },
+        {
+          "source": "censo2022",
+          "ref": "664123a7822c6b71",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "censo2022",
+          "ref": "1d2048fd86879211",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "censo2022",
+          "ref": "753ce7d285a3fda9",
+          "grade": 0
+        },
+        {
+          "source": "censo2022",
+          "ref": "664123a7822c6b71",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "id": "censo-08",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2,
+        1
+      ],
+      "base": [
+        {
+          "source": "censo2022",
+          "ref": "d688cf5315852f3d",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "censo2022",
+          "ref": "2e36f9bd314b210d",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "e119cedf04d9b10a",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "36d5c0f1a109b7a1",
+          "grade": 0
+        },
+        {
+          "source": "indicadores",
+          "ref": "63e95efe7e101e57",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "5ebfcdfc8c86b0ff",
+          "grade": 0
+        },
+        {
+          "source": "estado",
+          "ref": "9164cad9247301d5",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "censo2022",
+          "ref": "d688cf5315852f3d",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "censo2022",
+          "ref": "a230ddcfeea47ee4",
+          "grade": 1,
+          "group": "censo2022:Hogares · Radio 940150202 · Ushuaia"
+        },
+        {
+          "source": "censo2022",
+          "ref": "2e36f9bd314b210d",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "id": "normativa-02",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2,
+        1,
+        1
+      ],
+      "base": [
+        {
+          "source": "normativa",
+          "ref": "e577a83f3358a2d6",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "territorio",
+          "ref": "a04ce1d84dea0090",
+          "grade": 0
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "d9c27ea90bba863c",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "2201f4f1897a287f",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "de5519224a24c32d",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "normativa",
+          "ref": "e577a83f3358a2d6",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "gestion-nacional",
+          "ref": "3f88dd40a297258e",
+          "grade": 1,
+          "group": "gestion-nacional:pequenos-envios-tdf"
+        },
+        {
+          "source": "gestion-nacional",
+          "ref": "5ca01b142d882c44",
+          "grade": 1,
+          "group": "gestion-nacional:celulares-tdf"
+        }
+      ]
+    },
+    {
+      "id": "normativa-06",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [
+        {
+          "source": "normativa",
+          "ref": "4f4bde7d507c30c4",
+          "grade": 2,
+          "group": "E1"
+        }
+      ],
+      "candidate": [
+        {
+          "source": "normativa",
+          "ref": "4f4bde7d507c30c4",
+          "grade": 2,
+          "group": "E1"
+        }
+      ]
+    },
+    {
+      "id": "normativa-10",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [
+        {
+          "source": "banco-legislativo",
+          "ref": "d055e9e1422ad0ff",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "efeb9accbdc4c5f6",
+          "grade": 0
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "448e39bd410e1b86",
+          "grade": 0
+        },
+        {
+          "source": "educación",
+          "ref": "a3f3cdc513ddf90d",
+          "grade": 0
+        },
+        {
+          "source": "marco",
+          "ref": "e2c2fd1ac2e65a88",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "1f1d162f35d04561",
+          "grade": 0
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "9230b9f767efa0de",
+          "grade": 0
+        },
+        {
+          "source": "marco",
+          "ref": "dc6e7cf21c19a32b",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "banco-legislativo",
+          "ref": "d055e9e1422ad0ff",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "efeb9accbdc4c5f6",
+          "grade": 0
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "448e39bd410e1b86",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "id": "gestion-04",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [
+        {
+          "source": "gestion-nacional",
+          "ref": "e6a41574ec68d1ae",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "gestion-nacional",
+          "ref": "bee569847b06b68a",
+          "grade": 0
+        },
+        {
+          "source": "historia",
+          "ref": "21ad6c348a5d1cbc",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "bb7332d0256d61ff",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "96e79e37338d515d",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "d6410f24c102b67c",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "ed6cceeff8b0339c",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "gestion-nacional",
+          "ref": "e6a41574ec68d1ae",
+          "grade": 2,
+          "group": "E1"
+        }
+      ]
+    },
+    {
+      "id": "gestion-08",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2,
+        1
+      ],
+      "base": [
+        {
+          "source": "fundacion-libertad",
+          "ref": "dff59e007601beec",
+          "grade": 0
+        },
+        {
+          "source": "actores",
+          "ref": "b243cdbada31ed5a",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "1384a8b9537fcc8d",
+          "grade": 0
+        },
+        {
+          "source": "geografia-electoral",
+          "ref": "41566b39ee5c745b",
+          "grade": 0
+        },
+        {
+          "source": "actores",
+          "ref": "c0b2daa7d4011a16",
+          "grade": 0
+        },
+        {
+          "source": "fundacion-libertad",
+          "ref": "bc36827560dcbc20",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "gestion-nacional",
+          "ref": "62fc8b775b0794ea",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "gestion-nacional",
+          "ref": "f1ff9a3824ba8d36",
+          "grade": 1,
+          "group": "gestion-nacional:gabinete-2026"
+        }
+      ]
+    },
+    {
+      "id": "comparacion-02",
+      "essentialGroups": 2,
+      "idealGrades": [
+        2,
+        2,
+        1
+      ],
+      "base": [
+        {
+          "source": "censo2022",
+          "ref": "bdbeebf30a74b615",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "52dc05e978f1ef3e",
+          "grade": 0
+        },
+        {
+          "source": "indicadores",
+          "ref": "554bd93c8d658d8b",
+          "grade": 0
+        },
+        {
+          "source": "censo2022",
+          "ref": "664123a7822c6b71",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "e2f04f2e732aa896",
+          "grade": 0
+        },
+        {
+          "source": "educación",
+          "ref": "93007ab96e88f511",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "censo2022",
+          "ref": "f62e0ab77e8d4589",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "censo2022",
+          "ref": "64cf7f60130ab65e",
+          "grade": 2,
+          "group": "E2"
+        },
+        {
+          "source": "censo2022",
+          "ref": "bdbeebf30a74b615",
+          "grade": 0
+        },
+        {
+          "source": "censo2022",
+          "ref": "664123a7822c6b71",
+          "grade": 0
+        },
+        {
+          "source": "censo2022",
+          "ref": "4c761a4ce76a5de5",
+          "grade": 1,
+          "group": "censo2022:Hogares · Departamento Tolhuin"
+        },
+        {
+          "source": "indicadores",
+          "ref": "b2b930fb0c08b95f",
+          "grade": 0
+        },
+        {
+          "source": "territorio",
+          "ref": "e2f04f2e732aa896",
+          "grade": 0
+        },
+        {
+          "source": "educación",
+          "ref": "e5d882c126d9759b",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "id": "comparacion-06",
+      "essentialGroups": 2,
+      "idealGrades": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "base": [
+        {
+          "source": "hidrocarburos",
+          "ref": "02f75c4fe19606ed",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "1bcd3d13c4c4bb9e",
+          "grade": 2,
+          "group": "E2"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "548273fe2c8b9364",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "f4a09756e6518ee9",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "222bbce61836cd7f",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "a8e0990f482f94b9",
+          "grade": 1,
+          "group": "hidrocarburos:Jurisdicción de Tierra del Fuego, offshore:a8e0990f482f94b9"
+        },
+        {
+          "source": "puerta",
+          "ref": "85ee2db69edd4a80",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "01ad64f6b46f635a",
+          "grade": 1,
+          "group": "hidrocarburos:Hidrocarburos:01ad64f6b46f635a"
+        }
+      ],
+      "candidate": [
+        {
+          "source": "hidrocarburos",
+          "ref": "a8e0990f482f94b9",
+          "grade": 1,
+          "group": "hidrocarburos:Jurisdicción de Tierra del Fuego, offshore:a8e0990f482f94b9"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "02f75c4fe19606ed",
+          "grade": 2,
+          "group": "E1"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "4ee4e9242fe4f9c8",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "ab3829990b5ce0c2",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "bb7332d0256d61ff",
+          "grade": 1,
+          "group": "hidrocarburos:Tierra del Fuego, onshore, 2025 y 2026 enero–septiembre"
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "8d4e173ecfc1b9f3",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "85ee2db69edd4a80",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "1bcd3d13c4c4bb9e",
+          "grade": 2,
+          "group": "E2"
+        }
+      ]
+    },
+    {
+      "id": "edicion-02",
+      "essentialGroups": 0,
+      "idealGrades": [],
+      "base": [],
+      "candidate": [],
+      "literalBase": true,
+      "literalCandidate": true
+    },
+    {
+      "id": "edicion-06",
+      "essentialGroups": 0,
+      "idealGrades": [],
+      "base": [],
+      "candidate": [],
+      "literalBase": true,
+      "literalCandidate": true
+    },
+    {
+      "id": "edicion-10",
+      "essentialGroups": 0,
+      "idealGrades": [],
+      "base": [],
+      "candidate": [],
+      "literalBase": true,
+      "literalCandidate": true
+    },
+    {
+      "id": "actividad-04",
+      "essentialGroups": 1,
+      "idealGrades": [
+        2
+      ],
+      "base": [],
+      "candidate": [
+        {
+          "source": "gestion-nacional",
+          "ref": "63897a1f273fda46",
+          "grade": 2,
+          "group": "E1"
+        }
+      ]
+    },
+    {
+      "id": "negativa-02",
+      "essentialGroups": 0,
+      "idealGrades": [],
+      "base": [
+        {
+          "source": "banco-legislativo",
+          "ref": "428cde73785cffbc",
+          "grade": 0
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "4adb72d59ace25c8",
+          "grade": 0
+        },
+        {
+          "source": "marco",
+          "ref": "e2c2fd1ac2e65a88",
+          "grade": 0
+        },
+        {
+          "source": "educación",
+          "ref": "7ae6f84a5dfbfe2f",
+          "grade": 0
+        },
+        {
+          "source": "banco-legislativo",
+          "ref": "980908c88969692a",
+          "grade": 0
+        },
+        {
+          "source": "marco",
+          "ref": "dc6e7cf21c19a32b",
+          "grade": 0
+        },
+        {
+          "source": "educación",
+          "ref": "a3f3cdc513ddf90d",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "1f1d162f35d04561",
+          "grade": 0
+        }
+      ],
+      "candidate": []
+    },
+    {
+      "id": "negativa-06",
+      "essentialGroups": 0,
+      "idealGrades": [],
+      "base": [
+        {
+          "source": "historia",
+          "ref": "867617631fb8f801",
+          "grade": 0
+        },
+        {
+          "source": "salud",
+          "ref": "5ea4a00a6e9680a2",
+          "grade": 0
+        },
+        {
+          "source": "hidrocarburos",
+          "ref": "8f7e43a78296ae91",
+          "grade": 0
+        },
+        {
+          "source": "fundacion-libertad",
+          "ref": "fe75e579212a87eb",
+          "grade": 0
+        },
+        {
+          "source": "historia",
+          "ref": "597871c693d1d026",
+          "grade": 0
+        },
+        {
+          "source": "trabajo",
+          "ref": "0519035cc1002cf7",
+          "grade": 0
+        },
+        {
+          "source": "estado",
+          "ref": "df9c956d34ee8b55",
+          "grade": 0
+        },
+        {
+          "source": "puerta",
+          "ref": "8907edebfd907b01",
+          "grade": 0
+        }
+      ],
+      "candidate": []
+    },
+    {
+      "id": "negativa-10",
+      "essentialGroups": 0,
+      "idealGrades": [],
+      "base": [
+        {
+          "source": "puerta",
+          "ref": "058b78077921d3f2",
+          "grade": 0
+        }
+      ],
+      "candidate": [
+        {
+          "source": "puerta",
+          "ref": "058b78077921d3f2",
+          "grade": 0
+        }
+      ]
+    }
+  ]
+}

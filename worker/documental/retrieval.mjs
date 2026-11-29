@@ -74,8 +74,10 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const radio=p.n.match(/\b(?:radio(?: censal)?\s+)?(94\d{7})\b/);
  const exactTable=typeof electoralTableNumber==='function'&&electoralTableNumber(query);
  const anniversary=/\baniversarios?\b/.test(p.n)&&p.places.length;
+ const priceTerms=priceObject(p.n);
  const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
- const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley)\b/.test(p.n);
+ const namedBankJurisdiction=typeof document!=='undefined'&&Array.from(document.querySelectorAll('#leg-juris option')).some(o=>o.value&&(' '+p.n.replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+normal(o.value.split(' · ')[0])+' '));
+ const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley|expedientes?|ordenanzas?)\b/.test(p.n)||namedBankJurisdiction&&/\bproyectos?\b/.test(p.n);
  const placeNames={rg:'Río Grande',ush:'Ushuaia',tol:'Tolhuin'};
  const source=only||(exactTable?'mesa-electoral':radio?'censo2022':null)||(anniversary?'agenda-fueguina':charter?'normativa':legislative&&!legal.length?'banco-legislativo':null);
  const budget=mode==='activity'?6000:p.budget;
@@ -115,6 +117,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const record=evidenceRecord(item);
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
+  if(!compatiblePrice(priceTerms,item)){trace.scope++;continue;}
   if(charter&&!normal(item.label).includes('carta organica'))continue;
   const labelText=normal(item.label);
   if((!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores'))||
@@ -150,6 +153,15 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(score>=4&&(lexical>0||thematic>=8||specialized))ranked.push({item,score});
  }
  ranked.sort((a,b)=>b.score-a.score||evidenceRecord(a.item).id.localeCompare(evidenceRecord(b.item).id));
+ // A catalog card identifies its own law. An incidental mention is eligible only
+ // for a requested instrument that has no dedicated normative card.
+ for(const key of legal){
+  if(!ranked.some(x=>x.item.sourceId==='normativa'&&exactLaw([key],x.item)))continue;
+  for(let i=ranked.length-1;i>=0;i--){
+   const item=ranked[i].item;
+   if(item.sourceId!=='normativa'&&exactLaw([key],item)&&!legal.some(other=>other!==key&&exactLaw([other],item)))ranked.splice(i,1);
+  }
+ }
  const top=ranked[0]?.score||0;
  const coverage=p.topics.length>1||/\b(diferencia|ambas|ambos|comparar|compara)\b/.test(p.n);
  const ratio=p.deep?.42:coverage?.4:p.complex?.63:.73;

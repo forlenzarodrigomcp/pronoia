@@ -9,7 +9,7 @@ if(typeof records!=='undefined'&&typeof document!=='undefined'&&typeof readable=
   for(let i=records.length-1;i>=0;i--)if(records[i].page===page&&records[i].node.querySelectorAll(selector).length>0)records.splice(i,1);
   const known=new Set(records.filter(r=>r.page===page).map(r=>r.node));
   for(const node of cards){
-   if(known.has(node))continue;
+   if(known.has(node)){records.find(r=>r.node===node).atomicLibrary=true;continue;}
    const body=readable(node),label=node.querySelector(labelSelector)?.textContent?.trim()||title;
    records.push({page,title,label,body,node,key:norm([title,label,body].join(' ')),atomicLibrary:true});
   }

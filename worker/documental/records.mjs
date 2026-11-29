@@ -21,7 +21,7 @@ function evidenceRecord(item){
  const record={id:sourceId+':'+(sourceRecordId??fingerprint([label,text,item.referenceText,scope].join('\n'))),sourceId,sourceRecordId,
   label,text,kind,scope,period:item.documentDate||null,topics:item.documentTopics||[],localRoute:'#'+localRoute,
   usage:restricted?'research_only':editorial?'guidance':sourceId==='actividades-locales'?'explicit_only':'factual',
-  provenance:{localRoute:'#'+localRoute,sourceRecordId},measurement:null,
+  provenance:{localRoute:'#'+localRoute,sourceRecordId},measurement:item.measurement??null,
   get referenceText(){return researchReference(item);},
   visibility:restricted?'restricted':publicSources.has(sourceId)?'public':'unknown',item};
  recordCache.set(item,record);return record;
