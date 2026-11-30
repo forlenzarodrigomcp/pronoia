@@ -4097,6 +4097,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "hortalizas-senasa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Reglas de empaque y comercialización de hortalizas frescas",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución SENASA 328/25 actualizó requisitos para hortalizas frescas y diferenció el etiquetado según destino comercial.",
+      "limits": "Subsisten inscripción en RENSPA, controles sanitarios e inspecciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 277–278",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "inym-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Funciones del Instituto Nacional de la Yerba Mate",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 812/25 limitó la intervención comercial del INYM y conservó sus tareas de control de calidad.",
+      "limits": "La memoria no mide el efecto sobre precios al productor.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 278",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "digesto-vino-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Nuevo digesto vitivinícola",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución INV 37/25 reunió las reglas del sector y derogó 937 normas. Se fijó obligatoriedad desde enero de 2026.",
+      "limits": "Al cierre de 2025 la obligación general tenía fecha futura.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 278",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fertilizantes-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Registros nacionales de fertilizantes y enmiendas",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Poder Ejecutivo reglamentó la Ley 20.466 mediante el Decreto 101/25 y sustituyó el reglamento de 1973 para las inscripciones.",
+      "limits": "La memoria no cuantifica la duración posterior del trámite.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 279",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ganado-pie-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Exportación de ganado vacuno en pie para faena",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 133/25 derogó la prohibición establecida en 1973 para ese destino.",
+      "limits": "La derogación no acredita embarques efectivos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 279",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "bitrenes-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Circulación de bitrenes en rutas nacionales",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución de Economía 1196/25 amplió la red habilitada para bitrenes de hasta 30,25 metros.",
+      "limits": "Los anexos conservan restricciones por tramo y autorizaciones específicas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 281–282",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "autodespacho-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Autodespacho de combustibles líquidos",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 46/25 habilitó la modalidad y Energía dictó la Resolución 147/25 para su implementación.",
+      "limits": "La habilitación no determina cuántas estaciones la adoptaron.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 283",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "mem-transicion-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-11-01",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Transición del Mercado Eléctrico Mayorista",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Energía inició el 1 de noviembre la aplicación de la Resolución 400/25, con dos años de transición para normalizar el mercado.",
+      "limits": "El inicio no acredita que toda la contratación se haya trasladado al nuevo régimen.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 286",
+        "Fecha de referencia": "2025-11-01",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "parques-permisos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Permisos turísticos en áreas protegidas nacionales",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 62/25 unificó requisitos y atribuyó funciones a las intendencias de parques y a la Dirección Nacional de Uso Público.",
+      "limits": "La renovación de permisos anteriores exige tramitar bajo las nuevas reglas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 289–290",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "reporta-burocracia-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Presentaciones en el portal Reportá la Burocracia",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Al cierre de 2025 la cartera contabilizó 14.733 normas reportadas por 11.488 personas. El portal tiene origen en el Decreto 1055/24.",
+      "limits": "Las presentaciones para análisis no equivalen a derogaciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 292–293",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
