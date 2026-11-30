@@ -1086,5 +1086,200 @@
         ]
       }
     ]
+  },
+  {
+    "title": "Matrícula del nivel primario común por departamento",
+    "source": "IPIEC · Ministerio de Educación y Cultura provincial, cuadro 1.16",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2022/04/3_Estadistica_Educacion-c2.pdf",
+    "limits": "Departamentos publicados en la serie histórica. Tolhuin no tiene fila separada. Las cifras educativas no corresponden al ejido municipal.",
+    "periods": [
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019"
+    ],
+    "series": [
+      {
+        "label": "Total provincial",
+        "unit": "alumnos",
+        "values": [
+          15499,
+          15571,
+          15788,
+          16024,
+          16611,
+          17002,
+          17276,
+          17544,
+          17776,
+          17603,
+          17591,
+          17573
+        ]
+      },
+      {
+        "label": "Ushuaia",
+        "unit": "alumnos",
+        "values": [
+          6840,
+          6869,
+          6812,
+          6891,
+          6934,
+          7020,
+          7075,
+          7155,
+          7254,
+          7270,
+          7346,
+          7263
+        ]
+      },
+      {
+        "label": "Río Grande",
+        "unit": "alumnos",
+        "values": [
+          8654,
+          8697,
+          8968,
+          9128,
+          9668,
+          9974,
+          10198,
+          10383,
+          10519,
+          10328,
+          10239,
+          10304
+        ]
+      },
+      {
+        "label": "Antártida Argentina",
+        "unit": "alumnos",
+        "values": [
+          5,
+          5,
+          8,
+          5,
+          9,
+          8,
+          3,
+          6,
+          3,
+          5,
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Repitentes del nivel primario común por departamento",
+    "source": "IPIEC · Ministerio de Educación y Cultura provincial, cuadro 1.16",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2022/04/3_Estadistica_Educacion-c2.pdf",
+    "limits": "Departamentos publicados en la serie histórica. Tolhuin no tiene fila separada. Las cifras educativas no corresponden al ejido municipal.",
+    "periods": [
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019"
+    ],
+    "series": [
+      {
+        "label": "Total provincial",
+        "unit": "alumnos repitentes",
+        "values": [
+          428,
+          559,
+          601,
+          516,
+          480,
+          239,
+          171,
+          238,
+          226,
+          265,
+          265,
+          140
+        ]
+      },
+      {
+        "label": "Ushuaia",
+        "unit": "alumnos repitentes",
+        "values": [
+          164,
+          201,
+          208,
+          150,
+          153,
+          122,
+          67,
+          94,
+          84,
+          70,
+          70,
+          53
+        ]
+      },
+      {
+        "label": "Río Grande",
+        "unit": "alumnos repitentes",
+        "values": [
+          264,
+          358,
+          393,
+          366,
+          327,
+          117,
+          104,
+          144,
+          142,
+          195,
+          195,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Empresas y establecimientos mineros en Tierra del Fuego",
+    "source": "INDEC · Censo Nacional a la Actividad Minera 2017, cuadro XXIII.a",
+    "url": "https://biblioteca.indec.gob.ar/bases/minde/1c2017_1.pdf",
+    "limits": "Año de referencia 2016, universo censal minero. El establecimiento es una unidad productiva y una empresa puede tener varios.",
+    "periods": [
+      "2016"
+    ],
+    "series": [
+      {
+        "label": "Empresas",
+        "unit": "empresas",
+        "values": [
+          24
+        ]
+      },
+      {
+        "label": "Establecimientos",
+        "unit": "establecimientos",
+        "values": [
+          30
+        ]
+      }
+    ]
   }
 ]
