@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "verified": "2026-11-28",
+  "verified": "2026-11-30",
   "topics": [
     "Economía",
     "Inflación",
@@ -629,6 +629,214 @@
       "role": "Transcripción oficial",
       "url": "https://www.casarosada.gob.ar/informacion/discursos/50736-palabras-del-presidente-de-la-nacion-javier-milei-en-el-evento-del-foro-economico-mundial-buenos-aires",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "ampl-fiscal-oct26",
+      "title": "Resultado fiscal de octubre de 2026",
+      "org": "Ministerio de Economía",
+      "role": "Comunicado y base caja",
+      "url": "https://www.argentina.gob.ar/noticias/en-octubre-el-sector-publico-nacional-volvio-registrar-superavit-financiero-1578627-0",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-aprender25",
+      "title": "Aprender 2025: resultados nacionales",
+      "org": "Secretaría de Educación",
+      "role": "Informe de resultados anunciado 30/06/2026",
+      "url": "https://www.argentina.gob.ar/node/506130",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-aprender25-informes",
+      "title": "Operativo Aprender 2025",
+      "org": "Secretaría de Educación",
+      "role": "Portal de informes y metodología",
+      "url": "https://www.argentina.gob.ar/educacion/evaluacion-informacion-educativa/aprender/aprender-2025",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-deis25",
+      "title": "Estadísticas vitales 2025: presentación parcial",
+      "org": "Ministerio de Salud / DEIS",
+      "role": "Comunicado 04/11/2026",
+      "url": "https://www.argentina.gob.ar/noticias/la-tasa-de-mortalidad-infantil-se-redujo-05-puntos-durante-2025",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-rigi105",
+      "title": "Decreto 105/2026",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-105-2026-423212/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-rigi-jun26",
+      "title": "Presentación del portal de proyectos RIGI",
+      "org": "Ministerio de Economía",
+      "role": "Comunicado fechado y datos de aprobación",
+      "url": "https://www.argentina.gob.ar/noticias/el-ministerio-de-economia-lanzo-una-web-oficial-con-la-informacion-de-los-proyectos-del",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-rigi-portal",
+      "title": "Portal RIGI",
+      "org": "Ministerio de Economía",
+      "role": "Registro dinámico de proyectos",
+      "url": "https://www.argentina.gob.ar/economia/rigi",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-energia24",
+      "title": "Balanza comercial energética 2024",
+      "org": "Secretaría de Energía",
+      "role": "Comunicado oficial",
+      "url": "https://www.argentina.gob.ar/node/455267",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-energia26",
+      "title": "Balanza comercial energética enero-septiembre 2026",
+      "org": "Secretaría de Energía",
+      "role": "Comunicado oficial",
+      "url": "https://www.argentina.gob.ar/noticias/argentina-ya-supero-los-usd-9400-millones-de-superavit-comercial-energetico-en-2026",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-inocencia",
+      "title": "Reglamentación del régimen de declaración simplificada",
+      "org": "ARCA",
+      "role": "Comunicado 09/02/2026",
+      "url": "https://www.argentina.gob.ar/noticias/el-gobierno-reglamento-el-regimen-de-inocencia-fiscal",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-uif144",
+      "title": "Resolución UIF 144/2026",
+      "org": "Unidad de Información Financiera",
+      "role": "Comunicado 02/11/2026",
+      "url": "https://www.argentina.gob.ar/node/519810",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-eph-tdf",
+      "title": "Mercado de trabajo EPH, segundo trimestre 2026",
+      "org": "INDEC",
+      "role": "Informe técnico, cuadro 3.2 p.18",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf#page=18",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-ipiec-eph",
+      "title": "EPH Ushuaia-Río Grande, segundo trimestre 2026",
+      "org": "IPIEC",
+      "role": "Informe provincial",
+      "url": "https://ipiec.tierradelfuego.gob.ar/eph-tasas-generales-del-mercado-de-trabajo-2-trimestre-2026-aglomerado-ushuaia-rio-grande/",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-relevamiento-normativo-2025",
+      "title": "Decreto 90/2025",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-90-2025-409639/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-reginave-2025",
+      "title": "Decreto 37/2025",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-37-2025-408480/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-transito-reglamentacion-2025",
+      "title": "Decreto 196/2025",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-410682/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-senasa-tramites-2026",
+      "title": "Resolución SENASA 233/2026",
+      "org": "SENASA",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-233-2026-424109/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-alimentar-ampliacion-2024",
+      "title": "Resolución 636/2024",
+      "org": "Ministerio de Capital Humano",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-636-2024-403940/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-courier-franquicia-2024",
+      "title": "Decreto 1065/2024",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-1065-2024-406688/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-mineria-reglamentacion-2026",
+      "title": "Decreto 482/2026",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-426883/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-mineria-registro-2026",
+      "title": "Resolución 68/2026",
+      "org": "Secretaría de Minería",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-428996/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-arca-depositos-exportacion-2026",
+      "title": "Resolución General 5845/2026",
+      "org": "ARCA",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-5845-2026-425745/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-opex-tdf-2025",
+      "title": "Origen provincial de las exportaciones. Bienes. Año 2025",
+      "org": "INDEC",
+      "role": "Informe técnico, cuadro 1 y página 12",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/opex_03_26929F77A2CA.pdf",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "eiti-gas-2024",
+      "title": "Producción de gas por jurisdicción",
+      "org": "EITI Argentina",
+      "role": "Cuatro cuadros trimestrales de 2024",
+      "url": "https://www.argentina.gob.ar/economia/mineria/eiti-portal-de-transparencia-de-las-industrias-extractivas/produccion-de-gas",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fenix-inversion",
+      "title": "Decisión de inversión en Fénix",
+      "org": "TotalEnergies",
+      "role": "Comunicación del operador, 19/09/2022",
+      "url": "https://totalenergies.com/system/files/documents/2022-09/EN_Argentina_Launch_Fenix_Offshore_Gas_Project.pdf",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fenix-inicio",
+      "title": "Inicio de producción de Fénix",
+      "org": "TotalEnergies",
+      "role": "Comunicación del operador, 20/09/2024",
+      "url": "https://totalenergies.com/newsroom/argentina-production-start-fenix-offshore-gas-field/?lang=eng",
+      "checked": "2026-11-30"
     }
   ],
   "records": [
@@ -2182,6 +2390,3132 @@
       },
       "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original.",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "fiscal-spn-oct-2026",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-10-31",
+      "org": "Ministerio de Economía",
+      "title": "Resultado fiscal del SPN a octubre de 2026",
+      "topics": [
+        "Economía",
+        "Equilibrio fiscal"
+      ],
+      "sources": [
+        "ampl-fiscal-oct26"
+      ],
+      "summary": "En octubre el saldo financiero fue positivo por $1.578.627 millones; el primario, $1.931.156 millones. En enero-octubre se informó un saldo financiero cercano a 0,4% del PIB y primario cercano a 1,4%.",
+      "limits": "SPN base caja, montos nominales; acumulado de diez meses no equivale al año completo ni a APN devengado.",
+      "details": {
+        "Período": "Octubre de 2026 y acumulado enero-octubre",
+        "Unidad": "Millones de pesos corrientes; porcentaje del PIB",
+        "Publicación": "16/11/2026",
+        "Período y universo": "Octubre de 2026 y acumulado enero-octubre · Resultado fiscal del SPN a octubre de 2026"
+      },
+      "related": [
+        "fiscal-spn-2025",
+        "fiscal-apn-2025"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "aprender-primaria-2025",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-11-12",
+      "org": "Secretaría de Educación",
+      "title": "Aprender 2025: desempeño de sexto grado",
+      "topics": [
+        "Educación",
+        "Federalismo"
+      ],
+      "sources": [
+        "ampl-aprender25",
+        "ampl-aprender25-informes"
+      ],
+      "summary": "En Lengua, el porcentaje en niveles satisfactorio y avanzado pasó de 66,4% en 2023 a 76,9% en 2025 (+10,5 puntos porcentuales); por debajo del básico, de 11,9% a 4,9%. En Matemática, cerca de la mitad alcanzó niveles satisfactorio y avanzado.",
+      "limits": "Comparación de cohortes, no seguimiento individual ni estimación causal del efecto de una política. No equiparar con Aprender Alfabetización de tercer grado.",
+      "details": {
+        "Universo": "Sexto grado de primaria; alrededor de 750.000 estudiantes en más de 20.000 escuelas, según comunicado",
+        "Publicación": "30/06/2026",
+        "Participación": "84% de estudiantes y 95% de escuelas según comunicado",
+        "Período y universo": "2025 · Sexto grado de primaria; alrededor de 750.000 estudiantes en más de 20.000 escuelas, según comunicado",
+        "Unidad": "Porcentaje y puntos porcentuales"
+      },
+      "related": [
+        "alfabetizacion-2024"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mortalidad-infantil-2025-parcial",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud / DEIS",
+      "title": "Mortalidad infantil 2025: datos parciales",
+      "topics": [
+        "Salud",
+        "Federalismo"
+      ],
+      "sources": [
+        "ampl-deis25"
+      ],
+      "summary": "La presentación del 4/11/2026 informó 8,0 defunciones infantiles por mil nacidos vivos en 2025, 0,5 por mil menos que en 2024. Quince provincias mostraron disminuciones, ocho aumentos y CABA estabilidad.",
+      "limits": "Presentación parcial; no se publicó aún el informe integral según el comunicado. No acredita causalidad ni identifica por sí sola el resultado fueguino.",
+      "details": {
+        "Unidad": "Defunciones antes del primer año por 1.000 nacidos vivos",
+        "Período": "2025 vs. 2024",
+        "Estado": "Preliminar al 04/11/2026",
+        "Período y universo": "2025 vs. 2024 · Mortalidad infantil 2025: datos parciales"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rigi-prorroga-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-07-08",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Prórroga del plazo para acogerse al RIGI",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Energía e hidrocarburos"
+      ],
+      "sources": [
+        "ampl-rigi105"
+      ],
+      "summary": "El artículo 1 del Decreto 105/2026 extendió por un año el plazo de adhesión al RIGI, contado desde el 8 de julio de 2026.",
+      "limits": "Fecha de inicio del período prorrogado, no fecha de firma. No acredita adhesión provincial, inversión desembolsada ni proyectos terminados.",
+      "details": {
+        "Instrumento": "Decreto 105/2026, artículo 1",
+        "Base legal": "Ley 27.742, artículo 168"
+      },
+      "related": [
+        "rigi-2024"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rigi-proyectos-jun-2026",
+      "scope": "nacional",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2026-06-11",
+      "org": "Ministerio de Economía",
+      "title": "RIGI: cartera publicada en junio de 2026",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Industria",
+        "Energía e hidrocarburos"
+      ],
+      "sources": [
+        "ampl-rigi-jun26",
+        "ampl-rigi-portal"
+      ],
+      "summary": "Al presentar el portal se informaron 16 proyectos aprobados por resolución con US$29.892 millones de inversión comprometida y 25 proyectos en evaluación por US$111.037 millones.",
+      "limits": "Corte histórico del comunicado, no conteo vigente. Compromisos y estimaciones no equivalen a desembolsos, empleo efectivo ni ejecución. El registro dinámico debe consultarse para actualizar.",
+      "details": {
+        "Corte": "11/06/2026",
+        "Unidad": "Proyectos y millones de dólares estadounidenses",
+        "Estado": "Aprobados por resolución versus en evaluación"
+      },
+      "related": [
+        "rigi-2024",
+        "rigi-prorroga-2026"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "balanza-energetica-2024",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Secretaría de Energía",
+      "title": "Balanza comercial energética 2024",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Comercio exterior",
+        "Economía"
+      ],
+      "sources": [
+        "ampl-energia24"
+      ],
+      "summary": "La Secretaría de Energía informó un saldo comercial energético de US$5.668 millones para 2024.",
+      "limits": "Saldo exportaciones menos importaciones de energía; no equivale a producción, inversión o balance comercial total. No identifica efecto causal ni participación exclusiva de una gestión.",
+      "details": {
+        "Período": "Enero-diciembre 2024",
+        "Unidad": "Millones de USD",
+        "Período y universo": "Enero-diciembre 2024 · Balanza comercial energética 2024"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "balanza-energetica-sep-2026",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-09-30",
+      "org": "Secretaría de Energía",
+      "title": "Balanza comercial energética a septiembre de 2026",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Comercio exterior",
+        "Economía"
+      ],
+      "sources": [
+        "ampl-energia26"
+      ],
+      "summary": "Se informó un saldo energético de US$9.427 millones acumulado en nueve meses de 2026; septiembre registró US$1.600 millones de superávit.",
+      "limits": "Corte de nueve meses; no comparar como crecimiento anual contra año completo. No mide causalidad ni desempeño específico de Tierra del Fuego.",
+      "details": {
+        "Período": "Enero-septiembre 2026",
+        "Unidad": "Millones de USD",
+        "Período y universo": "Enero-septiembre 2026 · Balanza comercial energética a septiembre de 2026"
+      },
+      "related": [
+        "balanza-energetica-2024"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "inocencia-fiscal-reglamentacion-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-02-09",
+      "org": "Poder Ejecutivo Nacional / ARCA",
+      "title": "Reglamentación de declaración jurada simplificada de Ganancias",
+      "topics": [
+        "Economía",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "ampl-inocencia",
+        "ampl-uif144"
+      ],
+      "summary": "ARCA informó la publicación del decreto reglamentario de la Ley 27.799 y su normativa complementaria para la declaración simplificada de Ganancias. En noviembre la UIF informó un tratamiento diferencial bajo Resolución 144/2026.",
+      "limits": "Distinguir régimen tributario y obligaciones de prevención de lavado; no implica inmunidad general ni acredita cantidad de adhesiones. Consultar texto consolidado y modificaciones antes de asesorar.",
+      "details": {
+        "Instrumentos": "Ley 27.799; Decreto 93/2026; RG ARCA 5820/2026; Resolución UIF 144/2026",
+        "Estado": "Reglamentación informada, no evaluación de resultados"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "eph-ushuaia-riogrande-2026t2",
+      "scope": "tdf",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-06-30",
+      "org": "INDEC / IPIEC",
+      "title": "Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+      "topics": [
+        "Empleo y salarios",
+        "Economía"
+      ],
+      "sources": [
+        "ampl-eph-tdf",
+        "ampl-ipiec-eph"
+      ],
+      "summary": "Actividad 48,5%; empleo 44,5%; desocupación 8,1%; subocupación 4,4%. En los 31 aglomerados, la desocupación fue 7,9%; en los seis aglomerados patagónicos, 6,3%.",
+      "limits": "Estimaciones muestrales del aglomerado conjunto, no de cada ciudad, departamento ni toda la provincia; diferencias descriptivas no necesariamente significativas.",
+      "details": {
+        "Período": "Segundo trimestre 2026",
+        "Denominadores": "Actividad y empleo: población total; desocupación y subocupación: población económicamente activa",
+        "Fuente": "INDEC, cuadro 3.2, p.18; cotejo visual",
+        "Vínculo con Tierra del Fuego": "Aglomerado Ushuaia–Río Grande.",
+        "Período y universo": "Segundo trimestre 2026 · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+        "Unidad": "Porcentaje"
+      },
+      "related": [
+        "empleo-serie"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "relevamiento-normativo-2025",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-02-17",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Revisión de normativa de la Administración Nacional",
+      "topics": [
+        "Desregulación",
+        "Modernización del Estado",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-relevamiento-normativo-2025"
+      ],
+      "summary": "Ordenó a organismos comprendidos en el art. 8 a) de la Ley 24.156 identificar normas vigentes y proponer derogaciones o modificaciones. El plazo original de 30 días fue ampliado por Resolución 32/2025.",
+      "limits": "El relevamiento no deroga automáticamente las normas ni demuestra ahorros. Verificar cada derogación por instrumento.",
+      "details": {
+        "Instrumento": "Decreto 90/2025",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "dnu-70"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "reginave-2025",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-01-20",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Nuevo régimen de navegación marítima, fluvial y lacustre",
+      "topics": [
+        "Transporte",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-reginave-2025"
+      ],
+      "summary": "Aprobó el REGINAVE, cuyo anexo contiene el régimen de navegación marítima, fluvial y lacustre.",
+      "limits": "No sustituye la normativa portuaria provincial ni acredita reducción efectiva de costos o siniestros. Consultar el anexo y disposiciones complementarias.",
+      "details": {
+        "Instrumento": "Decreto 37/2025",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "transito-reglamentacion-2025",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-03-18",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Actualización de la reglamentación de tránsito y seguridad vial",
+      "topics": [
+        "Transporte",
+        "Desregulación",
+        "Federalismo"
+      ],
+      "sources": [
+        "fuente-transito-reglamentacion-2025"
+      ],
+      "summary": "Modificó la reglamentación de la Ley 24.449 (Decreto 779/1995). Los arts. 26–28 ordenaron adecuaciones técnicas y normativas; el art. 29 invitó a provincias y CABA a adecuar sus normas.",
+      "limits": "Invitación no equivale a adhesión provincial ni implementación local. Verificar vigencia de anexos y autoridad competente.",
+      "details": {
+        "Instrumento": "Decreto 196/2025",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "senasa-tramites-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-03-20",
+      "org": "SENASA",
+      "title": "Simplificación de requisitos documentales sanitarios",
+      "topics": [
+        "Desregulación",
+        "Desarrollo productivo",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-senasa-tramites-2026"
+      ],
+      "summary": "Modificó siete resoluciones sanitarias, suprimiendo determinados requisitos de acreditación de habilitaciones locales y manteniendo requisitos propios de la competencia de SENASA.",
+      "limits": "No exime del cumplimiento de normas provinciales, municipales o nacionales aplicables. No demuestra ahorros efectivos.",
+      "details": {
+        "Instrumento": "Resolución SENASA 233/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "relevamiento-normativo-2025"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "alimentar-ampliacion-2024",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-09-11",
+      "org": "Ministerio de Capital Humano",
+      "title": "Ampliación etaria de la Prestación Alimentar",
+      "topics": [
+        "Políticas públicas",
+        "Pobreza e ingresos"
+      ],
+      "sources": [
+        "fuente-alimentar-ampliacion-2024"
+      ],
+      "summary": "Amplió a 17 años inclusive el límite etario de niños y adolescentes priorizados, sujeto a las condiciones de percepción de las prestaciones correspondientes. Modificó los montos desde la liquidación de octubre de 2024.",
+      "limits": "Modifica una política preexistente del Plan Argentina contra el Hambre (2020; lineamientos 2021). No acredita cobertura efectiva, suficiencia real ni reducción causal de pobreza.",
+      "details": {
+        "Instrumento": "Resolución 636/2024",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "courier-franquicia-2024",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-02",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Franquicia de importación por courier sin finalidad comercial",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación"
+      ],
+      "sources": [
+        "fuente-courier-franquicia-2024"
+      ],
+      "summary": "Estableció exención de derechos de importación y tasa estadística hasta USD 400 FOB por envío, hasta cinco envíos anuales por persona, sin finalidad comercial; vigencia desde el día siguiente de publicación.",
+      "limits": "No es exención de todos los tributos. El excedente no recibe ese beneficio; verificar reglamentación vigente de ARCA. Distinto del régimen de pequeños envíos desde TDF.",
+      "details": {
+        "Instrumento": "Decreto 1065/2024",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "pequenos-envios-tdf"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mineria-reglamentacion-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-06-23",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Actualización de reglamentación del régimen de inversiones mineras",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Desregulación"
+      ],
+      "sources": [
+        "fuente-mineria-reglamentacion-2026"
+      ],
+      "summary": "Modificó el Decreto 2686/1993 reglamentario de la Ley 24.196, estableciendo requisitos actualizados para el régimen de inversiones mineras.",
+      "limits": "La ley de promoción es preexistente; esta es una modificación reglamentaria. No acredita inversiones desembolsadas ni aplicabilidad a proyectos concretos.",
+      "details": {
+        "Instrumento": "Decreto 482/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mineria-registro-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-08-19",
+      "org": "Secretaría de Minería",
+      "title": "Actualización de procedimientos de inscripción en régimen minero",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-mineria-registro-2026"
+      ],
+      "summary": "Adecuó los procedimientos del registro de beneficiarios y proyectos mineros a la reglamentación del Decreto 482/2026, modificando la Resolución 30/2018.",
+      "limits": "No equivale a aprobación de proyectos, desembolsos o resultados económicos.",
+      "details": {
+        "Instrumento": "Resolución 68/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "mineria-reglamentacion-2026"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "arca-depositos-exportacion-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-05-13",
+      "org": "ARCA",
+      "title": "Simplificación documental de depósitos fiscales y exportación en planta",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-arca-depositos-exportacion-2026"
+      ],
+      "summary": "Modificó las RG 4352 y 5721, reemplazando exigencias de documentación sobre habilitaciones locales por declaraciones juradas de cumplimiento en los procedimientos alcanzados.",
+      "limits": "No elimina obligaciones locales ni controles aduaneros. No acredita reducción efectiva de tiempos o costos.",
+      "details": {
+        "Instrumento": "Resolución General 5845/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "relevamiento-normativo-2025"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "opex-tdf-2025",
+      "scope": "tdf",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "INDEC",
+      "title": "Exportaciones de bienes de origen fueguino en 2025",
+      "topics": [
+        "Comercio exterior",
+        "Economía",
+        "Industria",
+        "Energía e hidrocarburos"
+      ],
+      "sources": [
+        "fuente-opex-tdf-2025"
+      ],
+      "summary": "USD 490 millones de exportaciones de bienes, +18,2% interanual. Combustibles y energía: USD 351 millones (71,6%); productos primarios: 74 millones; manufacturas industriales: 44 millones; manufacturas agropecuarias: 22 millones. Petróleo crudo: USD 249 millones.",
+      "limits": "Datos provisorios y redondeados; suma de rubros puede diferir del total. OPEX mide origen provincial de exportaciones de bienes, no ventas al continente ni servicios. No implica causalidad política.",
+      "details": {
+        "Universo": "Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+        "Período": "Enero-diciembre 2025",
+        "Unidad": "Millones de USD corrientes",
+        "Fuente": "INDEC, cuadro 1 y página 12, contrastada visualmente",
+        "Vínculo con Tierra del Fuego": "Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+        "Período y universo": "Enero-diciembre 2025 · Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "gas-tdf-2024",
+      "scope": "tdf",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "EITI Argentina",
+      "title": "Participación fueguina en la producción argentina de gas, 2024",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Economía"
+      ],
+      "sources": [
+        "eiti-gas-2024"
+      ],
+      "summary": "La participación asignada a Tierra del Fuego fue del 5% en el primer trimestre, 4,9% en el segundo, 4,5% en el tercero y 3,6% en el cuarto.",
+      "limits": "La fuente contabiliza al Estado Nacional por separado. La participación depende del volumen del país y no permite inferir la variación del volumen provincial ni la producción de un yacimiento.",
+      "details": {
+        "Unidad": "Porcentaje de la producción nacional de gas del trimestre",
+        "Ámbito": "Jurisdicción Tierra del Fuego",
+        "Vínculo con Tierra del Fuego": "Jurisdicción Tierra del Fuego",
+        "Período y universo": "2024 · Participación fueguina en la producción argentina de gas, 2024"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fenix-inicio-2024",
+      "scope": "tdf",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2024-09-20",
+      "org": "TotalEnergies",
+      "title": "Fénix comenzó a producir gas frente a Tierra del Fuego",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Inversiones"
+      ],
+      "sources": [
+        "fenix-inversion",
+        "fenix-inicio"
+      ],
+      "summary": "El operador informó el inicio de producción el 20 de septiembre de 2024. La decisión final de inversión privada data de septiembre de 2022. El yacimiento se ubica a 60 km de la costa fueguina.",
+      "limits": "La puesta en marcha ocurrió durante la presidencia de Milei. La decisión de invertir es anterior y las fuentes no cuantifican aquí la extracción efectiva de cada trimestre.",
+      "details": {
+        "Estado": "Inicio operativo informado por la empresa",
+        "Autoría": "Proyecto empresarial",
+        "Vínculo con Tierra del Fuego": "Yacimiento frente a la costa fueguina."
+      },
+      "related": [
+        "gas-tdf-2024"
+      ],
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "inet-consejos-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Consejos sectoriales de educación técnica",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El INET constituyó tres consejos para petróleo y gas, minería y la cadena forestoindustrial y del mueble.",
+      "limits": "La constitución de los consejos no mide inserción laboral.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cenes-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Formación docente en el CeNET",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El INET reactivó el centro nacional para la formación continua de docentes y equipos de conducción.",
+      "limits": "El capítulo no cuantifica los egresos de esta iniciativa.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "etp-privada-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Primer encuentro nacional de educación técnica de gestión privada",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El INET informó la realización del primer encuentro nacional de esta modalidad.",
+      "limits": "El encuentro acredita una instancia de articulación institucional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cin-funcionamiento-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-06-12",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Convenio de funcionamiento universitario con el CIN",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Las autoridades acordaron un aumento de $192.000 millones para gastos de funcionamiento.",
+      "limits": "Monto nominal acordado. La ejecución requiere registros presupuestarios.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 211",
+        "Fecha de referencia": "2024-06-12",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "compras-universidades-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Sistemas nacionales de compras en universidades públicas",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Los decretos 1091, 1092 y 1093 de 2024 fijaron condiciones y plazos de incorporación a sistemas administrativos nacionales.",
+      "limits": "La memoria describe las reglas y no identifica el cumplimiento por universidad.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 211",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aprender-tercero-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-11-20",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Aprender 2024 en tercer grado",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La muestra para evaluar alfabetización comprendió 105.863 estudiantes y 4.292 escuelas de las 24 jurisdicciones.",
+      "limits": "Las cifras describen la muestra y no expresan puntajes ni asistencia efectiva.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "2024-11-20",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aprender-sec-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Evaluación nacional del último año de secundaria",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Educación informó una prueba de Lengua y Matemática dirigida al último año de más de 13.000 escuelas.",
+      "limits": "El universo convocado difiere de la participación efectiva.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "acompanar-piloto-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Piloto de evaluación formativa Acompañar",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En octubre se probó la plataforma en cinco jurisdicciones con ítems de alfabetización para el primer ciclo.",
+      "limits": "La cobertura fue piloto.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sinide-matricula-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Matrícula nominalizada en el SInIDE",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El registro alcanzó al 90% de la matrícula de educación común en los niveles obligatorios.",
+      "limits": "El porcentaje mide registro administrativo, no asistencia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Matrícula nominalizada en el SInIDE",
+        "Unidad": "Porcentaje de matrícula"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "alimentacion-escolar-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Transferencia del Programa Nacional de Alimentación Escolar",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Capital Humano informó el traspaso del programa a la Secretaría de Educación.",
+      "limits": "El cambio de dependencia no cuantifica raciones entregadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "mil-dias-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Complemento del Plan 1000 Días",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El complemento llegó a $35.179 por beneficiario. La cartera informó 668.453 embarazadas y niños alcanzados.",
+      "limits": "Monto nominal. El registro no mide nutrición.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 205",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "espacios-infancia-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Becas para espacios de primera infancia",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La beca mensual por niño pasó de $3.000 a $20.000 para organismos públicos y de $3.200 a $25.000 para organizaciones civiles.",
+      "limits": "Son transferencias a instituciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 205",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ver-libres-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Controles visuales y anteojos en escuelas rurales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Ver para ser Libres atendió a 17.376 alumnos y entregó 12.736 anteojos en siete provincias.",
+      "limits": "La memoria identifica operativos fuera de Tierra del Fuego.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 205–206",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "tren-tucuman-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Operativos del tren sociosanitario en Tucumán",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Capital Humano informó 8.570 personas atendidas en 19 operativos de cuatro localidades.",
+      "limits": "Una persona pudo recibir varias prestaciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 206",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "comedores-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Financiamiento de comedores y merenderos",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Abordaje Comunitario y Alimentar Comunidad financiaron 4.509 puntos con una ejecución anual de $59.592 millones.",
+      "limits": "El total agrupa ambos programas y distintos tipos de puntos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 206",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "distribucion-icse-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Distribución federal de alimentos con dos índices",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La memoria atribuye 2,6 millones de kg a escuelas según contexto social y 2,4 millones a provincias según carencias múltiples.",
+      "limits": "Son cantidades redondeadas sin asignación fueguina individualizada.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 206–207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pas-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Programa de Acompañamiento Social",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Tras la reorganización de Potenciar Trabajo, el PAS registró 219.669 titulares y $487.752 millones de inversión anual.",
+      "limits": "La cifra corresponde al PAS y excluye Volver al Trabajo.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "monotributo-social-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Reempadronamiento del Monotributo Social",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La cartera informó 301.814 bajas por falta de respuesta y la posibilidad de reingresar. Desde octubre los titulares alcanzados debían cubrir la mitad del componente de obra social.",
+      "limits": "Una baja por falta de respuesta no prueba incompatibilidad.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "licencia-oncopediatria-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Asignación por licencia de cuidado oncopediátrico",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "ANSES informó la implementación de la asignación sustitutiva del sueldo para cuidadores conforme a la Ley 27.674.",
+      "limits": "El capítulo no precisa cuántas licencias se pagaron.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 220",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "medio-cobro-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Elección del canal de cobro de prestaciones",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "ANSES habilitó la elección de sucursal y, para asignaciones familiares, de billetera digital. Informó 630.000 beneficiarios con cobro en billeteras.",
+      "limits": "El recuento describe el canal y no el monto cobrado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 221",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "bniu-platea-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Base Naval Integrada Ushuaia: fundación y platea del galpón",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "TANDANOR informó la terminación de la base estructural para montar un galpón modular.",
+      "limits": "La obra terminada es la platea. El capítulo no acredita un galpón habilitado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "petrel-modulos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Construcción de dos módulos en Base Petrel",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Defensa registró avances en los módulos I y II destinados al apoyo científico y logístico antártico.",
+      "limits": "Los 700 m² corresponden al conjunto proyectado. No se informó porcentaje de avance.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "syncrolift-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Dragado para recuperar el elevador de buques de TANDANOR",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El astillero informó que el dragado restituyó profundidad y permitió el movimiento de embarcaciones sin depender de la marea.",
+      "limits": "El capítulo no cuantifica el ahorro por operación.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fm-organizacion-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Organigrama de Fabricaciones Militares SAU",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se aprobó la estructura con áreas, funciones y líneas de reporte de la sociedad.",
+      "limits": "La aprobación no mide productividad.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "tandanor-mantenimiento-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Área de mantenimiento industrial en TANDANOR",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El astillero implementó un organigrama con Dirección General y un área de mantenimiento industrial.",
+      "limits": "La memoria no aporta tiempos de reparación comparables.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ascensos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Regularización de ascensos militares postergados",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Defensa dio por concluido el proceso iniciado en 2024 para ascensos pendientes de cinco años entre 2018 y 2024.",
+      "limits": "El pasaje no desagrega cuántas personas ascendieron por fuerza.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "docentes-defensa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Aumento salarial en institutos y liceos de Defensa",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 789/2025 estableció aumentos de hasta 43%. La cartera informó que alcanzaban al 48% del personal docente.",
+      "limits": "El máximo individual difiere del aumento promedio.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "undef-oferta-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Ampliación de la oferta académica de la UNDEF",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025",
+        "memoria2024"
+      ],
+      "summary": "La universidad informó tres tecnicaturas para suboficiales y licenciaturas en Defensa Nacional, Ciberdefensa y Gestión Pública.",
+      "limits": "La Memoria 2024 (pág. 108) ya registra las mismas tres tecnicaturas y tres licenciaturas. Las dos rendiciones no permiten fechar seis aperturas nuevas en 2025 ni sumarlas dos veces.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "undef-titulos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Reconocimiento nacional de títulos de la UNDEF",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La universidad informó validez nacional para títulos de 22 carreras y acreditación ante CONEAU para tres carreras en funcionamiento.",
+      "limits": "Acreditación y reconocimiento son trámites diferentes y sus universos pueden superponerse.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138–139",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "roca-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Lanzamiento de la Operación Roca",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Defensa registró el lanzamiento de la operación de vigilancia en la frontera norte.",
+      "limits": "La memoria sitúa esta actuación en el norte del país. El lanzamiento no mide su eficacia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 106",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "procedimientos-drogas-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Actividad federal en procedimientos antidrogas",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Seguridad contabilizó 24.891 procedimientos y 24.179 personas aprehendidas en 2024.",
+      "limits": "Las aprehensiones no equivalen a condenas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 151",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Actividad federal en procedimientos antidrogas",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "unidad-antimafia-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Creación de la Unidad Antimafia",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 134/24 creó una unidad integrada por las cinco fuerzas federales para prevenir y detectar organizaciones mafiosas.",
+      "limits": "La norma acredita creación institucional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 157",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "geanro-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Grupo Especial Antinarcóticos Rosario",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 360/24 creó el GEANRO para colaborar con la justicia federal y el Ministerio Público Fiscal en investigaciones de crimen organizado.",
+      "limits": "La resolución no informa resultados judiciales.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 157",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "spf-formacion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Reordenamiento de cursos del Servicio Penitenciario Federal",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El SPF reorganizó cursos de formación. La cartera informó que seguía trabajando en una institución universitaria.",
+      "limits": "La universidad estaba en preparación al cierre.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 157",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "autopartes-control-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Fiscalización de desarmaderos y autopartes",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El programa relevó 571 locales. Las fiscalizaciones pasaron de 41 en 2023 a 55 en 2024.",
+      "limits": "Relevamientos y fiscalizaciones son recuentos distintos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "prodeco-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Compactación de vehículos con municipios",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "PRODECO informó 37.227 vehículos compactados y 86 municipios asistidos, frente a 25.752 y 63 en 2023.",
+      "limits": "Son resultados operativos del programa.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "bienes-custodia-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Registro de bienes en custodia judicial",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Seguridad tramitó actuaciones por 328 bienes e informó la incorporación efectiva de 120.",
+      "limits": "Los bienes tramitados no quedaron todos incorporados.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "recompensas-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Ofrecimientos del Programa Nacional de Recompensas",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "De 163 ofrecimientos activos, 23 comenzaron en 2024.",
+      "limits": "Ofrecer una recompensa no implica pago ni esclarecimiento.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Ofrecimientos del Programa Nacional de Recompensas",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "delta-incendios-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Plan Acción Delta para incendios forestales",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 889/24 creó un esquema de coordinación con Buenos Aires, Entre Ríos y Santa Fe para las islas del Paraná.",
+      "limits": "El instrumento tiene alcance regional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 167",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "linea134-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Denuncias recibidas por la Línea 134",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Seguridad registró más de 210.000 denuncias de distintas temáticas y un aumento superior al 50% interanual.",
+      "limits": "El volumen de denuncias no mide delitos comprobados.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 167",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Denuncias recibidas por la Línea 134",
+        "Unidad": "Denuncias y variación porcentual"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rita-tdf-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Registro institucional de tumores en Tierra del Fuego",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Salud informó la formación de redes RITA en Tierra del Fuego, Misiones y Santa Fe y la incorporación de centros fueguinos.",
+      "limits": "Los registros institucionales dependen de los centros participantes. No estiman por sí solos incidencia provincial.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 188–189",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cud-criterios-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Criterios para emitir certificados de discapacidad sin vencimiento",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 1654/24 aprobó los criterios. La memoria contabilizó 251.618 CUD otorgados en el año.",
+      "limits": "El total abarca todos los CUD y no identifica cuántos fueron sin vencimiento.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 180",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "vademecum-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Revisión del Vademécum Nacional de Medicamentos",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "ANMAT retiró 60 productos del listado tras revisar qué especialidades se comercializaban.",
+      "limits": "Salir del listado no equivale a una prohibición sanitaria.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 180",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "venta-libre-anmat-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Revisión de medicamentos que requerían receta",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 284/24 asignó a ANMAT la determinación de venta libre. Salud informó más de cien medicamentos reclasificados.",
+      "limits": "La cifra describe cambios de categoría y no unidades dispensadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 180–181",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ich-anmat-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Ingreso de ANMAT como miembro pleno del ICH",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La autoridad regulatoria obtuvo la membresía plena del organismo de armonización de requisitos para medicamentos de uso humano.",
+      "limits": "El cambio institucional no demuestra reducción en los plazos de registro.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 181",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "antigripales-compra-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Compra nacional de vacunas antigripales",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Salud adquirió más de 8,6 millones de dosis para el año siguiente.",
+      "limits": "El volumen adquirido difiere de las dosis distribuidas y aplicadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 181",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "alta-complejidad-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Transferencias a provincias por prestaciones de alta complejidad",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Salud informó transferencias por $4.325 millones para cardiopatías congénitas, malformaciones neonatales e infarto agudo de miocardio.",
+      "limits": "Monto nominal redondeado y conjunto de las tres líneas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 188",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "certificados-onco-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Certificados únicos oncopediátricos emitidos",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En continuidad con la Ley 27.674 se emitieron 1.732 certificados: 1.525 en tratamiento activo y 207 en control.",
+      "limits": "Certificaciones administrativas. La cifra no representa diagnósticos nuevos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 189",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Certificados únicos oncopediátricos emitidos",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pami-medicamentos-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Cobertura de medicamentos y subsidio social de PAMI",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "PAMI informó cobertura completa para tratamientos especiales, porcentajes parciales para otras categorías y acceso al 100% mediante subsidio social por vulnerabilidad.",
+      "limits": "Los porcentajes parciales se aplican sobre el precio preferencial de PAMI. El capítulo no informa cuántas solicitudes fueron rechazadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 196",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pami-cabildo-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Servicio de fisiokinesiología en el centro Cabildo",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "PAMI informó la finalización de la obra y la puesta en marcha del servicio ambulatorio en CABA.",
+      "limits": "La habilitación local no mide pacientes atendidos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 196",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "hortalizas-senasa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Reglas de empaque y comercialización de hortalizas frescas",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución SENASA 328/25 actualizó requisitos para hortalizas frescas y diferenció el etiquetado según destino comercial.",
+      "limits": "Subsisten inscripción en RENSPA, controles sanitarios e inspecciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 277–278",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "inym-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Funciones del Instituto Nacional de la Yerba Mate",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 812/25 limitó la intervención comercial del INYM y conservó sus tareas de control de calidad.",
+      "limits": "La memoria no mide el efecto sobre precios al productor.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 278",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "digesto-vino-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Nuevo digesto vitivinícola",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución INV 37/25 reunió las reglas del sector y derogó 937 normas. Se fijó obligatoriedad desde enero de 2026.",
+      "limits": "Al cierre de 2025 la obligación general tenía fecha futura.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 278",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fertilizantes-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Registros nacionales de fertilizantes y enmiendas",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Poder Ejecutivo reglamentó la Ley 20.466 mediante el Decreto 101/25 y sustituyó el reglamento de 1973 para las inscripciones.",
+      "limits": "La memoria no cuantifica la duración posterior del trámite.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 279",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ganado-pie-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Exportación de ganado vacuno en pie para faena",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 133/25 derogó la prohibición establecida en 1973 para ese destino.",
+      "limits": "La derogación no acredita embarques efectivos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 279",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "bitrenes-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Circulación de bitrenes en rutas nacionales",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución de Economía 1196/25 amplió la red habilitada para bitrenes de hasta 30,25 metros.",
+      "limits": "Los anexos conservan restricciones por tramo y autorizaciones específicas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 281–282",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "autodespacho-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Autodespacho de combustibles líquidos",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 46/25 habilitó la modalidad y Energía dictó la Resolución 147/25 para su implementación.",
+      "limits": "La habilitación no determina cuántas estaciones la adoptaron.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 283",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "mem-transicion-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-11-01",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Transición del Mercado Eléctrico Mayorista",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Energía inició el 1 de noviembre la aplicación de la Resolución 400/25, con dos años de transición para normalizar el mercado.",
+      "limits": "El inicio no acredita que toda la contratación se haya trasladado al nuevo régimen.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 286",
+        "Fecha de referencia": "2025-11-01",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "parques-permisos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Permisos turísticos en áreas protegidas nacionales",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 62/25 unificó requisitos y atribuyó funciones a las intendencias de parques y a la Dirección Nacional de Uso Público.",
+      "limits": "La renovación de permisos anteriores exige tramitar bajo las nuevas reglas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 289–290",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "reporta-burocracia-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Desregulación y Transformación del Estado (cartera informante)",
+      "title": "Presentaciones en el portal Reportá la Burocracia",
+      "topics": [
+        "Desregulación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Al cierre de 2025 la cartera contabilizó 14.733 normas reportadas por 11.488 personas. El portal tiene origen en el Decreto 1055/24.",
+      "limits": "Las presentaciones para análisis no equivalen a derogaciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 292–293",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Presentaciones en el portal Reportá la Burocracia",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "patronatos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Convenios con patronatos de liberados, incluido Tierra del Fuego",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Nación transfirió fondos a seis provincias, entre ellas Tierra del Fuego, para acompañar a personas egresadas del sistema penitenciario.",
+      "limits": "La memoria no individualiza el monto fueguino.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 199–200",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "alto-riesgo-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Población penitenciaria bajo régimen de alto riesgo",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Al cierre del año se registraron 134 personas en el dispositivo de los complejos federales I y II.",
+      "limits": "Es un recuento al cierre, sin rotación anual.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 197",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Población penitenciaria bajo régimen de alto riesgo",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "peculio-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Límite a la asignación de tareas generales remuneradas",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 429/25 fijó en 5% de la población penitenciaria el máximo para asignar esta prestación.",
+      "limits": "El límite corresponde a tareas generales o de comisión.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cofepe-convenios-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Intercambio penitenciario con siete provincias",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Consejo Federal Penitenciario trató el convenio de intercambio de internos de otra jurisdicción. Siete provincias suscribieron acuerdos marco.",
+      "limits": "La firma no cuantifica traslados.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "spf-edificios-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Relevamiento edilicio penitenciario federal",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se completó la evaluación de 13 unidades y otras cuatro seguían en proceso.",
+      "limits": "Evaluar un inmueble no significa haberlo reparado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "metan-25",
+      "scope": "nacional",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Anteproyecto penitenciario de Metán",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Seguridad y Salta elaboraron un anteproyecto con 464 plazas previstas para varones y 62 para mujeres.",
+      "limits": "Las plazas proyectadas no integran la capacidad operativa.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198–199",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "prelibertad-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Cobertura federal del acompañamiento previo a la libertad",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El dispositivo llegó a todos los establecimientos federales. Registró 923 entrevistas y 1.631 llamados de seguimiento.",
+      "limits": "Son intervenciones y pueden corresponder a una misma persona.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 199",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "empleo-liberados-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Ingresos a Fomentar Empleo mediante acompañamiento penitenciario",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La articulación con Capital Humano produjo 64 ingresos efectivos al programa.",
+      "limits": "El ingreso al programa no acredita contratación laboral.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 199",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "afe-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Creación de la Agencia Federal de Emergencias",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 225/25 creó la agencia desconcentrada. Absorbió competencias del Servicio Nacional de Manejo del Fuego.",
+      "limits": "La coordinación federal se articula con jurisdicciones provinciales.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 212–213",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "precursores-fiscalizacion-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Fiscalización de operadores de precursores químicos",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La cartera informó 733 fiscalizaciones y 39 denuncias penales. Los allanamientos se mantuvieron en 15 frente a 2024.",
+      "limits": "Los datos del relevamiento ministerial son provisorios.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 205–207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Fiscalización de operadores de precursores químicos",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "matricula-arancel-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Eliminación de aranceles de matriculación sanitaria nacional",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 1938/25 eliminó aranceles de habilitación y certificación. Salud reportó 40% más trámites iniciados de matrícula profesional.",
+      "limits": "Inicios de expediente y matrículas otorgadas son magnitudes diferentes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 224",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "precios-farmacias-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Buscador de precios de medicamentos en farmacias",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud puso en línea la consulta por marca o principio activo. La resolución conjunta 2/25 dispuso exhibir un QR en farmacias.",
+      "limits": "El precio informado puede diferir del importe final según la cobertura.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 224",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "becas-residencias-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Elección de beca en residencias nacionales de salud",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El nuevo reglamento ofreció dos modalidades. El 76% de los ingresantes eligió la beca de la institución formadora.",
+      "limits": "El porcentaje se refiere a ingresantes del sistema nacional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 225",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "concurso-residencias-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Puntaje académico en el concurso unificado de residencias",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 1164/25 asignó cinco puntos adicionales por formación en universidades nacionales en el concurso para instituciones participantes.",
+      "limits": "El universo comprende instituciones nacionales y de Buenos Aires y CABA.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 225",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ame-acuerdo-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Acuerdo de compra de Zolgensma para atrofia muscular espinal",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud acordó adquirir 12 kits con pagos en cuatro años sujetos a resultados clínicos. Informó un precio 50% menor al abonado por vía judicial.",
+      "limits": "El acuerdo no acredita doce tratamientos realizados ni resultados clínicos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 225",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "receta-cuir-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Identificación única de recetas electrónicas",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud implementó el CUIR e informó 227 plataformas registradas entre recetarios y repositorios. La Resolución 2214/25 actualizó el marco.",
+      "limits": "El número de plataformas no indica qué proporción de recetas se emitió digitalmente.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 226",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "nomivac-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Registro de vacunación con y sin conexión",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se desarrolló la aplicación Nomivac para que equipos jurisdiccionales registren inmunizaciones incluso sin conexión.",
+      "limits": "El desarrollo informado no mide adopción efectiva por provincia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 230",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "vcn20-acuerdo-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Acuerdo para producir la vacuna antineumocócica de 20 serotipos",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud informó un acuerdo con OPS, Pfizer y Sinergium Biotech para iniciar producción integral en Argentina.",
+      "limits": "El potencial exportador es una proyección. La firma no acredita fabricación ni ventas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 231",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sedronar-encuesta-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Séptimo estudio sobre consumo de sustancias en estudiantes secundarios",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "SEDRONAR informó 118.060 estudiantes encuestados y representatividad nacional y provincial.",
+      "limits": "La muestra corresponde a estudiantes secundarios y no representa a todos los adolescentes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 233",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Séptimo estudio sobre consumo de sustancias en estudiantes secundarios",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sedronar-apuestas-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Mesa federal sobre consumos digitales y apuestas en línea",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se realizaron 14 encuentros con participación de las 24 jurisdicciones y más de 1.465 participantes informados.",
+      "limits": "La participación no mide cambios en la prevalencia del juego problemático.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 233",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "centros-familia-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Primeros Centros de Familia y voucher de actividades",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La iniciativa comenzó en Concordia, Mar del Plata y Resistencia con un voucher mensual de $24.000 para actividades de chicos de 6 a 17 años en instituciones adheridas.",
+      "limits": "Las instituciones ya existían. La memoria distingue la rectoría nacional de la gestión local.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 249",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "nominas-comedores-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Registro nominal de asistentes a comedores",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "De 3.724 espacios conveniados, 3.146 enviaron nóminas. Se identificaron 493.819 asistencias sobre 569.844 conveniadas.",
+      "limits": "El registro seguía incompleto. La unidad informada es asistencia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 251",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pae-egreso-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Prestación para jóvenes que egresan de cuidados formales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "En diciembre cobraron 3.359 jóvenes. El monto mensual fue $267.840, equivalente al 80% del salario mínimo según la memoria.",
+      "limits": "La cifra corresponde a un mes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rennya-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Reparación económica RENNYA en diciembre",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La cartera registró 1.384 titulares de la reparación por muerte de un progenitor en contexto de violencia intrafamiliar o de género. El monto mensual fue $340.880.",
+      "limits": "La cantidad de titulares no mide hechos ocurridos en 2025.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Reparación económica RENNYA en diciembre",
+        "Unidad": "Titulares y pesos corrientes"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cuidados-residenciales-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Asignación para chicos sin cuidados parentales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Más de 5.500 niños y adolescentes percibieron en diciembre la asignación prevista por el Decreto 5/23 para dispositivos de cuidado formal.",
+      "limits": "Es ejecución de un instrumento anterior a esta gestión.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "proteccion-federal-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Programa federal de fortalecimiento de los organismos de niñez",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 633/25 creó el programa de asistencia técnica y financiamiento a provincias sujeto al cumplimiento de metas.",
+      "limits": "La creación no acredita transferencias a cada jurisdicción.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 253",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "linea102-tina-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Orientación digital para acceder a la Línea 102",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Capital Humano incorporó a TINA un canal de orientación que deriva a la Línea 102 para recibir atención personalizada.",
+      "limits": "Una interacción digital no equivale a un caso resuelto.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 253",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sisoc-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Sistema Social de información sobre programas y población atendida",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La secretaría creó SISOC para reunir y analizar información sobre programas sociales y sus destinatarios.",
+      "limits": "La creación de la plataforma no acredita cobertura completa de padrones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 254–255",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "senaf-rendiciones-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Devolución de transferencias sin utilizar",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La SENAF informó que, tras intimar a receptores de fondos sin utilizar, obtuvo devoluciones por $832.366.174.",
+      "limits": "Es dinero recuperado según la rendición del organismo. No es una estimación del total adeudado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 256",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rezagos-aduana-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Protocolo y distribución de rezagos aduaneros y postales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La cartera centralizó mercadería en Villa Martelli e informó 1.732 pallets distribuidos mediante convenios con provincias.",
+      "limits": "El 100% informado se refiere al esquema de entregas previsto, no a todas las provincias.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 257",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "escuelas-alfa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Escuelas Alfa en Red",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La línea focalizada acompañó a 6.686 escuelas con dificultades de lectura y escritura, con materiales y formación para equipos escolares.",
+      "limits": "La cobertura no mide mejoras de aprendizaje.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 258",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "libros-escuelas-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Distribución de libros en escuelas primarias",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Educación informó 11.788.000 libros de literatura infantil distribuidos en 23.272 escuelas y 8.877.064 ejemplares de Libros para Aprender.",
+      "limits": "Son dos líneas de materiales. La memoria no desagrega entregas fueguinas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 258",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "paideia-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Guía y formación docente para integrar inteligencia artificial",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se publicó una guía nacional y se conformó una red de referentes. Participaron más de 6.400 docentes en la formación.",
+      "limits": "La cifra corresponde a actividades formativas, sin medición de uso posterior en clase.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 259–260",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "convivencia-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Registro y derivación de consultas sobre convivencia escolar",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Educación consolidó una plataforma de seguimiento y derivó 1.174 llamados que consideró pertinentes.",
+      "limits": "Las derivaciones abarcan diversas problemáticas. No equivalen a denuncias comprobadas de una categoría.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 260",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "secundarias-innovadoras-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Red de Secundarias Innovadoras",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La red reunió a 437 escuelas iniciadoras y 553 adherentes para trabajar en proyectos y organización pedagógica.",
+      "limits": "La participación institucional no indica cuántas propuestas se implementaron.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 260",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "agrotecnicas-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Diseño federal del programa de educación agrotécnica",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se realizaron seis encuentros regionales y uno nacional con participación informada de 526 escuelas para diseñar el programa.",
+      "limits": "Los encuentros documentan el diseño, no la ejecución posterior.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "becas-adjudicadas-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Adjudicación de Progresar, Manuel Belgrano y vouchers educativos",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La memoria registró 998.836 adjudicaciones de Progresar, 36.000 de Manuel Belgrano y 505.484 vouchers educativos.",
+      "limits": "Los programas tienen requisitos distintos. Sumar adjudicaciones no permite contar estudiantes únicos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Adjudicación de Progresar, Manuel Belgrano y vouchers educativos",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "erce-pisa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Aplicación de ERCE y PISA",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Educación informó participación de más de 11.000 estudiantes en ERCE y más de 12.000 en PISA.",
+      "limits": "Estos recuentos documentan aplicación, sin adelantar puntajes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "renpe-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Relevamiento Nacional del Personal Educativo",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se desarrolló el RENPE con el objetivo de relevar a más de 1,2 millones de docentes y no docentes.",
+      "limits": "La cifra expresa la población objetivo. El capítulo no informa una tasa final de respuesta.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 262",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "creditos-academicos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Actualización del sistema universitario de créditos académicos",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "En abril se flexibilizó el valor del crédito. La Dirección Nacional de Gestión Universitaria capacitó a autoridades y equipos técnicos.",
+      "limits": "Al cierre las universidades seguían definiendo sus normas internas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 263",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "shn-lanchas-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Lanchas hidrográficas Altaír y Sirius",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El Servicio de Hidrografía Naval incorporó dos lanchas para campañas y relevamientos costeros.",
+      "limits": "La entrega no indica qué superficies fueron relevadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 96",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "campana-fluvial-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Campaña sociosanitaria fluvial con apoyo de la Armada",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Armada apoyó la instalación de consultorios y oficinas de atención en localidades aisladas con el ARA King y el ARA Río Santiago.",
+      "limits": "La memoria identifica el apoyo logístico sin desagregar consultas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 102",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "chipre-relevos-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Relevos argentinos en la misión de paz de Chipre",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En enero y julio se realizaron relevos del contingente argentino de Naciones Unidas con transporte de la Fuerza Aérea.",
+      "limits": "Es continuidad de una misión existente.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 102",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "clementina-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Puesta en funcionamiento de Clementina XXI en el SMN",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Defensa informó la reactivación de la supercomputadora para meteorología y su disponibilidad compartida para el sistema científico.",
+      "limits": "La memoria describe una reactivación y no cuantifica mejoras en la precisión de pronósticos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 107",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ign-lidar-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Nuevo sistema de relevamiento aéreo del Instituto Geográfico Nacional",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En convenio con el Ejército, el IGN incorporó equipamiento de fotografía aérea y medición láser para relevamientos.",
+      "limits": "La incorporación no acredita que se haya cartografiado Tierra del Fuego.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 107",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "malvinas-expedientes-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Tramitación por tandas de expedientes de veteranos de Malvinas",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Defensa reorganizó el tratamiento administrativo de los expedientes en tandas.",
+      "limits": "La memoria no presenta tiempos medios antes y después del cambio.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 105",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "riotercero-reparacion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "anuncio",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Plan para reclamos indemnizatorios por Río Tercero",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Defensa informó la presentación de un plan de pago y regularización de reclamos indemnizatorios.",
+      "limits": "La presentación no acredita el pago a cada reclamante.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 106",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "undef-egresos-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Matrícula y graduación de la Universidad de la Defensa Nacional",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La UNDEF informó más de 800 graduados durante el año y una matrícula superior a 9.300 estudiantes.",
+      "limits": "Los graduados del año se distinguen del acumulado histórico superior a 7.000.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 108",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Matrícula y graduación de la Universidad de la Defensa Nacional",
+        "Unidad": "Cantidad, según el universo indicado"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "hercules-donacion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Recepción de un Hércules de transporte donado por Estados Unidos",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Fuerza Aérea recibió un C-130H mediante una donación estadounidense.",
+      "limits": "La recepción acredita la transferencia y no informa disponibilidad anual.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 95",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fragata-instruccion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Viaje de instrucción número 52 de la Fragata Libertad",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Armada desarrolló el viaje de formación de guardiamarinas con escalas que incluyeron Brasil y Estados Unidos.",
+      "limits": "Se trata de una edición del ciclo formativo preexistente.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 94",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }

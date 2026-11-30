@@ -1,0 +1,1285 @@
+[
+  {
+    "title": "Producción industrial fueguina",
+    "source": "IPIEC · PEP 4, cuadro 2.2 · Subsecretaría de Promoción Económica",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/08/PEP__04_2024_08.pdf",
+    "limits": "Producción provincial. Plástica incluye preformas PET y se expresa en miles de unidades. Textil se mide en toneladas. Corresponde a productos seleccionados.",
+    "periods": [
+      "nov/23",
+      "dic/23",
+      "ene/24",
+      "feb/24",
+      "mar/24",
+      "abr/24",
+      "may/24",
+      "jun/24"
+    ],
+    "series": [
+      {
+        "label": "Hornos microondas",
+        "unit": "unidades",
+        "values": [
+          42696,
+          16310,
+          7200,
+          8870,
+          15456,
+          17816,
+          18776,
+          23107
+        ]
+      },
+      {
+        "label": "Aires acondicionados",
+        "unit": "unidades",
+        "values": [
+          120896,
+          120175,
+          51305,
+          16847,
+          39840,
+          38846,
+          47051,
+          44774
+        ]
+      },
+      {
+        "label": "Televisores",
+        "unit": "unidades",
+        "values": [
+          162591,
+          70489,
+          32801,
+          88058,
+          142949,
+          124256,
+          157959,
+          164537
+        ]
+      },
+      {
+        "label": "Celulares",
+        "unit": "unidades",
+        "values": [
+          676508,
+          198273,
+          107919,
+          287141,
+          371239,
+          386050,
+          323243,
+          330596
+        ]
+      },
+      {
+        "label": "Confeccionista (1)",
+        "unit": "unidades",
+        "values": [
+          397053,
+          189649,
+          259846,
+          282076,
+          272649,
+          211216,
+          364790,
+          214032
+        ]
+      },
+      {
+        "label": "Plástica (2)",
+        "unit": "miles de unidades",
+        "values": [
+          167455,
+          174795,
+          168763,
+          153591,
+          158903,
+          122335,
+          82863,
+          95449
+        ]
+      },
+      {
+        "label": "Textil (3)",
+        "unit": "toneladas",
+        "values": [
+          1240,
+          1033,
+          975,
+          751,
+          1013,
+          757,
+          738,
+          587
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Empleo asalariado y salario bruto promedio en Tierra del Fuego",
+    "source": "IPIEC · PEP 4, cuadro 5.2 · Dirección Nacional de Estudios para la Producción",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/08/PEP__04_2024_08.pdf",
+    "limits": "El total incluye sector público, empresas públicas y sector privado puro. El renglón privado solo comprende sector privado puro. Puestos y salarios tienen unidades diferentes.",
+    "periods": [
+      "abr/23",
+      "may/23",
+      "jun/23",
+      "jul/23",
+      "ago/23",
+      "sep/23",
+      "oct/23",
+      "nov/23"
+    ],
+    "series": [
+      {
+        "label": "Puestos de trabajo · Totales",
+        "unit": "cantidad",
+        "values": [
+          69751,
+          70428,
+          70296,
+          70948,
+          71146,
+          70751,
+          71389,
+          71561
+        ]
+      },
+      {
+        "label": "Puestos de trabajo · Sector privado",
+        "unit": "cantidad",
+        "values": [
+          38389,
+          38759,
+          38650,
+          39058,
+          39071,
+          38931,
+          39296,
+          39399
+        ]
+      },
+      {
+        "label": "Salario Bruto Promedio · Totales",
+        "unit": "pesos corrientes",
+        "values": [
+          413695,
+          452854,
+          623781,
+          507559,
+          562419,
+          608396,
+          645152,
+          728795
+        ]
+      },
+      {
+        "label": "Salario Bruto Promedio · Sector privado",
+        "unit": "pesos corrientes",
+        "values": [
+          352116,
+          413678,
+          624558,
+          459951,
+          530367,
+          580426,
+          631682,
+          754375
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Puestos asalariados registrados por actividad en Tierra del Fuego",
+    "source": "IPIEC · PEP 4, cuadro 5.7 · Dirección Nacional de Estudios para la Producción",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/08/PEP__04_2024_08.pdf",
+    "limits": "Se usa el período de las ocho columnas. El título indica junio como inicio, pero el encabezado comienza en abril. La rama O no equivale a toda la nómina estatal.",
+    "periods": [
+      "abr/23",
+      "may/23",
+      "jun/23",
+      "jul/23",
+      "ago/23",
+      "sep/23",
+      "oct/23",
+      "nov/23"
+    ],
+    "series": [
+      {
+        "label": "A Agricultura, Ganadería, Caza, Silvicultura y Pesca",
+        "unit": "puestos",
+        "values": [
+          1148,
+          1102,
+          1057,
+          1074,
+          1098,
+          1097,
+          1120,
+          1141
+        ]
+      },
+      {
+        "label": "B Explotación de Minas y Canteras",
+        "unit": "puestos",
+        "values": [
+          763,
+          767,
+          766,
+          771,
+          796,
+          804,
+          826,
+          891
+        ]
+      },
+      {
+        "label": "C Industria Manufacturera",
+        "unit": "puestos",
+        "values": [
+          11957,
+          12398,
+          12706,
+          12624,
+          12764,
+          12608,
+          12598,
+          12194
+        ]
+      },
+      {
+        "label": "D Suministro de Electricidad, Gas, Vapor y Aire Acondicionado",
+        "unit": "puestos",
+        "values": [
+          377,
+          381,
+          380,
+          379,
+          381,
+          381,
+          380,
+          380
+        ]
+      },
+      {
+        "label": "E Suministro de Agua",
+        "unit": "puestos",
+        "values": [
+          883,
+          884,
+          872,
+          883,
+          879,
+          881,
+          879,
+          878
+        ]
+      },
+      {
+        "label": "F Construcción",
+        "unit": "puestos",
+        "values": [
+          2868,
+          2726,
+          2350,
+          2160,
+          2186,
+          2205,
+          2270,
+          2304
+        ]
+      },
+      {
+        "label": "G Comercio al por Mayor y al por Menor",
+        "unit": "puestos",
+        "values": [
+          6533,
+          6575,
+          6564,
+          6590,
+          6591,
+          6582,
+          6696,
+          6756
+        ]
+      },
+      {
+        "label": "H Servicios de Transporte y Almacenamiento",
+        "unit": "puestos",
+        "values": [
+          2853,
+          3022,
+          2794,
+          3101,
+          3137,
+          2927,
+          3273,
+          3637
+        ]
+      },
+      {
+        "label": "I Servicios de Alojamiento y Servicios de Comida",
+        "unit": "puestos",
+        "values": [
+          3653,
+          3582,
+          3651,
+          3810,
+          3780,
+          3789,
+          3881,
+          3932
+        ]
+      },
+      {
+        "label": "J Información y Comunicaciones",
+        "unit": "puestos",
+        "values": [
+          521,
+          519,
+          507,
+          515,
+          514,
+          529,
+          510,
+          509
+        ]
+      },
+      {
+        "label": "K Intermediación Financiera y Servicios de Seguros Servicios Inmobiliarios",
+        "unit": "puestos",
+        "values": [
+          1100,
+          1080,
+          1087,
+          1121,
+          1120,
+          1102,
+          1082,
+          1092
+        ]
+      },
+      {
+        "label": "L Servicios Inmobiliarios",
+        "unit": "puestos",
+        "values": [
+          127,
+          126,
+          124,
+          132,
+          144,
+          141,
+          142,
+          140
+        ]
+      },
+      {
+        "label": "M Servicios Profesionales, Científicos y Técnicos",
+        "unit": "puestos",
+        "values": [
+          804,
+          798,
+          785,
+          809,
+          785,
+          785,
+          791,
+          794
+        ]
+      },
+      {
+        "label": "N Actividades Administrativas y Servicios de Apoyo",
+        "unit": "puestos",
+        "values": [
+          2147,
+          2139,
+          2179,
+          2173,
+          2163,
+          2156,
+          2225,
+          2255
+        ]
+      },
+      {
+        "label": "O Administración Pública, Defensa y Seguridad Social Obligatoria",
+        "unit": "puestos",
+        "values": [
+          28975,
+          29263,
+          29249,
+          29425,
+          29421,
+          29386,
+          29417,
+          29470
+        ]
+      },
+      {
+        "label": "P Enseñanza",
+        "unit": "puestos",
+        "values": [
+          3007,
+          3034,
+          3019,
+          2986,
+          3051,
+          3041,
+          3022,
+          3010
+        ]
+      },
+      {
+        "label": "Q Salud Humana y Servicios Sociales",
+        "unit": "puestos",
+        "values": [
+          1028,
+          1034,
+          1039,
+          1050,
+          1053,
+          1062,
+          1079,
+          1082
+        ]
+      },
+      {
+        "label": "R Servicios, Artísticos, Culturales, Deportivos y de Esparcimiento",
+        "unit": "puestos",
+        "values": [
+          403,
+          397,
+          570,
+          723,
+          668,
+          657,
+          580,
+          478
+        ]
+      },
+      {
+        "label": "S Servicios de Asociaciones y Servicios Personales",
+        "unit": "puestos",
+        "values": [
+          598,
+          595,
+          591,
+          616,
+          609,
+          612,
+          612,
+          612
+        ]
+      },
+      {
+        "label": "Z Otros Sectores",
+        "unit": "puestos",
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Ingresos provinciales según origen",
+    "source": "IPIEC · PEP 4, cuadro 6.1 · Coordinación con las Provincias y AREF",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/08/PEP__04_2024_08.pdf",
+    "limits": "Flujos de cada trimestre. Subtotales y componentes no se suman entre sí. Se conserva el guion sin valor numérico. Pesos nominales.",
+    "periods": [
+      "2°T 2023",
+      "3°T 2023",
+      "4°T 2023",
+      "1°T 2024"
+    ],
+    "series": [
+      {
+        "label": "Ingresos Totales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          63107,
+          79263,
+          106811,
+          173004
+        ]
+      },
+      {
+        "label": "Total Ingresos Nacionales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          40984,
+          50456,
+          67330,
+          112952
+        ]
+      },
+      {
+        "label": "Tributarios Nacionales (RON) (1)",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          37436,
+          45790,
+          56947,
+          78258
+        ]
+      },
+      {
+        "label": "Transferencias corrientes",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          1521,
+          1956,
+          7276,
+          34694
+        ]
+      },
+      {
+        "label": "Transferencias de capital",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          2027,
+          2710,
+          3107,
+          null
+        ]
+      },
+      {
+        "label": "Total Ingresos Provinciales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          22123,
+          28807,
+          39481,
+          60052
+        ]
+      },
+      {
+        "label": "Ingresos Tributarios",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          9575,
+          12412,
+          15517,
+          20719
+        ]
+      },
+      {
+        "label": "Otros Ingresos",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          4428,
+          5076,
+          5813,
+          7904
+        ]
+      },
+      {
+        "label": "Regalías",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          3253,
+          4954,
+          6487,
+          8274
+        ]
+      },
+      {
+        "label": "Derechos",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          154,
+          218,
+          400,
+          2702
+        ]
+      },
+      {
+        "label": "Fondos",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          4713,
+          6147,
+          11264,
+          20453
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Nivel de instrucción de los ocupados en Ushuaia–Río Grande",
+    "source": "IPIEC · PEP 4, cuadro 5.6 · INDEC, EPH",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/08/PEP__04_2024_08.pdf",
+    "limits": "Porcentaje de ocupados del aglomerado conjunto. Estimación muestral. No mide matrícula escolar ni permite separar ciudades.",
+    "periods": [
+      "4°T 2022",
+      "1°T 2023",
+      "2°T 2023",
+      "3°T 2023",
+      "4°T 2023",
+      "1°T 2024"
+    ],
+    "series": [
+      {
+        "label": "Primario · Incompleto",
+        "unit": "porcentaje",
+        "values": [
+          1.9,
+          4.4,
+          0.5,
+          1.4,
+          1,
+          0.9
+        ]
+      },
+      {
+        "label": "Primario · Completo",
+        "unit": "porcentaje",
+        "values": [
+          7,
+          3.5,
+          4.6,
+          3.6,
+          3.6,
+          5.7
+        ]
+      },
+      {
+        "label": "Secundario · Incompleto",
+        "unit": "porcentaje",
+        "values": [
+          11.9,
+          13.3,
+          12.1,
+          15.1,
+          13.5,
+          10.8
+        ]
+      },
+      {
+        "label": "Secundario · Completo",
+        "unit": "porcentaje",
+        "values": [
+          46.6,
+          47.9,
+          50.9,
+          50.3,
+          51.4,
+          49.2
+        ]
+      },
+      {
+        "label": "Superior · Incompleto",
+        "unit": "porcentaje",
+        "values": [
+          14.9,
+          7.7,
+          11.7,
+          10.8,
+          11.8,
+          12.3
+        ]
+      },
+      {
+        "label": "Superior · Completo",
+        "unit": "porcentaje",
+        "values": [
+          17.8,
+          23.2,
+          20.3,
+          18.8,
+          18.7,
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Actividad comercial y demanda fueguina",
+    "source": "IPIEC · PEP 4, cuadro 1.1",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2024/08/PEP__04_2024_08.pdf",
+    "limits": "Permisos de construcción agregados de Ushuaia y Río Grande. Los combustibles excluyen ventas a empresas del sector. Gas incluye usuarios residenciales y productivos. Sin dato se conserva vacío.",
+    "periods": [
+      "nov/23",
+      "dic/23",
+      "ene/24",
+      "feb/24",
+      "mar/24",
+      "abr/24",
+      "may/24",
+      "jun/24"
+    ],
+    "series": [
+      {
+        "label": "Superficie autorizada (1)",
+        "unit": "m2",
+        "values": [
+          88979,
+          12771,
+          12553,
+          20316,
+          9431,
+          26629,
+          20332,
+          27076
+        ]
+      },
+      {
+        "label": "Patentamientos de Automóviles 0km (2)",
+        "unit": "unidades",
+        "values": [
+          481,
+          226,
+          312,
+          290,
+          301,
+          335,
+          437,
+          369
+        ]
+      },
+      {
+        "label": "Venta de Combustible (3)",
+        "unit": "m3",
+        "values": [
+          24800,
+          33759,
+          37272,
+          33246,
+          23619,
+          10514,
+          11412,
+          8589
+        ]
+      },
+      {
+        "label": "Venta de Gas (4)",
+        "unit": "miles m3 de 9.300 kcal.",
+        "values": [
+          62180,
+          55489,
+          50279,
+          48172,
+          60973,
+          66847,
+          77732,
+          null
+        ]
+      },
+      {
+        "label": "Consumo de Energía Eléctrica (5)",
+        "unit": "miles kWh",
+        "values": [
+          51015,
+          48050,
+          46687,
+          46500,
+          48269,
+          47635,
+          44487,
+          19946
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Coparticipación transferida a los municipios fueguinos",
+    "source": "Secretaría de Finanzas provincial · Informe SF 34/2025, transferencias por año",
+    "url": "https://gestiontransparente.tierradelfuego.gob.ar/wp-content/uploads/2025/11/S.F.%20N%C2%B0%2034%20-2025_firmado.pdf",
+    "limits": "Pesos corrientes efectivamente transferidos en ejercicios completos. No son recursos propios ni presupuesto total municipal. En 2020 el importe de Río Grande difiere del cuadro posterior de liquidado y pagado del mismo informe. Se usa la tabla conjunta de transferencias.",
+    "periods": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "series": [
+      {
+        "label": "Río Grande",
+        "unit": "pesos corrientes",
+        "values": [
+          3958034731.95,
+          6754995257.19,
+          12637945038.1,
+          25771757960.49,
+          76983691726.91
+        ]
+      },
+      {
+        "label": "Tolhuin",
+        "unit": "pesos corrientes",
+        "values": [
+          599185228.14,
+          1029751214.77,
+          1705252238.12,
+          4041192953.01,
+          12259307756.24
+        ]
+      },
+      {
+        "label": "Ushuaia",
+        "unit": "pesos corrientes",
+        "values": [
+          3659138432.83,
+          6120994909.21,
+          10955471324.5,
+          21570107484.08,
+          69268748525.4
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Distribución territorial de MiPyMEs fueguinas",
+    "source": "IPIEC · Relevamiento MiPyMEs 2024, caracterización general",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/04/Infografias-MIPyME-2025-v6-f.pdf",
+    "limits": "Distribución de empresas por ubicación. Porcentajes redondeados. Una empresa puede tener varios establecimientos.",
+    "periods": [
+      "2024"
+    ],
+    "series": [
+      {
+        "label": "Ushuaia",
+        "unit": "% de MiPyMEs",
+        "values": [
+          50.8
+        ]
+      },
+      {
+        "label": "Río Grande",
+        "unit": "% de MiPyMEs",
+        "values": [
+          46.5
+        ]
+      },
+      {
+        "label": "Tolhuin",
+        "unit": "% de MiPyMEs",
+        "values": [
+          2.6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Defunciones infantiles registradas en Tierra del Fuego",
+    "source": "DEIS · Estadísticas vitales 2023, cuadro 34, págs. 124–125",
+    "url": "https://www.argentina.gob.ar/sites/default/files/serie_5_nro_67_anuario_vitales_2023-version_final.pdf",
+    "limits": "Jurisdicción de residencia de la madre. Recuentos absolutos de menores de un año. Neonatales y posneonatales integran el total.",
+    "periods": [
+      "2023"
+    ],
+    "series": [
+      {
+        "label": "Total menores de un año",
+        "unit": "defunciones",
+        "values": [
+          12
+        ]
+      },
+      {
+        "label": "Neonatales",
+        "unit": "defunciones",
+        "values": [
+          8
+        ]
+      },
+      {
+        "label": "Posneonatales",
+        "unit": "defunciones",
+        "values": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Remuneración media privada por actividad en Tierra del Fuego",
+    "source": "FINNOVA · Monitor enero de 2025, figura 6 · elaboración sobre OEDE/SIPA",
+    "url": "https://finnovafueguina.ar/wp-content/uploads/2025/01/Informe-Finnova-enero-2025-final.pdf",
+    "limits": "Dos observaciones de junio expresadas a precios de junio de 2024 por FINNOVA. No comparar directamente con series nominales. No hay apertura municipal.",
+    "periods": [
+      "jun/2023",
+      "jun/2024"
+    ],
+    "series": [
+      {
+        "label": "Explotacion de minas y canteras",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          4581672,
+          5347545
+        ]
+      },
+      {
+        "label": "Electricidad, gas y agua",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          5716673,
+          5325918
+        ]
+      },
+      {
+        "label": "Pesca y servicios conexos",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          3423131,
+          2927154
+        ]
+      },
+      {
+        "label": "Intermediacion financiera y otros servicios financieros",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          2123898,
+          1933102
+        ]
+      },
+      {
+        "label": "Industria manufacturera",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1789109,
+          1779875
+        ]
+      },
+      {
+        "label": "Servicios sociales y de salud",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1859256,
+          1577913
+        ]
+      },
+      {
+        "label": "Servicios de transporte, de almacenamiento y de comunicaciones",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1766139,
+          1518368
+        ]
+      },
+      {
+        "label": "Servicios comunitarios, sociales y personales n.c.p.",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1726267,
+          1486268
+        ]
+      },
+      {
+        "label": "Comercio al por mayor y al por menor",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1551525,
+          1413795
+        ]
+      },
+      {
+        "label": "Construccion",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1261308,
+          1377602
+        ]
+      },
+      {
+        "label": "Servicios inmobiliarios, empresariales y de alquiler",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1351645,
+          1271597
+        ]
+      },
+      {
+        "label": "Hoteleria y restaurantes",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1256787,
+          1049603
+        ]
+      },
+      {
+        "label": "Agr., gan., caza y silvicultura",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          939626,
+          897295
+        ]
+      },
+      {
+        "label": "Enseñanza",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1066788,
+          716466
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Puestos privados registrados · Tierra del Fuego",
+    "source": "IPIEC · PEP primer semestre 2025, tabla 5.2.a · OEDE sobre SIPA",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/11/PEP_-1-sem-25.pdf",
+    "limits": "Puestos asalariados registrados del sector privado en la provincia. Una persona puede ocupar más de un puesto.",
+    "periods": [
+      "2°T 2023",
+      "3°T 2023",
+      "4°T 2023",
+      "1°T 2024",
+      "2°T 2024",
+      "3°T 2024",
+      "4°T 2024",
+      "1°T 2025"
+    ],
+    "series": [
+      {
+        "label": "Sector privado",
+        "unit": "puestos",
+        "values": [
+          39180,
+          39837,
+          40589,
+          36109,
+          34437,
+          35575,
+          37395,
+          36291
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Remuneración promedio registrada · Tierra del Fuego",
+    "source": "IPIEC · PEP primer semestre 2025, tabla 5.2.b · OEDE sobre SIPA",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/11/PEP_-1-sem-25.pdf",
+    "limits": "Incluye conceptos remunerativos y no remunerativos, entre ellos el aguinaldo. La comparación entre meses puede reflejar estacionalidad.",
+    "periods": [
+      "nov/2024",
+      "dic/2024",
+      "ene/2025",
+      "feb/2025",
+      "mar/2025",
+      "abr/2025",
+      "may/2025",
+      "jun/2025"
+    ],
+    "series": [
+      {
+        "label": "Sector privado",
+        "unit": "pesos corrientes",
+        "values": [
+          1889537,
+          3170731,
+          2149284,
+          2138272,
+          2219914,
+          2217239,
+          2169025,
+          3414392
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Matrícula del nivel primario común por departamento",
+    "source": "IPIEC · Ministerio de Educación y Cultura provincial, cuadro 1.16",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2022/04/3_Estadistica_Educacion-c2.pdf",
+    "limits": "Departamentos publicados en la serie histórica. Tolhuin no tiene fila separada. Las cifras educativas no corresponden al ejido municipal.",
+    "periods": [
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019"
+    ],
+    "series": [
+      {
+        "label": "Total provincial",
+        "unit": "alumnos",
+        "values": [
+          15499,
+          15571,
+          15788,
+          16024,
+          16611,
+          17002,
+          17276,
+          17544,
+          17776,
+          17603,
+          17591,
+          17573
+        ]
+      },
+      {
+        "label": "Ushuaia",
+        "unit": "alumnos",
+        "values": [
+          6840,
+          6869,
+          6812,
+          6891,
+          6934,
+          7020,
+          7075,
+          7155,
+          7254,
+          7270,
+          7346,
+          7263
+        ]
+      },
+      {
+        "label": "Río Grande",
+        "unit": "alumnos",
+        "values": [
+          8654,
+          8697,
+          8968,
+          9128,
+          9668,
+          9974,
+          10198,
+          10383,
+          10519,
+          10328,
+          10239,
+          10304
+        ]
+      },
+      {
+        "label": "Antártida Argentina",
+        "unit": "alumnos",
+        "values": [
+          5,
+          5,
+          8,
+          5,
+          9,
+          8,
+          3,
+          6,
+          3,
+          5,
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Repitentes del nivel primario común por departamento",
+    "source": "IPIEC · Ministerio de Educación y Cultura provincial, cuadro 1.16",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2022/04/3_Estadistica_Educacion-c2.pdf",
+    "limits": "Departamentos publicados en la serie histórica. Tolhuin no tiene fila separada. Las cifras educativas no corresponden al ejido municipal.",
+    "periods": [
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019"
+    ],
+    "series": [
+      {
+        "label": "Total provincial",
+        "unit": "alumnos repitentes",
+        "values": [
+          428,
+          559,
+          601,
+          516,
+          480,
+          239,
+          171,
+          238,
+          226,
+          265,
+          265,
+          140
+        ]
+      },
+      {
+        "label": "Ushuaia",
+        "unit": "alumnos repitentes",
+        "values": [
+          164,
+          201,
+          208,
+          150,
+          153,
+          122,
+          67,
+          94,
+          84,
+          70,
+          70,
+          53
+        ]
+      },
+      {
+        "label": "Río Grande",
+        "unit": "alumnos repitentes",
+        "values": [
+          264,
+          358,
+          393,
+          366,
+          327,
+          117,
+          104,
+          144,
+          142,
+          195,
+          195,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Empresas y establecimientos mineros en Tierra del Fuego",
+    "source": "INDEC · Censo Nacional a la Actividad Minera 2017, cuadro XXIII.a",
+    "url": "https://biblioteca.indec.gob.ar/bases/minde/1c2017_1.pdf",
+    "limits": "Año de referencia 2016, universo censal minero. El establecimiento es una unidad productiva y una empresa puede tener varios.",
+    "periods": [
+      "2016"
+    ],
+    "series": [
+      {
+        "label": "Empresas",
+        "unit": "empresas",
+        "values": [
+          24
+        ]
+      },
+      {
+        "label": "Establecimientos",
+        "unit": "establecimientos",
+        "values": [
+          30
+        ]
+      }
+    ]
+  }
+]
