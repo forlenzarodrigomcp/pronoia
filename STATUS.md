@@ -1,8 +1,26 @@
 # PRONOIA — estado operativo
 
-Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 30/11/2026 (publicación de la consolidación, versión 2654abd0). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Consolidación del núcleo (30/11/2026) — rama `claude/pronoia-consolidacion-nucleo`, sin publicar
+## Publicación de la consolidación (30/11/2026) — **en producción**
+- **Autorización:** el propietario autorizó integrar y publicar el PR #74 tal como estaba, y aceptó por ahora el acceso público y los riesgos de exposición identificados (encuestas privadas y documento interno Tierra del Fuego 2027).
+- **Integración:** PR #74 fusionado en `main` como `f75f93f` (merge de `52f013b`), el 30/11 a las 21:31 UTC. Sin modificaciones adicionales.
+- **Cloudflare:**
+  - Build `450b492f-58fb-459f-a9e4-0289404a175c` de `f75f93f`: 111/111 pruebas, despliegue correcto.
+  - Versión activa al 100%: `2654abd0-afd7-4242-8230-18821ec65eb2` (despliegue `b5824f0c`, 21:32:33 UTC). Reemplaza a la versión 78 (`65e78fa5`).
+  - Producción y `main` coinciden ahora también en el acceso público.
+- **Verificación sobre el sitio publicado** (https://pronoia.forlenzarodrigomcp-1ff.workers.dev/):
+  - `/`, `/index.html`, `/calles-base.json`, `/logo-lla.png` y `/mapa-hidrocarburos.webp` responden 200 sin pedir clave; ruta inexistente 404; POST 405; CSP con `connect-src 'none'` y `frame-ancestors 'none'`; `noindex`.
+  - Chromium en escritorio (1440×900) y móvil (390×844), sin errores de página ni desbordes:
+    - **Asistente:** diputados 2025 recibe Política con votos y porcentajes; «Contame sobre Tierra del Fuego» recibe el panorama provincial; microempresas en Margen Sur no recibe panorama genérico y lo declara; ley 1071 trae su ficha; botón de copia a ChatGPT presente.
+    - **Actividades:** la reunión con trabajadores petroleros por la reversión de áreas arma la ficha de dos páginas con Energía primero y Río Grande.
+    - **Creador:** la corrección no suma contexto; la gacetilla con datos sobre empleo industrial recibe Economía e Industria.
+- **Observación (sin cambios):** en «empleo industrial» las áreas empatan 1 a 1 y manda la primera mención, por eso Economía aparece antes que Industria. Es el comportamiento documentado para empates; antes de la consolidación Industria iba primero.
+- **Entorno de esta sesión:** para verificar el sitio se creó el entorno personal «pronoia», que solo agrega `pronoia.forlenzarodrigomcp-1ff.workers.dev` a la red permitida. Sin costo.
+- La rama `qa-consolidacion-nucleo` (guardia de no publicación) **nunca se fusiona**.
+- **Próximo paso:** esperar los resultados de la evaluación editorial de ChatGPT Work antes de decidir nuevos cambios. Pendientes registrados: generales con palabras de contexto, «energía» rural, biblioteca de catálogos, cifras que requieren ampliar bases y cierres de guiones.
+
+## Consolidación del núcleo (30/11/2026) — rama `claude/pronoia-consolidacion-nucleo` (fusionada en el PR #74)
 - **Punto de partida:** `main` da78e67 más la auditoría (`3e68412`) como antecedente. Producción: versión 78 (`65e78fa5`), desplegada por ChatGPT Work con autorización del propietario. **Difiere de `main` en el acceso: es público** (`withAuth` reemplazada por un paso directo).
 - **Cambios (una sola etapa):**
   - Núcleo: vocabulario coloquial en las 12 áreas; tres áreas nuevas (gestión nacional y contexto macro, población y territorio, Malvinas–Antártida–defensa); universidad en Educación; resultados definitivos 2025 de las tres primeras fuerzas; prórroga del RIGI; lista de palabras generales.
