@@ -3177,6 +3177,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "mil-dias-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Complemento del Plan 1000 Días",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El complemento llegó a $35.179 por beneficiario. La cartera informó 668.453 embarazadas y niños alcanzados.",
+      "limits": "Monto nominal. El registro no mide nutrición.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 205",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "espacios-infancia-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Becas para espacios de primera infancia",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La beca mensual por niño pasó de $3.000 a $20.000 para organismos públicos y de $3.200 a $25.000 para organizaciones civiles.",
+      "limits": "Son transferencias a instituciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 205",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ver-libres-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Controles visuales y anteojos en escuelas rurales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Ver para ser Libres atendió a 17.376 alumnos y entregó 12.736 anteojos en siete provincias.",
+      "limits": "La memoria identifica operativos fuera de Tierra del Fuego.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 205–206",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "tren-tucuman-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Operativos del tren sociosanitario en Tucumán",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Capital Humano informó 8.570 personas atendidas en 19 operativos de cuatro localidades.",
+      "limits": "Una persona pudo recibir varias prestaciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 206",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "comedores-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Financiamiento de comedores y merenderos",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Abordaje Comunitario y Alimentar Comunidad financiaron 4.509 puntos con una ejecución anual de $59.592 millones.",
+      "limits": "El total agrupa ambos programas y distintos tipos de puntos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 206",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "distribucion-icse-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Distribución federal de alimentos con dos índices",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La memoria atribuye 2,6 millones de kg a escuelas según contexto social y 2,4 millones a provincias según carencias múltiples.",
+      "limits": "Son cantidades redondeadas sin asignación fueguina individualizada.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 206–207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pas-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Programa de Acompañamiento Social",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Tras la reorganización de Potenciar Trabajo, el PAS registró 219.669 titulares y $487.752 millones de inversión anual.",
+      "limits": "La cifra corresponde al PAS y excluye Volver al Trabajo.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "monotributo-social-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Reempadronamiento del Monotributo Social",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La cartera informó 301.814 bajas por falta de respuesta y la posibilidad de reingresar. Desde octubre los titulares alcanzados debían cubrir la mitad del componente de obra social.",
+      "limits": "Una baja por falta de respuesta no prueba incompatibilidad.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "licencia-oncopediatria-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Asignación por licencia de cuidado oncopediátrico",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "ANSES informó la implementación de la asignación sustitutiva del sueldo para cuidadores conforme a la Ley 27.674.",
+      "limits": "El capítulo no precisa cuántas licencias se pagaron.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 220",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "medio-cobro-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano",
+      "title": "Elección del canal de cobro de prestaciones",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "ANSES habilitó la elección de sucursal y, para asignaciones familiares, de billetera digital. Informó 630.000 beneficiarios con cobro en billeteras.",
+      "limits": "El recuento describe el canal y no el monto cobrado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano, pág. 221",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
