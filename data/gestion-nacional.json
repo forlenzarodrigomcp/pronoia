@@ -3407,6 +3407,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "bniu-platea-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Base Naval Integrada Ushuaia: fundación y platea del galpón",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "TANDANOR informó la terminación de la base estructural para montar un galpón modular.",
+      "limits": "La obra terminada es la platea. El capítulo no acredita un galpón habilitado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "petrel-modulos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Construcción de dos módulos en Base Petrel",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Defensa registró avances en los módulos I y II destinados al apoyo científico y logístico antártico.",
+      "limits": "Los 700 m² corresponden al conjunto proyectado. No se informó porcentaje de avance.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "syncrolift-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Dragado para recuperar el elevador de buques de TANDANOR",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El astillero informó que el dragado restituyó profundidad y permitió el movimiento de embarcaciones sin depender de la marea.",
+      "limits": "El capítulo no cuantifica el ahorro por operación.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fm-organizacion-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Organigrama de Fabricaciones Militares SAU",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se aprobó la estructura con áreas, funciones y líneas de reporte de la sociedad.",
+      "limits": "La aprobación no mide productividad.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "tandanor-mantenimiento-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Área de mantenimiento industrial en TANDANOR",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El astillero implementó un organigrama con Dirección General y un área de mantenimiento industrial.",
+      "limits": "La memoria no aporta tiempos de reparación comparables.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 134",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ascensos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Regularización de ascensos militares postergados",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Defensa dio por concluido el proceso iniciado en 2024 para ascensos pendientes de cinco años entre 2018 y 2024.",
+      "limits": "El pasaje no desagrega cuántas personas ascendieron por fuerza.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "docentes-defensa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Aumento salarial en institutos y liceos de Defensa",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 789/2025 estableció aumentos de hasta 43%. La cartera informó que alcanzaban al 48% del personal docente.",
+      "limits": "El máximo individual difiere del aumento promedio.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "undef-oferta-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Ampliación de la oferta académica de la UNDEF",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La universidad informó tres tecnicaturas para suboficiales y licenciaturas en Defensa Nacional, Ciberdefensa y Gestión Pública.",
+      "limits": "La apertura de carreras no acredita matrícula ni graduaciones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "undef-titulos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Reconocimiento nacional de títulos de la UNDEF",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La universidad informó validez nacional para títulos de 22 carreras y acreditación ante CONEAU para tres carreras en funcionamiento.",
+      "limits": "Acreditación y reconocimiento son trámites diferentes y sus universos pueden superponerse.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138–139",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "roca-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Lanzamiento de la Operación Roca",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Defensa registró el lanzamiento de la operación de vigilancia en la frontera norte.",
+      "limits": "La memoria sitúa esta actuación en el norte del país. El lanzamiento no mide su eficacia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 106",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
