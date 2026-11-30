@@ -2,7 +2,14 @@
 
 Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Punto de partida comprobado
+## Volver a la base (30/11/2026) — rama `claude/pronoia-volver-base-g1bxoa`, experimental, sin publicar
+- **Punto de partida:** `main` 01b01fc (PR #70 integrado), verificado al iniciar; rama nueva desde ese SHA. Versión recuperable: `main` sin cambios en 01b01fc; etiqueta local `respaldo-pre-volver-base-20261130` (el envío de etiquetas a GitHub fue rechazado por el proxy con 403; queda registrada aquí). Copias exactas de AGENTS.md y STATUS.md previos en `docs/historial/*-20261130-previo-volver-base.md` (SHA de blob idéntico).
+- **Cambio:** contexto automático reemplazado por un núcleo de conocimiento por áreas (`data/nucleo-pronoia.json`: 12 áreas, panorama provincial, 3 localidades; cifras tomadas del material ya publicado). Un único módulo (`worker/documental/nucleo.mjs`) arma las consultas del Asistente, Actividades y Creador con un criterio común de tres líneas. El detalle de las bibliotecas queda almacenado y entra solo con identificador exacto o si el usuario lo marca. Retirados: `assistant.mjs`, `creator.mjs`, `composition.mjs`, `institutional-context.mjs`, el selector de 30 reglas y el catálogo de fichas de Actividades, sus pruebas y `scripts/eval-functional-integration.mjs`. El motor documental sigue como biblioteca. Sin cambios en datos originales, interfaz, autenticación, rutas ni política CSP (el núcleo viaja como bloque JSON no ejecutable; el hash del script de contexto se calcula como antes).
+- **Verificado (reproducido en esta sesión):** suite Node 110/110; QA Chromium `scripts/qa-knowledge-browser.mjs` aprobada en escritorio y móvil (28 rutas, persistencia, consultas, CSP, sin desbordes); consultas reales de 13 casos generadas en Chromium para la versión nueva, la actual (01b01fc) y dos anteriores (04da33e, b3f48f9). Mediana de consulta: 2.332 caracteres (actual 3.767; anteriores 6.596 y 7.841). Evaluación: [docs/evaluacion/volver-base](docs/evaluacion/volver-base/evaluacion-volver-base-20261130.md). Las respuestas completas allí incluidas son **simulaciones de Claude**, no salidas de ChatGPT. No se ejecutaron `qa-demographic-browser.mjs` ni `qa-electoral-browser.py` (módulos no modificados).
+- **Pendiente:** validar con respuestas reales de ChatGPT las consultas de los 13 casos; revisión del propietario; PR y publicación solo con autorización. Casos negativos registrados en la evaluación (detalle exacto sin marcar, temas sin área, vigencia manual del núcleo).
+- **Próximo paso:** si el propietario aprueba el enfoque, abrir PR contra `main` y validar en Cloudflare aislado antes de publicar. Mantener el núcleo actualizado cuando cambien las bases; corregir su texto en lugar de agregar reglas.
+
+## Punto de partida comprobado (anterior a «Volver a la base»)
 - Repositorio privado: https://github.com/forlenzarodrigomcp/pronoia.
 - Producción anterior a la consolidación: [PRONOIA](https://pronoia.forlenzarodrigomcp-1ff.workers.dev/), PR #66 y #67 integrados en `main` (`f51cb2a0fb89bf6459530f2d24d0b593823353ba`), versión Cloudflare `65244df6-662a-4ebc-9824-63005a394197` activa al 100% en la comprobación de publicación del #67. Verificar nuevamente antes de afirmar estado actual.
 - Autenticación mediante secreto OWNER_PASSWORD; mantener sin cambios. Sin gasto incremental ni cambios en Netlify.
@@ -25,6 +32,7 @@ Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare
 - Validación independiente de etapas 1–3 (build aislado `9e58d381-a989-4b41-aa2d-45969148ff3d`, código `290d3cb`): 130/130 pruebas originales, QA Chromium 28 rutas escritorio y móvil; 140 consultas en cada pantalla. Base de 80: recall 0,958333, precisión juzgada 0,983051, un crítico preexistente `negativa-05`; tres reservas de 20: recall y precisión 1, cero críticos. El build termina deliberadamente con `QA_ONLY_INTENTIONAL_DEPLOY_BLOCK`, no un fallo funcional. El mantenimiento documental no cambia código. Autorizada integración acumulada por el propietario.
 
 ## Pendientes prioritarios
+0. «Volver a la base»: validar respuestas reales y decidir integración (ver sección inicial). Mientras tanto, no ampliar bases ni retomar parches de recuperación en `main`.
 1. Confirmar validación y publicación de las primeras tres etapas, incluyendo SHA de main, pruebas y versión activa. Registrar por separado la etapa 4 y su regresión final.
 2. Validar las tres herramientas con resultados reales en ChatGPT, incluidos PDF de Actividades. No confundir simulaciones con evaluación independiente.
 3. Actualizar series de empleo privado y otros indicadores solo como etapa autorizada de ampliación; hoy algunas consultas devuelven tablas antiguas y piden actualización oficial.
@@ -33,6 +41,7 @@ Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare
 
 ## Historial y referencia
 - [Registro íntegro anterior (30/11/2026)](docs/historial/STATUS-20261130.md), copia exacta verificada por SHA de blob.
+- [Estado inmediatamente anterior a «Volver a la base»](docs/historial/STATUS-20261130-previo-volver-base.md).
 - [Instrucciones históricas](docs/historial/AGENTS-20261130.md).
 - [Diagnóstico de producto](docs/diagnostico-producto.md).
 - Actualizar este resumen cuando cambie estado; el historial previo permanece disponible. No registrar secretos ni datos confidenciales.

@@ -1,5 +1,7 @@
 # Preparación de actividades — ficha ejecutiva
 
+> **Actualización 30/11/2026 («Volver a la base»):** la ficha usa el panorama del núcleo de conocimiento (tema y localidad) en lugar de antecedentes recuperados por reglas. La búsqueda documental específica es opcional y sus resultados empiezan sin marcar. La consigna ya no exige una cantidad fija de datos.
+
 La especificación anterior de agenda y registro administrativo queda sustituida. Se mantiene la ruta #actividades, la agenda fueguina independiente y las restantes secciones de Pronoia.
 
 ## Flujo
