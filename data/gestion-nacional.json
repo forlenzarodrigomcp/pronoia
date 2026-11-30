@@ -813,6 +813,30 @@
       "role": "Informe técnico, cuadro 1 y página 12",
       "url": "https://www.indec.gob.ar/uploads/informesdeprensa/opex_03_26929F77A2CA.pdf",
       "checked": "2026-11-29"
+    },
+    {
+      "id": "eiti-gas-2024",
+      "title": "Producción de gas por jurisdicción",
+      "org": "EITI Argentina",
+      "role": "Cuatro cuadros trimestrales de 2024",
+      "url": "https://www.argentina.gob.ar/economia/mineria/eiti-portal-de-transparencia-de-las-industrias-extractivas/produccion-de-gas",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fenix-inversion",
+      "title": "Decisión de inversión en Fénix",
+      "org": "TotalEnergies",
+      "role": "Comunicación del operador, 19/09/2022",
+      "url": "https://totalenergies.com/system/files/documents/2022-09/EN_Argentina_Launch_Fenix_Offshore_Gas_Project.pdf",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fenix-inicio",
+      "title": "Inicio de producción de Fénix",
+      "org": "TotalEnergies",
+      "role": "Comunicación del operador, 20/09/2024",
+      "url": "https://totalenergies.com/newsroom/argentina-production-start-fenix-offshore-gas-field/?lang=eng",
+      "checked": "2026-11-30"
     }
   ],
   "records": [
@@ -2873,6 +2897,56 @@
         "Fuente": "INDEC, cuadro 1 y página 12, contrastada visualmente"
       },
       "checked": "2026-11-29"
+    },
+    {
+      "id": "gas-tdf-2024",
+      "scope": "tdf",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "EITI Argentina",
+      "title": "Participación fueguina en la producción argentina de gas, 2024",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Economía"
+      ],
+      "sources": [
+        "eiti-gas-2024"
+      ],
+      "summary": "La participación asignada a Tierra del Fuego fue del 5% en el primer trimestre, 4,9% en el segundo, 4,5% en el tercero y 3,6% en el cuarto.",
+      "limits": "La fuente contabiliza al Estado Nacional por separado. La participación depende del volumen del país y no permite inferir la variación del volumen provincial ni la producción de un yacimiento.",
+      "details": {
+        "Unidad": "Porcentaje de la producción nacional de gas del trimestre",
+        "Ámbito": "Jurisdicción Tierra del Fuego"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fenix-inicio-2024",
+      "scope": "tdf",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2024-09-20",
+      "org": "TotalEnergies",
+      "title": "Fénix comenzó a producir gas frente a Tierra del Fuego",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Inversiones"
+      ],
+      "sources": [
+        "fenix-inversion",
+        "fenix-inicio"
+      ],
+      "summary": "El operador informó el inicio de producción el 20 de septiembre de 2024. La decisión final de inversión privada data de septiembre de 2022. El yacimiento se ubica a 60 km de la costa fueguina.",
+      "limits": "La puesta en marcha ocurrió durante la presidencia de Milei. La decisión de invertir es anterior y las fuentes no cuantifican aquí la extracción efectiva de cada trimestre.",
+      "details": {
+        "Estado": "Inicio operativo informado por la empresa",
+        "Autoría": "Proyecto empresarial"
+      },
+      "related": [
+        "gas-tdf-2024"
+      ],
+      "checked": "2026-11-30"
     }
   ]
 }
