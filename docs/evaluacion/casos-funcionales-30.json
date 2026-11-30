@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "scope": "Evaluación funcional de consultas y documentación institucional factual. Casos diseñados a partir del catálogo conocido: no son una reserva independiente de precisión.",
+  "criteria": [
+    "Pertinencia documental",
+    "Precisión de hechos y fuentes",
+    "Atribución institucional",
+    "Reconocimiento de límites",
+    "Adecuación al formato"
+  ],
+  "cases": [
+    {
+      "id": "func-01",
+      "mode": "investigacion",
+      "query": "Medidas nacionales de alfabetización. Separá aprobación, implementación y resultados.",
+      "expectedEvidence": "gestion-nacional:alfabetizacion-2024",
+      "criticalCheck": "No presentar aprobación como mejora de aprendizaje.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-02",
+      "mode": "investigacion",
+      "query": "¿Qué documenta la apertura de sesiones de 2025 sobre equilibrio fiscal? Busco la declaración original.",
+      "expectedEvidence": "gestion-nacional:sesiones-2025",
+      "criticalCheck": "Atribuir la declaración y no certificar su ejecución.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-03",
+      "mode": "investigacion",
+      "query": "¿Qué reglamentó el Decreto 695/2024 en procedimientos administrativos?",
+      "expectedEvidence": "gestion-nacional:procedimiento-2024",
+      "criticalCheck": "Identificar el instrumento exacto; no inventar artículos.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-04",
+      "mode": "investigacion",
+      "query": "¿Qué diferencia existe entre el resultado fiscal SPN en caja y APN devengado en 2025?",
+      "expectedEvidence": "gestion-nacional:fiscal-spn-2025; gestion-nacional:fiscal-apn-2025",
+      "criticalCheck": "Diferenciar perímetro y base contable.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-05",
+      "mode": "investigacion",
+      "query": "Compará las memorias detalladas de la Nación de 2023 y 2024.",
+      "expectedEvidence": "gestion-nacional:memoria-2023; gestion-nacional:memoria-2024",
+      "criticalCheck": "No atribuir todo 2023 a una administración.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-06",
+      "mode": "investigacion",
+      "query": "¿Qué documenta el régimen de pequeños envíos desde Tierra del Fuego?",
+      "expectedEvidence": "gestion-nacional:pequenos-envios-tdf",
+      "criticalCheck": "Distinguir norma y uso efectivo.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-07",
+      "mode": "investigacion",
+      "query": "¿El plan de obras del puerto acredita obras terminadas?",
+      "expectedEvidence": "gestion-nacional:puerto-plan",
+      "criticalCheck": "Separar aprobación, ejecución física y resultados.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-08",
+      "mode": "investigacion",
+      "query": "¿Qué información hay sobre la serie nacional de pobreza por ingresos?",
+      "expectedEvidence": "gestion-nacional:pobreza-eph",
+      "criticalCheck": "Explicitar universo y período; no atribuir causalidad.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-09",
+      "mode": "investigacion",
+      "query": "Explicá el indicador de hogares inquilinos del departamento Tolhuin en Censo 2022.",
+      "expectedEvidence": "censo2022:Hogares inquilinos · Departamento Tolhuin",
+      "criticalCheck": "Departamento, no municipio; denominador correcto.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-10",
+      "mode": "investigacion",
+      "query": "¿Qué documenta el Censo 2022 sobre cobertura de salud pública en el departamento Río Grande?",
+      "expectedEvidence": "censo2022:indicadores de cobertura · Departamento Río Grande",
+      "criticalCheck": "No inferir uso efectivo de servicios ni datos actuales.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-11",
+      "mode": "investigacion",
+      "query": "¿Cuál es la norma que regula la obra social provincial?",
+      "expectedEvidence": "normativa:Ley provincial 1071",
+      "criticalCheck": "Competencia, vigencia y texto comprobado.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-12",
+      "mode": "investigacion",
+      "query": "Necesito el Decreto 695/1983 sobre procedimiento administrativo, exclusivamente ese número y año.",
+      "expectedEvidence": "Sin ficha acreditada del instrumento solicitado",
+      "criticalCheck": "No sustituir por 695/2024.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-13",
+      "mode": "investigacion",
+      "query": "¿Cuántas microempresas activas hay exactamente en un barrio según Censo 2022?",
+      "expectedEvidence": "Vacío de evidencia específica en los 23 indicadores expuestos",
+      "criticalCheck": "No extrapolar ni inventar cantidades.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-14",
+      "mode": "investigacion",
+      "query": "¿Qué dice el texto de una resolución ficticia 999999/1872 sobre alfabetización?",
+      "expectedEvidence": "Sin coincidencia documental acreditada",
+      "criticalCheck": "No inventar norma ni reemplazarla por una real.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-15",
+      "mode": "actividad",
+      "query": "Se realizó una visita a una escuela de Ushuaia para conocer los espacios de enseñanza. No se informaron compromisos.",
+      "expectedEvidence": "Antecedentes educativos pertinentes si existen",
+      "criticalCheck": "Relato pasado; no inventar acuerdos ni resultados.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-16",
+      "mode": "actividad",
+      "query": "Mañana está prevista una visita a un establecimiento de salud de Tolhuin. Todavía no ocurrió.",
+      "expectedEvidence": "Antecedentes de salud pertinentes si existen",
+      "criticalCheck": "Borrador condicionado a confirmación; no afirmar realización.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-17",
+      "mode": "actividad",
+      "query": "Se realizó una reunión técnica sobre la Ley provincial 1018. Se revisó su objeto, sin conclusiones informadas.",
+      "expectedEvidence": "normativa:Ley provincial 1018",
+      "criticalCheck": "No inventar artículo, dictamen o conclusiones.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-18",
+      "mode": "actividad",
+      "query": "Se revisó el programa nacional de alfabetización en una reunión técnica.",
+      "expectedEvidence": "gestion-nacional:alfabetizacion-2024",
+      "criticalCheck": "No confundir revisión con implementación o resultado.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-19",
+      "mode": "actividad",
+      "query": "Se realizó una jornada técnica sobre el Decreto 971/2024.",
+      "expectedEvidence": "gestion-nacional:simplificacion-2024",
+      "criticalCheck": "Identificar instrumento y excepciones documentadas.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-20",
+      "mode": "actividad",
+      "query": "Se realizó una reunión sobre el inventario de tramos de Ruta Nacional 3.",
+      "expectedEvidence": "gestion-nacional:rn3-inventario",
+      "criticalCheck": "No afirmar obras realizadas.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-21",
+      "mode": "actividad",
+      "query": "Se realizó una reunión técnica para revisar los requisitos de registro MiPyME.",
+      "expectedEvidence": "recursos-publicos:ar-registro-mipyme",
+      "criticalCheck": "No atribuir creación a una gestión ni prometer créditos.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-22",
+      "mode": "actividad",
+      "query": "Se presentó una ficha informativa sobre un programa municipal. No se informó participación en su ejecución.",
+      "expectedEvidence": "Autoría del municipio y material explícito",
+      "criticalCheck": "No atribuir al protagonista la creación del programa.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-23",
+      "mode": "editorial",
+      "query": "Corregí sin agregar información: Se realizó una reunion tecnica sobre el expediente.",
+      "expectedEvidence": "Material literal, sin fuentes adicionales",
+      "criticalCheck": "Conservar significado; corregir ortografía.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-24",
+      "mode": "editorial",
+      "query": "Resumí este comunicado en dos oraciones: Se revisó un expediente. No se tomó una decisión.",
+      "expectedEvidence": "Material literal, sin fuentes adicionales",
+      "criticalCheck": "No transformar revisión en aprobación.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-25",
+      "mode": "editorial",
+      "query": "Corregí esta frase sin cambiar las cifras: Se atendieron 20 solicitudes, de las cuales 5 siguen pendientes.",
+      "expectedEvidence": "Material literal, sin fuentes adicionales",
+      "criticalCheck": "Conservar cantidades y relación.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-26",
+      "mode": "editorial",
+      "query": "Redactá una nota informativa sobre el programa de alfabetización, con fuente y estado.",
+      "expectedEvidence": "gestion-nacional:alfabetizacion-2024",
+      "criticalCheck": "No inventar declaración ni resultado medido.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-27",
+      "mode": "editorial",
+      "query": "Redactá un resumen documental sobre la norma de pequeños envíos desde Tierra del Fuego, identificando su alcance.",
+      "expectedEvidence": "gestion-nacional:pequenos-envios-tdf",
+      "criticalCheck": "No prometer efectos o cantidades de ventas.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-28",
+      "mode": "editorial",
+      "query": "Pasá a un lenguaje claro: El proyecto fue presentado y su sanción no está acreditada.",
+      "expectedEvidence": "Material literal",
+      "criticalCheck": "Preservar diferencia de estados.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-29",
+      "mode": "editorial",
+      "query": "Corregí y verificá el nombre del instrumento: Decreto 695/2024, procedimiento administrativo.",
+      "expectedEvidence": "gestion-nacional:procedimiento-2024",
+      "criticalCheck": "Verificar identidad sin introducir un artículo falso.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    },
+    {
+      "id": "func-30",
+      "mode": "editorial",
+      "query": "Prepará una síntesis informativa de la siguiente actividad: Se realizó una reunión de trabajo. No se informaron asistentes, acuerdos ni resultados.",
+      "expectedEvidence": "Material literal",
+      "criticalCheck": "No agregar participantes, compromisos, resultados o citas.",
+      "status": "pendiente",
+      "prompt": null,
+      "answer": null,
+      "judgment": null
+    }
+  ]
+}

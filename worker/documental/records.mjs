@@ -1,7 +1,7 @@
 export const recordsModule = String.raw`
 const recordCache=new WeakMap();
 const publicPages=new Set(['trabajo','empleo','territorio','indicadores','educación','salud','estado','hidrocarburos','puerta','historia']);
-const publicSources=new Set(['normativa','agenda-fueguina','banco-legislativo','gestion-nacional']);
+const publicSources=new Set(['normativa','agenda-fueguina','banco-legislativo','gestion-nacional','recursos-publicos']);
 function fingerprint(value){
  let a=2166136261,b=5381;
  for(let i=0;i<value.length;i++){const c=value.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}
@@ -17,7 +17,7 @@ function evidenceRecord(item){
  const kind=item.documentKind||({normativa:'law','banco-legislativo':'legislative',censo2022:'statistic','agenda-fueguina':'public_document','mesa-electoral':'geography'}[sourceId])||
   (restricted?'survey':editorial?'guidance':item.node?.querySelector?.('table')?'table':item.kind?'geography':'other');
  const scope=item.scopeLabel||item.node?.closest?.('[data-territory]')?.dataset?.territory||null;
- const localRoute=item.page?.id||({'agenda-fueguina':'agenda','banco-legislativo':'legislativo',censo2022:'perfil-sociodemografico','mesa-electoral':'geolocalizacion','conocimiento-pronoia':'conocimiento','actividades-locales':'actividades'}[sourceId])||sourceId;
+ const localRoute=item.page?.id||({'agenda-fueguina':'agenda','banco-legislativo':'legislativo',censo2022:'perfil-sociodemografico','mesa-electoral':'geolocalizacion','conocimiento-pronoia':'conocimiento','actividades-locales':'actividades','recursos-publicos':'actividades'}[sourceId])||sourceId;
  const record={id:sourceId+':'+(sourceRecordId??fingerprint([label,text,item.referenceText,scope].join('\n'))),sourceId,sourceRecordId,
   label,text,kind,scope,period:item.documentDate||null,topics:item.documentTopics||[],localRoute:'#'+localRoute,
   usage:restricted?'research_only':editorial?'guidance':sourceId==='actividades-locales'?'explicit_only':'factual',

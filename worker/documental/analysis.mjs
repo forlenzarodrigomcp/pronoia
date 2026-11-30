@@ -36,11 +36,15 @@ function queryProfile(query){
  const geo=election||/\b(cartografia|geolocalizacion|mapas?|calles?|avenidas?|direcciones?|ubicacion|donde queda|donde esta|perimetro|circuitos? \d+|sedes de votacion)\b/.test(n)||/^\d{5}$/.test(n.trim());
  const opinion=/\b(encuestas?|opinion publica|sondeos?|haime|vox populi|focus groups?|percepcion|preocupaciones)\b/.test(n);
  const policy=/\b(propuestas?|proyectos?|iniciativas?|politicas publicas|alternativas?|programas?|medidas?|reformas?|normativa|leyes|ley|ordenanzas?)\b/.test(n);
+ // Explicit requests for enacted measures are not requests for political declarations.
+ const measureEvidence=/\b(?:medidas?|programas?|instrumentos?|reformas?|normas?|decretos?|resoluciones?)\b/.test(n)&&/\b(?:nacionales?|provinciales?|municipales?|adoptad\w*|aprobad\w*|reglamentad\w*|implementad\w*|publicad\w*|vigent\w*)\b/.test(n);
+ const omitSpeeches=/\b(?:sin|exclui(?:r)?|evita(?:r)?|no incluir|no quiero)\s+(?:los\s+)?discursos?\b/.test(n);
+ const speechEvidence=!omitSpeeches&&/\b(?:discursos?|transcripciones?|citas textuales|declaracion(?:es)? original(?:es)?|que dijo)\b/.test(n);
  const places=[['rg','rio grande'],['ush','ushuaia'],['tol','tolhuin']].filter(([,p])=>n.includes(p)).map(([key])=>key);
  // Geographic aliases only select broader documented public statistics, never neighborhood estimates.
  if(n.includes('margen sur')&&!places.includes('rg'))places.push('rg');
  if(n.includes('rio pipo')&&!places.includes('ush'))places.push('ush');
- return {n,words,terms,topics:concepts(words,n),budget:deep?25000:complex?12000:6000,maxEach:deep?10000:complex?6500:3500,deep,complex,election,geo,opinion,policy,places,
+ return {n,words,terms,topics:concepts(words,n),budget:deep?25000:complex?12000:6000,maxEach:deep?10000:complex?6500:3500,deep,complex,election,geo,opinion,policy,measureEvidence,speechEvidence,omitSpeeches,places,
   namedProvince:/\b(tierra del fuego|tdf|fueguin\w*)\b/.test(n),
   namedNational:/\b(nacional|nacion|argentina|milei|presidente|bcra|rigi)\b/.test(n),
   legalNumbers:[...n.matchAll(/\b(?:ley|decreto|resolucion)(?: provincial| nacional| territorial)?\s+(\d+(?:\.\d+)*)/g)].map(m=>m[1].replace(/\./g,''))};

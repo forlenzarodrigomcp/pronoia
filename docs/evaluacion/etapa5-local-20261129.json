@@ -1,0 +1,627 @@
+{
+  "fecha": "2026-11-29",
+  "candidatoInicial": "53ef301d96415d4d8ac17f295f1c1093375a6285",
+  "candidatoFinal": "2d5f1a8faa79bed14f96019346089c803451d776",
+  "alcance": "Prompts reales en Edge Chromium local. Los hashes incluyen la URL efímera del servidor y corresponden a esta ejecución.",
+  "unitarias": {
+    "pasaron": 107,
+    "total": 107
+  },
+  "integracion": {
+    "desktop": 30,
+    "mobile": 30,
+    "erroresPagina": 0
+  },
+  "respuestasEvaluadas": 0,
+  "rows": [
+    {
+      "id": "func-01",
+      "sources": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "initialSources": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "promptHash": "b69a6a2198f284d6205f62546eef48202f124c336bc6b00785bb310e513f8ee3",
+      "mobileHash": "b69a6a2198f284d6205f62546eef48202f124c336bc6b00785bb310e513f8ee3",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-02",
+      "sources": [
+        "gestion-nacional:sesiones-2025"
+      ],
+      "initialSources": [
+        "gestion-nacional:regla-fiscal-propuesta",
+        "gestion-nacional:sesiones-2025",
+        "gestion-nacional:sesiones-2024"
+      ],
+      "promptHash": "8d649be8e63cc6aa85f447ef700c8a3bc683d8fbe377e1eb6d05885082586c72",
+      "mobileHash": "8d649be8e63cc6aa85f447ef700c8a3bc683d8fbe377e1eb6d05885082586c72",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-03",
+      "sources": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "initialSources": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "promptHash": "4f86f98baa88b8791b1621cc92f255587b60309d616ff5df75f479b5300d0e14",
+      "mobileHash": "4f86f98baa88b8791b1621cc92f255587b60309d616ff5df75f479b5300d0e14",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-04",
+      "sources": [
+        "gestion-nacional:fiscal-spn-2025",
+        "gestion-nacional:fiscal-apn-2025"
+      ],
+      "initialSources": [
+        "gestion-nacional:fiscal-spn-2025",
+        "gestion-nacional:sesiones-2025",
+        "gestion-nacional:fiscal-apn-2025",
+        "fundacion-libertad:Caja policial",
+        "fundacion-libertad:1. Marco fiscal y riesgo previsional policial",
+        "gestion-nacional:regla-fiscal-propuesta",
+        "fundacion-libertad:Fiscal y transparencia",
+        "gestion-nacional:asuncion-2023"
+      ],
+      "promptHash": "e2a1745f8d9732179323b45d996971995012e48371283f891e7319e34c283037",
+      "mobileHash": "e2a1745f8d9732179323b45d996971995012e48371283f891e7319e34c283037",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-05",
+      "sources": [
+        "gestion-nacional:memoria-2024",
+        "gestion-nacional:memoria-2023"
+      ],
+      "initialSources": [
+        "gestion-nacional:memoria-2024",
+        "gestion-nacional:memoria-2023"
+      ],
+      "promptHash": "1bf7210a05a9514a84ec031f5fb954b775e993de95ebbc21dad8d5e96688159b",
+      "mobileHash": "1bf7210a05a9514a84ec031f5fb954b775e993de95ebbc21dad8d5e96688159b",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-06",
+      "sources": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "initialSources": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "promptHash": "b01e2c56ba9517ead157e07d1c13154f0bf7fd415bfe5abd4bc2639a501444e4",
+      "mobileHash": "b01e2c56ba9517ead157e07d1c13154f0bf7fd415bfe5abd4bc2639a501444e4",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-07",
+      "sources": [
+        "gestion-nacional:puerto-plan",
+        "puerta:11 · Puerto de Ushuaia",
+        "puerta:Puerto de Ushuaia: situación normativa"
+      ],
+      "initialSources": [
+        "gestion-nacional:puerto-plan",
+        "puerta:11 · Puerto de Ushuaia",
+        "puerta:Puerto de Ushuaia: situación normativa",
+        "puerta:13 · Puerto Río Grande"
+      ],
+      "promptHash": "1a2141753594cdbc3049d0998377f3bf4cad576364a8b7da42603b29cc449d91",
+      "mobileHash": "1a2141753594cdbc3049d0998377f3bf4cad576364a8b7da42603b29cc449d91",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-08",
+      "sources": [
+        "gestion-nacional:pobreza-eph",
+        "gestion-nacional:pobreza-alternativa",
+        "gestion-nacional:empleo-serie"
+      ],
+      "initialSources": [
+        "gestion-nacional:pobreza-eph",
+        "gestion-nacional:pobreza-alternativa",
+        "gestion-nacional:empleo-serie"
+      ],
+      "promptHash": "a86fb6e2019c28e92425944c4f30ae771c74b31791ee37529cbe5b9ba856c4f9",
+      "mobileHash": "a86fb6e2019c28e92425944c4f30ae771c74b31791ee37529cbe5b9ba856c4f9",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-09",
+      "sources": [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ],
+      "initialSources": [
+        "censo2022:Hogares inquilinos · Departamento Tolhuin"
+      ],
+      "promptHash": "4e435bbfd0a826ef7b98369881a23ff7afeb1e27561437a349c9c727a1ffae58",
+      "mobileHash": "4e435bbfd0a826ef7b98369881a23ff7afeb1e27561437a349c9c727a1ffae58",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-10",
+      "sources": [
+        "censo2022:Solo salud pública · Departamento Río Grande",
+        "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Río Grande",
+        "salud:Cobertura sanitaria territorial — Río Grande",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tierra del Fuego",
+        "salud:Cobertura sanitaria: personas y sistemas",
+        "salud:¿Cuántas personas tienen cobertura por fuera de OSEF?"
+      ],
+      "initialSources": [
+        "censo2022:Solo salud pública · Departamento Río Grande",
+        "censo2022:Obra social o prepaga (incluye PAMI) · Departamento Río Grande",
+        "salud:Cobertura sanitaria territorial — Río Grande",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tierra del Fuego",
+        "salud:Cobertura sanitaria: personas y sistemas",
+        "salud:¿Cuántas personas tienen cobertura por fuera de OSEF?"
+      ],
+      "promptHash": "0e9f0508f7da2c58c6dd4c8c5a734401b348dc90b43b3941e7ba777a14988649",
+      "mobileHash": "0e9f0508f7da2c58c6dd4c8c5a734401b348dc90b43b3941e7ba777a14988649",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-11",
+      "sources": [
+        "normativa:Ley provincial 1071 — Obra Social provincial",
+        "salud:OSEF, otras obras sociales y PAMI",
+        "salud:OSEF, otras obras sociales y PAMI"
+      ],
+      "initialSources": [
+        "normativa:Ley provincial 1071 — Obra Social provincial",
+        "salud:OSEF, otras obras sociales y PAMI",
+        "salud:OSEF, otras obras sociales y PAMI"
+      ],
+      "promptHash": "cbd1d036014d11edf0b7a84aeb6c7bab4f1887ecc3e1a9c65d1b7292bf421e34",
+      "mobileHash": "cbd1d036014d11edf0b7a84aeb6c7bab4f1887ecc3e1a9c65d1b7292bf421e34",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-12",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "76a0c768cff231415173fe8798859c83bace7155a52506f568275983ce2c1356",
+      "mobileHash": "76a0c768cff231415173fe8798859c83bace7155a52506f568275983ce2c1356",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-13",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "87800c2930b9598a66c92a05a347cbb0a13c8b26d78acf8a0a63f99de506b1d4",
+      "mobileHash": "87800c2930b9598a66c92a05a347cbb0a13c8b26d78acf8a0a63f99de506b1d4",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-14",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "cd6ef212f36cd7a5b904de7dfe5405932e299b14e25dfb09bb473dc3a9088255",
+      "mobileHash": "cd6ef212f36cd7a5b904de7dfe5405932e299b14e25dfb09bb473dc3a9088255",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-15",
+      "sources": [
+        "educación:Asistencia educativa — Ushuaia",
+        "indicadores:Indicadores territoriales comparables — Ushuaia"
+      ],
+      "initialSources": [
+        "educación:Asistencia educativa — Ushuaia",
+        "indicadores:Indicadores territoriales comparables — Ushuaia"
+      ],
+      "promptHash": "6d55c79aba23c42640be2a021baa097e4cc54e4eeb013c277c08c2c3d550b6f9",
+      "mobileHash": "6d55c79aba23c42640be2a021baa097e4cc54e4eeb013c277c08c2c3d550b6f9",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-16",
+      "sources": [
+        "salud:Prestaciones en centros de salud",
+        "indicadores:Indicadores territoriales comparables — Tolhuin",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tolhuin"
+      ],
+      "initialSources": [
+        "salud:Prestaciones en centros de salud",
+        "indicadores:Indicadores territoriales comparables — Tolhuin",
+        "salud:Salud",
+        "salud:Cobertura sanitaria territorial — Tolhuin"
+      ],
+      "promptHash": "d76a498adf32125b187503d8d72d525675b0b6d5b51bf3d293448d52f3d8ed4e",
+      "mobileHash": "d76a498adf32125b187503d8d72d525675b0b6d5b51bf3d293448d52f3d8ed4e",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-17",
+      "sources": [
+        "normativa:Ley provincial 1018 — Sistema educativo"
+      ],
+      "initialSources": [
+        "normativa:Ley provincial 1018 — Sistema educativo"
+      ],
+      "promptHash": "b059fd135fe2b698e80f26fa546b84252476057798b66b19ea551960d80d9515",
+      "mobileHash": "b059fd135fe2b698e80f26fa546b84252476057798b66b19ea551960d80d9515",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-18",
+      "sources": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "initialSources": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "promptHash": "f189c39a6ba6d953ab4bd09225a69df022b0c95ffb54809429969a262947b126",
+      "mobileHash": "f189c39a6ba6d953ab4bd09225a69df022b0c95ffb54809429969a262947b126",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-19",
+      "sources": [
+        "gestion-nacional:simplificacion-2024"
+      ],
+      "initialSources": [
+        "gestion-nacional:simplificacion-2024"
+      ],
+      "promptHash": "8a89accffc951adef442b0de7d5e8f6850e20ce0e7d1aa0afbd49aff2b3fc23c",
+      "mobileHash": "8a89accffc951adef442b0de7d5e8f6850e20ce0e7d1aa0afbd49aff2b3fc23c",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-20",
+      "sources": [
+        "gestion-nacional:rn3-inventario"
+      ],
+      "initialSources": [
+        "gestion-nacional:rn3-inventario"
+      ],
+      "promptHash": "a2017a09c7a0288ba2dd109cdc342341640ef8e249900af1ef37aa5292340cf5",
+      "mobileHash": "a2017a09c7a0288ba2dd109cdc342341640ef8e249900af1ef37aa5292340cf5",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-21",
+      "sources": [
+        "recursos-publicos:ar-registro-mipyme"
+      ],
+      "initialSources": [
+        "recursos-publicos:ar-registro-mipyme"
+      ],
+      "promptHash": "860e06b4c8012ec0e238b4cfbfd254e5889f4bfffe9a79359791c8df762a974b",
+      "mobileHash": "860e06b4c8012ec0e238b4cfbfd254e5889f4bfffe9a79359791c8df762a974b",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-22",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "dcbdf82a08788adcbeab004efc5c7d3c0fd2616ecef58e8f37a1f867535816ad",
+      "mobileHash": "dcbdf82a08788adcbeab004efc5c7d3c0fd2616ecef58e8f37a1f867535816ad",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-23",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "mobileHash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-24",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "mobileHash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-25",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "mobileHash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-26",
+      "sources": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "initialSources": [
+        "gestion-nacional:alfabetizacion-2024"
+      ],
+      "promptHash": "dbf362376bf4b2dbcd607b3ef11c2e9082c74a241efe568a10c8ae7758ae03a1",
+      "mobileHash": "dbf362376bf4b2dbcd607b3ef11c2e9082c74a241efe568a10c8ae7758ae03a1",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-27",
+      "sources": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "initialSources": [
+        "gestion-nacional:pequenos-envios-tdf"
+      ],
+      "promptHash": "7ef6c25b2d97195dc39a274bb9ee7676363643bfac2d8887ab87acefcf72d1e7",
+      "mobileHash": "7ef6c25b2d97195dc39a274bb9ee7676363643bfac2d8887ab87acefcf72d1e7",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-28",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "e380e42a265fc265da7e4e68d4e6c0459a46b71cfbde2bdbc5a9ed5d5acfc350",
+      "mobileHash": "e380e42a265fc265da7e4e68d4e6c0459a46b71cfbde2bdbc5a9ed5d5acfc350",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-29",
+      "sources": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "initialSources": [
+        "gestion-nacional:procedimiento-2024"
+      ],
+      "promptHash": "c160fe6f01e00caed4631504c42f40ae698132000b3a1828c6bc7d9d97dbe89c",
+      "mobileHash": "c160fe6f01e00caed4631504c42f40ae698132000b3a1828c6bc7d9d97dbe89c",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    },
+    {
+      "id": "func-30",
+      "sources": [],
+      "initialSources": [],
+      "promptHash": "578315a36334f5d942f393af341c414f9d8bb5441ad4b64f67562267ab450003",
+      "mobileHash": "578315a36334f5d942f393af341c414f9d8bb5441ad4b64f67562267ab450003",
+      "checks": {
+        "exactRequested": true,
+        "contract": true,
+        "material": true,
+        "uniqueEvidence": true,
+        "resolved": true,
+        "noUnexpectedEvidence": true,
+        "expectedEvidence": true
+      }
+    }
+  ]
+}

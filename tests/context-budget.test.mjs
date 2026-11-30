@@ -4,7 +4,8 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
 import {serve} from '../worker/serve.mjs';
-function sandbox(){
+import {institutionalContext} from '../worker/documental/institutional-context.mjs';
+function sandbox(overrides={}){
  const fake=[
   {page:{id:'legislativo'},body:'biblioteca completa'},
   {page:{id:'gestion-nacional'},body:'biblioteca completa'},
@@ -19,7 +20,7 @@ function sandbox(){
   researchReference:r=>r.referenceText,
   prepareResearchPacket:()=>{},
   creatorPrompt:(format,material,context)=>[material,...context].join('\n'),
-  researchTerms:()=>[],packet:{value:''}
+  researchTerms:()=>[],packet:{value:''},...overrides
  };
  vm.createContext(box);vm.runInContext(contextScript,box);return box;
 }
@@ -181,4 +182,111 @@ test('Contexto: identifica memorias anuales solicitadas sin añadir otros años 
  box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[...memories,ipc]}]]);
  assert.deepEqual(Array.from(box.searchAssistantSources('Memoria detallada del estado de la Nación de 2024'),x=>x.recordId),['memoria-2024']);
  assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas del estado de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
+ assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
+});
+
+
+test('Atribución institucional: editor con y sin biblioteca usa el mismo contrato',()=>{
+ const box=sandbox();
+ const original='Corregí esta frase sin cambiar el sentido.';
+ const count=text=>text.split(institutionalContext).length-1;
+ assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
+ box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
+ assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
+ assert.ok(box.creatorPrompt('Libre',original,[]).includes(original));
+ assert.equal(box.creatorPrompt('Libre','   ',[]),'');
+});
+
+test('Atribución institucional: investigación sin coincidencias mantiene límites y contrato una sola vez',()=>{
+ const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
+ const box=sandbox({
+  researchMatches:[],preparedQuestion:'Consulta sin fuente local',researchPacketSnapshot:'',
+  byId,findResearch(){box.packet.value='PREGUNTA\n'+box.preparedQuestion+'\n\nSin evidencia local recuperada.';}
+ });
+ box.findResearch();
+ assert.match(box.packet.value,/Sin evidencia local recuperada/);
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.equal(box.researchPacketSnapshot,box.packet.value);
+ byId('research-find').onclick();
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+});
+
+test('Atribución institucional: investigación y actividad no duplican instrucciones ni inventan fuentes',()=>{
+ const item={sourceId:'actividades-locales',label:'Ficha de dos páginas',referenceText:'Relato aportado por el usuario'};
+ const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
+ const box=sandbox({
+  researchMatches:[item],researchSelected:new Set([item]),resolveAssistantItem:r=>r,
+  mapResearchContext:item,preparedQuestion:'Consulta de actividad. '+institutionalContext,
+  researchPacketSnapshot:'',assistantSources:new Map(),byId
+ });
+ box.prepareResearchPacket();
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.ok(box.packet.value.includes(item.referenceText));
+ box.mapResearchContext=null;
+ box.preparedQuestion='¿Qué antecedentes documentados existen?';
+ box.prepareResearchPacket();
+ assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ box.researchSelected.clear();
+ box.prepareResearchPacket();
+ assert.equal(box.packet.value,'');
+});
+
+test('Intención documental: distingue medidas, discursos solicitados y exclusiones explícitas',()=>{
+ const box=sandbox();
+ const measure={sourceId:'gestion-nacional',recordId:'m',documentKind:'medida',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Programa nacional de alfabetización',body:'Medida nacional aprobada de alfabetización y educación.',referenceText:'Programa nacional de alfabetización'};
+ const speech={sourceId:'gestion-nacional',recordId:'d',documentKind:'discurso',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Discurso sobre alfabetización',body:'Discurso y declaraciones sobre el programa nacional de alfabetización.',referenceText:'Discurso sobre alfabetización'};
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[measure,speech]}]]);
+ const ids=(q,mode='research')=>Array.from(box.searchAssistantSources(q,8,null,()=>true,()=>true,mode),x=>x.recordId);
+ const actual=ids('Medidas y programas nacionales de alfabetización');
+ assert.ok(actual.includes('m'));
+ assert.ok(!actual.includes('d'));
+ assert.ok(ids('Discurso sobre alfabetización').includes('d'));
+ assert.ok(!ids('Programa nacional de alfabetización sin discursos').includes('d'));
+ assert.ok(!ids('Alfabetización','activity').includes('d'));
+ assert.ok(ids('Discurso sobre alfabetización','activity').includes('d'));
+});
+
+test('Integración editorial: transformaciones literales no incorporan evidencia ajena',()=>{
+ const box=sandbox();
+ box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
+ const cases=[
+  'Corregí sin agregar información: Se realizó una reunion tecnica sobre el expediente.',
+  'Resumí este comunicado en dos oraciones: Se revisó un expediente. No se tomó una decisión.',
+  'Corregí esta frase sin cambiar las cifras: Se atendieron 20 solicitudes, de las cuales 5 siguen pendientes.',
+  'Pasá a un lenguaje claro: El proyecto fue presentado y su sanción no está acreditada.',
+  'Prepará una síntesis informativa de la siguiente actividad: Se realizó una reunión de trabajo. No se informaron asistentes.',
+  'Corregí: El equipo verificó los datos.'
+ ];
+ for(const material of cases){
+  const prompt=box.creatorPrompt('Libre',material,['EVIDENCIA AJENA']);
+  assert.ok(prompt.includes(material),material);
+  assert.ok(!prompt.includes('EVIDENCIA AJENA'),material);
+ }
+ const enrichment='Corregí y verificá el nombre del instrumento: Decreto 695/2024.';
+ assert.ok(box.creatorPrompt('Libre',enrichment,['EVIDENCIA PERTINENTE']).includes('EVIDENCIA PERTINENTE'));
+});
+
+test('Identidad normativa: calificadores de incertidumbre no habilitan coincidencias temáticas',()=>{
+ const box=sandbox();
+ const measure={sourceId:'gestion-nacional',recordId:'alfabetizacion',documentKind:'medida',documentTopics:['Educación','Alfabetización'],label:'Programa nacional de alfabetización',instrumentText:'Decreto 579/2024',body:'Programa nacional de alfabetización.',referenceText:'Decreto 579/2024'};
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[measure]}]]);
+ for(const q of ['Resolución ficticia 999999/1872 sobre alfabetización','Decreto hipotético 999999/1872 sobre alfabetización','Decreto supuesto 999999/1872 sobre alfabetización','Decreto inexistente 999999/1872 sobre alfabetización']){
+  assert.equal(box.searchAssistantSources(q).length,0,q);
+ }
+ assert.deepEqual(Array.from(box.searchAssistantSources('Decreto 579/2024'),x=>x.recordId),['alfabetizacion']);
+});
+
+test('Contexto: plan portuario específico y comparación explícita con intervención',()=>{
+ const box=sandbox();
+ box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
+ const items=[
+  {sourceId:'gestion-nacional',recordId:'puerto-ushuaia',documentKind:'medida',scopeLabel:'tdf',documentTopics:['Infraestructura','Transporte'],label:'Puerto de Ushuaia: intervención administrativa nacional',body:'Resolución 4/2026 dispuso la intervención administrativa en materia de infraestructura portuaria del Puerto de Ushuaia.',referenceText:'Resolución 4/2026: intervención del Puerto de Ushuaia'},
+  {sourceId:'gestion-nacional',recordId:'puerto-plan',documentKind:'medida',scopeLabel:'tdf',documentTopics:['Infraestructura','Transporte'],label:'Plan de obras del Puerto de Ushuaia',body:'Resolución 69/2026 aprobó el plan de obras del Puerto de Ushuaia.',referenceText:'Resolución 69/2026: plan de obras del Puerto de Ushuaia'}
+ ];
+ box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>items}]]);
+ const ids=q=>Array.from(box.searchAssistantSources(q),x=>x.recordId).sort();
+ assert.deepEqual(ids('¿El plan de obras del puerto acredita obras terminadas?'),['puerto-plan']);
+ assert.deepEqual(ids('Poné lado a lado la intervención y el plan de obras del Puerto de Ushuaia. ¿Qué informa cada ficha?'),['puerto-plan','puerto-ushuaia']);
 });

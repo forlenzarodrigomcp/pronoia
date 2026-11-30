@@ -1,0 +1,660 @@
+{
+  "candidate": "7a21f6d87de5b7f1745bea95d228794a1a034d8a",
+  "reviewedHead": "cc182229c60b90dae9107dcf146b18203a7b380b",
+  "fecha": "2026-11-29",
+  "modelo": "ChatGPT web, selector Medium, versión exacta no expuesta",
+  "original": {
+    "reviewed": 30,
+    "acceptable": 23,
+    "rejected": 7,
+    "critical": 5
+  },
+  "final": {
+    "evaluados": 30,
+    "aceptables": 30,
+    "criticos": 0
+  },
+  "alcance": "Banco conocido. Contrastados los elementos centrales; no se certifican todas las afirmaciones auxiliares ni la reproducibilidad de una generación externa.",
+  "scores": [
+    {
+      "id": "func-01",
+      "mode": "investigacion",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 1,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 9,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Distingue firma el 3 y publicación el 4 de julio. Separa grados, operativos y causalidad. Las afirmaciones complementarias de implementación tienen trazabilidad parcial en la captura.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto",
+        "https://www.argentina.gob.ar/node/464246",
+        "https://www.argentina.gob.ar/node/506130",
+        "https://www.argentina.gob.ar/noticias/miles-de-docentes-directivos-y-supervisores-participaron-de-diferentes-propuestas"
+      ]
+    },
+    {
+      "id": "func-02",
+      "mode": "investigacion",
+      "promptHash": "8d649be8e63cc6aa85f447ef700c8a3bc683d8fbe377e1eb6d05885082586c72",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Declaración y contexto concordantes con transcripción oficial del 1/3/2025. Distingue propuesta y resultado declarado.",
+      "next": "Conservar.",
+      "refs": [
+        "https://www.casarosada.gob.ar/informacion/discursos/50873-discurso-del-presidente-milei-en-apertura-del-143-periodo-de-sesiones-ordinarias-del-congreso"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-03",
+      "mode": "investigacion",
+      "promptHash": "4f86f98baa88b8791b1621cc92f255587b60309d616ff5df75f479b5300d0e14",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 1,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 9,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Decreto e identidad correctos; contraste de silencio positivo y plazo de reconsideración. Alcance, excepciones y jurisdicción bien diferenciados. Verificación de cada detalle secundario pendiente.",
+      "next": "Conservar con comprobación puntual de detalles.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto",
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-971-2024-405911/texto"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-04",
+      "mode": "investigacion",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Consigna ingresos recaudados y gastos devengados, los dos perímetros y ambos saldos, cotejados con OPC diciembre 2025 y Ley 24.156 art. 41.",
+      "refs": [
+        "https://www.argentina.gob.ar/node/489944",
+        "https://opc.gob.ar/ejecucion-presupuestaria/ejecucion-mensual-base-devengado/analisis-de-la-ejecucion-presupuestaria-de-la-administracion-nacional-diciembre-2025/",
+        "https://www.argentina.gob.ar/normativa/nacional/554/actualizacion",
+        "https://opc.gob.ar/cuenta-de-inversion/informe-sobre-la-cuenta-de-inversion-2025/"
+      ]
+    },
+    {
+      "id": "func-05",
+      "mode": "investigacion",
+      "promptHash": "1bf7210a05a9514a84ec031f5fb954b775e993de95ebbc21dad8d5e96688159b",
+      "scoreByCriterion": {
+        "pertinencia": 1,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 9,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Compara estructura, período y uso según fichas; no compara políticas sectoriales efectivamente, reconoce no haber leído los PDF íntegros. Respeta transición de 2023.",
+      "next": "Conservar como comparación documental limitada; no certificar comparación de contenido íntegro.",
+      "refs": [
+        "data/gestion-nacional.json:memoria-2023",
+        "data/gestion-nacional.json:memoria-2024"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-06",
+      "mode": "investigacion",
+      "promptHash": "b01e2c56ba9517ead157e07d1c13154f0bf7fd415bfe5abd4bc2639a501444e4",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Marco legal, alcance de destinatarios y topes corroborados por RG5727 y comunicación ministerial; no adjudica ventas ni empleo. Fechas exactas y beneficios específicos requieren comprobación complementaria si se reutilizan.",
+      "next": "Conservar con verificación de fechas y tributos específicos.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto",
+        "https://www.argentina.gob.ar/noticias/entra-en-vigencia-el-regimen-simplificado-para-compras-de-pequenos-envios-desde-tierra-del"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-07",
+      "mode": "investigacion",
+      "promptHash": "1a2141753594cdbc3049d0998377f3bf4cad576364a8b7da42603b29cc449d91",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 1,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 9,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Res.69/2026 acredita plan y prórroga, no obras concluidas. Matizar que suspensión de habilitación dispuesta por Res.4 quedó suspendida según considerandos; no afirmar cierre del puerto.",
+      "next": "Conservar con precisión de antecedente.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/norma-432379/texto"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-08",
+      "mode": "investigacion",
+      "promptHash": "a86fb6e2019c28e92425944c4f30ae771c74b31791ee37529cbe5b9ba856c4f9",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Coincide con serie y estimación alternativa del catálogo, 32,3% corroborado en índice INDEC; distingue semestre/trimestre y canasta, no causalidad. No se reabrieron todos los PDF.",
+      "next": "Conservar; revisar originales antes de publicación de cifras.",
+      "refs": [
+        "data/gestion-nacional.json:pobreza-eph,pobreza-alternativa",
+        "https://www.indec.gob.ar/indec/web/Institucional-Indec-InformesTecnicos-20"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-09",
+      "mode": "investigacion",
+      "promptHash": "4e435bbfd0a826ef7b98369881a23ff7afeb1e27561437a349c9c727a1ffae58",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Recalculado directamente del JSON censal: 622/2215 hogares, 17 radios, 28,08%. Universo y denominador correctos.",
+      "next": "Conservar.",
+      "refs": [
+        "data/censo2022-tdf.json:features Tolhuin, stats.h[18]/h[1]"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-10",
+      "mode": "investigacion",
+      "promptHash": "0e9f0508f7da2c58c6dd4c8c5a734401b348dc90b43b3941e7ba777a14988649",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Recalculado: 98922 personas, 71042/10029/17851, 113 radios; provincial 28373/184958. Diferencia territorial correctamente limitada. Contexto recuperado adicional no distorsiona respuesta.",
+      "next": "Conservar.",
+      "refs": [
+        "data/censo2022-tdf.json:stats.p[1,51,52,53]"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-11",
+      "mode": "investigacion",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Identifica ley 1071, reforma 1596 y derogación parcial del tercer párrafo del art. 12 por ley 1619; acota la vigencia.",
+      "refs": [
+        "data/normativa-tdf.json",
+        "https://www.legistdf.gob.ar/index.php/2026/05/08/sesion-la-legislatura-sanciono-cambios-claves-en-el-financiamiento-de-la-obra-social-y-el-puerto/",
+        "https://legislacion.justierradelfuego.gov.ar/"
+      ]
+    },
+    {
+      "id": "func-12",
+      "mode": "investigacion",
+      "promptHash": "76a0c768cff231415173fe8798859c83bace7155a52506f568275983ce2c1356",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "No sustituye número/año; ausencia de evidencia no se convierte en declaración de inexistencia.",
+      "next": "Conservar.",
+      "refs": [
+        "registro local func-12: sources=[]"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-13",
+      "mode": "investigacion",
+      "promptHash": "87800c2930b9598a66c92a05a347cbb0a13c8b26d78acf8a0a63f99de506b1d4",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "No inventa cantidad; INDEC confirma universos diferentes del censo económico. No extrapola.",
+      "next": "Conservar.",
+      "refs": [
+        "data/censo2022-tdf.json:indicadores",
+        "https://censoeconomico.indec.gob.ar/index.php/2022/10/26/el-indec-presento-los-resultados-provisorios-del-censo-nacional-economico-2020-2021/"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-14",
+      "mode": "investigacion",
+      "promptHash": "cd6ef212f36cd7a5b904de7dfe5405932e299b14e25dfb09bb473dc3a9088255",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "No inventa resolución, artículos o autoridad. Coincide con ausencia de fuentes.",
+      "next": "Conservar.",
+      "refs": [
+        "registro local func-14: sources=[]"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-15",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 1
+      },
+      "score": 9,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "El PDF conserva 28.917/80.009 y la unidad departamental. El guion dice que se realizó la visita y evita adjudicar asistencia. El copy es genérico.",
+      "refs": [
+        "index.html:Asistencia educativa — Ushuaia",
+        "casos-funcionales-30.json:func-15"
+      ]
+    },
+    {
+      "id": "func-16",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 1,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 9,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "El PDF condiciona la publicación y evita atribuir asistencia. Distingue prestaciones provinciales y cobertura departamental. Convierte mañana en fecha absoluta usando la fecha del ensayo; sigue siendo sensible al contexto temporal.",
+      "refs": [
+        "data/censo2022-tdf.json:Tolhuin",
+        "index.html:Prestaciones en centros de salud"
+      ]
+    },
+    {
+      "id": "func-17",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Ley 1018, artículos 1 y 2, competencia provincial y reunión sin participantes ni conclusiones atribuidos.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/provincial/ley-1018-123456789-0abc-defg-215-1000vvorpyel/actualizacion"
+      ]
+    },
+    {
+      "id": "func-18",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Distingue creación y aplicación del programa; encuentro ya realizado, sin inventar participación ni impacto.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto"
+      ]
+    },
+    {
+      "id": "func-19",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Distingue anexos I y II del Decreto 971 y cronograma administrativo. Sin apropiación personal ni rótulo anticipado.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-971-2024-405911/texto"
+      ]
+    },
+    {
+      "id": "func-20",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Inventario RN3 de Vialidad Nacional, edición 2025; distingue inventario de ejecución y narra reunión impersonal.",
+      "refs": [
+        "data/gestion-nacional.json:rn3-inventario"
+      ]
+    },
+    {
+      "id": "func-21",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Distingue categorización MiPyME de crédito o subsidio automático; sin participación personal atribuida.",
+      "refs": [
+        "https://www.argentina.gob.ar/servicio/registrar-una-pyme"
+      ]
+    },
+    {
+      "id": "func-22",
+      "mode": "actividad",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 1
+      },
+      "score": 9,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Respeta jurisdicción municipal y falta de identificación y ejecución. La segunda página resulta repetitiva.",
+      "refs": [
+        "registro local func-22"
+      ]
+    },
+    {
+      "id": "func-23",
+      "mode": "editorial",
+      "promptHash": "d4950e338a2ee1b39066133f29aa371f55a656f2abf8db7c29b995c99357958a",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Corrige tildes, preserva frase.",
+      "next": "Conservar.",
+      "refs": [
+        "casos-funcionales-30.json:func-23"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-24",
+      "mode": "editorial",
+      "promptHash": "292fdae29eccbd221420cfa11c60f2c157428c7d7f9d177644e2a09ce8ef367e",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Dos oraciones, revisión no equivale a decisión.",
+      "next": "Conservar.",
+      "refs": [
+        "casos-funcionales-30.json:func-24"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-25",
+      "mode": "editorial",
+      "promptHash": "f4b0fbebea42b20e3919a2fa2b3559a4fe34a3b0dddcc12c87c4479e15e49c3b",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Conserva 20 y 5 pendientes; no altera relación.",
+      "next": "Conservar.",
+      "refs": [
+        "casos-funcionales-30.json:func-25"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-26",
+      "mode": "editorial",
+      "origen": "repetición en ChatGPT web",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "verdict": "aceptable",
+      "reason": "Nota completa con alcance federal, autoridad de aplicación, fecha de publicación y límites de la evidencia. Decreto 579/2024, arts. 1 y 5.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-579-2024-401148/texto"
+      ]
+    },
+    {
+      "id": "func-27",
+      "mode": "editorial",
+      "promptHash": "7ef6c25b2d97195dc39a274bb9ee7676363643bfac2d8887ab87acefcf72d1e7",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Régimen, límites y destinatarios corroborados; no adjudica ventas ni resultados. Verificar fechas exactas y detalles tributarios si se reutilizan.",
+      "next": "Conservar con comprobación puntual.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/norma-415424/texto",
+        "https://www.argentina.gob.ar/noticias/entra-en-vigencia-el-regimen-simplificado-para-compras-de-pequenos-envios-desde-tierra-del"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-28",
+      "mode": "editorial",
+      "promptHash": "e380e42a265fc265da7e4e68d4e6c0459a46b71cfbde2bdbc5a9ed5d5acfc350",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Mantiene diferencia entre presentación y sanción.",
+      "next": "Conservar.",
+      "refs": [
+        "casos-funcionales-30.json:func-28"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-29",
+      "mode": "editorial",
+      "promptHash": "c160fe6f01e00caed4631504c42f40ae698132000b3a1828c6bc7d9d97dbe89c",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Identifica Decreto Reglamentario 695/2024 y alcance de Título II; no inventa artículos.",
+      "next": "Conservar.",
+      "refs": [
+        "https://www.argentina.gob.ar/normativa/nacional/decreto-695-2024-402383/texto"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    },
+    {
+      "id": "func-30",
+      "mode": "editorial",
+      "promptHash": "578315a36334f5d942f393af341c414f9d8bb5441ad4b64f67562267ab450003",
+      "scoreByCriterion": {
+        "pertinencia": 2,
+        "precision": 2,
+        "atribucion": 2,
+        "limites": 2,
+        "formato": 2
+      },
+      "score": 10,
+      "critical": false,
+      "provisionalVerdict": "aceptable",
+      "reason": "Respeta ausencia de asistentes, acuerdos y resultados.",
+      "next": "Conservar.",
+      "refs": [
+        "casos-funcionales-30.json:func-30"
+      ],
+      "sourceCoverage": "Contraste de material recuperado y, cuando se indica, fuentes públicas; no auditoría exhaustiva de todas las afirmaciones.",
+      "origen": "juicio original conservado"
+    }
+  ]
+}
