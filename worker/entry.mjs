@@ -19,13 +19,14 @@ import national from '../data/gestion-nacional.json';
 import { renderNationalManagement } from './national-management.mjs';
 
 import statisticalSeries from '../data/series-estadisticas-tdf.json';
+import normative from '../data/normativa-tdf.json';
 import { renderStatisticalSeries } from './statistical-series.mjs';
 
 const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(renderStatisticalSeries(html, statisticalSeries),census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
 import { renderActivities } from './activities.mjs';
 import { createContextCatalog } from './activities-context.mjs';
 import { renderContextBudget } from './context-budget.mjs';
-const page=renderContextBudget(renderActivities(renderNationalManagement(localPage,national),createContextCatalog(national,statisticalSeries,census)));
+const page=renderContextBudget(renderActivities(renderNationalManagement(localPage,national),createContextCatalog(national,statisticalSeries,census,normative)));
 export default { fetch: (request, env) => withAuth(request, env, () => {
   if (env.PRONOIA_INSTANCE !== 'tdf') {
     return new Response(null, {status:503, headers:{'Cache-Control':'private, no-store'}});
