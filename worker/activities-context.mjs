@@ -1,27 +1,23 @@
 // Preparación de actividades: contexto esencial, breve y revisable, armado con datos existentes de PRONOIA.
 // No es un buscador de coincidencias: reglas explícitas por tema y localidad eligen pocas fichas pertinentes.
-import { institutionalContext } from './documental/institutional-context.mjs';
 
 // Consigna única de la ficha de dos páginas (camino principal y búsqueda específica).
+// El criterio institucional se condensa aquí; el compositor ya agrega «no adaptar mensajes a participantes».
 export const activityQuestion = [
  'Prepará una ficha de dos páginas A4 (PDF o DOCX si podés generar archivos; si no, dos bloques «Página 1» y «Página 2»), de hasta 420 palabras, para un dirigente de La Libertad Avanza en Tierra del Fuego.',
  '',
  'PÁGINA 1 · INFORMACIÓN',
- '- La actividad y por qué importa, en dos líneas.',
- '- De 3 a 5 datos o antecedentes del lugar y del tema, con fuente, período y alcance (nacional, provincial, departamental o municipal). Preferí datos generales y vigentes a trámites o detalles marginales.',
- '- Problemas documentados y medidas vigentes vinculadas al tema.',
- 'Usá primero los antecedentes adjuntos. Si falta algo importante, buscalo en fuentes oficiales (INDEC, IPIEC, Boletín Oficial y portales nacionales, provinciales y municipales) y citá el enlace. Si no lo encontrás, omitilo.',
+ 'Qué es la actividad y por qué importa. Después, una visión general del tema y del lugar en 3 a 5 datos o antecedentes vigentes, cada uno con fuente, período y alcance; dejá de lado trámites y detalles administrativos. Cerrá con los problemas documentados y las medidas en curso.',
+ 'Usá primero los antecedentes adjuntos. Lo que falte, buscalo en fuentes oficiales (INDEC, IPIEC, Boletín Oficial y portales nacionales, provinciales y municipales) y citá el enlace; si no lo encontrás, omitilo.',
  '',
  'PÁGINA 2 · COMUNICACIÓN',
- '- Idea central, en una frase.',
- '- Guion de 30 a 45 segundos, en primera persona del dirigente y en tono de conversación: apertura con el hecho concreto, desarrollo con uno o dos datos que expliquen por qué importa y cierre constructivo sobre cómo se sigue trabajando, sin prometer lo que no está confirmado.',
- '- Copy para redes de dos a cuatro líneas, con el mismo hecho y el mismo tono.',
- 'Escribí la página 2 en pasado. Si la actividad todavía no ocurrió, aclaralo una sola vez arriba («Borrador para publicar después de la actividad»). Si no consta que el dirigente participó, no digas que estuvo: hablá del tema.',
+ 'Idea central en una frase. Guion de 30 a 45 segundos en primera persona del dirigente, como se habla: abrí con el hecho concreto, explicá con uno o dos datos por qué importa y cerrá de forma constructiva, sin prometer lo que no está confirmado. Copy para redes de dos a cuatro líneas, con el mismo tono.',
+ 'Escribila en pasado. Si la actividad todavía no ocurrió, poné una sola vez arriba «Borrador para publicar después de la actividad». Si no consta que el dirigente participó, no digas que estuvo.',
  '',
  'CRITERIOS',
- '- '+institutionalContext,
- '- La descripción es el relato del usuario; las opiniones de participantes son percepciones, no pruebas. No inventes asistentes, declaraciones, cifras, acuerdos ni compromisos, ni presentes datos de un ámbito mayor como propios del barrio o la localidad.',
- '- Español rioplatense, claro y natural, sin consignas ni fórmulas vacías. Sin portada, anexos, apartados de verificación ni conclusiones de relleno.'
+ '- Atribución: distinguí lo que hizo la gestión nacional, lo que hizo el dirigente o su bloque (solo si figura en la descripción) y lo que hicieron otros gobiernos, con organismo, jurisdicción, fecha y estado (anuncio, vigente o con resultados medidos). No presentes medidas de terceros como logros propios ni omitas información pertinente por su autoría.',
+ '- Hechos: la descripción es el relato del usuario y las opiniones de participantes son percepciones, no hechos comprobados. No inventes asistentes, declaraciones, cifras, acuerdos ni compromisos, ni presentes datos provinciales o nacionales como propios del barrio o la localidad.',
+ '- Estilo: español rioplatense, claro y natural; sin consignas, portada, anexos ni conclusiones de relleno.'
 ].join('\n');
 
 // Recursos públicos productivos ya relevados (29/11/2026). Se reutilizan; no se amplían.
@@ -135,8 +131,8 @@ export const contextSelectorSource=String.raw`function selectActivityContext(des
  const rules=[
   {name:'economia',label:'economía',re:/\b(econom\w*|actividad productiva|desarrollo productivo)\b/,cards:['empleo-provincial','ipc-2026','opex-tdf-2025','eph-ushuaia-riogrande-2026t2']},
   {name:'empleo',label:'empleo',re:/\b(empleo\w*|desemple\w*|desocupa\w*|salari\w*|puestos de trabajo|mercado laboral|trabajadores)\b/,cards:['empleo-provincial','eph-ushuaia-riogrande-2026t2','laboral-2026']},
-  {name:'emprendimientos',label:'emprendimientos',re:/\b(emprend\w*|microemprend\w*)\b/,cards:['tdf-financiamiento-emprendedores','rg-escuela-emprendedores','mipymes-territorial']},
-  {name:'comercio',label:'comercio y pymes',re:/\b(pymes?|mipymes?|comerci\w*|negocio\w*)\b/,cards:['mipymes-territorial','empleo-provincial']},
+  {name:'emprendimientos',label:'emprendimientos',re:/\b(emprend\w*|microemprend\w*)\b/,cards:['empleo-provincial','ipc-2026','ipc-2025','tdf-financiamiento-emprendedores','rg-escuela-emprendedores']},
+  {name:'comercio',label:'comercio y pymes',re:/\b(pymes?|mipymes?|comerci\w*|negocio\w*)\b/,cards:['empleo-provincial','ipc-2026','mipymes-territorial']},
   {name:'financiamiento',label:'financiamiento productivo',re:/\b(financiamiento|creditos?|microcredit\w*)\b/,cards:['tdf-financiamiento-emprendedores']},
   {name:'precios',label:'precios y costos',re:/\b(precios?|costos?|inflacion|tarifas?|canasta)\b/,cards:['ipc-2026','ipc-2025']},
   {name:'industria',label:'industria y régimen de promoción',re:/\b(industr\w*|fabric\w*|19\.?640|promocion industrial|subregimen|electronic\w*|importacion\w*|aranceles?)\b/,cards:['norma-19640','celulares-tdf','pequenos-envios-tdf']},
@@ -194,10 +190,17 @@ export const contextSelectorSource=String.raw`function selectActivityContext(des
  if(!places.length&&indicators.length){const c=profileCard(territory.provincia,false);if(c)territorial.push(c);}
  // Fichas temáticas: alternar entre los primeros temas para no saturar con uno solo.
  const thematic=[],seen=new Set();
+ // Visión general primero: programas, trámites y distribuciones administrativas son detalle (como máximo uno, al final).
+ const detail=new Set(['tdf-financiamiento-emprendedores','rg-escuela-emprendedores','ar-registro-mipyme','mipymes-territorial']);
+ const general=id=>!detail.has(id);
  // Hasta cuatro fichas temáticas y no más de tres por tema.
  for(let i=0;i<3&&thematic.length<4;i++)for(const t of themes.slice(0,3)){
-  const id=(t.cards||[]).filter(usable)[i];
+  const id=(t.cards||[]).filter(x=>usable(x)&&general(x))[i];
   if(id&&!seen.has(id)&&thematic.length<4){seen.add(id);thematic.push({id,...catalog.cards[id]});}
+ }
+ if(thematic.length<4){
+  const extra=themes.slice(0,3).flatMap(t=>(t.cards||[]).filter(x=>usable(x)&&!general(x))).find(id=>!seen.has(id));
+  if(extra){seen.add(extra);thematic.push({id:extra,...catalog.cards[extra]});}
  }
  const covered=t=>(t.cards||[]).some(usable)||((t.census||[]).length>0&&territorial.length>0);
  const gaps=themes.filter(t=>!covered(t)&&!(t.name==='finanzas'&&themes.some(x=>x.name==='coparticipacion'))).map(t=>t.label);

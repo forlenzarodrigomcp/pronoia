@@ -247,7 +247,7 @@ try {
       assert.match(activityPacket,/ficha de dos páginas A4/);
       assert.match(activityPacket,/PÁGINA 1 · INFORMACIÓN/);
       assert.match(activityPacket,/PÁGINA 2 · COMUNICACIÓN/);
-      assert.match(activityPacket,/cierre constructivo/);
+      assert.match(activityPacket,/cerrá de forma constructiva/);
       assert.match(activityPacket,/ANTECEDENTES DE PRONOIA/);
       assert.match(activityPacket,/Departamento Ushuaia · Censo 2022/);
       assert.match(activityPacket,/Aprender 2025/);
