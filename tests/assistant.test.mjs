@@ -47,6 +47,7 @@ test('Asistente: opinión pública toma la sección de encuestas y prioriza la a
  b.preparedQuestion='¿Cuál es la principal preocupación de los fueguinos según las encuestas?';b.findResearch();
  assert.deepEqual(Array.from(b.researchMatches,r=>r.label).slice(0,2),['Agenda de problemas','Ficha técnica']);
  assert.match(b.packet.value,/Encuestas: citá encuestadora, fecha y muestra/);
+ assert.match(b.packet.value,/Respondé con una visión general/);
  assert.doesNotMatch(b.packet.value,/Datos electorales/);
 });
 

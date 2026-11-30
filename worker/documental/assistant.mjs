@@ -2,7 +2,7 @@
 // Se aplica solo a la búsqueda del Asistente (findResearch). Actividades conserva su propio armado
 // y el Creador no usa este flujo.
 export const assistant = String.raw`
-const assistantBroad=/\b(panorama|vision general|situacion|como esta|como estan|como viene|como anda|estado de|resumen|resumime|contexto general|diagnostico|principales? (?:problemas?|desafios?|preocupacion\w*)|que pasa con)\b/;
+const assistantBroad=/\b(panorama|vision general|situacion|como esta|como estan|como viene|como anda|estado de|resumen|resumime|contexto general|diagnostico|principal(?:es)? (?:problemas?|desafios?|preocupacion\w*)|que pasa con)\b/;
 function assistantIntent(question){
  const p=queryProfile(question);
  return {p,broad:assistantBroad.test(p.n)&&!p.legalNumbers.length};
