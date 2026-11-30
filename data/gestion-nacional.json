@@ -5017,6 +5017,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "escuelas-alfa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Escuelas Alfa en Red",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La línea focalizada acompañó a 6.686 escuelas con dificultades de lectura y escritura, con materiales y formación para equipos escolares.",
+      "limits": "La cobertura no mide mejoras de aprendizaje.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 258",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "libros-escuelas-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Distribución de libros en escuelas primarias",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Educación informó 11.788.000 libros de literatura infantil distribuidos en 23.272 escuelas y 8.877.064 ejemplares de Libros para Aprender.",
+      "limits": "Son dos líneas de materiales. La memoria no desagrega entregas fueguinas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 258",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "paideia-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Guía y formación docente para integrar inteligencia artificial",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se publicó una guía nacional y se conformó una red de referentes. Participaron más de 6.400 docentes en la formación.",
+      "limits": "La cifra corresponde a actividades formativas, sin medición de uso posterior en clase.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 259–260",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "convivencia-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Registro y derivación de consultas sobre convivencia escolar",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Educación consolidó una plataforma de seguimiento y derivó 1.174 llamados que consideró pertinentes.",
+      "limits": "Las derivaciones abarcan diversas problemáticas. No equivalen a denuncias comprobadas de una categoría.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 260",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "secundarias-innovadoras-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Red de Secundarias Innovadoras",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La red reunió a 437 escuelas iniciadoras y 553 adherentes para trabajar en proyectos y organización pedagógica.",
+      "limits": "La participación institucional no indica cuántas propuestas se implementaron.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 260",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "agrotecnicas-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Diseño federal del programa de educación agrotécnica",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se realizaron seis encuentros regionales y uno nacional con participación informada de 526 escuelas para diseñar el programa.",
+      "limits": "Los encuentros documentan el diseño, no la ejecución posterior.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "becas-adjudicadas-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Adjudicación de Progresar, Manuel Belgrano y vouchers educativos",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La memoria registró 998.836 adjudicaciones de Progresar, 36.000 de Manuel Belgrano y 505.484 vouchers educativos.",
+      "limits": "Los programas tienen requisitos distintos. Sumar adjudicaciones no permite contar estudiantes únicos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "erce-pisa-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Aplicación de ERCE y PISA",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Educación informó participación de más de 11.000 estudiantes en ERCE y más de 12.000 en PISA.",
+      "limits": "Estos recuentos documentan aplicación, sin adelantar puntajes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "renpe-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Relevamiento Nacional del Personal Educativo",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se desarrolló el RENPE con el objetivo de relevar a más de 1,2 millones de docentes y no docentes.",
+      "limits": "La cifra expresa la población objetivo. El capítulo no informa una tasa final de respuesta.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 262",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "creditos-academicos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Actualización del sistema universitario de créditos académicos",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "En abril se flexibilizó el valor del crédito. La Dirección Nacional de Gestión Universitaria capacitó a autoridades y equipos técnicos.",
+      "limits": "Al cierre las universidades seguían definiendo sus normas internas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 263",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
