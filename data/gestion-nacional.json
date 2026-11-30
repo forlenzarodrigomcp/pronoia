@@ -733,6 +733,86 @@
       "role": "Informe provincial",
       "url": "https://ipiec.tierradelfuego.gob.ar/eph-tasas-generales-del-mercado-de-trabajo-2-trimestre-2026-aglomerado-ushuaia-rio-grande/",
       "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-relevamiento-normativo-2025",
+      "title": "Decreto 90/2025",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-90-2025-409639/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-reginave-2025",
+      "title": "Decreto 37/2025",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-37-2025-408480/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-transito-reglamentacion-2025",
+      "title": "Decreto 196/2025",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-410682/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-senasa-tramites-2026",
+      "title": "Resolución SENASA 233/2026",
+      "org": "SENASA",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-233-2026-424109/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-alimentar-ampliacion-2024",
+      "title": "Resolución 636/2024",
+      "org": "Ministerio de Capital Humano",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-636-2024-403940/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-courier-franquicia-2024",
+      "title": "Decreto 1065/2024",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-1065-2024-406688/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-mineria-reglamentacion-2026",
+      "title": "Decreto 482/2026",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-426883/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-mineria-registro-2026",
+      "title": "Resolución 68/2026",
+      "org": "Secretaría de Minería",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-428996/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-arca-depositos-exportacion-2026",
+      "title": "Resolución General 5845/2026",
+      "org": "ARCA",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-5845-2026-425745/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "fuente-opex-tdf-2025",
+      "title": "Origen provincial de las exportaciones. Bienes. Año 2025",
+      "org": "INDEC",
+      "role": "Informe técnico, cuadro 1 y página 12",
+      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/opex_03_26929F77A2CA.pdf",
+      "checked": "2026-11-29"
     }
   ],
   "records": [
@@ -2527,6 +2607,271 @@
       "related": [
         "empleo-serie"
       ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "relevamiento-normativo-2025",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-02-17",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Revisión de normativa de la Administración Nacional",
+      "topics": [
+        "Desregulación",
+        "Modernización del Estado",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-relevamiento-normativo-2025"
+      ],
+      "summary": "Ordenó a organismos comprendidos en el art. 8 a) de la Ley 24.156 identificar normas vigentes y proponer derogaciones o modificaciones. El plazo original de 30 días fue ampliado por Resolución 32/2025.",
+      "limits": "El relevamiento no deroga automáticamente las normas ni demuestra ahorros. Verificar cada derogación por instrumento.",
+      "details": {
+        "Instrumento": "Decreto 90/2025",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "dnu-70"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "reginave-2025",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-01-20",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Nuevo régimen de navegación marítima, fluvial y lacustre",
+      "topics": [
+        "Transporte",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-reginave-2025"
+      ],
+      "summary": "Aprobó el REGINAVE, cuyo anexo contiene el régimen de navegación marítima, fluvial y lacustre.",
+      "limits": "No sustituye la normativa portuaria provincial ni acredita reducción efectiva de costos o siniestros. Consultar el anexo y disposiciones complementarias.",
+      "details": {
+        "Instrumento": "Decreto 37/2025",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "transito-reglamentacion-2025",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-03-18",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Actualización de la reglamentación de tránsito y seguridad vial",
+      "topics": [
+        "Transporte",
+        "Desregulación",
+        "Federalismo"
+      ],
+      "sources": [
+        "fuente-transito-reglamentacion-2025"
+      ],
+      "summary": "Modificó la reglamentación de la Ley 24.449 (Decreto 779/1995). Los arts. 26–28 ordenaron adecuaciones técnicas y normativas; el art. 29 invitó a provincias y CABA a adecuar sus normas.",
+      "limits": "Invitación no equivale a adhesión provincial ni implementación local. Verificar vigencia de anexos y autoridad competente.",
+      "details": {
+        "Instrumento": "Decreto 196/2025",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "senasa-tramites-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-03-20",
+      "org": "SENASA",
+      "title": "Simplificación de requisitos documentales sanitarios",
+      "topics": [
+        "Desregulación",
+        "Desarrollo productivo",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-senasa-tramites-2026"
+      ],
+      "summary": "Modificó siete resoluciones sanitarias, suprimiendo determinados requisitos de acreditación de habilitaciones locales y manteniendo requisitos propios de la competencia de SENASA.",
+      "limits": "No exime del cumplimiento de normas provinciales, municipales o nacionales aplicables. No demuestra ahorros efectivos.",
+      "details": {
+        "Instrumento": "Resolución SENASA 233/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "relevamiento-normativo-2025"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "alimentar-ampliacion-2024",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-09-11",
+      "org": "Ministerio de Capital Humano",
+      "title": "Ampliación etaria de la Prestación Alimentar",
+      "topics": [
+        "Políticas públicas",
+        "Pobreza e ingresos"
+      ],
+      "sources": [
+        "fuente-alimentar-ampliacion-2024"
+      ],
+      "summary": "Amplió a 17 años inclusive el límite etario de niños y adolescentes priorizados, sujeto a las condiciones de percepción de las prestaciones correspondientes. Modificó los montos desde la liquidación de octubre de 2024.",
+      "limits": "Modifica una política preexistente del Plan Argentina contra el Hambre (2020; lineamientos 2021). No acredita cobertura efectiva, suficiencia real ni reducción causal de pobreza.",
+      "details": {
+        "Instrumento": "Resolución 636/2024",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "courier-franquicia-2024",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-02",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Franquicia de importación por courier sin finalidad comercial",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación"
+      ],
+      "sources": [
+        "fuente-courier-franquicia-2024"
+      ],
+      "summary": "Estableció exención de derechos de importación y tasa estadística hasta USD 400 FOB por envío, hasta cinco envíos anuales por persona, sin finalidad comercial; vigencia desde el día siguiente de publicación.",
+      "limits": "No es exención de todos los tributos. El excedente no recibe ese beneficio; verificar reglamentación vigente de ARCA. Distinto del régimen de pequeños envíos desde TDF.",
+      "details": {
+        "Instrumento": "Decreto 1065/2024",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "pequenos-envios-tdf"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mineria-reglamentacion-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-06-23",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Actualización de reglamentación del régimen de inversiones mineras",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Desregulación"
+      ],
+      "sources": [
+        "fuente-mineria-reglamentacion-2026"
+      ],
+      "summary": "Modificó el Decreto 2686/1993 reglamentario de la Ley 24.196, estableciendo requisitos actualizados para el régimen de inversiones mineras.",
+      "limits": "La ley de promoción es preexistente; esta es una modificación reglamentaria. No acredita inversiones desembolsadas ni aplicabilidad a proyectos concretos.",
+      "details": {
+        "Instrumento": "Decreto 482/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mineria-registro-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-08-19",
+      "org": "Secretaría de Minería",
+      "title": "Actualización de procedimientos de inscripción en régimen minero",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-mineria-registro-2026"
+      ],
+      "summary": "Adecuó los procedimientos del registro de beneficiarios y proyectos mineros a la reglamentación del Decreto 482/2026, modificando la Resolución 30/2018.",
+      "limits": "No equivale a aprobación de proyectos, desembolsos o resultados económicos.",
+      "details": {
+        "Instrumento": "Resolución 68/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "mineria-reglamentacion-2026"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "arca-depositos-exportacion-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2026-05-13",
+      "org": "ARCA",
+      "title": "Simplificación documental de depósitos fiscales y exportación en planta",
+      "topics": [
+        "Comercio exterior",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "fuente-arca-depositos-exportacion-2026"
+      ],
+      "summary": "Modificó las RG 4352 y 5721, reemplazando exigencias de documentación sobre habilitaciones locales por declaraciones juradas de cumplimiento en los procedimientos alcanzados.",
+      "limits": "No elimina obligaciones locales ni controles aduaneros. No acredita reducción efectiva de tiempos o costos.",
+      "details": {
+        "Instrumento": "Resolución General 5845/2026",
+        "Fecha": "Publicación en Boletín Oficial",
+        "Estado": "Medida publicada; no se verificaron resultados ni todos los instrumentos posteriores"
+      },
+      "related": [
+        "relevamiento-normativo-2025"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "opex-tdf-2025",
+      "scope": "tdf",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "INDEC",
+      "title": "Exportaciones de bienes de origen fueguino en 2025",
+      "topics": [
+        "Comercio exterior",
+        "Economía",
+        "Industria",
+        "Energía e hidrocarburos"
+      ],
+      "sources": [
+        "fuente-opex-tdf-2025"
+      ],
+      "summary": "USD 490 millones de exportaciones de bienes, +18,2% interanual. Combustibles y energía: USD 351 millones (71,6%); productos primarios: 74 millones; manufacturas industriales: 44 millones; manufacturas agropecuarias: 22 millones. Petróleo crudo: USD 249 millones.",
+      "limits": "Datos provisorios y redondeados; suma de rubros puede diferir del total. OPEX mide origen provincial de exportaciones de bienes, no ventas al continente ni servicios. No implica causalidad política.",
+      "details": {
+        "Universo": "Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+        "Período": "Enero-diciembre 2025",
+        "Unidad": "Millones de USD corrientes",
+        "Fuente": "INDEC, cuadro 1 y página 12, contrastada visualmente"
+      },
       "checked": "2026-11-29"
     }
   ]
