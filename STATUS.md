@@ -23,7 +23,9 @@ Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare
   - cifras que requieren ampliar bases;
   - cierres de guiones (otra etapa);
   - el propietario confirma que la exposición pública de encuestas privadas y del documento interno es aceptable.
-- **Próximo paso:** PR de implementación y QA aislada en Cloudflare con guardia de no publicación. Publicar solo con confirmación del propietario y verificar después que la versión activa no pida clave.
+- **PR #74** (borrador): https://github.com/forlenzarodrigomcp/pronoia/pull/74. Fusionar dispara la publicación.
+- **QA aislada en Cloudflare:** rama `qa-consolidacion-nucleo`, commit `e21e8aa` (= `261603c` + guardia), build `15b2f361-707d-4c8e-b5e0-52acae374e80` con el disparador existente, sin cambios: 111/112; el único fallo es `QA_ONLY_INTENTIONAL_DEPLOY_BLOCK`, que detuvo el build antes del despliegue. Producción sin cambios: despliegue `8ba50904`, versión 78 (`65e78fa5`) al 100%. **La rama `qa-consolidacion-nucleo` nunca se fusiona.**
+- **Próximo paso:** con la confirmación del propietario, marcar el #74 como listo y fusionarlo. Después verificar el build de `main`, la versión activa y que el sitio siga sin pedir clave.
 
 ## Auditoría del núcleo (30/11/2026) — rama `claude/pronoia-auditoria-nucleo`, solo documentación
 - **Punto de partida comprobado:** `main` da78e67, con el PR #73 fusionado el 30/11 a las 20:27 UTC. Cloudflare: el build `307f23f0` de `da78e67` terminó bien y desplegó la versión 77 (`8802c277`, 20:28). La versión activa al 100% es la **78** (`65e78fa5`, despliegue `8ba50904`, 20:56 UTC), subida por API por la cuenta del propietario, fuera de Workers Builds. Se verificó que contiene el núcleo y el vocabulario final, y ninguna de las capas retiradas; no se comprobó identidad byte a byte con el build. Secretos y variables: OWNER_PASSWORD y PRONOIA_INSTANCE presentes.
