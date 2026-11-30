@@ -1,0 +1,117 @@
+{
+  "stage": 7,
+  "baseline_commit": "61b4112519f7e0ae26263deff3735cc49ac5c0bc",
+  "access_check": {
+    "status": "pendiente",
+    "evidence": null
+  },
+  "summary": {
+    "planned": 20,
+    "executed": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "critical_errors": null
+  },
+  "cases": [
+    {
+      "id": "op7-01",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-02",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-03",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-04",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-05",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-06",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-07",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-08",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-09",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-10",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-11",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-12",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-13",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-14",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-15",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-16",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-17",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-18",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-19",
+      "status": "pendiente",
+      "attempts": []
+    },
+    {
+      "id": "op7-20",
+      "status": "pendiente",
+      "attempts": []
+    }
+  ]
+}
