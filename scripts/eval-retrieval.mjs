@@ -52,8 +52,10 @@ try {
           creatorContext.checked=true;
           byId('creator-prepare').click();
           prompt=creatorPacket.value;
-          items=creatorCandidates.filter(r=>creatorSelected.has(r)&&prompt.includes(researchReference(r)));
-          refs=items.map(researchReference);
+          // El Creador cita con su propio formato cuando existe (sin enlaces internos).
+          const cite=typeof window.pronoiaCreatorReference==='function'?window.pronoiaCreatorReference:researchReference;
+          items=creatorCandidates.filter(r=>creatorSelected.has(r)&&prompt.includes(cite(r)));
+          refs=items.map(cite);
         }else{
           byId('act-description').value=c.query;
           byId('act-generate').click();
