@@ -669,3 +669,5 @@ Base `7a15f76ed8c8f9f8458e289a71c75adfaa859e9f`. `56559de131297fe4d2c0db82904c78
 - Memorias por área: política social (2024), diez fichas en data/gestion-nacional.json, commit `22f66354bc552047a4e00dcfea13cac68740bb04`. Catálogo acumulado: 95. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
 
 - Memorias por área: defensa (2025), diez fichas en data/gestion-nacional.json, commit `fe6cf85c5345cfaafbcd393bcd6a398bb49c1a8b`. Catálogo acumulado: 105. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
+
+- Memorias por área: seguridad (2024), diez fichas en data/gestion-nacional.json, commit `5f63df1ed6fa1aaaf8f56196b99e49699331a67f`. Catálogo acumulado: 115. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
