@@ -13,7 +13,7 @@ Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare
 |---|---|---|---|
 | 1 Creador | claude-creador-simplificacion / #68 | ed4b45b | Claude: 126/126, QA 28 rutas, banco 140 sin nuevas regresiones |
 | 2 Correcciones | claude-correcciones-consultas / #69 | a92eb46 | Claude: 130/130, QA 28 rutas, banco sin nuevas regresiones |
-| 3 Consolidación | claude-consolidacion-producto / #70 | 290d3cb | Claude: 130/130, QA 28 rutas, consultas idénticas a etapa 2 |
+| 3 Consolidación | claude-consolidacion-producto / #70 | 290d3cb | Claude + verificación independiente: 130/130, QA 28 rutas en escritorio y móvil, banco 140 sin regresiones |
 | 4 Evaluación integral | claude-evaluacion-integral / #71 (borrador) | 924059a | Cloudflare aislado: 130 pruebas originales aprobadas; falta verificar QA navegador y banco final |
 | 5 Mantenimiento | mantenimiento-documental-3011 | archivo e instrucciones condensadas | Historial íntegro copiado y SHA de blobs comparado |
 
@@ -21,6 +21,8 @@ Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare
 - Evaluación integral: [16 simulaciones](docs/evaluacion/evaluacion-integral-20261130.md) y [consultas registradas](docs/evaluacion/consultas-etapa4-20261130.json) en rama #71; publicadas en comentarios del PR. Son ejemplos de Claude, no salidas independientes de ChatGPT. A2 (prioridad de ficha de empleo) fue revertida por pérdida de recall. No integrar etapa 4 sin regresión final.
 - PR #68–#70 abiertos contra main con acumulación explícita: integrar el #70 incorpora los commits de las primeras tres etapas en un único despliegue. PR #71 debe conservar separado hasta validación. Las ramas QA con bloqueo incondicional de despliegue **nunca se fusionan**.
 - Primer intento QA independiente de etapa 4 (build 4bd0ec0a-3056-4a61-b78c-2cfc313a75cf): 130 pruebas originales aprobadas, Chromium bloqueado por biblioteca libatk-1.0.so.0 ausente, test de bloqueo intencional impidió despliegue. No equivale a QA de navegador aprobada.
+
+- Validación independiente de etapas 1–3 (build aislado `9e58d381-a989-4b41-aa2d-45969148ff3d`, código `290d3cb`): 130/130 pruebas originales, QA Chromium 28 rutas escritorio y móvil; 140 consultas en cada pantalla. Base de 80: recall 0,958333, precisión juzgada 0,983051, un crítico preexistente `negativa-05`; tres reservas de 20: recall y precisión 1, cero críticos. El build termina deliberadamente con `QA_ONLY_INTENTIONAL_DEPLOY_BLOCK`, no un fallo funcional. El mantenimiento documental no cambia código. Autorizada integración acumulada por el propietario.
 
 ## Pendientes prioritarios
 1. Confirmar validación y publicación de las primeras tres etapas, incluyendo SHA de main, pruebas y versión activa. Registrar por separado la etapa 4 y su regresión final.
