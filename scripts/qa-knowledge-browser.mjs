@@ -233,39 +233,56 @@ try {
       assert.match(await readPacket(),/No contiene población/);
       await page.locator('#research-map-clear').click();
 
-      // Single-input preparation, two-page output contract, privacy and evidence.
+      // Single-input preparation, two-page output contract, essential context, privacy and secondary search.
       await go('actividades');
       await noOverflow('actividades');
-      await page.locator('#act-generate').click();
+      await page.locator('#act-context').click();
       assert.match(await page.locator('#act-status').innerText(),/dos o tres oraciones/);
-      const activity='Visita de prueba <b>literal</b> a una escuela en Ushuaia. Necesito antecedentes educativos.';
+      const activity='Visita de prueba <b>literal</b> a una escuela en Ushuaia para hablar de alfabetización.';
       await page.locator('#act-description').fill(activity);
-      await page.locator('#act-generate').click();
+      await page.locator('#act-context').click();
       await page.locator('#cuaderno.active').waitFor();
       const activityPacket=await readPacket();
       assert.ok(activityPacket.includes(activity));
-      assert.match(activityPacket,/exactamente dos páginas/);
-      assert.match(activityPacket,/Página 1 — INFORMACIÓN/);
-      assert.match(activityPacket,/Página 2 — COMUNICACIÓN/);
-      assert.match(activityPacket,/No incluyas apartados de verificación/);
-      assert.match(activityPacket,/ANTECEDENTE 1/);
+      assert.match(activityPacket,/ficha de dos páginas A4/);
+      assert.match(activityPacket,/PÁGINA 1 · INFORMACIÓN/);
+      assert.match(activityPacket,/PÁGINA 2 · COMUNICACIÓN/);
+      assert.match(activityPacket,/cierre constructivo/);
+      assert.match(activityPacket,/ANTECEDENTES DE PRONOIA/);
+      assert.match(activityPacket,/Departamento Ushuaia · Censo 2022/);
+      assert.match(activityPacket,/Aprender 2025/);
+      assert.doesNotMatch(activityPacket,/GitHub|BÚSQUEDA DOCUMENTAL ESPECÍFICA/);
+      assert.ok(activityPacket.length<9000,'Ficha extensa: '+activityPacket.length);
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
       assert.equal(await page.evaluate(()=>searchAssistantSources('Visita de prueba',8,'actividades-locales').length),0);
       await page.locator('#research-map-clear').click();
+      // Secondary search adds chosen documents to the same file and can be undone.
       await go('actividades');
-      await page.locator('#act-evidence > summary').click();
+      const security='Encuentro con vecinos de Margen Sur (Río Grande) sobre inseguridad, transporte y alumbrado.';
+      await page.locator('#act-description').fill(security);
+      await page.locator('#act-generate').click();
+      await page.locator('#cuaderno.active').waitFor();
+      const securityPacket=await readPacket();
+      assert.match(securityPacket,/Homicidios dolosos: serie nacional SNIC/);
+      assert.match(securityPacket,/No hay apertura por barrio/);
+      assert.match(securityPacket,/PRONOIA no tiene antecedentes propios sobre: transporte urbano, alumbrado público/);
+      await page.locator('#research-map-clear').click();
+      await go('actividades');
       const hits=page.locator('#act-sources article');
       assert.ok(await hits.count()>0);
+      assert.equal(await page.locator('#act-evidence').evaluate(e=>e.open),true);
       for(const check of await hits.locator('input').all())await check.uncheck();
       await page.locator('#act-send').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/Sin coincidencias seleccionadas/);
+      const undone=await readPacket();
+      assert.doesNotMatch(undone,/BÚSQUEDA DOCUMENTAL ESPECÍFICA/);
+      assert.match(undone,/ANTECEDENTES DE PRONOIA/);
       await page.locator('#research-map-clear').click();
       await go('actividades');
       await page.locator('#act-description').fill('Consulta ficticia sobre ornitorrincos.');
       await page.locator('#act-generate').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/Sin coincidencias seleccionadas/);
+      assert.match(await readPacket(),/PRONOIA no tiene antecedentes propios para esta actividad/);
       await page.locator('#research-map-clear').click();
 
       // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.

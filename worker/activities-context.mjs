@@ -85,7 +85,10 @@ export function createContextCatalog(national, statisticalSeries, census, normat
   const lines=labels.map(label=>{
    const s=g.series.find(x=>x.label===label);if(!s)return '';
    const pairs=g.periods.map((p,i)=>[p,s.values[i]]).filter(([,v])=>Number.isFinite(v)).slice(-last);
-   return pairs.length?(labels.length>1?label+': ':'')+pairs.map(([p,v])=>p+': '+fmt(v,2)+' '+s.unit).join('; '):'';
+   if(!pairs.length)return '';
+   const prefix=labels.length>1?label+': ':'';
+   // Una sola lectura: valor y período entre paréntesis.
+   return pairs.length===1?prefix+fmt(pairs[0][1],2)+' '+s.unit+' ('+pairs[0][0]+')':prefix+pairs.map(([p,v])=>p+': '+fmt(v,2)+' '+s.unit).join('; ');
   }).filter(Boolean);
   if(!lines.length)return;
   add(id,{title:g.title,body:lines.join('\n')+'\nFuente: '+g.source+' · '+g.url+'\nAlcance: '+g.limits});
@@ -130,13 +133,14 @@ export const contextSelectorSource=String.raw`function selectActivityContext(des
  const text=String(description||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  // Cada regla: tema, expresión, fichas en orden de prioridad e indicadores censales del departamento.
  const rules=[
+  {name:'economia',label:'economía',re:/\b(econom\w*|actividad productiva|desarrollo productivo)\b/,cards:['empleo-provincial','ipc-2026','opex-tdf-2025','eph-ushuaia-riogrande-2026t2']},
   {name:'empleo',label:'empleo',re:/\b(empleo\w*|desemple\w*|desocupa\w*|salari\w*|puestos de trabajo|mercado laboral|trabajadores)\b/,cards:['empleo-provincial','eph-ushuaia-riogrande-2026t2','laboral-2026']},
   {name:'emprendimientos',label:'emprendimientos',re:/\b(emprend\w*|microemprend\w*)\b/,cards:['tdf-financiamiento-emprendedores','rg-escuela-emprendedores','mipymes-territorial']},
   {name:'comercio',label:'comercio y pymes',re:/\b(pymes?|mipymes?|comerci\w*|negocio\w*)\b/,cards:['mipymes-territorial','empleo-provincial']},
   {name:'financiamiento',label:'financiamiento productivo',re:/\b(financiamiento|creditos?|microcredit\w*)\b/,cards:['tdf-financiamiento-emprendedores']},
   {name:'precios',label:'precios y costos',re:/\b(precios?|costos?|inflacion|tarifas?|canasta)\b/,cards:['ipc-2026','ipc-2025']},
   {name:'industria',label:'industria y régimen de promoción',re:/\b(industr\w*|fabric\w*|19\.?640|promocion industrial|subregimen|electronic\w*|importacion\w*|aranceles?)\b/,cards:['norma-19640','celulares-tdf','pequenos-envios-tdf']},
-  {name:'educacion',label:'educación',re:/\b(escuel\w*|educa\w*|docent\w*|alfabetiz\w*|alumn\w*|aprendizaj\w*|lectura|colegio\w*|jardin\w*|secundari\w*|primari\w*)\b/,cards:['aprender-primaria-2025','alfabetizacion-2024','escuelas-alfa-25','norma-1018'],census:[16,19]},
+  {name:'educacion',label:'educación',re:/\b(escuel\w*|educa\w*|docent\w*|alfabetiz\w*|alumn\w*|aprendizaj\w*|lectura|colegio\w*|jardin de infantes|jardines)\b/,cards:['aprender-primaria-2025','alfabetizacion-2024','escuelas-alfa-25','norma-1018'],census:[16,19]},
   {name:'universidad',label:'universidad',re:/\b(universid\w*|universitari\w*|untdf|utn|facultad\w*)\b/,cards:['cin-funcionamiento-24','presupuesto-2026']},
   {name:'salud',label:'salud',re:/\b(salud|hospital\w*|medic\w*|sanitari\w*|osef|guardias?|especialistas?|pami|enfermer\w*)\b/,cards:[],census:[20,22]},
   {name:'osef',label:'obra social provincial',re:/\b(osef|obra social)\b/,cards:['norma-1071']},
@@ -147,7 +151,7 @@ export const contextSelectorSource=String.raw`function selectActivityContext(des
   {name:'saneamiento',label:'agua, cloacas y gas',re:/\b(agua|cloaca\w*|saneamiento|red de gas|garrafa\w*)\b/,cards:[],census:[13,11,15]},
   {name:'alumbrado',label:'alumbrado público',re:/\b(alumbrado|luminaria\w*)\b/,cards:[]},
   {name:'colectivos',label:'transporte urbano',re:/\b(transporte|colectivo\w*|omnibus)\b/,cards:[]},
-  {name:'rutas',label:'rutas',re:/\b(ruta nacional|ruta 3|rn ?3|rutas?)\b/,cards:['rn3-inventario']},
+  {name:'rutas',label:'rutas',re:/\b(ruta nacional|ruta 3|rn ?3|rutas? provincial\w*|corredor vial)\b/,cards:['rn3-inventario']},
   {name:'aereo',label:'transporte aéreo',re:/\b(vuelos?|aere\w*|aerolinea\w*|aeropuerto\w*)\b/,cards:['transporte-2024']},
   {name:'puerto',label:'puerto',re:/\b(puertos?|portuari\w*|cruceros?)\b/,cards:['puerto-plan','puerto-ushuaia']},
   {name:'turismo',label:'turismo',re:/\b(turis\w*|temporada|hotel\w*|cruceros?)\b/,cards:[]},
@@ -218,5 +222,5 @@ export function renderContextualActivityScript(catalog){
   +'window.pronoiaActivityContext=function(description,extra){const context=select(description,catalog);const ref=reference(description,context,extra);return {question,context,body:ref.body,referenceText:ref.referenceText};};'
   +'const button=document.getElementById("act-context");if(!button)return;'
   +'button.addEventListener("click",()=>{const description=document.getElementById("act-description").value;const status=document.getElementById("act-status");if(description.trim().length<12){status.textContent="Describí la actividad en dos o tres oraciones.";return;}if(typeof setAssistantContext!=="function"){status.textContent="El asistente no está disponible.";return;}const evidence=document.getElementById("act-evidence");if(evidence)evidence.hidden=true;const prepared=window.pronoiaActivityContext(description,[]);'
-  +'if(setAssistantContext({title:"Preparación de actividades",label:"Contexto esencial",body:prepared.body,referenceText:prepared.referenceText,sourceId:"actividades-locales"},question))status.textContent="Ficha preparada con "+prepared.context.cards.length+" antecedentes. Revisala y abrila en ChatGPT.";});})();';
+  +'if(setAssistantContext({title:"Preparación de actividades",label:"Contexto esencial",body:prepared.body,referenceText:prepared.referenceText,sourceId:"actividades-locales"},question))status.textContent="Ficha preparada con "+prepared.context.cards.length+(prepared.context.cards.length===1?" antecedente":" antecedentes")+". Revisala y abrila en ChatGPT.";});})();';
 }

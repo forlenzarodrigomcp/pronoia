@@ -46,7 +46,7 @@ function send(){
  if(typeof setAssistantContext!=='function'||typeof window.pronoiaActivityContext!=='function'){status('El asistente no está disponible.');return;}
  const extra=hits.filter((_,i)=>selected.has(i)).map(r=>r.reference);
  const prepared=window.pronoiaActivityContext(description,extra);
- if(setAssistantContext({title:'Preparación de actividades',label:'Contexto esencial',body:prepared.body,referenceText:prepared.referenceText,sourceId:'actividades-locales'},prepared.question))status('Ficha preparada con '+prepared.context.cards.length+' antecedentes esenciales y '+extra.length+' de la búsqueda específica. Revisala y abrila en ChatGPT.');
+ if(setAssistantContext({title:'Preparación de actividades',label:'Contexto esencial',body:prepared.body,referenceText:prepared.referenceText,sourceId:'actividades-locales'},prepared.question)){const n=prepared.context.cards.length;status('Ficha preparada con '+n+(n===1?' antecedente esencial':' antecedentes esenciales')+' y '+extra.length+' de la búsqueda específica. Revisala y abrila en ChatGPT.');}
 }
 q('generate').addEventListener('click',()=>{
  description=q('description').value;
