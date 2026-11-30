@@ -43,8 +43,10 @@ try {
           byId('research-question').value=c.query;
           byId('research-find').click();
           prompt=packet.value;
-          items=researchMatches.filter(r=>researchSelected.has(r)&&prompt.includes(researchReference(r)));
-          refs=items.map(researchReference);
+          // El Asistente cita con su propio formato cuando existe (sin enlaces privados).
+          const cite=typeof window.pronoiaAssistantReference==='function'?window.pronoiaAssistantReference:researchReference;
+          items=researchMatches.filter(r=>researchSelected.has(r)&&prompt.includes(cite(r)));
+          refs=items.map(cite);
         }else if(c.mode==='editorial'){
           creatorMaterial.value=c.query;
           creatorContext.checked=true;

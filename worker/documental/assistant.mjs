@@ -96,6 +96,18 @@ function assistantFocus(p,items,panorama){
  }
  return kept;
 }
+function assistantSpecific(p,query){
+ if(p.legalNumbers.length||p.election||/\b94\d{7}\b/.test(p.n))return true;
+ // Pedidos exactos y datos censales de barrio: el motor decide (incluida la ausencia de evidencia).
+ if(/\b(solo|solamente|exclusivamente|unicamente|sin extrapolar|codigo exacto|ficha exacta)\b/.test(p.n))return true;
+ if(/\bbarrios?\b/.test(p.n)&&/\b(censo|censal|nbi)\b/.test(p.n))return true;
+ // Precio de un producto concreto: el motor exige coincidencia del producto.
+ if(typeof priceObject==='function'&&priceObject(p.n)!==null)return true;
+ if(/\b(leyes|ley|decretos?|resoluci\w*|ordenanzas?|proyectos?(?: de ley)?|expedientes?|iniciativas?|propuestas?|legislativ\w*|legislatura|cartas? organic\w*|aniversarios?)\b/.test(p.n))return true;
+ // Otra provincia o municipio fuera de Tierra del Fuego (el banco también reconoce localidades fueguinas).
+ try{if(!p.places.length&&!p.namedProvince&&typeof assistantSources!=='undefined'&&assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query))return true;}catch{}
+ return false;
+}
 let assistantRun=false,assistantGaps=[],assistantBroadRun=false,assistantTrace=null;
 const assistantEngine=searchAssistantSources;
 searchAssistantSources=function(query,limit=8,only=null){
@@ -104,7 +116,8 @@ searchAssistantSources=function(query,limit=8,only=null){
  if(!assistantRun||arguments.length>3||only)return found;
  const {p,broad}=assistantIntent(query);
  assistantBroadRun=broad;assistantGaps=[];
- if(p.legalNumbers.length||p.election||/\b(?:radio(?: censal)?\s+)?94\d{7}\b/.test(p.n))return found;
+ // Búsquedas puntuales (normas, proyectos, otra jurisdicción, mesas, radios) quedan como las resuelve el motor.
+ if(assistantSpecific(p,query))return found;
  let items=found;
  if(broad||p.opinion){
   const panorama=assistantPanorama(query,p);
@@ -113,7 +126,8 @@ searchAssistantSources=function(query,limit=8,only=null){
  }
  // Completar solo con antecedentes pertinentes cuando hay pocos; si no existen, no se agregan.
  const target=broad||p.opinion?5:3;
- if(items.length<target)items=[...items,...assistantComplement(p,items,target-items.length)];
+ // Solo con un tema reconocido (o una pregunta de opinión) se busca complemento.
+ if(items.length<target&&(p.topics.length||p.opinion))items=[...items,...assistantComplement(p,items,target-items.length)];
  if(broad||p.opinion){
   const trace=assistantEngine.trace;
   assistantTrace=trace?{...trace,oversize:assistantFocus(p,trace.oversize||[],items)}:trace;
@@ -148,6 +162,8 @@ function assistantReference(item){
  }
  return uniqueLines(String(researchReference(item)).split('\n').filter(line=>!/^secci[oó]n de pronoia:/i.test(line.trim())).join('\n'));
 }
+// Disponible para la evaluación local: el texto exacto con que el Asistente cita cada fuente.
+if(typeof window!=='undefined')window.pronoiaAssistantReference=assistantReference;
 function assistantInstructions(question,entries){
  const {p,broad}=assistantIntent(question);
  const ids=new Set(entries.map(r=>r.sourceId||r.page?.id||''));
