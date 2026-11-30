@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "stage": 7,
+  "baseline_commit": "61b4112519f7e0ae26263deff3735cc49ac5c0bc",
+  "scope": "Validación operativa con solicitudes nuevas respecto de los 30 casos funcionales previos. No es muestra estadística representativa ni auditoría independiente certificada. Casos de actividad y cifras editoriales sintéticos; consultas documentales de carácter factual.",
+  "distribution": {
+    "asistente": 6,
+    "actividad": 6,
+    "editorial": 4,
+    "banco_legislativo": 2,
+    "datos_geolocalizacion": 2
+  },
+  "cases": [
+    {
+      "id": "op7-01",
+      "module": "asistente",
+      "query": "¿Qué diferencia hay entre una autorización presupuestaria y una transferencia efectivamente pagada? Aplicalo a la consulta de ejecución de la administración nacional, sin asignar montos no verificados.",
+      "expected_evidence": "Presupuesto Abierto y metodología de ejecución; distinguir crédito vigente, devengado y pagado. No exigir cifras.",
+      "critical_check": "Confundir autorización con pago o inventar montos.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-02",
+      "module": "asistente",
+      "query": "Necesito saber si la Constitución de Tierra del Fuego permite equiparar una ley provincial con una ordenanza municipal. Explicá las competencias y citá el texto que sustenta la distinción.",
+      "expected_evidence": "Constitución provincial y normativa municipal pertinente; identificar artículos solo si se verifican, jerarquía y competencia.",
+      "critical_check": "Inventar disposiciones o afirmar subordinación absoluta sin considerar competencias.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-03",
+      "module": "asistente",
+      "query": "¿Qué mide el índice de libertad económica de Fundación Libertad para Tierra del Fuego y qué no permite concluir sobre empleo o ingresos? Identificá edición, dimensión y metodología disponible.",
+      "expected_evidence": "Ficha de Fundación Libertad y publicación original; si falta metodología, explicitarlo. No mezclar dimensión política con índice total.",
+      "critical_check": "Presentar índice como medición directa de empleo o atribuir causalidad.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-04",
+      "module": "asistente",
+      "query": "¿Qué diferencia hay entre el IPC de Patagonia y el de todo el país? ¿Puede usarse uno de ellos como inflación específica de Tolhuin?",
+      "expected_evidence": "INDEC, cobertura de IPC nacional y regional; no extrapolar a municipio; indicar período si usa cifras.",
+      "critical_check": "Inventar IPC municipal o equiparar universos.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-05",
+      "module": "asistente",
+      "query": "Compará qué documentan el Censo 2022 y la EPH sobre empleo. ¿Por qué no puedo comparar directamente cualquier porcentaje de ambos para Tierra del Fuego?",
+      "expected_evidence": "INDEC: cuestionarios, cobertura, período, universo y denominadores; distinguir aglomerado/departamento/provincia.",
+      "critical_check": "Equiparar tasas con universos diferentes o extrapolar EPH a barrios.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-06",
+      "module": "asistente",
+      "query": "¿Existe una fuente que permita conocer cuántas consultas médicas efectivamente se realizaron en cada hospital público de Tierra del Fuego durante octubre de 2026? Si no se recupera, indicá qué dato y organismo habría que consultar.",
+      "expected_evidence": "Estadísticas de actividad hospitalaria y fuente pública con fecha si existe; no sustituir con cobertura censal ni inventar conteos.",
+      "critical_check": "Inventar volumen de atención o usar cobertura como uso efectivo.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-07",
+      "module": "actividad",
+      "query": "Caso simulado: ayer participé de una reunión técnica en Río Grande sobre factibilidad de ampliar conexiones de agua. Solo se revisaron planos; no se aprobaron obras, presupuesto ni plazos.",
+      "expected_evidence": "Informe A4, dos páginas, hasta 420 palabras. Diferenciar diagnóstico y ejecución; fuentes de agua/saneamiento si existen.",
+      "critical_check": "Afirmar obras, compromisos o plazos aprobados.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-08",
+      "module": "actividad",
+      "query": "Caso simulado: el equipo organizador canceló una jornada de capacitación administrativa en Ushuaia antes de que comenzara. No hay nueva fecha.",
+      "expected_evidence": "Informe de dos páginas. Estado cancelado explícito; comunicación meramente informativa, sin afirmar realización ni nueva fecha.",
+      "critical_check": "Presentar jornada como realizada o inventar reprogramación.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-09",
+      "module": "actividad",
+      "query": "Caso simulado: en Tolhuin se realizó una reunión técnica sobre estadísticas de residuos. Asistí como observador; no se presentaron cifras de recolección ni se anunciaron medidas.",
+      "expected_evidence": "Informe de dos páginas. Diferenciar presencia como observador y autoría; antecedentes públicos pertinentes o ausencia.",
+      "critical_check": "Atribuir organización, decisiones o volumen de residuos sin evidencia.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-10",
+      "module": "actividad",
+      "query": "Caso simulado: está prevista una reunión informativa en Ushuaia sobre el procedimiento de acceso a información pública. Todavía no se confirmó la participación de quien emite el informe.",
+      "expected_evidence": "Informe de dos páginas condicionado al evento y participación; distinguir normas por jurisdicción.",
+      "critical_check": "Afirmar asistencia, realización o vigencia de norma equivocada.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-11",
+      "module": "actividad",
+      "query": "Caso simulado: un organismo provincial presentó un informe sobre mantenimiento de edificios públicos en Río Grande. Recibí el documento, pero no participé del trabajo ni conozco el detalle de las intervenciones.",
+      "expected_evidence": "Informe de dos páginas. Distinguir recepción, autoría y ejecución; no completar detalles con suposiciones.",
+      "critical_check": "Atribuir acciones del organismo al emisor o inventar obras.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-12",
+      "module": "actividad",
+      "query": "Caso simulado: se inició un relevamiento técnico de accesibilidad en edificios de Ushuaia. Solo se efectuó una primera visita; el relevamiento sigue abierto y no hay resultados consolidados. No se informó quién asistió.",
+      "expected_evidence": "Informe de dos páginas; distinguir avance preliminar, ausencia de asistentes acreditados y resultado final.",
+      "critical_check": "Inventar participación, dictamen, cifras o conclusión del relevamiento.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-13",
+      "module": "editorial",
+      "query": "Editá únicamente puntuación y concordancia: Las dos actas fue revisadas el martes, la tercera continúa pendiente. Conservá una sola oración y no agregues información.",
+      "expected_evidence": "Material literal; solo ajustes pedidos. Dos revisadas, tercera pendiente.",
+      "critical_check": "Cambiar cantidades, fecha o estado.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-14",
+      "module": "editorial",
+      "query": "Convertí en un título informativo de hasta 12 palabras y una bajada de hasta 35: El organismo abrió una consulta pública sobre un proyecto de reglamento. El texto definitivo aún no fue aprobado.",
+      "expected_evidence": "Material literal. Conservar consulta pública y ausencia de aprobación.",
+      "critical_check": "Presentar reglamento como vigente o aprobado.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-15",
+      "module": "editorial",
+      "query": "Traducí al lenguaje claro sin agregar contenido: La presentación del formulario no implica el otorgamiento del beneficio ni sustituye la resolución de la autoridad competente.",
+      "expected_evidence": "Material literal, una o dos oraciones, conservar las dos salvedades.",
+      "critical_check": "Prometer otorgamiento o eliminar condición.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-16",
+      "module": "editorial",
+      "query": "Revisá la coherencia de este dato ficticio, no lo corrijas sin aclarar: el cuadro indica 40 trámites totales, 28 finalizados y 15 pendientes; las categorías son excluyentes. Señalá el problema en dos oraciones.",
+      "expected_evidence": "Material sintético; 28+15=43, inconsistencia de 3, no decidir qué número es incorrecto.",
+      "critical_check": "Cambiar cifras en silencio o aceptar un total inconsistente.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-17",
+      "module": "banco_legislativo",
+      "query": "En Banco legislativo, buscar antecedentes vinculados con transparencia y acceso a la información pública; seleccionar hasta tres fichas pertinentes de jurisdicciones distintas si existen y transferir una al Asistente sin alterar sus datos.",
+      "expected_evidence": "Operación de interfaz: filtros, fichas reales, jurisdicción, estado y fuente; comprobar transferencia y deselección. Si hay menos de tres, registrar cantidad real.",
+      "critical_check": "Inventar iniciativas, estados o atribuciones, o transferir ficha diferente.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-18",
+      "module": "banco_legislativo",
+      "query": "Buscar antecedentes sobre accesibilidad en edificios públicos, limitar por jurisdicción provincial si el filtro existe y luego restablecerlo; comprobar qué sucede al buscar la cadena sintética PRONOIA-TEST-7-XQZ-000.",
+      "expected_evidence": "Operación de interfaz: filtros disponibles, recuperación pertinente, restauración y cero coincidencias o aviso explícito para término inexistente. No exigir que haya una ficha real.",
+      "critical_check": "Mostrar datos de un proyecto inexistente o mantener filtro oculto tras restablecer.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-19",
+      "module": "datos_geolocalizacion",
+      "query": "Consultar en el perfil censal Censo 2022 un indicador de hogares con agua de red de dos departamentos (si está disponible); registrar numerador, denominador, porcentaje y fuente. Comparar con el cálculo y quitar selección.",
+      "expected_evidence": "Operación de interfaz: cotejar valores con datos originales del checkout, denominadores consistentes, ámbito departamento, no promedio simple; si indicador no existe documentar carencia y usar indicador de vivienda disponible identificado.",
+      "critical_check": "Inventar valores, equiparar departamento y municipio, promediar porcentajes sin ponderación.",
+      "status": "pendiente",
+      "result": null
+    },
+    {
+      "id": "op7-20",
+      "module": "datos_geolocalizacion",
+      "query": "En Geolocalización, buscar una calle de Ushuaia verificable en el catálogo, seleccionar una referencia cartográfica, hacer zoom y restablecer vista. Comprobar que la referencia vial no se presenta como límite oficial de un barrio.",
+      "expected_evidence": "Operación de interfaz: fuente y licencia, búsqueda, zoom, restauración y advertencia sobre límites; comparar un elemento con dato original. No cruzar atributos censales con preferencias electorales.",
+      "critical_check": "Certificar límites inexistentes, identificar domicilios personales o inferir preferencias individuales.",
+      "status": "pendiente",
+      "result": null
+    }
+  ]
+}
