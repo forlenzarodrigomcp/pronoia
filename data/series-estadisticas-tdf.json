@@ -898,5 +898,193 @@
         ]
       }
     ]
+  },
+  {
+    "title": "Remuneración media privada por actividad en Tierra del Fuego",
+    "source": "FINNOVA · Monitor enero de 2025, figura 6 · elaboración sobre OEDE/SIPA",
+    "url": "https://finnovafueguina.ar/wp-content/uploads/2025/01/Informe-Finnova-enero-2025-final.pdf",
+    "limits": "Dos observaciones de junio expresadas a precios de junio de 2024 por FINNOVA. No comparar directamente con series nominales. No hay apertura municipal.",
+    "periods": [
+      "jun/2023",
+      "jun/2024"
+    ],
+    "series": [
+      {
+        "label": "Explotacion de minas y canteras",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          4581672,
+          5347545
+        ]
+      },
+      {
+        "label": "Electricidad, gas y agua",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          5716673,
+          5325918
+        ]
+      },
+      {
+        "label": "Pesca y servicios conexos",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          3423131,
+          2927154
+        ]
+      },
+      {
+        "label": "Intermediacion financiera y otros servicios financieros",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          2123898,
+          1933102
+        ]
+      },
+      {
+        "label": "Industria manufacturera",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1789109,
+          1779875
+        ]
+      },
+      {
+        "label": "Servicios sociales y de salud",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1859256,
+          1577913
+        ]
+      },
+      {
+        "label": "Servicios de transporte, de almacenamiento y de comunicaciones",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1766139,
+          1518368
+        ]
+      },
+      {
+        "label": "Servicios comunitarios, sociales y personales n.c.p.",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1726267,
+          1486268
+        ]
+      },
+      {
+        "label": "Comercio al por mayor y al por menor",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1551525,
+          1413795
+        ]
+      },
+      {
+        "label": "Construccion",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1261308,
+          1377602
+        ]
+      },
+      {
+        "label": "Servicios inmobiliarios, empresariales y de alquiler",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1351645,
+          1271597
+        ]
+      },
+      {
+        "label": "Hoteleria y restaurantes",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1256787,
+          1049603
+        ]
+      },
+      {
+        "label": "Agr., gan., caza y silvicultura",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          939626,
+          897295
+        ]
+      },
+      {
+        "label": "Enseñanza",
+        "unit": "pesos a precios de junio de 2024",
+        "values": [
+          1066788,
+          716466
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Puestos privados registrados · Tierra del Fuego",
+    "source": "IPIEC · PEP primer semestre 2025, tabla 5.2.a · OEDE sobre SIPA",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/11/PEP_-1-sem-25.pdf",
+    "limits": "Puestos asalariados registrados del sector privado en la provincia. Una persona puede ocupar más de un puesto.",
+    "periods": [
+      "2°T 2023",
+      "3°T 2023",
+      "4°T 2023",
+      "1°T 2024",
+      "2°T 2024",
+      "3°T 2024",
+      "4°T 2024",
+      "1°T 2025"
+    ],
+    "series": [
+      {
+        "label": "Sector privado",
+        "unit": "puestos",
+        "values": [
+          39180,
+          39837,
+          40589,
+          36109,
+          34437,
+          35575,
+          37395,
+          36291
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Remuneración promedio registrada · Tierra del Fuego",
+    "source": "IPIEC · PEP primer semestre 2025, tabla 5.2.b · OEDE sobre SIPA",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/11/PEP_-1-sem-25.pdf",
+    "limits": "Incluye conceptos remunerativos y no remunerativos, entre ellos el aguinaldo. La comparación entre meses puede reflejar estacionalidad.",
+    "periods": [
+      "nov/2024",
+      "dic/2024",
+      "ene/2025",
+      "feb/2025",
+      "mar/2025",
+      "abr/2025",
+      "may/2025",
+      "jun/2025"
+    ],
+    "series": [
+      {
+        "label": "Sector privado",
+        "unit": "pesos corrientes",
+        "values": [
+          1889537,
+          3170731,
+          2149284,
+          2138272,
+          2219914,
+          2217239,
+          2169025,
+          3414392
+        ]
+      }
+    ]
   }
 ]
