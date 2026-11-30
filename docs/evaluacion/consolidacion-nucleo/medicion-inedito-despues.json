@@ -1,0 +1,595 @@
+{
+ "resumen": {
+  "tema": {
+   "total": 30,
+   "ok": 30,
+   "primero": 29,
+   "sin_panorama": 0,
+   "otra_area": 0
+  },
+  "general": {
+   "total": 6,
+   "ok": 5
+  },
+  "sin_dato": {
+   "total": 8,
+   "ok": 8
+  },
+  "exacto": {
+   "total": 4,
+   "ok": 4
+  }
+ },
+ "casos": [
+  {
+   "id": "H01",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "economia",
+   "input": "¿Está aumentando el desempleo en la provincia?",
+   "recibido": [
+    "economia"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H02",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "economia",
+   "input": "Los comercios de Río Grande venden cada vez menos, ¿qué está pasando?",
+   "recibido": [
+    "economia",
+    "rg"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H03",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "economia",
+   "input": "Me junté con monotributistas de Ushuaia que no llegan a pagar las cuotas.",
+   "recibido": [
+    "economia",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H04",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "industria",
+   "input": "¿Cuántos puestos perdió la industria electrónica?",
+   "recibido": [
+    "industria"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H05",
+   "tool": "creador",
+   "clase": "tema",
+   "esperado": "industria",
+   "input": "Posteo sobre la situación de los operarios de las fábricas de Río Grande.",
+   "recibido": [
+    "industria"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H06",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "energia",
+   "input": "¿Cuánto gas sale de Tierra del Fuego?",
+   "recibido": [
+    "energia"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H07",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "energia",
+   "input": "Visita a un yacimiento en la zona norte con trabajadores del sector hidrocarburífero.",
+   "recibido": [
+    "energia"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H08",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "educacion",
+   "input": "¿Cuántos días de clases se perdieron este año por los paros?",
+   "recibido": [
+    "educacion"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H09",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "educacion",
+   "input": "Charla con docentes de un jardín de Tolhuin sobre las condiciones edilicias.",
+   "recibido": [
+    "educacion",
+    "tol"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H10",
+   "tool": "creador",
+   "clase": "tema",
+   "esperado": "educacion",
+   "input": "Gacetilla sobre los resultados de las pruebas de aprendizaje en la provincia.",
+   "recibido": [
+    "educacion"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H11",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "salud",
+   "input": "¿Por qué cuesta tanto conseguir un especialista en Ushuaia?",
+   "recibido": [
+    "salud",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H12",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "salud",
+   "input": "Recorrida por un centro de atención primaria de Río Grande con enfermeras.",
+   "recibido": [
+    "salud",
+    "rg"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H13",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "estado",
+   "input": "¿Cuántos empleados tiene el Estado provincial?",
+   "recibido": [
+    "estado"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H14",
+   "tool": "creador",
+   "clase": "tema",
+   "esperado": "estado",
+   "input": "Párrafo sobre el peso del gasto en personal en las cuentas provinciales.",
+   "recibido": [
+    "estado"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H15",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "vivienda",
+   "input": "¿Cuánto cuesta alquilar en Ushuaia y cuántos inquilinos hay?",
+   "recibido": [
+    "vivienda",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H16",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "vivienda",
+   "input": "Reunión con familias que esperan un lote en Tolhuin.",
+   "recibido": [
+    "vivienda",
+    "tol"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H17",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "social",
+   "input": "¿Cuántas familias dependen de la asistencia social?",
+   "recibido": [
+    "social"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H18",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "social",
+   "input": "Visita a un merendero de Margen Sur que atiende a 80 chicos.",
+   "recibido": [
+    "social",
+    "rg"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H19",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "turismo",
+   "input": "¿Cuánto deja el turismo antártico en Ushuaia?",
+   "recibido": [
+    "turismo",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H20",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "turismo",
+   "input": "Encuentro con guías de turismo de Ushuaia por la temporada de invierno.",
+   "recibido": [
+    "turismo",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H21",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "seguridad",
+   "input": "¿Cuántos delitos se denuncian en Ushuaia?",
+   "recibido": [
+    "seguridad",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H22",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "seguridad",
+   "input": "Reunión con comerciantes de la avenida San Martín preocupados por los robos.",
+   "recibido": [
+    "economia",
+    "seguridad"
+   ],
+   "ok": true,
+   "detalle": "no primero"
+  },
+  {
+   "id": "H23",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "politica",
+   "input": "¿Cuántos votos sacó cada partido en la última elección nacional en la provincia?",
+   "recibido": [
+    "politica"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H24",
+   "tool": "creador",
+   "clase": "tema",
+   "esperado": "politica",
+   "input": "Posteo sobre el resultado de La Libertad Avanza en las elecciones de senadores.",
+   "recibido": [
+    "politica"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H25",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "opinion",
+   "input": "¿Qué dicen las encuestas sobre los problemas de los fueguinos?",
+   "recibido": [
+    "opinion"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H26",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "gestion_nacional",
+   "input": "¿Qué cambió para Tierra del Fuego con el gobierno nacional actual?",
+   "recibido": [
+    "gestion_nacional"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H27",
+   "tool": "creador",
+   "clase": "tema",
+   "esperado": "gestion_nacional",
+   "input": "Guion de 40 segundos sobre lo que hizo Nación por la provincia.",
+   "recibido": [
+    "gestion_nacional"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H28",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "poblacion",
+   "input": "¿Cuántos habitantes tiene Tolhuin y cómo creció?",
+   "recibido": [
+    "poblacion",
+    "tol"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H29",
+   "tool": "actividades",
+   "clase": "tema",
+   "esperado": "soberania",
+   "input": "Acto del 2 de abril en Río Grande con excombatientes de Malvinas.",
+   "recibido": [
+    "soberania",
+    "rg"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H30",
+   "tool": "asistente",
+   "clase": "tema",
+   "esperado": "soberania",
+   "input": "¿Qué importancia tiene Ushuaia para la Antártida y la defensa?",
+   "recibido": [
+    "soberania",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": "primero"
+  },
+  {
+   "id": "H31",
+   "tool": "asistente",
+   "clase": "general",
+   "esperado": "provincia",
+   "input": "Hablame de Tierra del Fuego",
+   "recibido": [
+    "provincia"
+   ],
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "H32",
+   "tool": "asistente",
+   "clase": "general",
+   "esperado": "provincia",
+   "input": "¿Qué es lo más importante que tengo que saber de la provincia?",
+   "recibido": [
+    "provincia"
+   ],
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "H33",
+   "tool": "actividades",
+   "clase": "general",
+   "esperado": "provincia",
+   "input": "Entrevista en una radio de Río Grande sobre la realidad de la provincia.",
+   "recibido": [
+    "rg"
+   ],
+   "ok": false,
+   "detalle": "sin panorama provincial"
+  },
+  {
+   "id": "H34",
+   "tool": "asistente",
+   "clase": "general",
+   "esperado": "provincia",
+   "input": "Necesito un pantallazo de la situación fueguina",
+   "recibido": [
+    "provincia"
+   ],
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "H35",
+   "tool": "asistente",
+   "clase": "general",
+   "esperado": "provincia",
+   "input": "¿Qué está pasando en Ushuaia?",
+   "recibido": [
+    "provincia",
+    "ush"
+   ],
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "H36",
+   "tool": "asistente",
+   "clase": "general",
+   "esperado": "provincia",
+   "input": "Retos de Tierra del Fuego para los próximos años",
+   "recibido": [
+    "provincia"
+   ],
+   "ok": true,
+   "detalle": ""
+  },
+  {
+   "id": "H37",
+   "tool": "asistente",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "¿Cuántas microempresas hay en Margen Sur?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H38",
+   "tool": "asistente",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "¿Cuánto sale el kilo de carne en Tolhuin?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H39",
+   "tool": "asistente",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "¿Qué pasa con la recolección de residuos en Río Grande?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H40",
+   "tool": "asistente",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "¿Cuántos perros callejeros hay en Ushuaia?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H41",
+   "tool": "actividades",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "Reunión con el club de hockey de Tolhuin por el uso del gimnasio.",
+   "recibido": [
+    "tol"
+   ],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H42",
+   "tool": "asistente",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "¿Qué frecuencia tienen los colectivos urbanos en Río Grande?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H43",
+   "tool": "creador",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "Posteo sobre la feria del libro de Ushuaia.",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H44",
+   "tool": "asistente",
+   "clase": "sin_dato",
+   "esperado": "ninguno",
+   "input": "¿Cómo funciona el servicio de internet en el interior de la isla?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "sin panorama"
+  },
+  {
+   "id": "H45",
+   "tool": "asistente",
+   "clase": "exacto",
+   "esperado": "detalle",
+   "input": "¿Qué establece la ley provincial 1018?",
+   "recibido": [],
+   "ok": true,
+   "detalle": "detalle por identificador"
+  },
+  {
+   "id": "H46",
+   "tool": "asistente",
+   "clase": "exacto",
+   "esperado": "detalle",
+   "input": "Votos de la mesa 300",
+   "recibido": [],
+   "ok": true,
+   "detalle": "detalle por identificador"
+  },
+  {
+   "id": "H47",
+   "tool": "asistente",
+   "clase": "exacto",
+   "esperado": "detalle",
+   "input": "Decreto 579/2024",
+   "recibido": [],
+   "ok": true,
+   "detalle": "detalle por identificador"
+  },
+  {
+   "id": "H48",
+   "tool": "asistente",
+   "clase": "exacto",
+   "esperado": "detalle",
+   "input": "Circuito 00210",
+   "recibido": [],
+   "ok": true,
+   "detalle": "detalle por identificador"
+  }
+ ]
+}
