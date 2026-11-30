@@ -3867,6 +3867,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "rita-tdf-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Registro institucional de tumores en Tierra del Fuego",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Salud informó la formación de redes RITA en Tierra del Fuego, Misiones y Santa Fe y la incorporación de centros fueguinos.",
+      "limits": "Los registros institucionales dependen de los centros participantes. No estiman por sí solos incidencia provincial.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 188–189",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cud-criterios-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Criterios para emitir certificados de discapacidad sin vencimiento",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 1654/24 aprobó los criterios. La memoria contabilizó 251.618 CUD otorgados en el año.",
+      "limits": "El total abarca todos los CUD y no identifica cuántos fueron sin vencimiento.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 180",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "vademecum-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Revisión del Vademécum Nacional de Medicamentos",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "ANMAT retiró 60 productos del listado tras revisar qué especialidades se comercializaban.",
+      "limits": "Salir del listado no equivale a una prohibición sanitaria.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 180",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "venta-libre-anmat-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Revisión de medicamentos que requerían receta",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 284/24 asignó a ANMAT la determinación de venta libre. Salud informó más de cien medicamentos reclasificados.",
+      "limits": "La cifra describe cambios de categoría y no unidades dispensadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 180–181",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ich-anmat-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Ingreso de ANMAT como miembro pleno del ICH",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La autoridad regulatoria obtuvo la membresía plena del organismo de armonización de requisitos para medicamentos de uso humano.",
+      "limits": "El cambio institucional no demuestra reducción en los plazos de registro.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 181",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "antigripales-compra-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Compra nacional de vacunas antigripales",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Salud adquirió más de 8,6 millones de dosis para el año siguiente.",
+      "limits": "El volumen adquirido difiere de las dosis distribuidas y aplicadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 181",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "alta-complejidad-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Transferencias a provincias por prestaciones de alta complejidad",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Salud informó transferencias por $4.325 millones para cardiopatías congénitas, malformaciones neonatales e infarto agudo de miocardio.",
+      "limits": "Monto nominal redondeado y conjunto de las tres líneas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 188",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "certificados-onco-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Certificados únicos oncopediátricos emitidos",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En continuidad con la Ley 27.674 se emitieron 1.732 certificados: 1.525 en tratamiento activo y 207 en control.",
+      "limits": "Certificaciones administrativas. La cifra no representa diagnósticos nuevos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 189",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pami-medicamentos-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Cobertura de medicamentos y subsidio social de PAMI",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "PAMI informó cobertura completa para tratamientos especiales, porcentajes parciales para otras categorías y acceso al 100% mediante subsidio social por vulnerabilidad.",
+      "limits": "Los porcentajes parciales se aplican sobre el precio preferencial de PAMI. El capítulo no informa cuántas solicitudes fueron rechazadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 196",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pami-cabildo-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Servicio de fisiokinesiología en el centro Cabildo",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "PAMI informó la finalización de la obra y la puesta en marcha del servicio ambulatorio en CABA.",
+      "limits": "La habilitación local no mide pacientes atendidos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 196",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
