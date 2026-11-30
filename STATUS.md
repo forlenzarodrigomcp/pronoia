@@ -677,3 +677,5 @@ Base `7a15f76ed8c8f9f8458e289a71c75adfaa859e9f`. `56559de131297fe4d2c0db82904c78
 - Memorias por área: desregulación (2025), diez fichas en data/gestion-nacional.json, commit `9c2d1b00bda9ed54ecb64397d1e6cfbb61ba12a1`. Catálogo acumulado: 135. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
 
 - Memorias por área: seguridad federal y reinserción (2025), diez fichas en data/gestion-nacional.json, commit `c807815ffdcf3e311ef0a72aa919681bde92b197`. Catálogo acumulado: 145. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
+
+- Memorias por área: salud y acceso a prestaciones (2025), diez fichas en data/gestion-nacional.json, commit `3f07e6cb81c50d5e79cc786b324d1d06782bf2b8`. Catálogo acumulado: 155. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
