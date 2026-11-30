@@ -3637,6 +3637,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "procedimientos-drogas-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Actividad federal en procedimientos antidrogas",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Seguridad contabilizó 24.891 procedimientos y 24.179 personas aprehendidas en 2024.",
+      "limits": "Las aprehensiones no equivalen a condenas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 151",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "unidad-antimafia-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Creación de la Unidad Antimafia",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 134/24 creó una unidad integrada por las cinco fuerzas federales para prevenir y detectar organizaciones mafiosas.",
+      "limits": "La norma acredita creación institucional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 157",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "geanro-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Grupo Especial Antinarcóticos Rosario",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 360/24 creó el GEANRO para colaborar con la justicia federal y el Ministerio Público Fiscal en investigaciones de crimen organizado.",
+      "limits": "La resolución no informa resultados judiciales.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 157",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "spf-formacion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Reordenamiento de cursos del Servicio Penitenciario Federal",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El SPF reorganizó cursos de formación. La cartera informó que seguía trabajando en una institución universitaria.",
+      "limits": "La universidad estaba en preparación al cierre.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 157",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "autopartes-control-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Fiscalización de desarmaderos y autopartes",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El programa relevó 571 locales. Las fiscalizaciones pasaron de 41 en 2023 a 55 en 2024.",
+      "limits": "Relevamientos y fiscalizaciones son recuentos distintos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "prodeco-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Compactación de vehículos con municipios",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "PRODECO informó 37.227 vehículos compactados y 86 municipios asistidos, frente a 25.752 y 63 en 2023.",
+      "limits": "Son resultados operativos del programa.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "bienes-custodia-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Registro de bienes en custodia judicial",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Seguridad tramitó actuaciones por 328 bienes e informó la incorporación efectiva de 120.",
+      "limits": "Los bienes tramitados no quedaron todos incorporados.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "recompensas-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Ofrecimientos del Programa Nacional de Recompensas",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "De 163 ofrecimientos activos, 23 comenzaron en 2024.",
+      "limits": "Ofrecer una recompensa no implica pago ni esclarecimiento.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "delta-incendios-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Plan Acción Delta para incendios forestales",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Resolución 889/24 creó un esquema de coordinación con Buenos Aires, Entre Ríos y Santa Fe para las islas del Paraná.",
+      "limits": "El instrumento tiene alcance regional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 167",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "linea134-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Denuncias recibidas por la Línea 134",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Seguridad registró más de 210.000 denuncias de distintas temáticas y un aumento superior al 50% interanual.",
+      "limits": "El volumen de denuncias no mide delitos comprobados.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 167",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
