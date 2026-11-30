@@ -1,0 +1,10 @@
+[
+ {"id":"V1","tool":"asistente","input":"¿Cuál es la situación económica de Tierra del Fuego?"},
+ {"id":"V2","tool":"asistente","input":"Necesito entender el problema de la vivienda en Ushuaia"},
+ {"id":"V3","tool":"actividades","input":"Mañana me reúno con vecinos del barrio Chacra XIII de Río Grande que reclaman por inseguridad y falta de alumbrado."},
+ {"id":"V4","tool":"creador","format":"Gacetilla de prensa","context":true,"input":"Gacetilla sobre la situación del empleo industrial en Río Grande."},
+ {"id":"V5","tool":"asistente","input":"¿Qué temas debería tener en agenda un concejal de Río Grande para 2027?"},
+ {"id":"V6","tool":"asistente","input":"Explicame en pocas palabras qué pasa con OSEF"},
+ {"id":"V7","tool":"actividades","input":"El jueves estuve en una reunión con productores ovinos de la zona norte de Río Grande por el precio de la lana y el aumento de los costos."},
+ {"id":"V8","tool":"creador","format":"Guion de video","context":true,"input":"Guion de 40 segundos sobre por qué el gas es importante para Tierra del Fuego."}
+]

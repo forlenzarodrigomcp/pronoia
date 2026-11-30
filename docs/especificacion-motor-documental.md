@@ -1,4 +1,7 @@
 # PRONOIA — Especificación técnica del motor de inteligencia documental
+
+> **Actualización 30/11/2026 («Volver a la base»):** este motor ya no decide el contexto automático. Queda como biblioteca de detalle consultada a pedido; el contexto por defecto es el núcleo de conocimiento por áreas. Ver `docs/evaluacion/volver-base/`.
+
 **Fecha:** 28/11/2026 · **Estado:** especificación de implementación y aceptación, no código ejecutado.
 **Prioridad:** P0. Congelar ampliaciones funcionales no relacionadas hasta consolidar la recuperación.
 **Responsabilidades:** dirección de producto y evaluación funcional: ChatGPT/propietario; implementación y pruebas: Codex; auditoría independiente: sesión/agente distinto, sin editar el código auditado.

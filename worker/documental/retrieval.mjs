@@ -42,11 +42,6 @@ function relevance(p,item){
  if(!p.policy&&(item.node?.closest?.('[data-area-content]')?.dataset?.areaContent==='politicas'||item.sourceId==='banco-legislativo'))score-=10;
  if(/\b(tasa|estadistic\w*|censo|indicador\w*|cuanto\w*|evolucion\w*)\b/.test(p.n)&&/\d/.test(f.body))score+=4;
  if(!p.opinion&&id==='encuestas')return 0;
- // Distinguish private and public employment when the user requests only one category.
- const privateOnly=/\b(?:empleo|trabajo|sector) privado\b/.test(p.n)&&!/\bpublic[oa]\b/.test(p.n);
- const publicOnly=/\b(?:empleo|trabajo|sector) publico\b/.test(p.n)&&!/\bprivad[oa]\b/.test(p.n);
- if(privateOnly&&id==='empleo')return 0;
- if(publicOnly&&/\bempleo privado\b/.test(f.label)&&!/\bpublic[oa]\b/.test(f.body))return 0;
  return Math.max(0,score);
 }
 function diversify(ranked,p){
@@ -74,8 +69,6 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const radio=p.n.match(/\b(?:radio(?: censal)?\s+)?(94\d{7})\b/);
  const exactTable=typeof electoralTableNumber==='function'&&electoralTableNumber(query);
  const anniversary=/\baniversarios?\b/.test(p.n)&&p.places.length;
- const priceTerms=priceObject(p.n);
- const memoryYears=/\bmemorias?(?: detalladas?)? (?:del estado de la nacion|de la nacion|de (?:19|20)\d{2})\b/.test(p.n)?[...new Set(p.n.match(/\b(?:19|20)\d{2}\b/g)||[])]:[];
 
  const charter=/\bcartas? organic[ao]s?\b/.test(p.n);
  const namedBankJurisdiction=typeof assistantSources!=='undefined'&&!!assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query);
@@ -111,44 +104,16 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const staticItems=source||legal.length?[]:all.filter(r=>!r.kind&&includeDocument(r));
  const ranked=[];
  const quantitative=/\b(cuant\w*|matricula|serie|estadistic\w*|proporcion|porcentaje|tasa|indicador\w*)\b/.test(p.n);
- const onshoreOnly=p.n.includes('onshore')&&!p.n.includes('offshore');
- const offshoreOnly=p.n.includes('offshore')&&!p.n.includes('onshore');
- const spn=/sector publico nacional|\bspn\b/.test(p.n);
- const apn=/administracion publica nacional|\bapn\b/.test(p.n);
- const fiscalComparison=spn&&apn&&/\b(?:caja|devengad[oa])\b/.test(p.n);
- const portWorksPlan=/\bplan(?:es)? de obras?\b/.test(p.n)&&/\bpuert[oa]s?\b/.test(p.n);
- // Preserve both requested documentary subjects in comparisons of plan and intervention.
- const portInterventionRequested=portWorksPlan&&/\bintervencion(?:es)?\b/.test(p.n);
- const openingYear=p.n.match(/\bapertura de sesiones(?: ordinarias)? (?:de |del )?(20\d{2})\b/)?.[1];
  for(const item of [...structured,...staticItems,...geographic]){
   const record=evidenceRecord(item);
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
   // Evidence types follow explicit documentary intent; names are not requests for speeches.
   if(record.kind==='discurso'&&(p.omitSpeeches||!p.speechEvidence&&(mode==='activity'||p.measureEvidence))){trace.scope++;continue;}
-  // For entrepreneurial activities, require the record itself to address the subject,
-  // not just the broad economy concept or an incidental name in its body.
-  if(mode==='activity'&&/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*|microemprend\w*)\b/.test(p.n)){
-   const subject=normal([record.label,...record.topics].join(' '));
-   if(!/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*|microemprend\w*|trabajo independiente|cuentaprop\w*)\b/.test(subject)){trace.scope++;continue;}
-  }
-  if(record.sourceId==='recursos-publicos'){
-   if(!/\b(?:emprend\w*|mipymes?|pymes?|microempres\w*)\b/.test(p.n)){trace.scope++;continue;}
-   if(record.scope==='rg'&&p.places.length&&!p.places.includes('rg')){trace.scope++;continue;}
-  }
-  if(priceTerms!==null&&!compatiblePrice(priceTerms,item)){trace.scope++;continue;}
-  if(memoryYears.length&&!legal.length&&!(record.sourceId==='gestion-nacional'&&/^memoria-/.test(String(record.sourceRecordId))&&memoryYears.includes(String(record.period||'').slice(0,4)))){trace.scope++;continue;}
+  // Biblioteca de detalle: solo se respetan jurisdicción, identidad del instrumento e intención documental.
+  if(record.sourceId==='recursos-publicos'&&record.scope==='rg'&&p.places.length&&!p.places.includes('rg')){trace.scope++;continue;}
   if(charter&&!normal(item.label).includes('carta organica'))continue;
-  const labelText=normal(item.label);
-  if(fiscalComparison&&!/sector publico nacional|administracion publica nacional|\b(?:spn|apn)\b/.test(labelText)){trace.scope++;continue;}
-  if(portWorksPlan&&!/\bplan(?:es)? de obras?\b/.test(normal(item.label+' '+item.body))&&!(portInterventionRequested&&/\bintervencion(?:es)?\b/.test(labelText)&&/\bpuert[oa]s?\b/.test(labelText))){trace.scope++;continue;}
-  if(openingYear&&p.speechEvidence&&(record.kind!=='discurso'||!String(record.period||'').startsWith(openingYear))){trace.scope++;continue;}
-  if((!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores'))||
-     (onshoreOnly&&labelText.includes('offshore'))||
-     (offshoreOnly&&labelText.includes('onshore'))||
-     (/\boficial\b/.test(p.n)&&/alternativ/.test(labelText)&&!/alternativ/.test(p.n))||
-     (spn&&!apn&&labelText.includes('administracion publica nacional'))||
-     (apn&&!spn&&labelText.includes('sector publico nacional'))){trace.scope++;continue;}
+  if(!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores')){trace.scope++;continue;}
   if(!accept(item)||legal.length&&!exactLaw(legal,item)||radio&&!String(item.label+' '+item.body).includes(radio[1])){trace.scope++;continue;}
   if(source&&source!==item.sourceId)continue;
   if(source==='banco-legislativo'&&!lexicalScore(terms,item,stats))continue;
@@ -170,14 +135,10 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const pref=p.terms.filter(t=>t.length>3&&label.includes(t)).length;
   let score=lexical+Math.min(30,thematic)*.32+pref*1.8+(descriptive?6:0)+(scopeHit?3:0);
   if(specialized)score+=5;
-  if(record.sourceId==='recursos-publicos'){
-   if(p.places.includes(record.scope))score+=2;
-   // Curated subject tags are evidence of a direct thematic match, independent of wording in a title.
-   if(record.topics.some(topic=>lexemes(topic).some(term=>terms.includes(term))))score+=8;
-  }
+  // Las etiquetas temáticas curadas cuentan como coincidencia directa.
+  if(record.topics.some(topic=>lexemes(topic).some(term=>terms.includes(term))))score+=8;
   if(record.kind==='statistic'&&/\b(censo|departamento|hogares)\b/.test(p.n))score+=12;
   if(record.period&&p.n.includes(record.period.slice(0,4)))score+=4;
-  if(record.sourceId==='gestion-nacional'&&((spn&&label.includes('sector publico nacional'))||(apn&&label.includes('administracion publica nacional'))))score+=12;
   if(score>=4&&(lexical>0||thematic>=8||specialized))ranked.push({item,score});
  }
  ranked.sort((a,b)=>b.score-a.score||evidenceRecord(a.item).id.localeCompare(evidenceRecord(b.item).id));
