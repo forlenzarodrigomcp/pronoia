@@ -149,7 +149,8 @@ export const contextSelectorSource=String.raw`function selectActivityContext(des
   {name:'colectivos',label:'transporte urbano',re:/\b(transporte|colectivo\w*|omnibus)\b/,cards:[]},
   {name:'rutas',label:'rutas',re:/\b(ruta nacional|ruta 3|rn ?3|rutas? provincial\w*|corredor vial)\b/,cards:['rn3-inventario']},
   {name:'aereo',label:'transporte aéreo',re:/\b(vuelos?|aere\w*|aerolinea\w*|aeropuerto\w*)\b/,cards:['transporte-2024']},
-  {name:'puerto',label:'puerto',re:/\b(puertos?|portuari\w*|cruceros?)\b/,cards:['puerto-plan','puerto-ushuaia']},
+  // Cruceros es turismo: el plan de obras y la intervención del puerto entran solo si se nombra el puerto.
+  {name:'puerto',label:'puerto',re:/\b(puertos?|portuari\w*)\b/,cards:['puerto-plan','puerto-ushuaia']},
   {name:'turismo',label:'turismo',re:/\b(turis\w*|temporada|hotel\w*|cruceros?)\b/,cards:[]},
   {name:'pesca',label:'pesca',re:/\b(pesca\w*|pesquer\w*|pescador\w*)\b/,cards:[]},
   {name:'energia',label:'energía e hidrocarburos',re:/\b(energia|hidrocarbur\w*|petrol\w*|gasifer\w*|offshore)\b/,cards:['opex-tdf-2025','gas-tdf-2024','fenix-inicio-2024','balanza-energetica-sep-2026']},

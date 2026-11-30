@@ -186,14 +186,22 @@ test('Contexto: identifica memorias anuales solicitadas sin añadir otros años 
 });
 
 
-test('Atribución institucional: editor con y sin biblioteca usa el mismo contrato',()=>{
+// Contrato condensado del Creador (con biblioteca): una sola vez en textos nuevos; las ediciones no agregan atribuciones.
+const creatorContract=/Uso institucional \(La Libertad Avanza, Tierra del Fuego\): distinguí lo que hizo la gestión nacional, el protagonista \(solo lo que figura en el material\) y otros gobiernos, con organismo y fecha\. No presentes medidas de terceros como propias ni adaptes el mensaje a perfiles u opiniones de personas\./g;
+test('Atribución institucional: editor con y sin biblioteca conserva el contrato una sola vez',()=>{
  const box=sandbox();
  const original='Corregí esta frase sin cambiar el sentido.';
  const count=text=>text.split(institutionalContext).length-1;
+ // Sin biblioteca se conserva el armado anterior.
  assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
  box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
- assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
- assert.ok(box.creatorPrompt('Libre',original,[]).includes(original));
+ const edit=box.creatorPrompt('Libre',original,[]);
+ assert.ok(edit.includes(original));
+ assert.match(edit,/no agregues hechos, atribuciones ni declaraciones/);
+ assert.equal(count(edit),0);
+ const fresh=box.creatorPrompt('Publicación para redes','Escribí un copy sobre la temporada de invierno.',[]);
+ assert.equal(fresh.match(creatorContract).length,1);
+ assert.equal(count(fresh),0);
  assert.equal(box.creatorPrompt('Libre','   ',[]),'');
 });
 

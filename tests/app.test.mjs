@@ -379,7 +379,8 @@ test('portada compacta conserva los accesos y organiza módulos con expansión p
   assert.equal(new Set(tiles).size,21);
   assert.deepEqual(tiles.slice().sort(),pages.filter(p=>!['inicio','cuaderno'].includes(p)).sort());
   const shortcuts=home.match(/<div class="shortcuts">[\s\S]*?<\/div>/)?.[0];
-  assert.deepEqual([...shortcuts.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['cuaderno','indicadores','legislativo','geolocalizacion']);
+  // Las tres herramientas principales primero; después los accesos existentes.
+  assert.deepEqual([...shortcuts.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['actividades','cuaderno','editorial','indicadores','legislativo','geolocalizacion']);
   assert.match(home,/<details class="home-reference"><summary>Indicadores de referencia<\/summary>/);
   for(const n of ['8,1%','USD 490 M','77,68%','25.618'])assert.ok(home.includes(n));
 });

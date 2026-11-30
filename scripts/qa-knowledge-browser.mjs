@@ -99,8 +99,11 @@ try {
       await first.locator('summary').click();
       await first.locator('.kc-text').fill(edited);
       await first.locator('.kc-save').click();
-      let prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
+      // «Edición mínima» aplica a ediciones; la edición local llega una sola vez a la consulta.
+      let prompt = await creator('Libre','Corregí este ejemplo.');
       assert.equal(prompt.split(edited).length-1,1);
+      prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
+      assert.equal(prompt.split(edited).length-1,0);
       assert.match(prompt,/Gacetilla informativa/);
       assert.doesNotMatch(prompt,/Copy breve/);
       prompt = await creator('Publicación para redes','Prepará un mensaje breve de ejemplo.');
