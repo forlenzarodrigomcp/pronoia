@@ -49,23 +49,6 @@ function exactLaw(keys,item){
  return legalKeys(text).some(actual=>keys.some(want=>actual.number===want.number&&(!want.year||want.year===actual.year)
   &&(want.type==='norma'||want.type===actual.type)&&(!want.scope||want.scope===(actual.scope||(item.sourceId==='gestion-nacional'?'nacional':null)))));
 }
-// A price refers to a named good. A shared word such as "precio" cannot identify it.
-function priceObject(query){
- const n=normal(query);
- // Match explicit prices, not a general question about inflation or public spending.
- const named=n.match(/\b(?:precio|cotizacion|costo unitario)(?:\s+(?:medio|promedio|local|minorista|mayorista|actual|estimado|unitario))*\s+(?:(?:por|el|la)\s+(?:kilo(?:gramo)?s?|litros?|galon(?:es)?|toneladas?|metros? cubicos?|unidades?|docenas?)\s+)?(?:de(?:l)?\s+)(?:(?:la|los|las|el)\s+)?(.+)/);
- const asked=n.match(/\b(?:cuanto (?:cuesta|vale|sale|se paga por)|a cuanto se vende)\s+(.+)/);
- if(!named&&!asked)return null;
- let object=(named||asked)[1].split(/[,;?.]|\b(?:segun|durante|entre|para|desde|hasta|en)\b/)[0].trim();
- object=object.replace(/^(?:(?:comprar|adquirir|pagar por)\s+)?(?:(?:el|la|los|las|un|una)\s+)?(?:(?:kilo|kilogramo|litro|galon|tonelada|metro cubico|unidad|docena)\s+de\s+)?/,'');
- return lexemes(object).filter(t=>!/^\d+$/.test(t));
-}
-function compatiblePrice(terms,item){
- if(terms===null)return true;
- if(!terms.length)return false;
- const v=vector(item);
- return terms.every(t=>v.tf.has(t))&&/\b(precio|precios|cotiza\w*|costo unitario)\b/.test(normal(item.label+' '+item.body));
-}
 const catalogCache=new WeakMap();
 function catalogItems(provider){
  if(!catalogCache.has(provider))catalogCache.set(provider,provider.enumerate());

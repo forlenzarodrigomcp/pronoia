@@ -132,6 +132,13 @@ Puntaje 1–5 por criterio: **U**tilidad profesional, **P**ertinencia, **N**atur
 6. **Retiros conscientes y reversibles:** aclaración automática de mesas de otra sección, filtro de ruido portuario, aviso de vigencia por frecuencia y pautas editables inyectadas en el Creador (siguen editables y consultables en la Base de conocimiento).
 7. **Simulaciones no ciegas.** Los puntajes de la sección 4 son orientativos. Falta pegar las consultas reales en ChatGPT y comparar respuestas.
 
-## 6. Próximo paso sugerido
+## 6. Ajustes posteriores a la primera evaluación (30/11/2026)
+
+- **Biblioteca simplificada.** Se retiraron del motor de detalle los filtros creados para ejemplos puntuales: precio de un bien, memorias anuales, comparación SPN/APN, plan de obras portuario, apertura de sesiones por año, onshore/offshore, «oficial» frente a alternativas, empleo privado frente a público y emprendimientos en Actividades (con sus tres pruebas). Se conservan jurisdicción, identidad exacta de normas, mesas y radios, y la exclusión de discursos salvo pedido. Como la biblioteca ya no entra por defecto, estos filtros solo ordenaban una lista opcional.
+- **Aviso de vigencia fuera de las consultas.** Nueva prueba: si el núcleo cita un valor de una serie estadística cargada, debe citar su último dato (comprobada con una mutación deliberada).
+- **Caso negativo inédito y corrección.** «¿Qué temas debería tener en agenda un concejal de Río Grande para 2027?» activaba el área electoral por la palabra «concejal». Se corrigió el vocabulario del núcleo (los cargos no definen el tema); ahora recibe el panorama provincial y el de Río Grande. Antes, por el mismo motivo, se había quitado «transporte» del área de turismo («inseguridad, transporte y alumbrado» traía el puerto de Ushuaia).
+- **Kit de validación ciega:** [kit-validacion.md](kit-validacion.md), 8 casos (4 inéditos) con las consultas reales nueva y actual, listas para pegar en ChatGPT.
+
+## 7. Próximo paso sugerido
 
 Pegar en ChatGPT las consultas reales de los 13 casos (las tres versiones están en esta carpeta) y puntuar las respuestas con la misma grilla. Si una área resulta débil, corregir el **texto del núcleo** —no agregar reglas.

@@ -150,3 +150,17 @@ test('Núcleo: datos como bloque JSON no ejecutable y CSP sin cambios de políti
  assert.doesNotMatch(csp,/script-src[^;]*unsafe-inline/);
  assert.match(csp,/connect-src 'none'/);
 });
+
+test('Núcleo: si cita una serie cargada, usa su último dato (aviso de vigencia)',()=>{
+ const text=entries.flatMap(e=>[].concat(e.texto)).join('\n');
+ const fmt=v=>new Intl.NumberFormat('es-AR',{maximumFractionDigits:2}).format(v);
+ const forms=v=>[fmt(v),new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Math.round(v/1e8)*100)].filter(x=>x.length>=5);
+ const cited=v=>forms(v).some(f=>new RegExp('(^|[^\\d.,])'+f.replace(/\./g,'\\.')+'(?![\\d,])').test(text));
+ const stale=[];
+ for(const g of JSON.parse(read('data/series-estadisticas-tdf.json')))for(const s of g.series){
+  const values=s.values.filter(Number.isFinite);if(values.length<2)continue;
+  const latest=values[values.length-1];
+  if(values.slice(0,-1).some(cited)&&!cited(latest))stale.push(g.title+' · '+s.label+': último dato '+fmt(latest));
+ }
+ assert.deepEqual(stale,[]);
+});

@@ -65,7 +65,6 @@ test('Actividades: el asunto explícito precede al contexto y conserva el relato
  assert.equal(focus('Reunión sobre educación en Ushuaia.'),'educacion en ushuaia');
  assert.equal(focus('Visito una escuela en Tolhuin.'),'Visito una escuela en Tolhuin.');
  assert.match(retrieval,/record.kind==='discurso'&&\(p.omitSpeeches\|\|!p.speechEvidence&&\(mode==='activity'\|\|p.measureEvidence\)\)/);
- assert.match(retrieval,/record.label,\.\.\.record.topics/);
 });
 
 test('Actividades: fichas de recursos públicos separadas por jurisdicción y con fuente',()=>{

@@ -120,30 +120,6 @@ test('Contexto v3: conserva material íntegro y permite documentos completos en 
  assert.equal(box.pronoiaCompactEvidence([r],'Comparación histórica',r=>r.s).length,1);
 });
 
-test('Contexto: identifica el objeto de un precio y no lo confunde con indicadores generales',()=>{
- const box=sandbox();
- const petroleum={page:{id:'hidrocarburos'},label:'Precio del petróleo',title:'Hidrocarburos',body:'Precio del petróleo y evolución del barril',referenceText:'Precio del petróleo · fuente'};
- const gas={page:{id:'hidrocarburos'},label:'Precio del gas',title:'Hidrocarburos',body:'Precio del gas y producción',referenceText:'Precio del gas · fuente'};
- const other={page:{id:'indicadores'},label:'IPC',title:'Indicadores',body:'Inflación y precios generales',referenceText:'IPC'};
- box.getAssistantCorpus=()=>[petroleum,gas,other];
- box.registeredResearch=()=>[];
- box.assistantSources=new Map();
- for(const q of [
-  '¿Cuánto sale comprar una tonelada de asterionita en Ushuaia?',
-  '¿Cuánto se paga por el vibranio en Río Grande?',
-  '¿A cuánto se vende la unobtanita en Tolhuin?',
-  'Precio promedio de la ficticia sustancia de prueba en Ushuaia',
-  '¿Cuál es el precio promedio por litro de criostalina azul en Tolhuin?',
-  '¿Cuál es la cotización mayorista por tonelada de sustancia ficticia?'
- ])assert.equal(box.searchAssistantSources(q).length,0,q);
- assert.ok(box.searchAssistantSources('Precio promedio por litro de petróleo').includes(petroleum));
- const hits=box.searchAssistantSources('Precio del petróleo');
- assert.ok(hits.includes(petroleum));
- assert.ok(!hits.includes(gas));
- assert.ok(!hits.includes(other));
- assert.ok(box.searchAssistantSources('Inflación y precios generales').includes(other));
-});
-
 test('Contexto: resoluciones generales y conjuntas preservan identidad del instrumento',()=>{
  const box=sandbox();
  const courier={sourceId:'gestion-nacional',recordId:'courier',label:'Courier: exportaciones',body:'Eliminación de tope de valor para exportaciones',instrumentText:'Resolución General 5883/2026',referenceText:'Resolución General 5883/2026'};
@@ -155,18 +131,6 @@ test('Contexto: resoluciones generales y conjuntas preservan identidad del instr
  assert.deepEqual(Array.from(box.searchAssistantSources('Resolución General Conjunta 5846/2026'),x=>x.recordId),['simple']);
  assert.equal(box.searchAssistantSources('Resolución General 5883/2025').length,0);
 });
-
-test('Contexto: identifica memorias anuales solicitadas sin añadir otros años o indicadores',()=>{
- const box=sandbox();
- const memories=[2023,2024,2025].map(y=>({sourceId:'gestion-nacional',recordId:'memoria-'+y,documentDate:y+'-12-31',documentKind:'documento',label:'Memoria detallada del estado de la Nación '+y,body:'Memoria anual de gestión',referenceText:'Memoria anual '+y}));
- const ipc={sourceId:'gestion-nacional',recordId:'ipc-2025',documentDate:'2025-12-31',label:'IPC',body:'Indicadores de 2023 y 2024',referenceText:'IPC nacional'};
- box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
- box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>[...memories,ipc]}]]);
- assert.deepEqual(Array.from(box.searchAssistantSources('Memoria detallada del estado de la Nación de 2024'),x=>x.recordId),['memoria-2024']);
- assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas del estado de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
- assert.deepEqual(Array.from(box.searchAssistantSources('Compará las memorias detalladas de la Nación de 2023 y 2024'),x=>x.recordId).sort(),['memoria-2023','memoria-2024']);
-});
-
 
 test('Intención documental: distingue medidas, discursos solicitados y exclusiones explícitas',()=>{
  const box=sandbox();
@@ -193,17 +157,4 @@ test('Identidad normativa: calificadores de incertidumbre no habilitan coinciden
   assert.equal(box.searchAssistantSources(q).length,0,q);
  }
  assert.deepEqual(Array.from(box.searchAssistantSources('Decreto 579/2024'),x=>x.recordId),['alfabetizacion']);
-});
-
-test('Contexto: plan portuario específico y comparación explícita con intervención',()=>{
- const box=sandbox();
- box.getAssistantCorpus=()=>[];box.registeredResearch=()=>[];
- const items=[
-  {sourceId:'gestion-nacional',recordId:'puerto-ushuaia',documentKind:'medida',scopeLabel:'tdf',documentTopics:['Infraestructura','Transporte'],label:'Puerto de Ushuaia: intervención administrativa nacional',body:'Resolución 4/2026 dispuso la intervención administrativa en materia de infraestructura portuaria del Puerto de Ushuaia.',referenceText:'Resolución 4/2026: intervención del Puerto de Ushuaia'},
-  {sourceId:'gestion-nacional',recordId:'puerto-plan',documentKind:'medida',scopeLabel:'tdf',documentTopics:['Infraestructura','Transporte'],label:'Plan de obras del Puerto de Ushuaia',body:'Resolución 69/2026 aprobó el plan de obras del Puerto de Ushuaia.',referenceText:'Resolución 69/2026: plan de obras del Puerto de Ushuaia'}
- ];
- box.assistantSources=new Map([['gestion-nacional',{enumerate:()=>items}]]);
- const ids=q=>Array.from(box.searchAssistantSources(q),x=>x.recordId).sort();
- assert.deepEqual(ids('¿El plan de obras del puerto acredita obras terminadas?'),['puerto-plan']);
- assert.deepEqual(ids('Poné lado a lado la intervención y el plan de obras del Puerto de Ushuaia. ¿Qué informa cada ficha?'),['puerto-plan','puerto-ushuaia']);
 });
