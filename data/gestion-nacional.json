@@ -4787,6 +4787,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "centros-familia-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Primeros Centros de Familia y voucher de actividades",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La iniciativa comenzó en Concordia, Mar del Plata y Resistencia con un voucher mensual de $24.000 para actividades de chicos de 6 a 17 años en instituciones adheridas.",
+      "limits": "Las instituciones ya existían. La memoria distingue la rectoría nacional de la gestión local.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 249",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "nominas-comedores-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Registro nominal de asistentes a comedores",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "De 3.724 espacios conveniados, 3.146 enviaron nóminas. Se identificaron 493.819 asistencias sobre 569.844 conveniadas.",
+      "limits": "El registro seguía incompleto. La unidad informada es asistencia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 251",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "pae-egreso-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Prestación para jóvenes que egresan de cuidados formales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "En diciembre cobraron 3.359 jóvenes. El monto mensual fue $267.840, equivalente al 80% del salario mínimo según la memoria.",
+      "limits": "La cifra corresponde a un mes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rennya-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Reparación económica RENNYA en diciembre",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La cartera registró 1.384 titulares de la reparación por muerte de un progenitor en contexto de violencia intrafamiliar o de género. El monto mensual fue $340.880.",
+      "limits": "La cantidad de titulares no mide hechos ocurridos en 2025.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cuidados-residenciales-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Asignación para chicos sin cuidados parentales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Más de 5.500 niños y adolescentes percibieron en diciembre la asignación prevista por el Decreto 5/23 para dispositivos de cuidado formal.",
+      "limits": "Es ejecución de un instrumento anterior a esta gestión.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "proteccion-federal-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Programa federal de fortalecimiento de los organismos de niñez",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 633/25 creó el programa de asistencia técnica y financiamiento a provincias sujeto al cumplimiento de metas.",
+      "limits": "La creación no acredita transferencias a cada jurisdicción.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 253",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "linea102-tina-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Orientación digital para acceder a la Línea 102",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Capital Humano incorporó a TINA un canal de orientación que deriva a la Línea 102 para recibir atención personalizada.",
+      "limits": "Una interacción digital no equivale a un caso resuelto.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 253",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sisoc-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Sistema Social de información sobre programas y población atendida",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La secretaría creó SISOC para reunir y analizar información sobre programas sociales y sus destinatarios.",
+      "limits": "La creación de la plataforma no acredita cobertura completa de padrones.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 254–255",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "senaf-rendiciones-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Devolución de transferencias sin utilizar",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La SENAF informó que, tras intimar a receptores de fondos sin utilizar, obtuvo devoluciones por $832.366.174.",
+      "limits": "Es dinero recuperado según la rendición del organismo. No es una estimación del total adeudado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 256",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "rezagos-aduana-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia",
+      "title": "Protocolo y distribución de rezagos aduaneros y postales",
+      "topics": [
+        "Políticas públicas"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La cartera centralizó mercadería en Villa Martelli e informó 1.732 pallets distribuidos mediante convenios con provincias.",
+      "limits": "El 100% informado se refiere al esquema de entregas previsto, no a todas las provincias.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 257",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
