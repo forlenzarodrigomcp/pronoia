@@ -683,3 +683,5 @@ Base `7a15f76ed8c8f9f8458e289a71c75adfaa859e9f`. `56559de131297fe4d2c0db82904c78
 - Memorias por área: niñez y protección social (2025), diez fichas en data/gestion-nacional.json, commit `58997c6739f300bee6ced24a854c316721727d23`. Catálogo acumulado: 165. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
 
 - Memorias por área: educación escolar y universitaria (2025), diez fichas en data/gestion-nacional.json, commit `a72da8ac1546fc0b0082c88c9fbd65a356740b76`. Catálogo acumulado: 175. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
+
+- Memorias por área: defensa, ciencia y apoyo civil (2024), diez fichas en data/gestion-nacional.json, commit `87edfe2c0b035fc12c89ec1832a82abe9656d5ff`. Catálogo acumulado: 185. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Se cruzó además undef-oferta-25 con la página 108 de 2024: ambas memorias enumeran las mismas seis carreras. Sin prueba de interfaz ni despliegue.
