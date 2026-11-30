@@ -161,7 +161,9 @@ try {
       await page.locator('#cuaderno.active').waitFor();
       prompt=await readPacket();
       assert.match(prompt,/Decreto 971\/2024/);
-      assert.match(prompt,/#gestion-nacional/);
+      // El Asistente ya no incluye enlaces privados de PRONOIA, que ChatGPT no puede abrir; conserva la fuente original.
+      assert.doesNotMatch(prompt,/Sección de Pronoia/);
+      assert.match(prompt,/https:\/\/www\.argentina\.gob\.ar\/normativa/);
       await go('gestion-nacional');
       await page.locator('#gn-reset').click();
       await page.getByRole('button',{name:'Tierra del Fuego',exact:true}).click();
@@ -186,7 +188,7 @@ try {
       await agendaCard.locator('summary').click();
       await agendaCard.locator('.agenda-ai').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/#agenda/);
+      {const p=await readPacket();assert.match(p,/FUENTE 1\n/);assert.doesNotMatch(p,/Sección de Pronoia/);assert.match(await page.locator('#research-map-summary').innerText(),/Contexto incorporado/);}
       await go('agenda');
       await page.locator('#agenda-reset').click();
       await page.locator('#agenda-search').fill('ornitorrinco');
@@ -202,7 +204,7 @@ try {
       await legCard.locator('summary').click();
       await legCard.locator('.leg-ai').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/#legislativo/);
+      {const p=await readPacket();assert.match(p,/FUENTE 1\n/);assert.doesNotMatch(p,/Sección de Pronoia/);assert.match(await page.locator('#research-map-summary').innerText(),/Contexto incorporado/);}
       await go('legislativo');
       await page.locator('#leg-reset').click();
       await page.locator('#leg-search').fill('ornitorrinco');
@@ -220,7 +222,7 @@ try {
       assert.match(await cq('profile-content').innerText(),/60\.414/);
       await cq('profile-ai').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/#perfil-sociodemografico/);
+      {const p=await readPacket();assert.match(p,/FUENTE 1\n/);assert.doesNotMatch(p,/Sección de Pronoia/);}
       await page.locator('#research-map-clear').click();
       await go('perfil-sociodemografico');
       await cq('places').getByRole('button',{name:'Río Grande',exact:true}).click();
@@ -342,7 +344,7 @@ try {
 
       assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
       const unrelated=await searchResearch('ornitorrincos cuánticos');
-      assert.match(unrelated,/Sin evidencia local recuperada/);
+      assert.match(unrelated,/PRONOIA no tiene antecedentes para esta pregunta/);
       assert.equal(await page.locator('#research-sources input:checked').count(),0);
       assert.doesNotMatch(unrelated,/FUENTE \d/);
       assert.equal(await page.locator('#research-map-context').isVisible(),false);
@@ -378,7 +380,7 @@ try {
       console.log(label+': regresiones de identidad del producto y jurisdicción OK');
       const censusAudit=await searchResearch('cuántas personas tienen obra social en Ushuaia según el censo');
       assert.match(censusAudit,/60\.414/);
-      assert.match(censusAudit,/#perfil-sociodemografico/);
+      assert.doesNotMatch(censusAudit,/Sección de Pronoia/);
       const electionAudit=await searchResearch('¿Cuántos votos hubo en la mesa número 00001?');
       assert.match(electionAudit,/Mesa 1 ·/);
       assert.match(electionAudit,/recuento provisorio DINE/);
