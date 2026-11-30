@@ -18,7 +18,10 @@ import { renderKnowledge } from './knowledge.mjs';
 import national from '../data/gestion-nacional.json';
 import { renderNationalManagement } from './national-management.mjs';
 
-const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(html,census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
+import statisticalSeries from '../data/series-estadisticas-tdf.json';
+import { renderStatisticalSeries } from './statistical-series.mjs';
+
+const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(renderStatisticalSeries(html, statisticalSeries),census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
 import { renderActivities } from './activities.mjs';
 import { renderContextBudget } from './context-budget.mjs';
 const page=renderContextBudget(renderActivities(renderNationalManagement(localPage,national)));
