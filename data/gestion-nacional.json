@@ -629,6 +629,110 @@
       "role": "Transcripción oficial",
       "url": "https://www.casarosada.gob.ar/informacion/discursos/50736-palabras-del-presidente-de-la-nacion-javier-milei-en-el-evento-del-foro-economico-mundial-buenos-aires",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "ampl-fiscal-oct26",
+      "title": "Resultado fiscal de octubre de 2026",
+      "org": "Ministerio de Economía",
+      "role": "Comunicado y base caja",
+      "url": "https://www.argentina.gob.ar/noticias/en-octubre-el-sector-publico-nacional-volvio-registrar-superavit-financiero-1578627-0",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-aprender25",
+      "title": "Aprender 2025: resultados nacionales",
+      "org": "Secretaría de Educación",
+      "role": "Informe de resultados anunciado 30/06/2026",
+      "url": "https://www.argentina.gob.ar/node/506130",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-aprender25-informes",
+      "title": "Operativo Aprender 2025",
+      "org": "Secretaría de Educación",
+      "role": "Portal de informes y metodología",
+      "url": "https://www.argentina.gob.ar/educacion/evaluacion-informacion-educativa/aprender/aprender-2025",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-deis25",
+      "title": "Estadísticas vitales 2025: presentación parcial",
+      "org": "Ministerio de Salud / DEIS",
+      "role": "Comunicado 04/11/2026",
+      "url": "https://www.argentina.gob.ar/noticias/la-tasa-de-mortalidad-infantil-se-redujo-05-puntos-durante-2025",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-rigi105",
+      "title": "Decreto 105/2026",
+      "org": "Poder Ejecutivo Nacional",
+      "role": "Texto normativo original",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-105-2026-423212/texto",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-rigi-jun26",
+      "title": "Presentación del portal de proyectos RIGI",
+      "org": "Ministerio de Economía",
+      "role": "Comunicado fechado y datos de aprobación",
+      "url": "https://www.argentina.gob.ar/noticias/el-ministerio-de-economia-lanzo-una-web-oficial-con-la-informacion-de-los-proyectos-del",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-rigi-portal",
+      "title": "Portal RIGI",
+      "org": "Ministerio de Economía",
+      "role": "Registro dinámico de proyectos",
+      "url": "https://www.argentina.gob.ar/economia/rigi",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-energia24",
+      "title": "Balanza comercial energética 2024",
+      "org": "Secretaría de Energía",
+      "role": "Comunicado oficial",
+      "url": "https://www.argentina.gob.ar/node/455267",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-energia26",
+      "title": "Balanza comercial energética enero-septiembre 2026",
+      "org": "Secretaría de Energía",
+      "role": "Comunicado oficial",
+      "url": "https://www.argentina.gob.ar/noticias/argentina-ya-supero-los-usd-9400-millones-de-superavit-comercial-energetico-en-2026",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-inocencia",
+      "title": "Reglamentación del régimen de declaración simplificada",
+      "org": "ARCA",
+      "role": "Comunicado 09/02/2026",
+      "url": "https://www.argentina.gob.ar/noticias/el-gobierno-reglamento-el-regimen-de-inocencia-fiscal",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-uif144",
+      "title": "Resolución UIF 144/2026",
+      "org": "Unidad de Información Financiera",
+      "role": "Comunicado 02/11/2026",
+      "url": "https://www.argentina.gob.ar/node/519810",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-eph-tdf",
+      "title": "Mercado de trabajo EPH, segundo trimestre 2026",
+      "org": "INDEC",
+      "role": "Informe técnico, cuadro 3.2 p.18",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ampl-ipiec-eph",
+      "title": "EPH Ushuaia-Río Grande, segundo trimestre 2026",
+      "org": "IPIEC",
+      "role": "Informe provincial",
+      "url": "https://ipiec.tierradelfuego.gob.ar/eph-tasas-generales-del-mercado-de-trabajo-2-trimestre-2026-aglomerado-ushuaia-rio-grande/",
+      "checked": "2026-11-29"
     }
   ],
   "records": [
@@ -2182,6 +2286,248 @@
       },
       "limits": "La fuente acredita declaraciones, no la veracidad de cada afirmación. Consultar el original.",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "fiscal-spn-oct-2026",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-10-31",
+      "org": "Ministerio de Economía",
+      "title": "Resultado fiscal del SPN a octubre de 2026",
+      "topics": [
+        "Economía",
+        "Equilibrio fiscal"
+      ],
+      "sources": [
+        "ampl-fiscal-oct26"
+      ],
+      "summary": "En octubre el saldo financiero fue positivo por $1.578.627 millones; el primario, $1.931.156 millones. En enero-octubre se informó un saldo financiero cercano a 0,4% del PIB y primario cercano a 1,4%.",
+      "limits": "SPN base caja, montos nominales; acumulado de diez meses no equivale al año completo ni a APN devengado.",
+      "details": {
+        "Período": "Octubre de 2026 y acumulado enero-octubre",
+        "Unidad": "Millones de pesos corrientes; porcentaje del PIB",
+        "Publicación": "16/11/2026"
+      },
+      "related": [
+        "fiscal-spn-2025",
+        "fiscal-apn-2025"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "aprender-primaria-2025",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-11-12",
+      "org": "Secretaría de Educación",
+      "title": "Aprender 2025: desempeño de sexto grado",
+      "topics": [
+        "Educación",
+        "Federalismo"
+      ],
+      "sources": [
+        "ampl-aprender25",
+        "ampl-aprender25-informes"
+      ],
+      "summary": "En Lengua, el porcentaje en niveles satisfactorio y avanzado pasó de 66,4% en 2023 a 76,9% en 2025 (+10,5 puntos porcentuales); por debajo del básico, de 11,9% a 4,9%. En Matemática, cerca de la mitad alcanzó niveles satisfactorio y avanzado.",
+      "limits": "Comparación de cohortes, no seguimiento individual ni estimación causal del efecto de una política. No equiparar con Aprender Alfabetización de tercer grado.",
+      "details": {
+        "Universo": "Sexto grado de primaria; alrededor de 750.000 estudiantes en más de 20.000 escuelas, según comunicado",
+        "Publicación": "30/06/2026",
+        "Participación": "84% de estudiantes y 95% de escuelas según comunicado"
+      },
+      "related": [
+        "alfabetizacion-2024"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "mortalidad-infantil-2025-parcial",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud / DEIS",
+      "title": "Mortalidad infantil 2025: datos parciales",
+      "topics": [
+        "Salud",
+        "Federalismo"
+      ],
+      "sources": [
+        "ampl-deis25"
+      ],
+      "summary": "La presentación del 4/11/2026 informó 8,0 defunciones infantiles por mil nacidos vivos en 2025, 0,5 por mil menos que en 2024. Quince provincias mostraron disminuciones, ocho aumentos y CABA estabilidad.",
+      "limits": "Presentación parcial; no se publicó aún el informe integral según el comunicado. No acredita causalidad ni identifica por sí sola el resultado fueguino.",
+      "details": {
+        "Unidad": "Defunciones antes del primer año por 1.000 nacidos vivos",
+        "Período": "2025 vs. 2024",
+        "Estado": "Preliminar al 04/11/2026"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rigi-prorroga-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-07-08",
+      "org": "Poder Ejecutivo Nacional",
+      "title": "Prórroga del plazo para acogerse al RIGI",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Energía e hidrocarburos"
+      ],
+      "sources": [
+        "ampl-rigi105"
+      ],
+      "summary": "El artículo 1 del Decreto 105/2026 extendió por un año el plazo de adhesión al RIGI, contado desde el 8 de julio de 2026.",
+      "limits": "Fecha de inicio del período prorrogado, no fecha de firma. No acredita adhesión provincial, inversión desembolsada ni proyectos terminados.",
+      "details": {
+        "Instrumento": "Decreto 105/2026, artículo 1",
+        "Base legal": "Ley 27.742, artículo 168"
+      },
+      "related": [
+        "rigi-2024"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "rigi-proyectos-jun-2026",
+      "scope": "nacional",
+      "kind": "documento",
+      "status": "documento",
+      "date": "2026-06-11",
+      "org": "Ministerio de Economía",
+      "title": "RIGI: cartera publicada en junio de 2026",
+      "topics": [
+        "Inversiones",
+        "Desarrollo productivo",
+        "Industria",
+        "Energía e hidrocarburos"
+      ],
+      "sources": [
+        "ampl-rigi-jun26",
+        "ampl-rigi-portal"
+      ],
+      "summary": "Al presentar el portal se informaron 16 proyectos aprobados por resolución con US$29.892 millones de inversión comprometida y 25 proyectos en evaluación por US$111.037 millones.",
+      "limits": "Corte histórico del comunicado, no conteo vigente. Compromisos y estimaciones no equivalen a desembolsos, empleo efectivo ni ejecución. El registro dinámico debe consultarse para actualizar.",
+      "details": {
+        "Corte": "11/06/2026",
+        "Unidad": "Proyectos y millones de dólares estadounidenses",
+        "Estado": "Aprobados por resolución versus en evaluación"
+      },
+      "related": [
+        "rigi-2024",
+        "rigi-prorroga-2026"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "balanza-energetica-2024",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Secretaría de Energía",
+      "title": "Balanza comercial energética 2024",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Comercio exterior",
+        "Economía"
+      ],
+      "sources": [
+        "ampl-energia24"
+      ],
+      "summary": "La Secretaría de Energía informó un saldo comercial energético de US$5.668 millones para 2024.",
+      "limits": "Saldo exportaciones menos importaciones de energía; no equivale a producción, inversión o balance comercial total. No identifica efecto causal ni participación exclusiva de una gestión.",
+      "details": {
+        "Período": "Enero-diciembre 2024",
+        "Unidad": "Millones de USD"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "balanza-energetica-sep-2026",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-09-30",
+      "org": "Secretaría de Energía",
+      "title": "Balanza comercial energética a septiembre de 2026",
+      "topics": [
+        "Energía e hidrocarburos",
+        "Comercio exterior",
+        "Economía"
+      ],
+      "sources": [
+        "ampl-energia26"
+      ],
+      "summary": "Se informó un saldo energético de US$9.427 millones acumulado en nueve meses de 2026; septiembre registró US$1.600 millones de superávit.",
+      "limits": "Corte de nueve meses; no comparar como crecimiento anual contra año completo. No mide causalidad ni desempeño específico de Tierra del Fuego.",
+      "details": {
+        "Período": "Enero-septiembre 2026",
+        "Unidad": "Millones de USD"
+      },
+      "related": [
+        "balanza-energetica-2024"
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "inocencia-fiscal-reglamentacion-2026",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2026-02-09",
+      "org": "Poder Ejecutivo Nacional / ARCA",
+      "title": "Reglamentación de declaración jurada simplificada de Ganancias",
+      "topics": [
+        "Economía",
+        "Desregulación",
+        "Reducción de burocracia"
+      ],
+      "sources": [
+        "ampl-inocencia",
+        "ampl-uif144"
+      ],
+      "summary": "ARCA informó la publicación del decreto reglamentario de la Ley 27.799 y su normativa complementaria para la declaración simplificada de Ganancias. En noviembre la UIF informó un tratamiento diferencial bajo Resolución 144/2026.",
+      "limits": "Distinguir régimen tributario y obligaciones de prevención de lavado; no implica inmunidad general ni acredita cantidad de adhesiones. Consultar texto consolidado y modificaciones antes de asesorar.",
+      "details": {
+        "Instrumentos": "Ley 27.799; Decreto 93/2026; RG ARCA 5820/2026; Resolución UIF 144/2026",
+        "Estado": "Reglamentación informada, no evaluación de resultados"
+      },
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "eph-ushuaia-riogrande-2026t2",
+      "scope": "tdf",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2026-06-30",
+      "org": "INDEC / IPIEC",
+      "title": "Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+      "topics": [
+        "Empleo y salarios",
+        "Economía"
+      ],
+      "sources": [
+        "ampl-eph-tdf",
+        "ampl-ipiec-eph"
+      ],
+      "summary": "Actividad 48,5%; empleo 44,5%; desocupación 8,1%; subocupación 4,4%. En los 31 aglomerados, la desocupación fue 7,9%; en los seis aglomerados patagónicos, 6,3%.",
+      "limits": "Estimaciones muestrales del aglomerado conjunto, no de cada ciudad, departamento ni toda la provincia; diferencias descriptivas no necesariamente significativas.",
+      "details": {
+        "Período": "Segundo trimestre 2026",
+        "Denominadores": "Actividad y empleo: población total; desocupación y subocupación: población económicamente activa",
+        "Fuente": "INDEC, cuadro 3.2, p.18; cotejo visual"
+      },
+      "related": [
+        "empleo-serie"
+      ],
+      "checked": "2026-11-29"
     }
   ]
 }
