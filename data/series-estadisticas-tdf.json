@@ -1495,5 +1495,148 @@
         ]
       }
     ]
+  },
+  {
+    "title": "Cobertura laboral y empleadores asegurados en unidades productivas · Tierra del Fuego",
+    "source": "SRT · Boletín mensual total sistema, cuadro 2.1, página 12 de noviembre 2023, diciembre 2024 y noviembre 2025",
+    "url": "https://www.srt.gob.ar/estadisticas/ts_boletin_total_sistema.php",
+    "limits": "Jurisdicción de declaración del trabajador; incluye unidades productivas públicas y privadas, excluye casas particulares de las filas provinciales. Empleadores asegurados incluyen personas, empresas y organismos; no equivalen a empresas privadas, establecimientos ni cierres. Masa salarial nominal, no salario real; meses seleccionados, no serie mensual completa. Fuentes por período: https://www.srt.gob.ar/estadisticas/boletin_total_sistema/BOLETIN%20TOTAL%20SISTEMA%20-%20Noviembre%20de%202023.pdf ; https://www.srt.gob.ar/estadisticas/boletin_total_sistema/BOLETIN%20TOTAL%20SISTEMA%20-%20Diciembre%20de%202024.pdf ; https://www.srt.gob.ar/estadisticas/boletin_total_sistema/BOLETIN%20TOTAL%20SISTEMA%20-%20Noviembre%20de%202025.pdf",
+    "periods": [
+      "nov/2023",
+      "dic/2024",
+      "nov/2025"
+    ],
+    "series": [
+      {
+        "label": "Personas trabajadoras cubiertas",
+        "unit": "personas",
+        "values": [
+          79677,
+          77376,
+          70239
+        ]
+      },
+      {
+        "label": "Parte empleadora asegurada",
+        "unit": "empleadores",
+        "values": [
+          2623,
+          2507,
+          2369
+        ]
+      },
+      {
+        "label": "Masa salarial",
+        "unit": "pesos corrientes",
+        "values": [
+          46046837945,
+          131532409399,
+          152477043820
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Empleo público provincial · Tierra del Fuego · comparación regional",
+    "source": "Ministerio de Economía · Panel de Indicadores Provinciales, ficha 2025, pág. 1 · DNAP",
+    "url": "https://www.argentina.gob.ar/sites/default/files/tierra_del_fuego_infografia_2025.pdf",
+    "limits": "Datos de 2021. Nivel provincial exclusivamente, sin municipios ni Nación. Puestos expresados en miles redondeados según el cuadro; no inferir cantidad exacta. Tasas por mil habitantes publicadas; no mezclar con serie de cargos de otros cortes.",
+    "periods": [
+      "2021"
+    ],
+    "series": [
+      {
+        "label": "Puestos públicos provinciales",
+        "unit": "miles de puestos",
+        "values": [
+          22.2
+        ]
+      },
+      {
+        "label": "Tierra del Fuego · tasa",
+        "unit": "puestos por mil habitantes",
+        "values": [
+          120
+        ]
+      },
+      {
+        "label": "Patagonia · tasa de referencia",
+        "unit": "puestos por mil habitantes",
+        "values": [
+          90
+        ]
+      },
+      {
+        "label": "Suma de provincias · tasa de referencia",
+        "unit": "puestos por mil habitantes",
+        "values": [
+          49
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Empresas registradas · Tierra del Fuego · comparación regional",
+    "source": "Ministerio de Economía · Panel de Indicadores Provinciales, ficha 2025, pág. 2",
+    "url": "https://www.argentina.gob.ar/sites/default/files/tierra_del_fuego_infografia_2025.pdf",
+    "limits": "Datos de 2022, empresas registradas según ficha publicada. No equivale a razones sociales del DUE, establecimientos o empleadores SRT. La ficha no detalla la metodología de conteo ni autoriza inferir aperturas o cierres; tasas publicadas.",
+    "periods": [
+      "2022"
+    ],
+    "series": [
+      {
+        "label": "Empresas registradas",
+        "unit": "empresas",
+        "values": [
+          2845
+        ]
+      },
+      {
+        "label": "Tierra del Fuego · tasa",
+        "unit": "empresas por mil habitantes",
+        "values": [
+          15.3
+        ]
+      },
+      {
+        "label": "Patagonia · tasa de referencia",
+        "unit": "empresas por mil habitantes",
+        "values": [
+          15.4
+        ]
+      },
+      {
+        "label": "Nacional · tasa de referencia",
+        "unit": "empresas por mil habitantes",
+        "values": [
+          13.6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Salario promedio del sector privado registrado · Tierra del Fuego y Argentina",
+    "source": "Ministerio de Economía · Panel de Indicadores Provinciales, ficha 2025, pág. 1",
+    "url": "https://www.argentina.gob.ar/sites/default/files/tierra_del_fuego_infografia_2025.pdf",
+    "limits": "Dato de 2024 según ficha. Salario promedio del sector privado registrado; valores nominales. La ficha no especifica mes exacto, no equiparar con un mes puntual de otra serie ni interpretar como salario de bolsillo.",
+    "periods": [
+      "2024"
+    ],
+    "series": [
+      {
+        "label": "Tierra del Fuego",
+        "unit": "pesos corrientes",
+        "values": [
+          1689207
+        ]
+      },
+      {
+        "label": "Argentina · referencia nacional",
+        "unit": "pesos corrientes",
+        "values": [
+          1251248
+        ]
+      }
+    ]
   }
 ]
