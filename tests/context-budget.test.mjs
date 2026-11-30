@@ -197,6 +197,8 @@ test('Atribución institucional: editor con y sin biblioteca usa el mismo contra
  assert.equal(box.creatorPrompt('Libre','   ',[]),'');
 });
 
+// Contrato institucional condensado del Asistente: mismos principios, una sola vez.
+const assistantContract=/Uso institucional \(La Libertad Avanza, Tierra del Fuego\): distinguí lo que hizo la gestión nacional, el dirigente o su bloque y otros gobiernos, con organismo, fecha y estado \(anuncio, vigente o con resultados\)\. No presentes medidas de terceros como propias, no elijas evidencia por afinidad política ni adaptes mensajes a perfiles de personas\./g;
 test('Atribución institucional: investigación sin coincidencias mantiene límites y contrato una sola vez',()=>{
  const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
  const box=sandbox({
@@ -204,11 +206,13 @@ test('Atribución institucional: investigación sin coincidencias mantiene lími
   byId,findResearch(){box.packet.value='PREGUNTA\n'+box.preparedQuestion+'\n\nSin evidencia local recuperada.';}
  });
  box.findResearch();
- assert.match(box.packet.value,/Sin evidencia local recuperada/);
- assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.match(box.packet.value,/PRONOIA no tiene antecedentes para esta pregunta\. Respondé con fuentes oficiales citadas o indicá que no hay información disponible\./);
+ assert.match(box.packet.value,/buscá la versión más reciente en fuentes oficiales/);
+ assert.equal(box.packet.value.match(assistantContract).length,1);
+ assert.equal(box.packet.value.includes(institutionalContext),false);
  assert.equal(box.researchPacketSnapshot,box.packet.value);
  byId('research-find').onclick();
- assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.equal(box.packet.value.match(assistantContract).length,1);
 });
 
 test('Atribución institucional: investigación y actividad no duplican instrucciones ni inventan fuentes',()=>{
@@ -219,13 +223,16 @@ test('Atribución institucional: investigación y actividad no duplican instrucc
   mapResearchContext:item,preparedQuestion:'Consulta de actividad. '+institutionalContext,
   researchPacketSnapshot:'',assistantSources:new Map(),byId
  });
+ // Actividades conserva su armado y su contrato sin cambios.
  box.prepareResearchPacket();
  assert.equal(box.packet.value.split(institutionalContext).length-1,1);
  assert.ok(box.packet.value.includes(item.referenceText));
+ assert.equal(assistantContract.test(box.packet.value),false);assistantContract.lastIndex=0;
  box.mapResearchContext=null;
  box.preparedQuestion='¿Qué antecedentes documentados existen?';
  box.prepareResearchPacket();
- assert.equal(box.packet.value.split(institutionalContext).length-1,1);
+ assert.equal(box.packet.value.match(assistantContract).length,1);
+ assert.ok(box.packet.value.includes('FUENTE 1\nRelato aportado por el usuario'));
  box.researchSelected.clear();
  box.prepareResearchPacket();
  assert.equal(box.packet.value,'');
