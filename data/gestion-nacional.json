@@ -4557,6 +4557,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "matricula-arancel-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Eliminación de aranceles de matriculación sanitaria nacional",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 1938/25 eliminó aranceles de habilitación y certificación. Salud reportó 40% más trámites iniciados de matrícula profesional.",
+      "limits": "Inicios de expediente y matrículas otorgadas son magnitudes diferentes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 224",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "precios-farmacias-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Buscador de precios de medicamentos en farmacias",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud puso en línea la consulta por marca o principio activo. La resolución conjunta 2/25 dispuso exhibir un QR en farmacias.",
+      "limits": "El precio informado puede diferir del importe final según la cobertura.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 224",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "becas-residencias-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Elección de beca en residencias nacionales de salud",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El nuevo reglamento ofreció dos modalidades. El 76% de los ingresantes eligió la beca de la institución formadora.",
+      "limits": "El porcentaje se refiere a ingresantes del sistema nacional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 225",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "concurso-residencias-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Puntaje académico en el concurso unificado de residencias",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 1164/25 asignó cinco puntos adicionales por formación en universidades nacionales en el concurso para instituciones participantes.",
+      "limits": "El universo comprende instituciones nacionales y de Buenos Aires y CABA.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 225",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ame-acuerdo-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Acuerdo de compra de Zolgensma para atrofia muscular espinal",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud acordó adquirir 12 kits con pagos en cuatro años sujetos a resultados clínicos. Informó un precio 50% menor al abonado por vía judicial.",
+      "limits": "El acuerdo no acredita doce tratamientos realizados ni resultados clínicos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 225",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "receta-cuir-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Identificación única de recetas electrónicas",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud implementó el CUIR e informó 227 plataformas registradas entre recetarios y repositorios. La Resolución 2214/25 actualizó el marco.",
+      "limits": "El número de plataformas no indica qué proporción de recetas se emitió digitalmente.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 226",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "nomivac-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Registro de vacunación con y sin conexión",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se desarrolló la aplicación Nomivac para que equipos jurisdiccionales registren inmunizaciones incluso sin conexión.",
+      "limits": "El desarrollo informado no mide adopción efectiva por provincia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 230",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "vcn20-acuerdo-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Acuerdo para producir la vacuna antineumocócica de 20 serotipos",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Salud informó un acuerdo con OPS, Pfizer y Sinergium Biotech para iniciar producción integral en Argentina.",
+      "limits": "El potencial exportador es una proyección. La firma no acredita fabricación ni ventas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 231",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sedronar-encuesta-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Séptimo estudio sobre consumo de sustancias en estudiantes secundarios",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "SEDRONAR informó 118.060 estudiantes encuestados y representatividad nacional y provincial.",
+      "limits": "La muestra corresponde a estudiantes secundarios y no representa a todos los adolescentes.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 233",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sedronar-apuestas-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Salud",
+      "title": "Mesa federal sobre consumos digitales y apuestas en línea",
+      "topics": [
+        "Salud"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se realizaron 14 encuentros con participación de las 24 jurisdicciones y más de 1.465 participantes informados.",
+      "limits": "La participación no mide cambios en la prevalencia del juego problemático.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 233",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
