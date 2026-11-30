@@ -3581,10 +3581,11 @@
         "Defensa"
       ],
       "sources": [
-        "memoria2025"
+        "memoria2025",
+        "memoria2024"
       ],
       "summary": "La universidad informó tres tecnicaturas para suboficiales y licenciaturas en Defensa Nacional, Ciberdefensa y Gestión Pública.",
-      "limits": "La apertura de carreras no acredita matrícula ni graduaciones.",
+      "limits": "La Memoria 2024 (pág. 108) ya registra las mismas tres tecnicaturas y tres licenciaturas. Las dos rendiciones no permiten fechar seis aperturas nuevas en 2025 ni sumarlas dos veces.",
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Defensa, pág. 138",
         "Fecha de referencia": "Cierre del período anual informado",
@@ -5243,6 +5244,236 @@
       "limits": "Al cierre las universidades seguían definiendo sus normas internas.",
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 263",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "shn-lanchas-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Lanchas hidrográficas Altaír y Sirius",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El Servicio de Hidrografía Naval incorporó dos lanchas para campañas y relevamientos costeros.",
+      "limits": "La entrega no indica qué superficies fueron relevadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 96",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "campana-fluvial-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Campaña sociosanitaria fluvial con apoyo de la Armada",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Armada apoyó la instalación de consultorios y oficinas de atención en localidades aisladas con el ARA King y el ARA Río Santiago.",
+      "limits": "La memoria identifica el apoyo logístico sin desagregar consultas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 102",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "chipre-relevos-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Relevos argentinos en la misión de paz de Chipre",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En enero y julio se realizaron relevos del contingente argentino de Naciones Unidas con transporte de la Fuerza Aérea.",
+      "limits": "Es continuidad de una misión existente.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 102",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "clementina-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Puesta en funcionamiento de Clementina XXI en el SMN",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Defensa informó la reactivación de la supercomputadora para meteorología y su disponibilidad compartida para el sistema científico.",
+      "limits": "La memoria describe una reactivación y no cuantifica mejoras en la precisión de pronósticos.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 107",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "ign-lidar-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Nuevo sistema de relevamiento aéreo del Instituto Geográfico Nacional",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En convenio con el Ejército, el IGN incorporó equipamiento de fotografía aérea y medición láser para relevamientos.",
+      "limits": "La incorporación no acredita que se haya cartografiado Tierra del Fuego.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 107",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "malvinas-expedientes-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Tramitación por tandas de expedientes de veteranos de Malvinas",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Defensa reorganizó el tratamiento administrativo de los expedientes en tandas.",
+      "limits": "La memoria no presenta tiempos medios antes y después del cambio.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 105",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "riotercero-reparacion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "anuncio",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Plan para reclamos indemnizatorios por Río Tercero",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Defensa informó la presentación de un plan de pago y regularización de reclamos indemnizatorios.",
+      "limits": "La presentación no acredita el pago a cada reclamante.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 106",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "undef-egresos-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Matrícula y graduación de la Universidad de la Defensa Nacional",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La UNDEF informó más de 800 graduados durante el año y una matrícula superior a 9.300 estudiantes.",
+      "limits": "Los graduados del año se distinguen del acumulado histórico superior a 7.000.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 108",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "hercules-donacion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Recepción de un Hércules de transporte donado por Estados Unidos",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Fuerza Aérea recibió un C-130H mediante una donación estadounidense.",
+      "limits": "La recepción acredita la transferencia y no informa disponibilidad anual.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 95",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "fragata-instruccion-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Defensa",
+      "title": "Viaje de instrucción número 52 de la Fragata Libertad",
+      "topics": [
+        "Defensa"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La Armada desarrolló el viaje de formación de guardiamarinas con escalas que incluyeron Brasil y Estados Unidos.",
+      "limits": "Se trata de una edición del ciclo formativo preexistente.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 94",
         "Fecha de referencia": "Cierre del período anual informado",
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
