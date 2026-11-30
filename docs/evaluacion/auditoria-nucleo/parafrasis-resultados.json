@@ -1,0 +1,331 @@
+[
+ {
+  "tema": "economia",
+  "q": "¿Hay laburo en Río Grande?",
+  "got": []
+ },
+ {
+  "tema": "economia",
+  "q": "La gente no llega a fin de mes",
+  "got": []
+ },
+ {
+  "tema": "economia",
+  "q": "¿Cómo está la plata en la provincia?",
+  "got": [
+   "Tierra del Fuego · panorama general"
+  ]
+ },
+ {
+  "tema": "economia",
+  "q": "Cierran negocios en el centro de Ushuaia",
+  "got": []
+ },
+ {
+  "tema": "economia",
+  "q": "Los sueldos no alcanzan",
+  "got": [
+   "Economía, trabajo e ingresos"
+  ]
+ },
+ {
+  "tema": "economia",
+  "q": "¿Qué pasa con el consumo?",
+  "got": []
+ },
+ {
+  "tema": "industria",
+  "q": "¿Qué pasa con las fábricas?",
+  "got": [
+   "Industria y régimen de la Ley 19.640"
+  ]
+ },
+ {
+  "tema": "industria",
+  "q": "Despidos en las electrónicas",
+  "got": [
+   "Industria y régimen de la Ley 19.640"
+  ]
+ },
+ {
+  "tema": "industria",
+  "q": "¿Se termina la 19640?",
+  "got": [
+   "Industria y régimen de la Ley 19.640"
+  ]
+ },
+ {
+  "tema": "industria",
+  "q": "¿Por qué la UOM está en conflicto?",
+  "got": []
+ },
+ {
+  "tema": "industria",
+  "q": "¿Qué futuro tiene la industria fueguina?",
+  "got": [
+   "Industria y régimen de la Ley 19.640"
+  ]
+ },
+ {
+  "tema": "energia",
+  "q": "¿Qué pasa con el gas en la provincia?",
+  "got": [
+   "Energía e hidrocarburos"
+  ]
+ },
+ {
+  "tema": "energia",
+  "q": "YPF se fue de Tierra del Fuego",
+  "got": []
+ },
+ {
+  "tema": "energia",
+  "q": "¿Cuánto cobra la provincia por el petróleo?",
+  "got": [
+   "Energía e hidrocarburos"
+  ]
+ },
+ {
+  "tema": "energia",
+  "q": "Fénix y el gas offshore",
+  "got": [
+   "Energía e hidrocarburos"
+  ]
+ },
+ {
+  "tema": "educacion",
+  "q": "Los chicos pierden muchos días de clase",
+  "got": []
+ },
+ {
+  "tema": "educacion",
+  "q": "Los maestros vuelven a parar",
+  "got": [
+   "Educación"
+  ]
+ },
+ {
+  "tema": "educacion",
+  "q": "¿Cómo aprenden los pibes en las escuelas fueguinas?",
+  "got": [
+   "Educación"
+  ]
+ },
+ {
+  "tema": "educacion",
+  "q": "¿Qué pasa en la universidad?",
+  "got": [
+   "Educación"
+  ]
+ },
+ {
+  "tema": "salud",
+  "q": "No hay médicos en el hospital",
+  "got": [
+   "Salud"
+  ]
+ },
+ {
+  "tema": "salud",
+  "q": "Las guardias están colapsadas",
+  "got": [
+   "Salud"
+  ]
+ },
+ {
+  "tema": "salud",
+  "q": "La obra social provincial no paga",
+  "got": [
+   "Salud"
+  ]
+ },
+ {
+  "tema": "salud",
+  "q": "Faltan pediatras en Tolhuin",
+  "got": []
+ },
+ {
+  "tema": "estado",
+  "q": "¿Hay demasiados empleados públicos?",
+  "got": []
+ },
+ {
+  "tema": "estado",
+  "q": "¿La provincia está quebrada?",
+  "got": []
+ },
+ {
+  "tema": "estado",
+  "q": "¿Cómo están las cuentas de la provincia?",
+  "got": [
+   "Tierra del Fuego · panorama general"
+  ]
+ },
+ {
+  "tema": "estado",
+  "q": "Atraso en el pago de sueldos estatales",
+  "got": [
+   "Estado y finanzas públicas",
+   "Economía, trabajo e ingresos"
+  ]
+ },
+ {
+  "tema": "vivienda",
+  "q": "No se consigue dónde alquilar en Ushuaia",
+  "got": []
+ },
+ {
+  "tema": "vivienda",
+  "q": "Tomas de tierras en Río Grande",
+  "got": []
+ },
+ {
+  "tema": "vivienda",
+  "q": "¿Cuántas familias esperan una casa del IPV?",
+  "got": []
+ },
+ {
+  "tema": "vivienda",
+  "q": "Hay barrios sin cloacas",
+  "got": [
+   "Vivienda, suelo y servicios básicos"
+  ]
+ },
+ {
+  "tema": "social",
+  "q": "¿Cuánta gente pasa hambre en la provincia?",
+  "got": []
+ },
+ {
+  "tema": "social",
+  "q": "Los comedores están desbordados",
+  "got": [
+   "Pobreza y política social"
+  ]
+ },
+ {
+  "tema": "social",
+  "q": "¿Cómo viven los jubilados fueguinos?",
+  "got": [
+   "Pobreza y política social"
+  ]
+ },
+ {
+  "tema": "turismo",
+  "q": "¿Cómo viene la temporada?",
+  "got": [
+   "Turismo, puerto y conectividad"
+  ]
+ },
+ {
+  "tema": "turismo",
+  "q": "¿Cuántos cruceros llegan a Ushuaia?",
+  "got": [
+   "Turismo, puerto y conectividad",
+   "Ushuaia · contexto local"
+  ]
+ },
+ {
+  "tema": "turismo",
+  "q": "¿Qué pasa con los vuelos a la isla?",
+  "got": [
+   "Turismo, puerto y conectividad"
+  ]
+ },
+ {
+  "tema": "seguridad",
+  "q": "Hay muchos robos en el barrio",
+  "got": [
+   "Seguridad"
+  ]
+ },
+ {
+  "tema": "seguridad",
+  "q": "La policía no llega",
+  "got": [
+   "Seguridad"
+  ]
+ },
+ {
+  "tema": "seguridad",
+  "q": "¿Aumentó el narcotráfico?",
+  "got": [
+   "Seguridad"
+  ]
+ },
+ {
+  "tema": "politica",
+  "q": "¿Cómo quedó compuesta la Legislatura?",
+  "got": [
+   "Política, elecciones e instituciones"
+  ]
+ },
+ {
+  "tema": "politica",
+  "q": "¿Quién gobierna los municipios?",
+  "got": []
+ },
+ {
+  "tema": "politica",
+  "q": "¿Qué chances tiene LLA en 2027?",
+  "got": [
+   "Política, elecciones e instituciones"
+  ]
+ },
+ {
+  "tema": "opinion",
+  "q": "¿Qué le preocupa a la gente?",
+  "got": [
+   "Opinión pública"
+  ]
+ },
+ {
+  "tema": "opinion",
+  "q": "¿Cómo está el humor social?",
+  "got": [
+   "Opinión pública"
+  ]
+ },
+ {
+  "tema": "general",
+  "q": "Contame sobre Tierra del Fuego",
+  "got": []
+ },
+ {
+  "tema": "general",
+  "q": "¿Qué tendría que saber un funcionario que llega a la provincia?",
+  "got": []
+ },
+ {
+  "tema": "general",
+  "q": "¿Cuáles son los desafíos de Tolhuin?",
+  "got": []
+ },
+ {
+  "tema": "general",
+  "q": "Resumen de la realidad fueguina",
+  "got": []
+ },
+ {
+  "tema": "soberania",
+  "q": "¿Qué pasa con la Antártida y la base naval?",
+  "got": [
+   "Turismo, puerto y conectividad"
+  ]
+ },
+ {
+  "tema": "soberania",
+  "q": "Malvinas y Tierra del Fuego",
+  "got": []
+ },
+ {
+  "tema": "gestion_nacional",
+  "q": "¿Qué hizo el gobierno de Milei por Tierra del Fuego?",
+  "got": []
+ },
+ {
+  "tema": "gestion_nacional",
+  "q": "Medidas nacionales con impacto en la provincia",
+  "got": []
+ }
+]
