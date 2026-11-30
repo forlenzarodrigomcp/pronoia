@@ -2947,6 +2947,236 @@
         "gas-tdf-2024"
       ],
       "checked": "2026-11-30"
+    },
+    {
+      "id": "inet-consejos-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Consejos sectoriales de educación técnica",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El INET constituyó tres consejos para petróleo y gas, minería y la cadena forestoindustrial y del mueble.",
+      "limits": "La constitución de los consejos no mide inserción laboral.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cenes-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Formación docente en el CeNET",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El INET reactivó el centro nacional para la formación continua de docentes y equipos de conducción.",
+      "limits": "El capítulo no cuantifica los egresos de esta iniciativa.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "etp-privada-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Primer encuentro nacional de educación técnica de gestión privada",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El INET informó la realización del primer encuentro nacional de esta modalidad.",
+      "limits": "El encuentro acredita una instancia de articulación institucional.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cin-funcionamiento-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-06-12",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Convenio de funcionamiento universitario con el CIN",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Las autoridades acordaron un aumento de $192.000 millones para gastos de funcionamiento.",
+      "limits": "Monto nominal acordado. La ejecución requiere registros presupuestarios.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 211",
+        "Fecha de referencia": "2024-06-12",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "compras-universidades-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "aprobada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Sistemas nacionales de compras en universidades públicas",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Los decretos 1091, 1092 y 1093 de 2024 fijaron condiciones y plazos de incorporación a sistemas administrativos nacionales.",
+      "limits": "La memoria describe las reglas y no identifica el cumplimiento por universidad.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 211",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aprender-tercero-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-11-20",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Aprender 2024 en tercer grado",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "La muestra para evaluar alfabetización comprendió 105.863 estudiantes y 4.292 escuelas de las 24 jurisdicciones.",
+      "limits": "Las cifras describen la muestra y no expresan puntajes ni asistencia efectiva.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "2024-11-20",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "aprender-sec-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Evaluación nacional del último año de secundaria",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Educación informó una prueba de Lengua y Matemática dirigida al último año de más de 13.000 escuelas.",
+      "limits": "El universo convocado difiere de la participación efectiva.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "acompanar-piloto-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Piloto de evaluación formativa Acompañar",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "En octubre se probó la plataforma en cinco jurisdicciones con ítems de alfabetización para el primer ciclo.",
+      "limits": "La cobertura fue piloto.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "sinide-matricula-24",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Matrícula nominalizada en el SInIDE",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "El registro alcanzó al 90% de la matrícula de educación común en los niveles obligatorios.",
+      "limits": "El porcentaje mide registro administrativo, no asistencia.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "alimentacion-escolar-24",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2024-12-31",
+      "org": "Ministerio de Capital Humano / Secretaría de Educación",
+      "title": "Transferencia del Programa Nacional de Alimentación Escolar",
+      "topics": [
+        "Educación"
+      ],
+      "sources": [
+        "memoria2024"
+      ],
+      "summary": "Capital Humano informó el traspaso del programa a la Secretaría de Educación.",
+      "limits": "El cambio de dependencia no cuantifica raciones entregadas.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 210",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
