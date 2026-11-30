@@ -663,3 +663,5 @@ Base main verificada `61b4112519f7e0ae26263deff3735cc49ac5c0bc`, PR #62 publicad
 
 ### 30/11/2026 — Energía fueguina
 Base `7a15f76ed8c8f9f8458e289a71c75adfaa859e9f`. `56559de131297fe4d2c0db82904c785cb2706673` agrega dos fichas y tres fuentes a data/gestion-nacional.json. Participación provincial trimestral 2024 transcripta del portal EITI y cronología empresarial Fénix. Verificados los cuatro valores, las dos fechas, los temas y las referencias de fuente del catálogo. Pendientes los originales de las seis familias estadísticas solicitadas, la ampliación multisectorial y la recuperación funcional en Asistente y Actividades. Sin despliegue.
+
+- Memorias por área: educación (2024), diez fichas en data/gestion-nacional.json, commit `484c16eacdce9a2782f101253c641697dfdd5476`. Catálogo acumulado: 85. Verificados identificadores, títulos, tema, fuente y localizador de las incorporaciones. Sin prueba de interfaz ni despliegue.
