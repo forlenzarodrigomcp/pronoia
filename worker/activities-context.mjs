@@ -41,7 +41,8 @@ export function createContextCatalog(national, statisticalSeries, census) {
  return {themes,extra:{comercio:group(nationalCard('pequenos-envios-tdf')),infancia:group(nationalCard('mortalidad-infantil-2025-parcial'))}};
 }
 
-export function selectActivityContext(description,catalog){
+// Fuente estática del selector, independiente de helpers del empaquetador.
+export const contextSelectorSource=String.raw`function selectActivityContext(description,catalog){
  const text=String(description||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const rules=[
   ['economia',/\b(emprend\w*|pymes?|mipymes?|empleo|trabajo|econom\w*|producci\w*|industr\w*|comerci\w*|inversi\w*|salarios?|turis\w*)\b/],
@@ -61,10 +62,10 @@ export function selectActivityContext(description,catalog){
  if(/\b(ventas? al continente|envios? al continente|comercio electronico|exportaci\w*|comercializ\w* fuera)\b/.test(text))for(const c of catalog.extra.comercio)push(c);
  if(/\b(mortalidad infantil|salud infantil|neonat\w*)\b/.test(text))for(const c of catalog.extra.infancia)push(c);
  return {themes:themes.length?themes:['general'],cards:hits.slice(0,6)};
-}
+}`;
 
 export function renderContextualActivityScript(catalog){
  const serialized=JSON.stringify(catalog).replace(/</g,'\\u003c');
  const question=JSON.stringify(contextualQuestion).replace(/</g,'\\u003c');
- return '(()=>{const button=document.getElementById("act-context");if(!button)return;const catalog='+serialized+';const select='+selectActivityContext.toString()+';const question='+question+';button.addEventListener("click",()=>{const description=document.getElementById("act-description").value;const status=document.getElementById("act-status");if(description.trim().length<12){status.textContent="Describí la actividad en dos o tres oraciones.";return;}if(typeof setAssistantContext!=="function"){status.textContent="El asistente no está disponible.";return;}const evidence=document.getElementById("act-evidence");if(evidence)evidence.hidden=true;const context=select(description,catalog);const body="Descripción aportada por el usuario:\\n"+description;const referenceText=body+"\\n\\nCONTEXTO ESENCIAL (antecedentes, no hechos de la actividad)\\n"+(context.cards.length?context.cards.map(c=>c.title+"\\n"+c.body).join("\\n\\n"):"No hay contexto general seleccionado. Consultá fuentes pertinentes si tenés acceso; no rellenes con detalles marginales.")+"\\n\\nBiblioteca PRONOIA (solo si tenés conexión autorizada a GitHub): forlenzarodrigomcp/pronoia, rama main. No supongas acceso; si no está disponible, usá las fuentes citadas o reconocé el faltante.";if(setAssistantContext({title:"Preparación de actividades",label:"Contexto esencial",body,referenceText,sourceId:"actividades-locales"},question))status.textContent="Ficha contextual preparada. Revisala y abrila en ChatGPT.";});})();';
+ return '(()=>{const button=document.getElementById("act-context");if(!button)return;const catalog='+serialized+';const select='+contextSelectorSource+';const question='+question+';button.addEventListener("click",()=>{const description=document.getElementById("act-description").value;const status=document.getElementById("act-status");if(description.trim().length<12){status.textContent="Describí la actividad en dos o tres oraciones.";return;}if(typeof setAssistantContext!=="function"){status.textContent="El asistente no está disponible.";return;}const evidence=document.getElementById("act-evidence");if(evidence)evidence.hidden=true;const context=select(description,catalog);const body="Descripción aportada por el usuario:\\n"+description;const referenceText=body+"\\n\\nCONTEXTO ESENCIAL (antecedentes, no hechos de la actividad)\\n"+(context.cards.length?context.cards.map(c=>c.title+"\\n"+c.body).join("\\n\\n"):"No hay contexto general seleccionado. Consultá fuentes pertinentes si tenés acceso; no rellenes con detalles marginales.")+"\\n\\nBiblioteca PRONOIA (solo si tenés conexión autorizada a GitHub): forlenzarodrigomcp/pronoia, rama main. No supongas acceso; si no está disponible, usá las fuentes citadas o reconocé el faltante.";if(setAssistantContext({title:"Preparación de actividades",label:"Contexto esencial",body,referenceText,sourceId:"actividades-locales"},question))status.textContent="Ficha contextual preparada. Revisala y abrila en ChatGPT.";});})();';
 }
