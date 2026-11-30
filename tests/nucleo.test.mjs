@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {nucleo} from '../worker/documental/nucleo.mjs';
+import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
+import {serve} from '../worker/serve.mjs';
+
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const core=JSON.parse(read('data/nucleo-pronoia.json'));
+const entries=[core.provincia,...core.areas,...core.localidades];
+
+// Entorno mínimo: el núcleo lee sus datos del bloque JSON de la página.
+function load(extra={}){
+ const box={window:{},document:{getElementById:id=>id==='pronoia-nucleo'?{textContent:JSON.stringify(core)}:null},...extra};
+ vm.createContext(box);vm.runInContext(nucleo,box);return box;
+}
+const pc=load().window.pronoiaCore;
+const labels=(q,o)=>Array.from(pc.context(q,o),c=>c.label);
+
+test('Núcleo: cada cifra proviene del material ya publicado en PRONOIA',()=>{
+ const html=read('index.html').replace(/<script type="application\/json"[\s\S]*?<\/script>/g,' ').replace(/<[^>]+>/g,' ');
+ const fmt=(v,d=1)=>new Intl.NumberFormat('es-AR',{maximumFractionDigits:d}).format(v);
+ const derived=[];
+ // Series estadísticas: valores tal como se publican y en millones redondeados a la centena.
+ for(const g of JSON.parse(read('data/series-estadisticas-tdf.json')))for(const s of g.series)for(const v of s.values)if(Number.isFinite(v))derived.push(fmt(v,2),fmt(Math.round(v/1e8)*100,0));
+ // Censo 2022: sumas de numeradores y denominadores por departamento (mismo método que el visor censal).
+ const census=JSON.parse(read('data/censo2022-tdf.json'));
+ for(const dep of ['Ushuaia','Río Grande','Tolhuin',null]){
+  const feats=census.features.filter(f=>!dep||f.department===dep);
+  for(const d of census.indicators){
+   const valid=feats.map(f=>f.stats?.[d.table]).filter(t=>t&&Number.isFinite(t[d.n])&&(d.d===null||Number.isFinite(t[d.d])&&t[d.d]>0));
+   const n=valid.reduce((a,t)=>a+t[d.n],0);
+   derived.push(d.d===null?fmt(n,0):fmt(100*n/valid.reduce((a,t)=>a+t[d.d],0)));
+  }
+ }
+ const corpus=[html,read('data/gestion-nacional.json'),read('data/normativa-tdf.json'),...derived].join(' ').replace(/\s+/g,' ');
+ const missing=[];
+ for(const e of entries)for(const line of [].concat(e.texto,e.fuentes||[]))for(const m of line.matchAll(/\d[\d.,]*\d|\d/g))if(!corpus.includes(m[0]))missing.push(m[0]+' en «'+line.slice(0,60)+'…»');
+ assert.deepEqual(missing,[]);
+});
+
+test('Núcleo: breve, con fuentes y sin detalle micro',()=>{
+ for(const e of entries){
+  const text=[].concat(e.texto).join('\n');
+  assert.ok(text.length<=1400,e.id+': '+text.length+' caracteres');
+  if(e.titulo)assert.ok(e.fuentes,e.id+' sin fuentes');
+  assert.doesNotMatch(text,/mesa \d|radio 94|circuito \d|https?:/i,e.id);
+ }
+ assert.ok(core.areas.length>=10&&core.areas.length<=14);
+});
+
+test('Núcleo: el tema decide el panorama, no las palabras sueltas',()=>{
+ const cases=[
+  ['¿Cómo está la educación en Tierra del Fuego?',['Educación']],
+  ['Visité la Escuela 2 de Río Grande para hablar de alfabetización',['Educación','Río Grande · contexto local']],
+  ['¿Cómo evolucionó el empleo público provincial?',['Estado y finanzas públicas']],
+  ['Datos de cobertura sanitaria y OSEF',['Salud']],
+  ['¿Qué pasa con la producción de petróleo y gas?',['Energía e hidrocarburos']],
+  ['Visita a la planta de Newsan en Río Grande',['Industria y régimen de la Ley 19.640','Río Grande · contexto local']],
+  ['Quiero un análisis del déficit habitacional en Ushuaia',['Vivienda, suelo y servicios básicos','Ushuaia · contexto local']],
+  ['¿Cuáles son los principales problemas de la provincia?',['Tierra del Fuego · panorama general']],
+  ['¿Cómo le fue a La Libertad Avanza en las elecciones 2025?',['Política, elecciones e instituciones']],
+  ['¿Qué preocupa a los fueguinos según las encuestas?',['Opinión pública']]
+ ];
+ for(const [q,want] of cases)assert.deepEqual(labels(q,{places:true}),want,q);
+ // Un barrio no desplaza el tema: el panorama temático va primero y el barrio solo ubica la ciudad.
+ assert.deepEqual(labels('Inseguridad en Margen Sur: reunión con vecinos',{places:true}),['Seguridad','Río Grande · contexto local']);
+ // Sin tema reconocido no se fuerza contexto.
+ for(const q of ['Reunión de trabajo con el equipo de prensa','Los gastos de la llamada de ayer','¿Quién fundó Ushuaia?','Armamos la hoja de ruta del bloque para las elecciones primarias'])
+  assert.ok(!labels(q).some(l=>/Educación|Turismo|Estado/.test(l)),q);
+ // Como máximo dos áreas.
+ assert.ok(labels('Educación, salud, vivienda, seguridad y empleo en Río Grande').filter(l=>!/contexto local/.test(l)).length<=2);
+});
+
+test('Núcleo: solo un identificador exacto habilita el detalle automático',()=>{
+ for(const q of ['¿Qué dice la ley 1071?','Ley N° 19.640','Resultados de la mesa 345','Radio 940070101','Calles del circuito 00101','Decreto 333/2025'])assert.equal(pc.explicit(q),true,q);
+ for(const q of ['Mesa de trabajo con docentes','¿Qué leyes de vivienda hay?','Situación de la educación','Reunión en la escuela 2'])assert.equal(pc.explicit(q),false,q);
+});
+
+test('Asistente: panorama del tema, detalle sin marcar y consulta breve',()=>{
+ const nodes=new Map(),node=()=>({hidden:false,textContent:'',value:'',append(){},replaceChildren(){},focus(){}});
+ const byId=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
+ const library=[{title:'Educación',label:'Paros docentes por escuela',body:'detalle',referenceText:'Detalle micro\nSección de Pronoia: #educación',sourceId:'agenda-fueguina'}];
+ const box=load({byId,make:()=>node(),document:{getElementById:id=>id==='pronoia-nucleo'?{textContent:JSON.stringify(core)}:null,createElement:node},
+  findResearch(){},prepareResearchPacket(){},researchQuestion:{value:''},researchSources:node(),researchResults:node(),packet:{value:''},
+  researchMatches:[],researchSelected:new Set(),preparedQuestion:'',researchPacketSnapshot:'',mapResearchContext:null,contextQuestion:'',
+  clearMapResearchContext(){},resolveAssistantItem:r=>r,researchReference:r=>r.referenceText,
+  searchAssistantSources:()=>library});
+ box.researchQuestion.value='¿Cómo está la educación en la provincia?';
+ box.findResearch();
+ assert.equal(box.researchMatches.length,2);
+ assert.equal(box.researchSelected.size,1);
+ const p=box.packet.value;
+ assert.match(p,/^PREGUNTA\n¿Cómo está la educación en la provincia\?\n\nCÓMO RESPONDER\n/);
+ assert.match(p,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\nMatrícula/);
+ assert.doesNotMatch(p,/Detalle micro|ANTECEDENTES ESPECÍFICOS/);
+ assert.ok(p.length<3500,'Consulta extensa: '+p.length);
+ // El usuario marca un antecedente de detalle: se suma sin enlaces internos.
+ box.researchSelected.add(box.researchMatches[1]);box.prepareResearchPacket();
+ assert.match(box.packet.value,/ANTECEDENTES ESPECÍFICOS ELEGIDOS\nFUENTE 1\nDetalle micro$/);
+ // Un identificador exacto trae el documento pedido, marcado y sin panorama.
+ box.researchQuestion.value='¿Qué dice la ley 1018?';box.findResearch();
+ assert.equal(box.researchSelected.size,1);
+ assert.doesNotMatch(box.packet.value,/CONOCIMIENTO DE BASE/);
+ // Sin tema ni documentos, la consulta sigue siendo útil.
+ box.searchAssistantSources=()=>[];box.researchQuestion.value='¿Quién fundó Ushuaia?';box.findResearch();
+ assert.match(box.packet.value,/PRONOIA no tiene un panorama cargado para esta pregunta/);
+});
+
+test('Actividades: consigna breve, panorama del tema y del lugar, relato literal',()=>{
+ const description='Mañana visito una escuela de Tolhuin con el equipo directivo para hablar de alfabetización. Algunos padres dicen que nadie los escucha.';
+ const r=pc.activity(description,[]);
+ assert.match(r.question,/ficha de dos páginas/);
+ assert.match(r.question,/PÁGINA 1 · INFORMACIÓN[\s\S]*PÁGINA 2 · COMUNICACIÓN/);
+ assert.match(r.question,/cierre constructivo, sin prometer lo que no está confirmado/);
+ assert.match(r.question,/Borrador para publicar después de la actividad/);
+ assert.match(r.question,/Si no consta que el dirigente participó, no digas que estuvo/);
+ assert.ok(r.question.length<1500,'Consigna extensa: '+r.question.length);
+ assert.ok(r.referenceText.includes(description));
+ assert.deepEqual(Array.from(r.context.cards,c=>c.label),['Educación','Tolhuin · contexto local']);
+ assert.match(r.referenceText,/percepciones, no hechos comprobados/);
+ assert.doesNotMatch(r.referenceText,/ANTECEDENTES ESPECÍFICOS/);
+ assert.match(pc.activity(description,['Ficha elegida']).referenceText,/ANTECEDENTES ESPECÍFICOS ELEGIDOS POR EL USUARIO\nFicha elegida$/);
+ assert.match(pc.activity('Reunión de trabajo con el equipo para organizar la semana.').referenceText,/PRONOIA no tiene un panorama cargado/);
+});
+
+test('Creador: redactar no es investigar; el contexto solo se suma a pedido',()=>{
+ const material='Corregí: En el día de hoy se procedió a realizar la apertura del centro, dijo Juan Pérez.';
+ const plain=pc.creator('Libre',material);
+ assert.ok(plain.includes(material));
+ assert.doesNotMatch(plain,/CONTEXTO DE PRONOIA|Matrícula|Censo/);
+ assert.match(plain,/cambiá solo lo indispensable/);
+ assert.ok(plain.length<2000,'Consigna extensa: '+plain.length);
+ const base=pc.context('Gacetilla sobre el empleo industrial');
+ const enriched=pc.creator('Gacetilla de prensa','Gacetilla sobre el empleo industrial',base,[]);
+ assert.match(enriched,/CONTEXTO DE PRONOIA \(opcional: usá un dato solo si mejora el texto/);
+ assert.match(enriched,/Industria y régimen de la Ley 19\.640/);
+ assert.equal(pc.creator('Libre','   '),'');
+});
+
+test('Núcleo: datos como bloque JSON no ejecutable y CSP sin cambios de política',async()=>{
+ const html=renderContextBudget('<html><body></body></html>',{x:'</script><script>alert(1)</script>'});
+ assert.match(html,/<script type="application\/json" id="pronoia-nucleo">\{"x":"\\u003c\/script>\\u003cscript>alert\(1\)\\u003c\/script>"\}<\/script>/);
+ assert.ok(html.includes('<script>'+contextScript+'</script>'));
+ assert.doesNotThrow(()=>new vm.Script(contextScript));
+ const csp=(await serve(new Request('https://example.invalid/'),{},html)).headers.get('Content-Security-Policy');
+ assert.ok(csp.includes("'sha256-"+createHash('sha256').update(contextScript).digest('base64')+"'"));
+ assert.doesNotMatch(csp,/script-src[^;]*unsafe-inline/);
+ assert.match(csp,/connect-src 'none'/);
+});

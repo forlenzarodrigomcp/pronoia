@@ -4,7 +4,6 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
 import {serve} from '../worker/serve.mjs';
-import {institutionalContext} from '../worker/documental/institutional-context.mjs';
 function sandbox(overrides={}){
  const fake=[
   {page:{id:'legislativo'},body:'biblioteca completa'},
@@ -39,8 +38,10 @@ test('Contexto: presupuesto de evidencia completa, deduplicación y preservació
  assert.equal(box.researchReference({referenceText:'Dato\nFuente: A\nFuente: A'}),'Dato\nFuente: A');
  const original='material del usuario '+ 'm'.repeat(16000);
  const prompt=box.creatorPrompt('Libre',original,records.map(r=>r.s));
- assert.ok(prompt.startsWith(original));
- assert.ok(prompt.length<original.length+6000);
+ // El Creador conserva el material literal y no suma documentos por su cuenta.
+ assert.ok(prompt.includes(original));
+ assert.ok(!prompt.includes('BBBB'));
+ assert.ok(prompt.length<original.length+2000);
 });
 test('Contexto: script estático válido y CSP exacta',async()=>{
  const html=renderContextBudget('<html><body></body></html>');
@@ -72,7 +73,7 @@ test('Contexto: no elimina filas de datos repetidas ni modifica material del usu
  const ref='Indicador | Cantidad\nA | 0\nA | 0\nFuente: A\nFuente: A';
  assert.equal(box.researchReference({referenceText:ref}),'Indicador | Cantidad\nA | 0\nA | 0\nFuente: A');
  const text='Texto literal\nFUENTE 1\nNo modificar\n'+'X'.repeat(24000);
- assert.ok(box.creatorPrompt('Libre',text,['Documento']).startsWith(text));
+ assert.ok(box.creatorPrompt('Libre',text,['Documento']).includes(text));
 });
 test('Contexto: no confunde reunión de trabajo con mesa electoral',()=>{
  const box=sandbox();
@@ -117,25 +118,6 @@ test('Contexto v3: conserva material íntegro y permite documentos completos en 
  const box=sandbox(),r={s:'x'.repeat(5500)};
  assert.equal(box.pronoiaCompactEvidence([r],'Consulta breve',r=>r.s).length,0);
  assert.equal(box.pronoiaCompactEvidence([r],'Comparación histórica',r=>r.s).length,1);
-});
-
-test('Contexto v3: edición textual no añade documentos y conserva material literal y criterio activo',()=>{
- const box=sandbox();
- box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[
-  {recordId:'e01',label:'Edición mínima',body:'Criterio editado por usuario'},
-  {recordId:'e04',label:'Gacetilla informativa',body:'Regla de prensa'},
-  {recordId:'e11',label:'Copy breve',body:'Regla de redes'}
- ]}]]);
- const material='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal.';
- const prompt=box.creatorPrompt('Libre',material,['Dato documental innecesario']);
- assert.ok(prompt.includes(material));
- assert.match(prompt,/Criterio editado por usuario/);
- assert.doesNotMatch(prompt,/Dato documental innecesario|Regla de prensa|Regla de redes/);
- assert.ok(prompt.length<1500);
- const enriched=box.creatorPrompt('Gacetilla de prensa','Corregí y verificá los datos de este texto.',['Fuente relevante']);
- assert.match(enriched,/Fuente relevante/);
- assert.match(enriched,/Regla de prensa/);
- assert.doesNotMatch(enriched,/Regla de redes/);
 });
 
 test('Contexto: identifica el objeto de un precio y no lo confunde con indicadores generales',()=>{
@@ -186,66 +168,6 @@ test('Contexto: identifica memorias anuales solicitadas sin añadir otros años 
 });
 
 
-// Contrato condensado del Creador (con biblioteca): una sola vez en textos nuevos; las ediciones no agregan atribuciones.
-const creatorContract=/Uso institucional \(La Libertad Avanza, Tierra del Fuego\): distinguí lo que hizo la gestión nacional, el protagonista \(solo lo que figura en el material\) y otros gobiernos, con organismo y fecha\. No presentes medidas de terceros como propias ni adaptes el mensaje a perfiles u opiniones de personas\./g;
-test('Atribución institucional: editor con y sin biblioteca conserva el contrato una sola vez',()=>{
- const box=sandbox();
- const original='Corregí esta frase sin cambiar el sentido.';
- const count=text=>text.split(institutionalContext).length-1;
- // Sin biblioteca se conserva el armado anterior.
- assert.equal(count(box.creatorPrompt('Libre',original,[])),1);
- box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
- const edit=box.creatorPrompt('Libre',original,[]);
- assert.ok(edit.includes(original));
- assert.match(edit,/no agregues hechos, atribuciones ni declaraciones/);
- assert.equal(count(edit),0);
- const fresh=box.creatorPrompt('Publicación para redes','Escribí un copy sobre la temporada de invierno.',[]);
- assert.equal(fresh.match(creatorContract).length,1);
- assert.equal(count(fresh),0);
- assert.equal(box.creatorPrompt('Libre','   ',[]),'');
-});
-
-// Contrato institucional condensado del Asistente: mismos principios, una sola vez.
-const assistantContract=/Uso institucional \(La Libertad Avanza, Tierra del Fuego\): distinguí lo que hizo la gestión nacional, el dirigente o su bloque y otros gobiernos, con organismo, fecha y estado \(anuncio, vigente o con resultados\)\. No presentes medidas de terceros como propias, no elijas evidencia por afinidad política ni adaptes mensajes a perfiles de personas\./g;
-test('Atribución institucional: investigación sin coincidencias mantiene límites y contrato una sola vez',()=>{
- const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
- const box=sandbox({
-  researchMatches:[],preparedQuestion:'Consulta sin fuente local',researchPacketSnapshot:'',
-  byId,findResearch(){box.packet.value='PREGUNTA\n'+box.preparedQuestion+'\n\nSin evidencia local recuperada.';}
- });
- box.findResearch();
- assert.match(box.packet.value,/PRONOIA no tiene antecedentes para esta pregunta\. Respondé con fuentes oficiales citadas o indicá que no hay información disponible\./);
- assert.match(box.packet.value,/buscá la versión más reciente en fuentes oficiales/);
- assert.equal(box.packet.value.match(assistantContract).length,1);
- assert.equal(box.packet.value.includes(institutionalContext),false);
- assert.equal(box.researchPacketSnapshot,box.packet.value);
- byId('research-find').onclick();
- assert.equal(box.packet.value.match(assistantContract).length,1);
-});
-
-test('Atribución institucional: investigación y actividad no duplican instrucciones ni inventan fuentes',()=>{
- const item={sourceId:'actividades-locales',label:'Ficha de dos páginas',referenceText:'Relato aportado por el usuario'};
- const nodes=new Map(),byId=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)};
- const box=sandbox({
-  researchMatches:[item],researchSelected:new Set([item]),resolveAssistantItem:r=>r,
-  mapResearchContext:item,preparedQuestion:'Consulta de actividad. '+institutionalContext,
-  researchPacketSnapshot:'',assistantSources:new Map(),byId
- });
- // Actividades conserva su armado y su contrato sin cambios.
- box.prepareResearchPacket();
- assert.equal(box.packet.value.split(institutionalContext).length-1,1);
- assert.ok(box.packet.value.includes(item.referenceText));
- assert.equal(assistantContract.test(box.packet.value),false);assistantContract.lastIndex=0;
- box.mapResearchContext=null;
- box.preparedQuestion='¿Qué antecedentes documentados existen?';
- box.prepareResearchPacket();
- assert.equal(box.packet.value.match(assistantContract).length,1);
- assert.ok(box.packet.value.includes('FUENTE 1\nRelato aportado por el usuario'));
- box.researchSelected.clear();
- box.prepareResearchPacket();
- assert.equal(box.packet.value,'');
-});
-
 test('Intención documental: distingue medidas, discursos solicitados y exclusiones explícitas',()=>{
  const box=sandbox();
  const measure={sourceId:'gestion-nacional',recordId:'m',documentKind:'medida',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Programa nacional de alfabetización',body:'Medida nacional aprobada de alfabetización y educación.',referenceText:'Programa nacional de alfabetización'};
@@ -260,26 +182,6 @@ test('Intención documental: distingue medidas, discursos solicitados y exclusio
  assert.ok(!ids('Programa nacional de alfabetización sin discursos').includes('d'));
  assert.ok(!ids('Alfabetización','activity').includes('d'));
  assert.ok(ids('Discurso sobre alfabetización','activity').includes('d'));
-});
-
-test('Integración editorial: transformaciones literales no incorporan evidencia ajena',()=>{
- const box=sandbox();
- box.assistantSources=new Map([['conocimiento-pronoia',{search:()=>[]}]]);
- const cases=[
-  'Corregí sin agregar información: Se realizó una reunion tecnica sobre el expediente.',
-  'Resumí este comunicado en dos oraciones: Se revisó un expediente. No se tomó una decisión.',
-  'Corregí esta frase sin cambiar las cifras: Se atendieron 20 solicitudes, de las cuales 5 siguen pendientes.',
-  'Pasá a un lenguaje claro: El proyecto fue presentado y su sanción no está acreditada.',
-  'Prepará una síntesis informativa de la siguiente actividad: Se realizó una reunión de trabajo. No se informaron asistentes.',
-  'Corregí: El equipo verificó los datos.'
- ];
- for(const material of cases){
-  const prompt=box.creatorPrompt('Libre',material,['EVIDENCIA AJENA']);
-  assert.ok(prompt.includes(material),material);
-  assert.ok(!prompt.includes('EVIDENCIA AJENA'),material);
- }
- const enrichment='Corregí y verificá el nombre del instrumento: Decreto 695/2024.';
- assert.ok(box.creatorPrompt('Libre',enrichment,['EVIDENCIA PERTINENTE']).includes('EVIDENCIA PERTINENTE'));
 });
 
 test('Identidad normativa: calificadores de incertidumbre no habilitan coincidencias temáticas',()=>{
