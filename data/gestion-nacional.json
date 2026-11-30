@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "verified": "2026-11-28",
+  "verified": "2026-11-30",
   "topics": [
     "Economía",
     "Inflación",
@@ -723,7 +723,7 @@
       "title": "Mercado de trabajo EPH, segundo trimestre 2026",
       "org": "INDEC",
       "role": "Informe técnico, cuadro 3.2 p.18",
-      "url": "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf#page=18",
       "checked": "2026-11-29"
     },
     {
@@ -2411,7 +2411,8 @@
       "details": {
         "Período": "Octubre de 2026 y acumulado enero-octubre",
         "Unidad": "Millones de pesos corrientes; porcentaje del PIB",
-        "Publicación": "16/11/2026"
+        "Publicación": "16/11/2026",
+        "Período y universo": "Octubre de 2026 y acumulado enero-octubre · Resultado fiscal del SPN a octubre de 2026"
       },
       "related": [
         "fiscal-spn-2025",
@@ -2440,7 +2441,9 @@
       "details": {
         "Universo": "Sexto grado de primaria; alrededor de 750.000 estudiantes en más de 20.000 escuelas, según comunicado",
         "Publicación": "30/06/2026",
-        "Participación": "84% de estudiantes y 95% de escuelas según comunicado"
+        "Participación": "84% de estudiantes y 95% de escuelas según comunicado",
+        "Período y universo": "2025 · Sexto grado de primaria; alrededor de 750.000 estudiantes en más de 20.000 escuelas, según comunicado",
+        "Unidad": "Porcentaje y puntos porcentuales"
       },
       "related": [
         "alfabetizacion-2024"
@@ -2467,7 +2470,8 @@
       "details": {
         "Unidad": "Defunciones antes del primer año por 1.000 nacidos vivos",
         "Período": "2025 vs. 2024",
-        "Estado": "Preliminar al 04/11/2026"
+        "Estado": "Preliminar al 04/11/2026",
+        "Período y universo": "2025 vs. 2024 · Mortalidad infantil 2025: datos parciales"
       },
       "checked": "2026-11-29"
     },
@@ -2549,7 +2553,8 @@
       "limits": "Saldo exportaciones menos importaciones de energía; no equivale a producción, inversión o balance comercial total. No identifica efecto causal ni participación exclusiva de una gestión.",
       "details": {
         "Período": "Enero-diciembre 2024",
-        "Unidad": "Millones de USD"
+        "Unidad": "Millones de USD",
+        "Período y universo": "Enero-diciembre 2024 · Balanza comercial energética 2024"
       },
       "checked": "2026-11-29"
     },
@@ -2573,7 +2578,8 @@
       "limits": "Corte de nueve meses; no comparar como crecimiento anual contra año completo. No mide causalidad ni desempeño específico de Tierra del Fuego.",
       "details": {
         "Período": "Enero-septiembre 2026",
-        "Unidad": "Millones de USD"
+        "Unidad": "Millones de USD",
+        "Período y universo": "Enero-septiembre 2026 · Balanza comercial energética a septiembre de 2026"
       },
       "related": [
         "balanza-energetica-2024"
@@ -2626,7 +2632,10 @@
       "details": {
         "Período": "Segundo trimestre 2026",
         "Denominadores": "Actividad y empleo: población total; desocupación y subocupación: población económicamente activa",
-        "Fuente": "INDEC, cuadro 3.2, p.18; cotejo visual"
+        "Fuente": "INDEC, cuadro 3.2, p.18; cotejo visual",
+        "Vínculo con Tierra del Fuego": "Aglomerado Ushuaia–Río Grande.",
+        "Período y universo": "Segundo trimestre 2026 · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+        "Unidad": "Porcentaje"
       },
       "related": [
         "empleo-serie"
@@ -2894,7 +2903,9 @@
         "Universo": "Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur",
         "Período": "Enero-diciembre 2025",
         "Unidad": "Millones de USD corrientes",
-        "Fuente": "INDEC, cuadro 1 y página 12, contrastada visualmente"
+        "Fuente": "INDEC, cuadro 1 y página 12, contrastada visualmente",
+        "Vínculo con Tierra del Fuego": "Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+        "Período y universo": "Enero-diciembre 2025 · Exportaciones de bienes atribuidas a Tierra del Fuego, Antártida e Islas del Atlántico Sur"
       },
       "checked": "2026-11-29"
     },
@@ -2917,7 +2928,9 @@
       "limits": "La fuente contabiliza al Estado Nacional por separado. La participación depende del volumen del país y no permite inferir la variación del volumen provincial ni la producción de un yacimiento.",
       "details": {
         "Unidad": "Porcentaje de la producción nacional de gas del trimestre",
-        "Ámbito": "Jurisdicción Tierra del Fuego"
+        "Ámbito": "Jurisdicción Tierra del Fuego",
+        "Vínculo con Tierra del Fuego": "Jurisdicción Tierra del Fuego",
+        "Período y universo": "2024 · Participación fueguina en la producción argentina de gas, 2024"
       },
       "checked": "2026-11-30"
     },
@@ -2941,7 +2954,8 @@
       "limits": "La puesta en marcha ocurrió durante la presidencia de Milei. La decisión de invertir es anterior y las fuentes no cuantifican aquí la extracción efectiva de cada trimestre.",
       "details": {
         "Estado": "Inicio operativo informado por la empresa",
-        "Autoría": "Proyecto empresarial"
+        "Autoría": "Proyecto empresarial",
+        "Vínculo con Tierra del Fuego": "Yacimiento frente a la costa fueguina."
       },
       "related": [
         "gas-tdf-2024"
@@ -3151,7 +3165,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Capital Humano / Secretaría de Educación, pág. 212",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Matrícula nominalizada en el SInIDE",
+        "Unidad": "Porcentaje de matrícula"
       },
       "checked": "2026-11-30"
     },
@@ -3658,7 +3674,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 151",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Actividad federal en procedimientos antidrogas",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -3819,7 +3837,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 162",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Ofrecimientos del Programa Nacional de Recompensas",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -3865,7 +3885,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Seguridad Nacional, pág. 167",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Denuncias recibidas por la Línea 134",
+        "Unidad": "Denuncias y variación porcentual"
       },
       "checked": "2026-11-30"
     },
@@ -4049,7 +4071,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Salud, pág. 189",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Certificados únicos oncopediátricos emitidos",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -4325,7 +4349,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Desregulación y Transformación del Estado (cartera informante), pág. 292–293",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Presentaciones en el portal Reportá la Burocracia",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -4371,7 +4397,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 197",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Población penitenciaria bajo régimen de alto riesgo",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -4447,7 +4475,7 @@
     {
       "id": "metan-25",
       "scope": "nacional",
-      "kind": "medida",
+      "kind": "documento",
       "status": "documento",
       "date": "2025-12-31",
       "org": "Ministerio de Seguridad Nacional",
@@ -4555,7 +4583,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 205–207",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Fiscalización de operadores de precursores químicos",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -4762,7 +4792,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Salud, pág. 233",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Séptimo estudio sobre consumo de sustancias en estudiantes secundarios",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -4877,7 +4909,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Niñez, Adolescencia y Familia, pág. 252",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Reparación económica RENNYA en diciembre",
+        "Unidad": "Titulares y pesos corrientes"
       },
       "checked": "2026-11-30"
     },
@@ -5176,7 +5210,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Capital Humano / Secretaría de Educación, pág. 261",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2025 · Adjudicación de Progresar, Manuel Belgrano y vouchers educativos",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
@@ -5429,7 +5465,9 @@
       "details": {
         "Fuente y localización": "Memoria del estado de la Nación 2024, Ministerio de Defensa, pág. 108",
         "Fecha de referencia": "Cierre del período anual informado",
-        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso",
+        "Período y universo": "2024 · Matrícula y graduación de la Universidad de la Defensa Nacional",
+        "Unidad": "Cantidad, según el universo indicado"
       },
       "checked": "2026-11-30"
     },
