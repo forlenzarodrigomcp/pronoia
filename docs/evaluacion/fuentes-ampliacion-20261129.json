@@ -172,5 +172,46 @@
     ],
     "limits": "Estimaciones muestrales, no municipios individuales; no inferir significación estadística ni causalidad. Transcripción de cuadro publicado, no procesamiento de microdatos."
   },
-  "next": "Descargar originales en entorno con acceso a red, verificar licencia y hash SHA-256, inspeccionar encabezados, cobertura, unidades y celdas suprimidas, filtrar códigos oficiales de TDF, conservar nulos, no sumar agregados con desagregaciones. Integrar con proveedor existente y QA dirigida."
+  "next": "Descargar originales en entorno con acceso a red, verificar licencia y hash SHA-256, inspeccionar encabezados, cobertura, unidades y celdas suprimidas, filtrar códigos oficiales de TDF, conservar nulos, no sumar agregados con desagregaciones. Integrar con proveedor existente y QA dirigida.",
+  "extracts": [
+    {
+      "id": "opex-tdf-2025-publicacion",
+      "source": "https://www.indec.gob.ar/uploads/informesdeprensa/opex_03_26929F77A2CA.pdf",
+      "table": "Cuadro 1 y página 12, cotejo visual",
+      "period": "2025",
+      "geography": "Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+      "universe": "Exportaciones de bienes según origen provincial",
+      "unit": "millones de USD corrientes",
+      "status": "provisorio",
+      "total": 490,
+      "year_on_year_pct": 18.2,
+      "share_national_pct": 0.6,
+      "share_patagonia_pct": 3.9,
+      "categories": [
+        {
+          "name": "Combustibles y energía",
+          "value": 351,
+          "year_on_year_pct": 17.2,
+          "share_total_pct": 71.6
+        },
+        {
+          "name": "Productos primarios",
+          "value": 74,
+          "year_on_year_pct": 23.6
+        },
+        {
+          "name": "Manufacturas de origen industrial",
+          "value": 44,
+          "year_on_year_pct": 0.6
+        },
+        {
+          "name": "Manufacturas de origen agropecuario",
+          "value": 22,
+          "year_on_year_pct": 79.2
+        }
+      ],
+      "crude_oil": 249,
+      "notes": "Valores publicados redondeados: los cuatro rubros suman 491, no 490. No ajustar ni recalcular el total; no confundir con ventas al continente o servicios. Extracción de informe, no procesamiento de microdatos."
+    }
+  ]
 }
