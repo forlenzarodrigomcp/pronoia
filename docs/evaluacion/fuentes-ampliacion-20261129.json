@@ -1,0 +1,176 @@
+{
+  "checked": "2026-11-29",
+  "scope": "Inventario de adquisición de fuentes públicas. No implica descarga, licencia verificada ni integración.",
+  "datasets": [
+    {
+      "id": "oede-depto-total",
+      "org": "OEDE",
+      "subject": "Empleo asalariado registrado privado y remuneraciones",
+      "geography": "departamento",
+      "period": "2019 en adelante; publicación nov. 2026",
+      "landing": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales",
+      "download": "https://www.argentina.gob.ar/sites/default/files/departamento_serie_empleo_remuneraciones_4.xlsx",
+      "format": "xlsx",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "oede-depto-sector",
+      "org": "OEDE",
+      "subject": "Empleo y remuneraciones por actividad",
+      "geography": "departamento × sector",
+      "period": "2019 en adelante; publicación nov. 2026",
+      "landing": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales",
+      "download": "https://www.argentina.gob.ar/sites/default/files/departamento_series_empleo_y_salarios_mensual_sector_2.csv",
+      "format": "csv",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "oede-depto-tamano",
+      "org": "OEDE",
+      "subject": "Empleo y remuneraciones por tamaño de firma",
+      "geography": "departamento × tamaño",
+      "period": "2019 en adelante; publicación nov. 2026",
+      "landing": "https://www.argentina.gob.ar/trabajo/estadisticas/oede-estadisticas-provinciales",
+      "download": "https://www.argentina.gob.ar/sites/default/files/departamento_series_empleo_y_salarios_mensual_tam_2.csv",
+      "format": "csv",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "cep-establecimientos",
+      "org": "CEP XXI",
+      "subject": "Establecimientos productivos y empleo por actividad",
+      "geography": "departamento × CLAE",
+      "period": "Corte a confirmar con original",
+      "landing": "https://www.datos.gob.ar/is/dataset/produccion-distribucion-geografica-establecimientos-productivos",
+      "download": null,
+      "format": "csv",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "ipiec-mipyme",
+      "org": "IPIEC",
+      "subject": "Relevamiento de MiPyMEs",
+      "geography": "provincia; desagregación según informe",
+      "period": "tercer trimestre 2024, publicación 30/04/2025",
+      "landing": "https://ipiec.tierradelfuego.gob.ar/presentamos-el-informe-final-del-relevamiento-mipymes-tierra-del-fuego-2024/",
+      "download": null,
+      "format": "informe",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "ipiec-pep",
+      "org": "IPIEC",
+      "subject": "Panorama Económico Provincial",
+      "geography": "según cada indicador",
+      "period": "edición 8, 28/05/2026",
+      "landing": "https://ipiec.tierradelfuego.gob.ar/category/pep-panorama-economico-provincial/",
+      "download": null,
+      "format": "informe",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "indec-opex",
+      "org": "INDEC",
+      "subject": "Origen provincial de las exportaciones",
+      "geography": "provincia × producto",
+      "period": "serie anual y semestral",
+      "landing": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-79",
+      "download": null,
+      "format": "xls",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "deis",
+      "org": "DEIS",
+      "subject": "Estadísticas vitales y servicios sanitarios",
+      "geography": "provincia según serie",
+      "period": "confirmar año disponible por archivo",
+      "landing": "https://www.argentina.gob.ar/salud/deis/datos",
+      "download": null,
+      "format": "varios",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "educacion-aprender",
+      "org": "Secretaría de Educación",
+      "subject": "Aprender y Relevamiento Anual",
+      "geography": "jurisdicción según publicación",
+      "period": "2025 y anteriores",
+      "landing": "https://www.argentina.gob.ar/capital-humano/educacion/informacion-y-evaluacion-educativa/datos-abiertos",
+      "download": null,
+      "format": "varios",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    },
+    {
+      "id": "energia",
+      "org": "Secretaría de Energía",
+      "subject": "Producción, comercio y balances energéticos",
+      "geography": "según serie",
+      "period": "series históricas; BEN 2025 disponible",
+      "landing": "https://www.argentina.gob.ar/economia/energia/datos-y-estadisticas",
+      "download": null,
+      "format": "varios",
+      "status": "original_pendiente",
+      "license": "pendiente_verificar",
+      "sha256": null
+    }
+  ],
+  "observations": {
+    "source": "https://biblioteca.indec.gob.ar/bases/minde/mercado_trabajo_eph_2trim26.pdf",
+    "table": "3.2, p.18, cotejo visual",
+    "period": "2026-T2",
+    "unit": "porcentaje",
+    "definitions": {
+      "actividad": "PEA / población total",
+      "empleo": "ocupados / población total",
+      "desocupacion": "desocupados / PEA",
+      "subocupacion": "subocupados / PEA"
+    },
+    "rows": [
+      {
+        "area": "Ushuaia-Río Grande",
+        "kind": "aglomerado",
+        "actividad": 48.5,
+        "empleo": 44.5,
+        "desocupacion": 8.1,
+        "subocupacion": 4.4
+      },
+      {
+        "area": "Patagonia",
+        "kind": "seis aglomerados",
+        "actividad": 46,
+        "empleo": 43.1,
+        "desocupacion": 6.3,
+        "subocupacion": 8
+      },
+      {
+        "area": "Total 31 aglomerados urbanos",
+        "kind": "agregado EPH",
+        "actividad": 48.9,
+        "empleo": 45,
+        "desocupacion": 7.9,
+        "subocupacion": 11.5
+      }
+    ],
+    "limits": "Estimaciones muestrales, no municipios individuales; no inferir significación estadística ni causalidad. Transcripción de cuadro publicado, no procesamiento de microdatos."
+  },
+  "next": "Descargar originales en entorno con acceso a red, verificar licencia y hash SHA-256, inspeccionar encabezados, cobertura, unidades y celdas suprimidas, filtrar códigos oficiales de TDF, conservar nulos, no sumar agregados con desagregaciones. Integrar con proveedor existente y QA dirigida."
+}
