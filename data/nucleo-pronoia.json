@@ -246,7 +246,6 @@
         "lena",
         "nbi",
         "necesidades basicas",
-        "alumbrado",
         "servicios basicos",
         "agua potable",
         "agua de red",
@@ -314,10 +313,11 @@
         "ruta 3",
         "ruta nacional",
         "conectividad",
-        "transporte",
         "logistic",
         "puerta austral",
-        "parque nacional"
+        "parque nacional",
+        "transporte aereo",
+        "transporte maritimo"
       ],
       "texto": [
         "Ushuaia es puerta de entrada a la Antártida y destino de cruceros y turismo internacional; el turismo es uno de los motores de la economía junto con la industria y los hidrocarburos.",

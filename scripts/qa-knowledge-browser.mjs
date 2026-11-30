@@ -99,15 +99,14 @@ try {
       await first.locator('summary').click();
       await first.locator('.kc-text').fill(edited);
       await first.locator('.kc-save').click();
-      // «Edición mínima» aplica a ediciones; la edición local llega una sola vez a la consulta.
+      // Las pautas editables se conservan en la Base de conocimiento; el Creador usa su criterio breve propio.
       let prompt = await creator('Libre','Corregí este ejemplo.');
-      assert.equal(prompt.split(edited).length-1,1);
-      prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
       assert.equal(prompt.split(edited).length-1,0);
-      assert.match(prompt,/Gacetilla informativa/);
-      assert.doesNotMatch(prompt,/Copy breve/);
+      assert.match(prompt,/cambiá solo lo indispensable/);
+      prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
+      assert.match(prompt,/Gacetilla: título informativo/);
       prompt = await creator('Publicación para redes','Prepará un mensaje breve de ejemplo.');
-      assert.match(prompt,/Copy breve/);
+      assert.match(prompt,/Publicación para redes: una idea central/);
 
       await go('conocimiento');
       await first.locator('.kc-active').uncheck();
@@ -121,7 +120,6 @@ try {
       assert.doesNotMatch(await creator('Libre','Corregí este ejemplo.'),/Corrección local inequívoca|Edición mínima/);
       await go('conocimiento');
       await first.locator('.kc-active').check();
-      assert.match(await creator('Libre','Corregí este ejemplo.'),/Corrección local inequívoca/);
       await go('conocimiento');
       await first.locator('.kc-reset').click();
       assert.equal(await first.locator('.kc-text').inputValue(),original.body);
@@ -249,45 +247,51 @@ try {
       await page.locator('#cuaderno.active').waitFor();
       const activityPacket=await readPacket();
       assert.ok(activityPacket.includes(activity));
-      assert.match(activityPacket,/ficha de dos páginas A4/);
+      assert.match(activityPacket,/ficha de dos páginas/);
       assert.match(activityPacket,/PÁGINA 1 · INFORMACIÓN/);
       assert.match(activityPacket,/PÁGINA 2 · COMUNICACIÓN/);
-      assert.match(activityPacket,/cerrá de forma constructiva/);
-      assert.match(activityPacket,/ANTECEDENTES DE PRONOIA/);
-      assert.match(activityPacket,/Departamento Ushuaia · Censo 2022/);
-      assert.match(activityPacket,/Aprender 2025/);
-      assert.doesNotMatch(activityPacket,/GitHub|BÚSQUEDA DOCUMENTAL ESPECÍFICA/);
-      assert.ok(activityPacket.length<9000,'Ficha extensa: '+activityPacket.length);
+      assert.match(activityPacket,/cierre constructivo/);
+      assert.match(activityPacket,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\n/);
+      assert.match(activityPacket,/Ushuaia · contexto local/);
+      assert.doesNotMatch(activityPacket,/GitHub|ANTECEDENTES ESPECÍFICOS/);
+      assert.ok(activityPacket.length<6000,'Ficha extensa: '+activityPacket.length);
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
       assert.equal(await page.evaluate(()=>searchAssistantSources('Visita de prueba',8,'actividades-locales').length),0);
       await page.locator('#research-map-clear').click();
-      // Secondary search adds chosen documents to the same file and can be undone.
+      // La búsqueda documental es opcional: ofrece detalle sin marcar y solo suma lo que el usuario elige.
       await go('actividades');
       const security='Encuentro con vecinos de Margen Sur (Río Grande) sobre inseguridad, transporte y alumbrado.';
       await page.locator('#act-description').fill(security);
       await page.locator('#act-generate').click();
       await page.locator('#cuaderno.active').waitFor();
       const securityPacket=await readPacket();
-      assert.match(securityPacket,/Homicidios dolosos: serie nacional SNIC/);
-      assert.match(securityPacket,/No hay apertura por barrio/);
-      assert.match(securityPacket,/PRONOIA no tiene antecedentes propios sobre: transporte urbano, alumbrado público/);
+      assert.match(securityPacket,/\nSeguridad\nEl dato disponible en PRONOIA es nacional/);
+      assert.match(securityPacket,/Río Grande · contexto local/);
+      assert.doesNotMatch(securityPacket,/ANTECEDENTES ESPECÍFICOS/);
       await page.locator('#research-map-clear').click();
       await go('actividades');
       const hits=page.locator('#act-sources article');
       assert.ok(await hits.count()>0);
       assert.equal(await page.locator('#act-evidence').evaluate(e=>e.open),true);
-      for(const check of await hits.locator('input').all())await check.uncheck();
+      assert.equal(await hits.locator('input:checked').count(),0);
+      await hits.first().locator('input').check();
+      await page.locator('#act-send').click();
+      await page.locator('#cuaderno.active').waitFor();
+      assert.match(await readPacket(),/ANTECEDENTES ESPECÍFICOS ELEGIDOS POR EL USUARIO/);
+      await page.locator('#research-map-clear').click();
+      await go('actividades');
+      await hits.first().locator('input').uncheck();
       await page.locator('#act-send').click();
       await page.locator('#cuaderno.active').waitFor();
       const undone=await readPacket();
-      assert.doesNotMatch(undone,/BÚSQUEDA DOCUMENTAL ESPECÍFICA/);
-      assert.match(undone,/ANTECEDENTES DE PRONOIA/);
+      assert.doesNotMatch(undone,/ANTECEDENTES ESPECÍFICOS/);
+      assert.match(undone,/CONOCIMIENTO DE BASE DE PRONOIA/);
       await page.locator('#research-map-clear').click();
       await go('actividades');
       await page.locator('#act-description').fill('Consulta ficticia sobre ornitorrincos.');
-      await page.locator('#act-generate').click();
+      await page.locator('#act-context').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/PRONOIA no tiene antecedentes propios para esta actividad/);
+      assert.match(await readPacket(),/PRONOIA no tiene un panorama cargado para este tema/);
       await page.locator('#research-map-clear').click();
 
       // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.
@@ -313,9 +317,11 @@ try {
       console.log(label+': consulta económica localizada '+focused.length+' caracteres');
       const exact=await searchResearch('Ley 1018 educación');
       assert.match(exact,/1018|1\.018/);
+      // El dato micro queda disponible sin marcar; el panorama del tema va por defecto.
       const census=await searchResearch('Censo 2022: cuántas personas tienen obra social en Ushuaia');
-      assert.match(census,/60\.414|60414/);
+      assert.match(census,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nSalud\n/);
       assert.doesNotMatch(census,/Direcciones de sedes:/);
+      assert.match(await page.locator('#research-sources').innerText(),/60\.414|60414/);
       const corpusStats=await page.evaluate(()=>({records:getAssistantCorpus().length,largest:Math.max(0,...getAssistantCorpus().map(r=>r.body.length)),structured:getAssistantCorpus().filter(r=>['legislativo','gestion-nacional','perfil-sociodemografico'].includes(r.page.id)).length}));
       assert.equal(corpusStats.structured,0);
       console.log(label+': índice factual '+JSON.stringify(corpusStats));
@@ -347,7 +353,7 @@ try {
 
       assert.match(compactPacket,/empleo|trabajo|econom[ií]a|laboral/i);
       const unrelated=await searchResearch('ornitorrincos cuánticos');
-      assert.match(unrelated,/PRONOIA no tiene antecedentes para esta pregunta/);
+      assert.match(unrelated,/PRONOIA no tiene un panorama cargado para esta pregunta/);
       assert.equal(await page.locator('#research-sources input:checked').count(),0);
       assert.doesNotMatch(unrelated,/FUENTE \d/);
       assert.equal(await page.locator('#research-map-context').isVisible(),false);
@@ -361,8 +367,10 @@ try {
       ];
       for (const [query,max,expected] of audit) {
         const value=await searchResearch(query);
-        const evidence=value.slice(value.indexOf('\n\nFUENTE 1\n')+1);
-        assert.ok(value.includes('FUENTE 1'),query+': sin fuentes');
+        const exact=/^Ley /.test(query);
+        const start=exact?value.indexOf('\nFUENTE 1\n'):value.indexOf('\n\nCONOCIMIENTO DE BASE');
+        assert.ok(start>0,query+': sin contexto');
+        const evidence=value.slice(start+1);
         assert.ok(value.length<=max,query+': '+value.length+' caracteres');
         assert.match(evidence,expected);
         assert.doesNotMatch(evidence,/CiudadaníaCódigo provincial de defensa del consumidor|Fichas relacionadas2026/);
@@ -376,13 +384,14 @@ try {
         assert.equal(await page.locator('#research-sources input:checked').count(),0,query);
       }
       const corrientesAudit=await searchResearch('Localizá el proyecto correntino de prevención de ludopatía escolar.');
-      assert.match(corrientesAudit,/Prevención de ludopatía en el ámbito escolar/);
-      const scopes=await page.evaluate(()=>researchMatches.filter(r=>researchSelected.has(r)).map(r=>({source:r.sourceId,scope:r.scopeLabel})));
+      assert.match(await page.locator('#research-sources').innerText(),/Prevención de ludopatía en el ámbito escolar/);
+      // Sin identificador exacto, el proyecto queda ofrecido sin marcar; el usuario lo suma si lo necesita.
+      assert.doesNotMatch(corrientesAudit,/FUENTE 1/);
+      const scopes=await page.evaluate(()=>researchMatches.filter(r=>r.sourceId!=='nucleo-pronoia').slice(0,1).map(r=>({source:r.sourceId,scope:r.scopeLabel})));
       assert.ok(scopes.length>0);
       assert.ok(scopes.every(x=>x.source==='banco-legislativo'&&x.scope==='Corrientes'),JSON.stringify(scopes));
       console.log(label+': regresiones de identidad del producto y jurisdicción OK');
       const censusAudit=await searchResearch('cuántas personas tienen obra social en Ushuaia según el censo');
-      assert.match(censusAudit,/60\.414/);
       assert.doesNotMatch(censusAudit,/Sección de Pronoia/);
       const electionAudit=await searchResearch('¿Cuántos votos hubo en la mesa número 00001?');
       assert.match(electionAudit,/Mesa 1 ·/);
@@ -394,7 +403,7 @@ try {
       const editorialAudit=await creator('Libre',exactMaterial);
       assert.ok(editorialAudit.includes(exactMaterial));
       assert.ok(editorialAudit.length<=4000,'Edición textual: '+editorialAudit.length+' caracteres');
-      assert.doesNotMatch(editorialAudit,/ANTECEDENTES DOCUMENTALES DE PRONOIA/);
+      assert.doesNotMatch(editorialAudit,/CONTEXTO DE PRONOIA|ANTECEDENTES ESPECÍFICOS/);
       console.log(label+': edición textual '+editorialAudit.length+' caracteres');
       await go('cuaderno');
 

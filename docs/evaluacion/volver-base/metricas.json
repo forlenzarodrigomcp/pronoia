@@ -1,0 +1,345 @@
+[
+ {
+  "v": "nueva",
+  "id": "A1",
+  "total": 2385,
+  "instr": 1049,
+  "ctx": 1284
+ },
+ {
+  "v": "nueva",
+  "id": "A2",
+  "total": 2332,
+  "instr": 1049,
+  "ctx": 1243
+ },
+ {
+  "v": "nueva",
+  "id": "A3",
+  "total": 2539,
+  "instr": 1049,
+  "ctx": 1438
+ },
+ {
+  "v": "nueva",
+  "id": "A4",
+  "total": 2241,
+  "instr": 1049,
+  "ctx": 1136
+ },
+ {
+  "v": "nueva",
+  "id": "A5",
+  "total": 2230,
+  "instr": 1049,
+  "ctx": 1126
+ },
+ {
+  "v": "nueva",
+  "id": "A6",
+  "total": 2135,
+  "instr": 1083,
+  "ctx": 1019
+ },
+ {
+  "v": "nueva",
+  "id": "A7",
+  "total": 1245,
+  "instr": 1245,
+  "ctx": 0
+ },
+ {
+  "v": "nueva",
+  "id": "T1",
+  "total": 3108,
+  "instr": 1933,
+  "ctx": 1175
+ },
+ {
+  "v": "nueva",
+  "id": "T2",
+  "total": 3646,
+  "instr": 1933,
+  "ctx": 1713
+ },
+ {
+  "v": "nueva",
+  "id": "T3",
+  "total": 3690,
+  "instr": 1933,
+  "ctx": 1757
+ },
+ {
+  "v": "nueva",
+  "id": "C1",
+  "total": 1061,
+  "instr": 1061,
+  "ctx": 0
+ },
+ {
+  "v": "nueva",
+  "id": "C2",
+  "total": 1093,
+  "instr": 1093,
+  "ctx": 0
+ },
+ {
+  "v": "nueva",
+  "id": "C3",
+  "total": 3540,
+  "instr": 1039,
+  "ctx": 2436
+ },
+ {
+  "v": "actual",
+  "id": "A1",
+  "total": 6514,
+  "instr": 1206,
+  "ctx": 5256
+ },
+ {
+  "v": "actual",
+  "id": "A2",
+  "total": 5778,
+  "instr": 1314,
+  "ctx": 4424
+ },
+ {
+  "v": "actual",
+  "id": "A3",
+  "total": 3667,
+  "instr": 1441,
+  "ctx": 2174
+ },
+ {
+  "v": "actual",
+  "id": "A4",
+  "total": 2591,
+  "instr": 865,
+  "ctx": 1670
+ },
+ {
+  "v": "actual",
+  "id": "A5",
+  "total": 5088,
+  "instr": 865,
+  "ctx": 4168
+ },
+ {
+  "v": "actual",
+  "id": "A6",
+  "total": 2039,
+  "instr": 987,
+  "ctx": 1019
+ },
+ {
+  "v": "actual",
+  "id": "A7",
+  "total": 1405,
+  "instr": 1405,
+  "ctx": 0
+ },
+ {
+  "v": "actual",
+  "id": "T1",
+  "total": 3767,
+  "instr": 2217,
+  "ctx": 1550
+ },
+ {
+  "v": "actual",
+  "id": "T2",
+  "total": 4941,
+  "instr": 2217,
+  "ctx": 2724
+ },
+ {
+  "v": "actual",
+  "id": "T3",
+  "total": 5439,
+  "instr": 2514,
+  "ctx": 2925
+ },
+ {
+  "v": "actual",
+  "id": "C1",
+  "total": 1137,
+  "instr": 1137,
+  "ctx": 0
+ },
+ {
+  "v": "actual",
+  "id": "C2",
+  "total": 1700,
+  "instr": 1700,
+  "ctx": 0
+ },
+ {
+  "v": "actual",
+  "id": "C3",
+  "total": 4581,
+  "instr": 2463,
+  "ctx": 2053
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A1",
+  "total": 57418,
+  "instr": 2421,
+  "ctx": 54945
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A2",
+  "total": 7131,
+  "instr": 2421,
+  "ctx": 4670
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A3",
+  "total": 3384,
+  "instr": 2421,
+  "ctx": 911
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A4",
+  "total": 6205,
+  "instr": 2421,
+  "ctx": 3728
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A5",
+  "total": 60026,
+  "instr": 2421,
+  "ctx": 57550
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A6",
+  "total": 8310,
+  "instr": 2421,
+  "ctx": 5856
+ },
+ {
+  "v": "b3f48f9",
+  "id": "A7",
+  "total": 9165,
+  "instr": 2421,
+  "ctx": 6692
+ },
+ {
+  "v": "b3f48f9",
+  "id": "T1",
+  "total": 4012,
+  "instr": 3665,
+  "ctx": 347
+ },
+ {
+  "v": "b3f48f9",
+  "id": "T2",
+  "total": 6596,
+  "instr": 3665,
+  "ctx": 2931
+ },
+ {
+  "v": "b3f48f9",
+  "id": "T3",
+  "total": 4009,
+  "instr": 3665,
+  "ctx": 344
+ },
+ {
+  "v": "b3f48f9",
+  "id": "C1",
+  "total": 2934,
+  "instr": 2934,
+  "ctx": 0
+ },
+ {
+  "v": "b3f48f9",
+  "id": "C2",
+  "total": 2663,
+  "instr": 2663,
+  "ctx": 0
+ },
+ {
+  "v": "b3f48f9",
+  "id": "C3",
+  "total": 7841,
+  "instr": 3621,
+  "ctx": 4155
+ },
+ {
+  "v": "04da33e",
+  "id": "A1",
+  "total": 8082,
+  "instr": 2421,
+  "ctx": 5609
+ },
+ {
+  "v": "04da33e",
+  "id": "A2",
+  "total": 7131,
+  "instr": 2421,
+  "ctx": 4670
+ },
+ {
+  "v": "04da33e",
+  "id": "A3",
+  "total": 3384,
+  "instr": 2421,
+  "ctx": 911
+ },
+ {
+  "v": "04da33e",
+  "id": "A4",
+  "total": 6205,
+  "instr": 2421,
+  "ctx": 3728
+ },
+ {
+  "v": "04da33e",
+  "id": "A5",
+  "total": 10123,
+  "instr": 2421,
+  "ctx": 7647
+ },
+ {
+  "v": "04da33e",
+  "id": "A6",
+  "total": 8310,
+  "instr": 2421,
+  "ctx": 5856
+ },
+ {
+  "v": "04da33e",
+  "id": "A7",
+  "total": 9165,
+  "instr": 2421,
+  "ctx": 6692
+ },
+ {
+  "v": "04da33e",
+  "id": "C1",
+  "total": 2934,
+  "instr": 2934,
+  "ctx": 0
+ },
+ {
+  "v": "04da33e",
+  "id": "C2",
+  "total": 2663,
+  "instr": 2663,
+  "ctx": 0
+ },
+ {
+  "v": "04da33e",
+  "id": "C3",
+  "total": 7841,
+  "instr": 3621,
+  "ctx": 4155
+ }
+]

@@ -75,8 +75,8 @@ test('Núcleo: el tema decide el panorama, no las palabras sueltas',()=>{
 });
 
 test('Núcleo: solo un identificador exacto habilita el detalle automático',()=>{
- for(const q of ['¿Qué dice la ley 1071?','Ley N° 19.640','Resultados de la mesa 345','Radio 940070101','Calles del circuito 00101','Decreto 333/2025'])assert.equal(pc.explicit(q),true,q);
- for(const q of ['Mesa de trabajo con docentes','¿Qué leyes de vivienda hay?','Situación de la educación','Reunión en la escuela 2'])assert.equal(pc.explicit(q),false,q);
+ for(const q of ['¿Qué dice la ley 1071?','Ley N° 19.640','Resultados de la mesa 345','Radio 940070101','Calles del circuito 00101','¿Qué calles tiene el 00101?','Decreto 333/2025'])assert.equal(pc.explicit(q),true,q);
+ for(const q of ['Se perdieron más de 10000 empleos','Mesa de trabajo con docentes','¿Qué leyes de vivienda hay?','Situación de la educación','Reunión en la escuela 2'])assert.equal(pc.explicit(q),false,q);
 });
 
 test('Asistente: panorama del tema, detalle sin marcar y consulta breve',()=>{

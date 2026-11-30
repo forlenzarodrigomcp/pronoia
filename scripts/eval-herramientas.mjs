@@ -28,7 +28,8 @@ try{
    if(!await page.locator('#actividades').count()){out.push({...c,packet:null,note:'herramienta inexistente en esta versión'});continue;}
    await go('actividades');
    await page.locator('#act-description').fill(c.input);
-   await page.locator('#act-context').click();
+   // Versiones anteriores a la ficha contextual usaban un único botón de preparación.
+   await page.locator((await page.locator('#act-context').count())?'#act-context':'#act-generate').click();
    await page.waitForTimeout(150);
    packet=await page.locator('#packet').inputValue();
    if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();

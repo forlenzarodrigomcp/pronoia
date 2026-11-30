@@ -19,13 +19,13 @@ function coreScore(n,terms){
  for(const t of terms){const i=n.indexOf(' '+t);if(i>=0){score+=t.length;first=Math.min(first,i);}}
  return {score,first};
 }
-// Áreas temáticas de la consulta: como máximo dos, y la segunda solo si pesa al menos la mitad.
+// Áreas temáticas de la consulta: como máximo dos, y la segunda solo si pesa al menos tres cuartos de la primera.
 function coreAreas(text){
  if(!coreData)return [];
  const n=coreNormal(text);
  const found=coreData.areas.map((area,order)=>({area,order,...coreScore(n,area.terminos)})).filter(x=>x.score>0)
   .sort((a,b)=>b.score-a.score||a.first-b.first||a.order-b.order);
- return found.filter((x,i)=>i===0||i===1&&x.score*2>=found[0].score).map(x=>x.area);
+ return found.filter((x,i)=>i===0||i===1&&x.score*4>=found[0].score*3).map(x=>x.area);
 }
 function corePlaces(text){
  if(!coreData)return [];
@@ -36,7 +36,7 @@ function corePlaces(text){
 // Preguntas amplias sin un área reconocida reciben el panorama provincial.
 const coreBroad=/ (panorama|situacion|diagnostico|como esta|como estan|como viene|contexto general|principal(es)? (problemas?|desafios?|temas?|prioridades)|agenda|prioridades|que pasa en) /;
 // Identificadores exactos: el usuario pide un documento concreto, no un tema.
-const coreExact=/ (ley|leyes|decreto|resolucion|ordenanza|disposicion|expediente|asunto)( provincial| nacional| municipal)?( n| nro| numero)?\.? ?\d|mesa( n| nro| numero)?\.? ?\d|( |^)94\d{7} |circuito ?\d|( |^)\d{5}[a-z]? |carta organica|proyecto de (ley|ordenanza|resolucion)/;
+const coreExact=/ (ley|leyes|decreto|resolucion|ordenanza|disposicion|expediente|asunto)( provincial| nacional| municipal)?( n| nro| numero)?\.? ?\d|mesa( n| nro| numero)?\.? ?\d|( |^)94\d{7} |circuito ?\d|( |^)00\d{3}[a-z]? |carta organica|proyecto de (ley|ordenanza|resolucion)/;
 function coreExplicit(text){return coreExact.test(coreNormal(text));}
 function coreCard(entry,kind){
  const title=kind==='localidad'?entry.nombre+' · contexto local':entry.titulo;
@@ -80,7 +80,10 @@ function coreBlock(heading,cards){
  return cards.length?'\n\n'+heading+'\n'+cards.map(c=>coreReference(c)).join('\n\n'):'';
 }
 function coreSources(items){
- return items.length?'\n\nANTECEDENTES ESPECÍFICOS ELEGIDOS\n'+items.map((r,i)=>'FUENTE '+(i+1)+'\n'+coreReference(r)).join('\n\n---\n\n'):'';
+ // Las pautas de la Base de conocimiento elegidas por el usuario se rotulan como criterio, no como fuente.
+ let docs=0,criteria=0;
+ const guidance=r=>typeof assistantSources!=='undefined'&&!!assistantSources.get(r.sourceId)?.guidanceOnly;
+ return items.length?'\n\nANTECEDENTES ESPECÍFICOS ELEGIDOS\n'+items.map(r=>(guidance(r)?'CRITERIO CONSULTADO '+(++criteria):'FUENTE '+(++docs))+'\n'+coreReference(r)).join('\n\n---\n\n'):'';
 }
 const coreBaseHeading='CONOCIMIENTO DE BASE DE PRONOIA (panorama general: punto de partida, no límite)';
 

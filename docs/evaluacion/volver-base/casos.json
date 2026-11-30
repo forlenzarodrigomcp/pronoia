@@ -1,0 +1,15 @@
+[
+ {"id":"A1","tool":"asistente","tipo":"amplia","input":"¿Cuál es la situación económica de Tierra del Fuego?"},
+ {"id":"A2","tool":"asistente","tipo":"amplia","input":"¿Cómo está la educación en la provincia?"},
+ {"id":"A3","tool":"asistente","tipo":"tema + localidad","input":"¿Qué problemas tiene la salud pública en Río Grande?"},
+ {"id":"A4","tool":"asistente","tipo":"inédita","input":"¿Qué está pasando con los hidrocarburos en la provincia?"},
+ {"id":"A5","tool":"asistente","tipo":"inédita","input":"Necesito entender el problema de la vivienda en Ushuaia"},
+ {"id":"A6","tool":"asistente","tipo":"identificador exacto","input":"¿Qué dice la ley provincial 1071?"},
+ {"id":"A7","tool":"asistente","tipo":"inédita sin datos","input":"¿Cuánto cuesta el boleto de colectivo en Río Grande?"},
+ {"id":"T1","tool":"actividades","tipo":"barrio","input":"Mañana me reúno con vecinos del barrio Chacra XIII de Río Grande que reclaman por inseguridad y falta de alumbrado."},
+ {"id":"T2","tool":"actividades","tipo":"inédita","input":"Visité la Escuela Provincial 23 de Ushuaia. La directora contó que faltan docentes suplentes y que hubo problemas de calefacción en invierno."},
+ {"id":"T3","tool":"actividades","tipo":"inédita","input":"Reunión con la Cámara de Comercio de Tolhuin por la caída de ventas y el costo de la energía para los comercios."},
+ {"id":"C1","tool":"creador","tipo":"edición","format":"Libre","input":"Corregí este texto sin cambiar el sentido: En el día de hoy el concejal participó de una reunión con vecinos del barrio Andorra donde se trataron diversas problemáticas vinculadas a la falta de agua."},
+ {"id":"C2","tool":"creador","tipo":"redacción","format":"Publicación para redes","input":"Escribí un posteo sobre la recorrida de hoy por el Hospital Regional Ushuaia con el equipo de salud."},
+ {"id":"C3","tool":"creador","tipo":"redacción con datos","format":"Gacetilla de prensa","context":true,"input":"Gacetilla sobre la situación del empleo industrial en Río Grande."}
+]
