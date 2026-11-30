@@ -2,7 +2,39 @@
 
 Actualizado: 30/11/2026. Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Volver a la base (30/11/2026) — rama `claude/pronoia-volver-base-g1bxoa`, experimental, sin publicar
+## Consolidación del núcleo (30/11/2026) — rama `claude/pronoia-consolidacion-nucleo`, sin publicar
+- **Punto de partida:** `main` da78e67 más la auditoría (`3e68412`) como antecedente. Producción: versión 78 (`65e78fa5`), desplegada por ChatGPT Work con autorización del propietario. **Difiere de `main` en el acceso: es público** (`withAuth` reemplazada por un paso directo).
+- **Cambios (una sola etapa):**
+  - Núcleo: vocabulario coloquial en las 12 áreas; tres áreas nuevas (gestión nacional y contexto macro, población y territorio, Malvinas–Antártida–defensa); universidad en Educación; resultados definitivos 2025 de las tres primeras fuerzas; prórroga del RIGI; lista de palabras generales.
+  - `nucleo.mjs`: conteo de coincidencias sin dobles conteos; panorama provincial solo para consultas generales.
+  - `auth.mjs`: acceso público, igual que producción, para que el build no vuelva a pedir clave.
+  - Sin bases nuevas ni reglas particulares.
+- **Medición:**
+  - Casos conocidos: 98/98 temas (antes 72/98); generales 4/6 (antes 1/6); sin dato 6/6.
+  - Banco inédito (congelado en `9a1376e`, medido una vez): 30/30 temas (antes 21/30); generales 5/6 (antes 1/6); sin dato 8/8; exactos 4/4.
+  - Tamaño, mediana: Asistente +2,3%, Actividades +1,6%, Creador 0%.
+  - Línea de base confirmada: 22 de 53 paráfrasis sin panorama; 9 insuficientes (A08, A15, A19, A23, A25, T05, T06, T13, T14).
+  - Informe: [docs/evaluacion/consolidacion-nucleo](docs/evaluacion/consolidacion-nucleo/informe-consolidacion-20261130.md).
+- **Verificado:** suite 111/111; QA Chromium en escritorio y móvil, también sobre el paquete de `wrangler deploy --dry-run` (acceso sin clave comprobado).
+- **Pendientes:**
+  - generales con palabras de contexto (A19, H33);
+  - «energía» rural cae en hidrocarburos (T14);
+  - biblioteca de catálogos;
+  - cifras que requieren ampliar bases;
+  - cierres de guiones (otra etapa);
+  - el propietario confirma que la exposición pública de encuestas privadas y del documento interno es aceptable.
+- **PR #74** (borrador): https://github.com/forlenzarodrigomcp/pronoia/pull/74. Fusionar dispara la publicación.
+- **QA aislada en Cloudflare:** rama `qa-consolidacion-nucleo`, commit `e21e8aa` (= `261603c` + guardia), build `15b2f361-707d-4c8e-b5e0-52acae374e80` con el disparador existente, sin cambios: 111/112; el único fallo es `QA_ONLY_INTENTIONAL_DEPLOY_BLOCK`, que detuvo el build antes del despliegue. Producción sin cambios: despliegue `8ba50904`, versión 78 (`65e78fa5`) al 100%. **La rama `qa-consolidacion-nucleo` nunca se fusiona.**
+- **Próximo paso:** con la confirmación del propietario, marcar el #74 como listo y fusionarlo. Después verificar el build de `main`, la versión activa y que el sitio siga sin pedir clave.
+
+## Auditoría del núcleo (30/11/2026) — rama `claude/pronoia-auditoria-nucleo`, solo documentación
+- **Punto de partida comprobado:** `main` da78e67, con el PR #73 fusionado el 30/11 a las 20:27 UTC. Cloudflare: el build `307f23f0` de `da78e67` terminó bien y desplegó la versión 77 (`8802c277`, 20:28). La versión activa al 100% es la **78** (`65e78fa5`, despliegue `8ba50904`, 20:56 UTC), subida por API por la cuenta del propietario, fuera de Workers Builds. Se verificó que contiene el núcleo y el vocabulario final, y ninguna de las capas retiradas; no se comprobó identidad byte a byte con el build. Secretos y variables: OWNER_PASSWORD y PRONOIA_INSTANCE presentes.
+- **Trabajo:** 50 consultas reales (26 Asistente, 14 Actividades, 10 Creador), 53 paráfrasis coloquiales y comparación de 12 casos con `01b01fc`. Informe: [docs/evaluacion/auditoria-nucleo](docs/evaluacion/auditoria-nucleo/auditoria-nucleo-20261130.md). Los juicios son de Claude sobre el conocimiento recibido, no respuestas de ChatGPT.
+- **Resultado:** 38 de 50 consultas reciben conocimiento pertinente y 40 de 50 proporcionado; sin detalle micro intrusivo; el Creador funciona bien. **Importantes:** (I1) el tema depende de palabras exactas: 22 de 53 paráfrasis de temas cubiertos quedan sin panorama; (I2) no hay panorama de gestión nacional; (I3) faltan población y territorio, Malvinas–Antártida–defensa y universidad (pérdida real en el caso de veteranos de Malvinas); (I4) el puntaje por longitud deja afuera el tema principal (petroleros → Economía); (I5) la biblioteca de detalle es poco confiable para catálogos (efemérides por mes). Cifra más atrasada: empleo privado, 1.er trimestre de 2025.
+- **Sin cambios** de código, núcleo, consignas ni bases; sin despliegues ni costos.
+- **Próximo paso:** el propietario decide qué recomendaciones aplicar (R1 a R6 del informe). Las de texto y vocabulario del núcleo (R1 a R3) no agregan reglas; R4 cambia código y requiere autorización. Después de cada cambio, repetir el mismo banco y comparar.
+
+## Volver a la base (30/11/2026) — rama `claude/pronoia-volver-base-g1bxoa`, fusionada en `main` (PR #73)
 - **Punto de partida:** `main` 01b01fc (PR #70 integrado), verificado al iniciar; rama nueva desde ese SHA. Versión recuperable: `main` sin cambios en 01b01fc; etiqueta local `respaldo-pre-volver-base-20261130` (el envío de etiquetas a GitHub fue rechazado por el proxy con 403; queda registrada aquí). Copias exactas de AGENTS.md y STATUS.md previos en `docs/historial/*-20261130-previo-volver-base.md` (SHA de blob idéntico).
 - **Cambio:** contexto automático reemplazado por un núcleo de conocimiento por áreas (`data/nucleo-pronoia.json`: 12 áreas, panorama provincial, 3 localidades; cifras tomadas del material ya publicado). Un único módulo (`worker/documental/nucleo.mjs`) arma las consultas del Asistente, Actividades y Creador con un criterio común de tres líneas. El detalle de las bibliotecas queda almacenado y entra solo con identificador exacto o si el usuario lo marca. Retirados: `assistant.mjs`, `creator.mjs`, `composition.mjs`, `institutional-context.mjs`, el selector de 30 reglas y el catálogo de fichas de Actividades, sus pruebas y `scripts/eval-functional-integration.mjs`. El motor documental sigue como biblioteca. Sin cambios en datos originales, interfaz, autenticación, rutas ni política CSP (el núcleo viaja como bloque JSON no ejecutable; el hash del script de contexto se calcula como antes).
 - **Verificado (reproducido en esta sesión):** suite Node 110/110; QA Chromium `scripts/qa-knowledge-browser.mjs` aprobada en escritorio y móvil (28 rutas, persistencia, consultas, CSP, sin desbordes); consultas reales de 13 casos generadas en Chromium para la versión nueva, la actual (01b01fc) y dos anteriores (04da33e, b3f48f9). Mediana de consulta: 2.332 caracteres (actual 3.767; anteriores 6.596 y 7.841). Evaluación: [docs/evaluacion/volver-base](docs/evaluacion/volver-base/evaluacion-volver-base-20261130.md). Las respuestas completas allí incluidas son **simulaciones de Claude**, no salidas de ChatGPT. Empaquetado real con `wrangler deploy --dry-run` (sin despliegue) y QA de navegador repetida sobre ese paquete: aprobada en escritorio y móvil. No se ejecutaron `qa-demographic-browser.mjs` ni `qa-electoral-browser.py` (módulos no modificados).

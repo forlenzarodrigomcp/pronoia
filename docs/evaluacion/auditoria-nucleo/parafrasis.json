@@ -1,0 +1,17 @@
+{
+ "economia":["¿Hay laburo en Río Grande?","La gente no llega a fin de mes","¿Cómo está la plata en la provincia?","Cierran negocios en el centro de Ushuaia","Los sueldos no alcanzan","¿Qué pasa con el consumo?"],
+ "industria":["¿Qué pasa con las fábricas?","Despidos en las electrónicas","¿Se termina la 19640?","¿Por qué la UOM está en conflicto?","¿Qué futuro tiene la industria fueguina?"],
+ "energia":["¿Qué pasa con el gas en la provincia?","YPF se fue de Tierra del Fuego","¿Cuánto cobra la provincia por el petróleo?","Fénix y el gas offshore"],
+ "educacion":["Los chicos pierden muchos días de clase","Los maestros vuelven a parar","¿Cómo aprenden los pibes en las escuelas fueguinas?","¿Qué pasa en la universidad?"],
+ "salud":["No hay médicos en el hospital","Las guardias están colapsadas","La obra social provincial no paga","Faltan pediatras en Tolhuin"],
+ "estado":["¿Hay demasiados empleados públicos?","¿La provincia está quebrada?","¿Cómo están las cuentas de la provincia?","Atraso en el pago de sueldos estatales"],
+ "vivienda":["No se consigue dónde alquilar en Ushuaia","Tomas de tierras en Río Grande","¿Cuántas familias esperan una casa del IPV?","Hay barrios sin cloacas"],
+ "social":["¿Cuánta gente pasa hambre en la provincia?","Los comedores están desbordados","¿Cómo viven los jubilados fueguinos?"],
+ "turismo":["¿Cómo viene la temporada?","¿Cuántos cruceros llegan a Ushuaia?","¿Qué pasa con los vuelos a la isla?"],
+ "seguridad":["Hay muchos robos en el barrio","La policía no llega","¿Aumentó el narcotráfico?"],
+ "politica":["¿Cómo quedó compuesta la Legislatura?","¿Quién gobierna los municipios?","¿Qué chances tiene LLA en 2027?"],
+ "opinion":["¿Qué le preocupa a la gente?","¿Cómo está el humor social?"],
+ "general":["Contame sobre Tierra del Fuego","¿Qué tendría que saber un funcionario que llega a la provincia?","¿Cuáles son los desafíos de Tolhuin?","Resumen de la realidad fueguina"],
+ "soberania":["¿Qué pasa con la Antártida y la base naval?","Malvinas y Tierra del Fuego"],
+ "gestion_nacional":["¿Qué hizo el gobierno de Milei por Tierra del Fuego?","Medidas nacionales con impacto en la provincia"]
+}

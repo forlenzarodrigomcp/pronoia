@@ -1,0 +1,44 @@
+[
+ {
+  "herramienta": "asistente",
+  "n": 26,
+  "antes": {
+   "mediana": 2247.5,
+   "media": 2144,
+   "max": 3270
+  },
+  "despues": {
+   "mediana": 2298.5,
+   "media": 2278,
+   "max": 3750
+  }
+ },
+ {
+  "herramienta": "actividades",
+  "n": 14,
+  "antes": {
+   "mediana": 3467,
+   "media": 3388,
+   "max": 4244
+  },
+  "despues": {
+   "mediana": 3521,
+   "media": 3506,
+   "max": 4244
+  }
+ },
+ {
+  "herramienta": "creador",
+  "n": 10,
+  "antes": {
+   "mediana": 1637.5,
+   "media": 1668,
+   "max": 2434
+  },
+  "despues": {
+   "mediana": 1637.5,
+   "media": 1709,
+   "max": 2702
+  }
+ }
+]

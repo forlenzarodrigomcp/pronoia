@@ -1,0 +1,752 @@
+[
+ {
+  "id": "A01",
+  "herramienta": "asistente",
+  "consulta": "¿Cuáles son los principales problemas de Tierra del Fuego hoy?",
+  "conocimiento": [
+   "Tierra del Fuego · panorama general"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 0,
+  "caracteres": 2482,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Panorama provincial adecuado para una pregunta abierta."
+ },
+ {
+  "id": "A02",
+  "herramienta": "asistente",
+  "consulta": "como viene la economia fueguina",
+  "conocimiento": [
+   "Economía, trabajo e ingresos"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 2364,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Formulación sin tildes reconocida."
+ },
+ {
+  "id": "A03",
+  "herramienta": "asistente",
+  "consulta": "¿Por qué están cerrando fábricas en Río Grande?",
+  "conocimiento": [
+   "Industria y régimen de la Ley 19.640",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2735,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Industria + Río Grande: caída de empleo industrial y arancel a celulares."
+ },
+ {
+  "id": "A04",
+  "herramienta": "asistente",
+  "consulta": "¿Qué impacto tiene la baja de aranceles a los celulares en la provincia?",
+  "conocimiento": [
+   "Industria y régimen de la Ley 19.640"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2349,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "A05",
+  "herramienta": "asistente",
+  "consulta": "¿Cómo está el tema de los paros docentes?",
+  "conocimiento": [
+   "Educación"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 2333,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Continuidad de clases con cifras y alcance."
+ },
+ {
+  "id": "A06",
+  "herramienta": "asistente",
+  "consulta": "Quiero entender qué pasa con OSEF y por qué los afiliados no consiguen turnos",
+  "conocimiento": [
+   "Salud"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 2153,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Panorama de OSEF correcto; no hay datos de turnos (la tarjeta lo declara)."
+ },
+ {
+  "id": "A07",
+  "herramienta": "asistente",
+  "consulta": "¿Hay déficit de viviendas en Tolhuin?",
+  "conocimiento": [
+   "Vivienda, suelo y servicios básicos",
+   "Estado y finanzas públicas",
+   "Tolhuin · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 4,
+  "caracteres": 3270,
+  "suficiente": "ok",
+  "pertinente": "parcial",
+  "proporcionado": "parcial",
+  "nota": "«déficit» activa Estado y finanzas públicas sin relación con la vivienda."
+ },
+ {
+  "id": "A08",
+  "herramienta": "asistente",
+  "consulta": "¿Cuánta gente vive en Margen Sur?",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 1226,
+  "suficiente": "no",
+  "pertinente": "na",
+  "proporcionado": "na",
+  "nota": "Sin panorama: la población no es un área y la localidad solo se suma junto a un tema. La tarjeta de Río Grande respondía (99.241 hab.; sin dato separado de Margen Sur)."
+ },
+ {
+  "id": "A09",
+  "herramienta": "asistente",
+  "consulta": "¿Qué está haciendo Nación con el puerto de Ushuaia?",
+  "conocimiento": [
+   "Turismo, puerto y conectividad",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 2392,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "parcial",
+  "nota": "Resoluciones del puerto presentes; la tarjeta de Ushuaia (vivienda, NBI) no aporta."
+ },
+ {
+  "id": "A10",
+  "herramienta": "asistente",
+  "consulta": "¿Cuál es la tasa de desempleo en Ushuaia?",
+  "conocimiento": [
+   "Economía, trabajo e ingresos",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 2655,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "EPH del aglomerado; la desocupación censal de Ushuaia (8,8%) solo está sin marcar."
+ },
+ {
+  "id": "A11",
+  "herramienta": "asistente",
+  "consulta": "¿Cómo le fue a LLA en Tierra del Fuego en 2025?",
+  "conocimiento": [
+   "Política, elecciones e instituciones"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 5,
+  "caracteres": 1979,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "A12",
+  "herramienta": "asistente",
+  "consulta": "¿Qué piensa la gente de la gestión de Melella?",
+  "conocimiento": [
+   "Opinión pública"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 1809,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Tarjeta de opinión sin datos de imagen de dirigentes, aunque PRONOIA tiene la sección."
+ },
+ {
+  "id": "A13",
+  "herramienta": "asistente",
+  "consulta": "¿Cuánto recibe Río Grande de coparticipación?",
+  "conocimiento": [
+   "Estado y finanzas públicas",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2610,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "parcial",
+  "nota": "Coparticipación 2024 (último año cargado); tarjeta local accesoria."
+ },
+ {
+  "id": "A14",
+  "herramienta": "asistente",
+  "consulta": "¿Qué pasa con las áreas petroleras que vuelven a la provincia?",
+  "conocimiento": [
+   "Energía e hidrocarburos"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 2247,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Reversión de áreas y vencimientos presentes."
+ },
+ {
+  "id": "A15",
+  "herramienta": "asistente",
+  "consulta": "¿Qué medidas del gobierno nacional benefician a Tierra del Fuego?",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 3,
+  "caracteres": 1258,
+  "suficiente": "no",
+  "pertinente": "na",
+  "proporcionado": "na",
+  "nota": "Sin panorama de gestión nacional: la pregunta central del uso institucional queda vacía; la biblioteca ofrece la Memoria 2024 y el plan del puerto."
+ },
+ {
+  "id": "A16",
+  "herramienta": "asistente",
+  "consulta": "¿Qué datos de pobreza hay para la provincia?",
+  "conocimiento": [
+   "Pobreza y política social"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 2037,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Solo pobreza nacional (declarada como tal); no hay apertura fueguina."
+ },
+ {
+  "id": "A17",
+  "herramienta": "asistente",
+  "consulta": "¿Cómo está la seguridad en Río Grande?",
+  "conocimiento": [
+   "Seguridad",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2099,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Sin datos provinciales de delito (declarado); competencias bien explicadas."
+ },
+ {
+  "id": "A18",
+  "herramienta": "asistente",
+  "consulta": "¿Qué es el régimen de promoción industrial y por qué se discute tanto?",
+  "conocimiento": [
+   "Industria y régimen de la Ley 19.640"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 2347,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "A19",
+  "herramienta": "asistente",
+  "consulta": "¿Qué temas tendría que tener claros antes de una entrevista en una radio de Ushuaia?",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 1277,
+  "suficiente": "no",
+  "pertinente": "na",
+  "proporcionado": "na",
+  "nota": "Pregunta amplia no detectada («temas… tener claros»): ni panorama provincial ni de Ushuaia."
+ },
+ {
+  "id": "A20",
+  "herramienta": "asistente",
+  "consulta": "¿Qué dice la ley 1071?",
+  "conocimiento": [],
+  "especifico": [
+   "Ley provincial 1071 — Obra Social provincial"
+  ],
+  "detalle_sin_marcar": 0,
+  "caracteres": 2124,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Identificador exacto: ficha de la ley, sin panorama."
+ },
+ {
+  "id": "A21",
+  "herramienta": "asistente",
+  "consulta": "Resultados de la mesa 120",
+  "conocimiento": [],
+  "especifico": [
+   "Mesa 120 · USHUAIA · ESCUELA Nº 30 OSHOVIA"
+  ],
+  "detalle_sin_marcar": 0,
+  "caracteres": 2248,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Identificador exacto: mesa correcta."
+ },
+ {
+  "id": "A22",
+  "herramienta": "asistente",
+  "consulta": "¿Qué proyectos se presentaron sobre ludopatía?",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 3,
+  "caracteres": 1239,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Proyecto correcto disponible sin marcar, junto a dos ajenos (Jujuy, Córdoba)."
+ },
+ {
+  "id": "A23",
+  "herramienta": "asistente",
+  "consulta": "¿Qué efemérides fueguinas hay en diciembre?",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 1236,
+  "suficiente": "no",
+  "pertinente": "no",
+  "proporcionado": "na",
+  "nota": "Pedido de efemérides: la biblioteca ofrece series industriales y no las fechas de diciembre (falla previa del motor, igual en 01b01fc)."
+ },
+ {
+  "id": "A24",
+  "herramienta": "asistente",
+  "consulta": "¿Cómo afecta el costo de los pasajes aéreos a los fueguinos?",
+  "conocimiento": [
+   "Turismo, puerto y conectividad"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 2120,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Conectividad aérea sin datos de tarifas."
+ },
+ {
+  "id": "A25",
+  "herramienta": "asistente",
+  "consulta": "¿Cuál es la situación del ambiente y los residuos en Ushuaia?",
+  "conocimiento": [
+   "Tierra del Fuego · panorama general",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 2762,
+  "suficiente": "no",
+  "pertinente": "no",
+  "proporcionado": "parcial",
+  "nota": "«situación» activa el panorama provincial, ajeno a ambiente y residuos; PRONOIA no tiene esa área."
+ },
+ {
+  "id": "A26",
+  "herramienta": "asistente",
+  "consulta": "Dame un panorama del turismo en Ushuaia",
+  "conocimiento": [
+   "Turismo, puerto y conectividad",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2380,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "El área declara que no hay series de turismo."
+ },
+ {
+  "id": "T01",
+  "herramienta": "actividades",
+  "consulta": "Recorrí con la directora la Escuela 40 de Margen Sur; hay problemas de calefacción y faltan auxiliares.",
+  "conocimiento": [
+   "Educación",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 3738,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Educación + Río Grande; competencias de infraestructura explican calefacción y personal."
+ },
+ {
+  "id": "T02",
+  "herramienta": "actividades",
+  "consulta": "Reunión con la Cámara de Comercio de Río Grande por la caída de ventas y la competencia de las compras online.",
+  "conocimiento": [
+   "Economía, trabajo e ingresos",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 3,
+  "caracteres": 3786,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "T03",
+  "herramienta": "actividades",
+  "consulta": "Visita a la planta de Mirgor: nos contaron que redujeron turnos por la baja de pedidos.",
+  "conocimiento": [
+   "Industria y régimen de la Ley 19.640",
+   "Salud"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 4244,
+  "suficiente": "ok",
+  "pertinente": "parcial",
+  "proporcionado": "parcial",
+  "nota": "«turnos» (de trabajo) activa Salud."
+ },
+ {
+  "id": "T04",
+  "herramienta": "actividades",
+  "consulta": "Encuentro con el Centro de Jubilados de Tolhuin por el acceso a medicamentos y la atención de PAMI.",
+  "conocimiento": [
+   "Salud",
+   "Tolhuin · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 5,
+  "caracteres": 3420,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Salud + Tolhuin; PAMI presente."
+ },
+ {
+  "id": "T05",
+  "herramienta": "actividades",
+  "consulta": "Mañana tengo una reunión con trabajadores petroleros en Río Grande por la reversión de áreas a la provincia.",
+  "conocimiento": [
+   "Economía, trabajo e ingresos",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 3,
+  "caracteres": 3784,
+  "suficiente": "no",
+  "pertinente": "parcial",
+  "proporcionado": "ok",
+  "nota": "«trabajadores» pesa más que «petroleros»: queda afuera Energía, que contiene la reversión de áreas."
+ },
+ {
+  "id": "T06",
+  "herramienta": "actividades",
+  "consulta": "Charla en la UNTDF con estudiantes sobre el presupuesto universitario y las becas.",
+  "conocimiento": [
+   "Educación"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 5,
+  "caracteres": 3306,
+  "suficiente": "no",
+  "pertinente": "parcial",
+  "proporcionado": "ok",
+  "nota": "Educación no tiene información universitaria; el convenio CIN queda sin marcar."
+ },
+ {
+  "id": "T07",
+  "herramienta": "actividades",
+  "consulta": "Recorrida por el Hospital Regional Río Grande con médicos que reclaman por guardias y salarios.",
+  "conocimiento": [
+   "Salud",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 5,
+  "caracteres": 3514,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "T08",
+  "herramienta": "actividades",
+  "consulta": "Reunión con vecinos del barrio Andorra por la falta de agua y cloacas.",
+  "conocimiento": [
+   "Vivienda, suelo y servicios básicos",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 3,
+  "caracteres": 3177,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "T09",
+  "herramienta": "actividades",
+  "consulta": "Encuentro con emprendedoras de Ushuaia que venden por redes y piden capacitación y financiamiento.",
+  "conocimiento": [
+   "Economía, trabajo e ingresos",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 3644,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Economía + Ushuaia; el programa provincial de financiamiento, antes automático, ahora requiere marcarlo."
+ },
+ {
+  "id": "T10",
+  "herramienta": "actividades",
+  "consulta": "Acto por el aniversario de Tolhuin con autoridades municipales.",
+  "conocimiento": [
+   "Tolhuin · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2436,
+  "suficiente": "parcial",
+  "pertinente": "parcial",
+  "proporcionado": "ok",
+  "nota": "Solo la tarjeta censal de Tolhuin; la efeméride (9 de octubre) queda sin marcar."
+ },
+ {
+  "id": "T11",
+  "herramienta": "actividades",
+  "consulta": "Reunión con la Asociación Hotelera de Ushuaia por la temporada de cruceros.",
+  "conocimiento": [
+   "Turismo, puerto y conectividad",
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 3348,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Turismo sin datos propios (declarado)."
+ },
+ {
+  "id": "T12",
+  "herramienta": "actividades",
+  "consulta": "Visita a la comisaría de Chacra II en Río Grande para conocer el trabajo policial en el barrio.",
+  "conocimiento": [
+   "Seguridad",
+   "Río Grande · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 5,
+  "caracteres": 3088,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Seguridad sin datos provinciales (declarado)."
+ },
+ {
+  "id": "T13",
+  "herramienta": "actividades",
+  "consulta": "Reunión con veteranos de Malvinas en Ushuaia por la demora en sus expedientes.",
+  "conocimiento": [
+   "Ushuaia · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 0,
+  "caracteres": 2419,
+  "suficiente": "no",
+  "pertinente": "no",
+  "proporcionado": "parcial",
+  "nota": "Malvinas sin área: solo vivienda y NBI de Ushuaia. La versión anterior incluía el registro de expedientes de veteranos; ahora ni la biblioteca lo ofrece."
+ },
+ {
+  "id": "T14",
+  "herramienta": "actividades",
+  "consulta": "Charla con productores rurales de Tolhuin sobre el estado de los caminos y el acceso a la energía.",
+  "conocimiento": [
+   "Energía e hidrocarburos",
+   "Tolhuin · contexto local"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 6,
+  "caracteres": 3528,
+  "suficiente": "no",
+  "pertinente": "parcial",
+  "proporcionado": "ok",
+  "nota": "«energía» activa hidrocarburos, no acceso rural a la energía; no hay conocimiento rural ni vial."
+ },
+ {
+  "id": "C01",
+  "herramienta": "creador",
+  "consulta": "Corregí este texto sin cambiar el estilo: En el día de hoy mantuvimos una reunión muy productiva con los vecinos del barrio Los Morros, donde se plantearon diversas problemáticas relativas a la iluminación y la seguridad del sector.",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 0,
+  "caracteres": 1094,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Corrección sin contexto agregado: correcto."
+ },
+ {
+  "id": "C02",
+  "herramienta": "creador",
+  "consulta": "Posteo sobre la reunión de hoy con comerciantes de Río Grande que nos contaron cómo vienen las ventas.",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 0,
+  "caracteres": 1095,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Redacción sin datos: correcto."
+ },
+ {
+  "id": "C03",
+  "herramienta": "creador",
+  "consulta": "Gacetilla sobre cómo quedó la educación fueguina después de los paros docentes de este año.",
+  "conocimiento": [
+   "Educación"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 2,
+  "caracteres": 2376,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "C04",
+  "herramienta": "creador",
+  "consulta": "Guion de 45 segundos explicando por qué OSEF está en crisis.",
+  "conocimiento": [
+   "Salud"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 4,
+  "caracteres": 2077,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "C05",
+  "herramienta": "creador",
+  "consulta": "Un posteo sobre cuánto creció la planta estatal provincial.",
+  "conocimiento": [
+   "Estado y finanzas públicas"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 4,
+  "caracteres": 2161,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Planta 2019–2024."
+ },
+ {
+  "id": "C06",
+  "herramienta": "creador",
+  "consulta": "Escribí un párrafo para un discurso sobre el futuro energético de Tierra del Fuego.",
+  "conocimiento": [
+   "Energía e hidrocarburos"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2085,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "C07",
+  "herramienta": "creador",
+  "consulta": "El concejal Juan Pérez presentó hoy un proyecto de ordenanza para mejorar el alumbrado en Chacra XIII. Dijo: «Los vecinos no pueden seguir caminando a oscuras».",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 0,
+  "caracteres": 1198,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Hecho y cita del usuario conservados; sin contexto."
+ },
+ {
+  "id": "C08",
+  "herramienta": "creador",
+  "consulta": "Resumí en tres líneas: El RIGI es un régimen nacional de incentivos para grandes inversiones. La provincia todavía no adhirió; hay un proyecto con dictamen de comisión. Los defensores dicen que traería inversiones en energía; los críticos, que reduce recaudación.",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 0,
+  "caracteres": 1125,
+  "suficiente": "ok",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": ""
+ },
+ {
+  "id": "C09",
+  "herramienta": "creador",
+  "consulta": "Posteo por el aniversario de Río Grande.",
+  "conocimiento": [],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 1033,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Efeméride (11 de julio) disponible solo sin marcar; antes entraba sola."
+ },
+ {
+  "id": "C10",
+  "herramienta": "creador",
+  "consulta": "Gacetilla sobre la reunión con productores ovinos por el precio de la lana y la caída de la actividad rural.",
+  "conocimiento": [
+   "Economía, trabajo e ingresos"
+  ],
+  "especifico": [],
+  "detalle_sin_marcar": 1,
+  "caracteres": 2434,
+  "suficiente": "parcial",
+  "pertinente": "ok",
+  "proporcionado": "ok",
+  "nota": "Economía sin información agropecuaria ni ganadera."
+ }
+]

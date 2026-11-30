@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serve } from '../worker/serve.mjs';
 import { withAuth } from '../worker/auth.mjs';
+import { readFileSync } from 'node:fs';
 
 const visit = (path = '/', env = {}, method = 'GET', headers = {}) =>
   serve(new Request('https://example.test' + path, { method, headers }), env, 'public fixture');
@@ -30,37 +31,32 @@ test('only the application is served; unsupported methods remain blocked', async
   assert.equal(await head.text(), '');
 });
 
-const env = {OWNER_PASSWORD:'test-only-password'};
-const auth = (username='rodrigo', password=env.OWNER_PASSWORD) => ({Authorization:'Basic '+btoa(username+':'+password)});
-const privateVisit = (path='/', credentials={}, config=env, method='GET') => {
-  const request = new Request('https://example.test'+path,{method,headers:credentials});
-  return withAuth(request, config, () => serve(request, config, 'private fixture'));
+// Acceso público autorizado por el propietario el 30/11/2026: ninguna ruta pide credenciales.
+const publicVisit = (path='/', config={}, method='GET', headers={}) => {
+  const request = new Request('https://example.test'+path,{method,headers});
+  return withAuth(request, config, () => serve(request, config, 'public fixture'));
 };
-test('all routes deny anonymous requests including downloadable data and images', async () => {
-  for(const path of ['/', '/index.html', '/calles-base.json','/logo-lla.png','/mapa-hidrocarburos.webp','/favicon.ico','/anything']) {
-    for(const method of ['GET','HEAD','POST']) {
-      const response = await privateVisit(path,{},env,method);
-      assert.equal(response.status,401);
-      assert.match(response.headers.get('WWW-Authenticate'), /^Basic /);
+test('acceso público: ninguna ruta pide usuario ni contraseña, con o sin secreto configurado', async () => {
+  for (const config of [{},{OWNER_PASSWORD:'obsoleto'}]) {
+    for (const path of ['/','/index.html','/calles-base.json','/logo-lla.png','/mapa-hidrocarburos.webp','/favicon.ico']) {
+      const response = await publicVisit(path,config,'GET');
+      assert.notEqual(response.status,401,path);
+      assert.equal(response.headers.has('WWW-Authenticate'),false,path);
       assert.equal(response.headers.get('Cache-Control'),'private, no-store');
-      assert.doesNotMatch(await response.text(), /private fixture/);
     }
+    assert.equal(await (await publicVisit('/',config)).text(),'public fixture');
   }
 });
-test('valid credentials reach the application and incorrect credentials are rejected', async () => {
-  for (const credentials of [auth('wrong'),auth('rodrigo','wrong'),{Authorization:'Basic !!!'},{Authorization:'Bearer x'}]) {
-    assert.equal((await privateVisit('/',credentials)).status,401);
-  }
-  const response = await privateVisit('/',auth());
-  assert.equal(response.status,200);
-  assert.equal(await response.text(),'private fixture');
-  assert.equal((await privateVisit('/logo-lla.png',auth())).status,200);
-  assert.equal((await privateVisit('/anything',auth())).status,404);
-  assert.equal((await privateVisit('/',auth(),env,'POST')).status,405);
+test('acceso público: rutas, métodos y cabeceras de seguridad se conservan', async () => {
+  assert.equal((await publicVisit('/anything')).status,404);
+  assert.equal((await publicVisit('/',{},'POST')).status,405);
+  const csp=(await publicVisit('/')).headers.get('Content-Security-Policy');
+  assert.match(csp,/connect-src 'none'/);
+  assert.doesNotMatch(csp,/script-src[^;]*unsafe-inline/);
+  assert.equal((await publicVisit('/')).headers.get('X-Robots-Tag'),'noindex, noarchive');
 });
-test('missing credentials configuration fails closed', async () => {
-  for (const config of [{},{OWNER_PASSWORD:''}]) {
-    assert.equal((await privateVisit('/',auth(),config)).status,503);
-    assert.equal((await privateVisit('/calles-base.json',auth(),config)).status,503);
-  }
+test('acceso público: el control de instancia TDF sigue activo', () => {
+  const entry=readFileSync(new URL('../worker/entry.mjs',import.meta.url),'utf8');
+  assert.match(entry,/env\.PRONOIA_INSTANCE !== 'tdf'/);
+  assert.match(entry,/status:503/);
 });
