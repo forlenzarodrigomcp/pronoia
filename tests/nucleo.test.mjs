@@ -48,7 +48,7 @@ test('Núcleo: breve, con fuentes y sin detalle micro',()=>{
   if(e.titulo)assert.ok(e.fuentes,e.id+' sin fuentes');
   assert.doesNotMatch(text,/mesa \d|radio 94|circuito \d|https?:/i,e.id);
  }
- assert.ok(core.areas.length>=10&&core.areas.length<=14);
+ assert.ok(core.areas.length>=10&&core.areas.length<=16);
 });
 
 test('Núcleo: el tema decide el panorama, no las palabras sueltas',()=>{
@@ -163,4 +163,26 @@ test('Núcleo: si cita una serie cargada, usa su último dato (aviso de vigencia
   if(values.slice(0,-1).some(cited)&&!cited(latest))stale.push(g.title+' · '+s.label+': último dato '+fmt(latest));
  }
  assert.deepEqual(stale,[]);
+});
+
+test('Núcleo: se cuentan coincidencias, sin dobles conteos, y el sector decide ante la reversión de áreas',()=>{
+ const ids=(q,o)=>Array.from(pc.context(q,o),c=>c.coreId);
+ assert.equal(ids('Mañana tengo una reunión con trabajadores petroleros en Río Grande por la reversión de áreas a la provincia.',{places:true})[0],'energia');
+ // «empleo público» es un solo tramo: cuenta para Estado, no también para Economía.
+ assert.deepEqual(ids('¿Cómo evolucionó el empleo público provincial?'),['estado']);
+ // Empate real: entran ambas áreas, ordenadas por la primera mención.
+ assert.deepEqual(ids('Reunión con trabajadores petroleros'),['economia','energia']);
+});
+
+test('Núcleo: pregunta general recibe el panorama provincial; dato faltante no recibe un panorama genérico',()=>{
+ const ids=q=>Array.from(pc.context(q),c=>c.coreId);
+ for(const q of ['Contame sobre Tierra del Fuego','Resumen de la realidad fueguina','¿Cuáles son los desafíos de Tolhuin?'])assert.equal(ids(q)[0],'provincia',q);
+ for(const q of ['¿Cuántas microempresas hay en Margen Sur?','¿Cuál es la situación del ambiente y los residuos en Ushuaia?','¿Quién fundó Ushuaia?'])assert.ok(!ids(q).includes('provincia'),q);
+});
+
+test('Núcleo: los resultados electorales de 2025 llegan con votos y porcentajes de las principales fuerzas',()=>{
+ const cards=Array.from(pc.context('¿Qué muestran los resultados para diputados nacionales en 2025?'));
+ assert.equal(cards[0].coreId,'politica');
+ assert.match(cards[0].body,/Diputados: La Libertad Avanza 37\.310 \(38,54%, 1 banca\), Fuerza Patria 30\.000 \(30,99%\) y Defendamos Tierra del Fuego 20\.103 \(20,77%\)/);
+ assert.match(cards[0].body,/participación 70,41%/);
 });

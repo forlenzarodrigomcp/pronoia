@@ -16,16 +16,27 @@ const coreNormal=s=>' '+String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').to
 // Coincidencia por comienzo de palabra: «escuel» reconoce escuela y escuelas.
 function coreScore(n,terms){
  let score=0,first=Infinity;
- for(const t of terms){const i=n.indexOf(' '+t);if(i>=0){score+=t.length;first=Math.min(first,i);}}
+ // Cada término cuenta igual: pesa la cantidad de coincidencias, no la longitud de las palabras.
+ for(const t of terms){const i=n.indexOf(' '+t);if(i>=0){score++;first=Math.min(first,i);}}
  return {score,first};
 }
 // Áreas temáticas de la consulta: como máximo dos, y la segunda solo si pesa al menos tres cuartos de la primera.
+// Cada tramo del texto cuenta una sola vez, para el término más largo que lo cubre: «empleo público»
+// es Estado, no también Economía. El puntaje es la cantidad de términos distintos de cada área.
 function coreAreas(text){
  if(!coreData)return [];
- const n=coreNormal(text);
- const found=coreData.areas.map((area,order)=>({area,order,...coreScore(n,area.terminos)})).filter(x=>x.score>0)
-  .sort((a,b)=>b.score-a.score||a.first-b.first||a.order-b.order);
- return found.filter((x,i)=>i===0||i===1&&x.score*4>=found[0].score*3).map(x=>x.area);
+ const n=coreNormal(text),hits=[];
+ coreData.areas.forEach((area,order)=>{for(const t of area.terminos)for(let i=n.indexOf(' '+t);i>=0;i=n.indexOf(' '+t,i+1))hits.push({order,t,start:i+1,end:i+1+t.length});});
+ hits.sort((a,b)=>(b.end-b.start)-(a.end-a.start)||a.start-b.start);
+ const taken=[],found=new Map();
+ for(const h of hits){
+  if(taken.some(x=>h.start<x.end&&x.start<h.end))continue;
+  taken.push(h);
+  const f=found.get(h.order)||{area:coreData.areas[h.order],order:h.order,terms:new Set(),first:Infinity};
+  f.terms.add(h.t);f.first=Math.min(f.first,h.start);found.set(h.order,f);
+ }
+ const ranked=[...found.values()].map(f=>({...f,score:f.terms.size})).sort((a,b)=>b.score-a.score||a.first-b.first||a.order-b.order);
+ return ranked.filter((x,i)=>i===0||i===1&&x.score*4>=ranked[0].score*3).map(x=>x.area);
 }
 function corePlaces(text){
  if(!coreData)return [];
@@ -33,8 +44,14 @@ function corePlaces(text){
  return coreData.localidades.map(place=>({place,...coreScore(n,place.terminos)})).filter(x=>x.score>0)
   .sort((a,b)=>a.first-b.first).slice(0,2).map(x=>x.place);
 }
-// Preguntas amplias sin un área reconocida reciben el panorama provincial.
-const coreBroad=/ (panorama|situacion|diagnostico|como esta|como estan|como viene|contexto general|principal(es)? (problemas?|desafios?|temas?|prioridades)|agenda|prioridades|que pasa en) /;
+// Pregunta general: sin área reconocida y sin palabras de contenido (solo intención, alcance y lugares).
+// Si queda una palabra de contenido, falta información específica y no se agrega un panorama genérico.
+function coreGeneral(text){
+ if(!coreData)return false;
+ const generic=new Set(coreData.palabras_generales?.lista||[]);
+ const placeWords=new Set(coreData.localidades.flatMap(l=>l.terminos.join(' ').split(' ')));
+ return coreNormal(text).trim().split(' ').filter(w=>w.length>=4&&!/^\d/.test(w)&&!generic.has(w)&&!placeWords.has(w)).length===0;
+}
 // Identificadores exactos: el usuario pide un documento concreto, no un tema.
 const coreExact=/ (ley|leyes|decreto|resolucion|ordenanza|disposicion|expediente|asunto)( provincial| nacional| municipal)?( n| nro| numero)?\.? ?\d|mesa( n| nro| numero)?\.? ?\d|( |^)94\d{7} |circuito ?\d|( |^)00\d{3}[a-z]? |carta organica|proyecto de (ley|ordenanza|resolucion)/;
 function coreExplicit(text){return coreExact.test(coreNormal(text));}
@@ -48,9 +65,9 @@ function coreCard(entry,kind){
 // Contexto automático: área(s), panorama provincial si la pregunta es general y localidad nombrada.
 function coreContext(text,options={}){
  if(!coreData)return [];
- const areas=coreAreas(text),broad=coreBroad.test(coreNormal(text));
+ const areas=coreAreas(text);
  const cards=areas.map(a=>coreCard(a,'area'));
- if(!areas.length&&(broad||options.general))cards.push(coreCard(coreData.provincia,'provincia'));
+ if(!areas.length&&(options.general||coreGeneral(text)))cards.push(coreCard(coreData.provincia,'provincia'));
  // Localidad: siempre en Actividades (places:true), nunca en el Creador (places:false) y, en el Asistente, junto a un tema.
  if(options.places!==false&&(cards.length||options.places))for(const place of corePlaces(text))cards.push(coreCard(place,'localidad'));
  return cards;

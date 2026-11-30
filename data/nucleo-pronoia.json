@@ -1,7 +1,89 @@
 {
   "version": 1,
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-11-30 (consolidación)",
   "proposito": "Núcleo de conocimiento de PRONOIA: panorama estructural por grandes áreas, con pocos indicadores centrales y antecedentes de verdadera importancia. Es el único contexto que las herramientas incorporan automáticamente. Todo dato proviene de material ya publicado en PRONOIA (secciones temáticas, Censo 2022, series estadísticas, Gestión Nacional y Biblioteca Normativa); no es una base nueva. La información de detalle permanece en las bibliotecas y se incorpora solo a pedido.",
+  "palabras_generales": {
+    "descripcion": "Palabras de intención o de alcance general. Si una consulta sin área reconocida solo contiene estas palabras y nombres de lugar, es una pregunta general y recibe el panorama provincial. Si contiene otra palabra de contenido, no se le agrega el panorama genérico.",
+    "lista": [
+      "contame",
+      "conta",
+      "contanos",
+      "hablame",
+      "decime",
+      "explicame",
+      "explicar",
+      "resumen",
+      "resumi",
+      "resumime",
+      "realidad",
+      "situacion",
+      "panorama",
+      "pantallazo",
+      "contexto",
+      "general",
+      "generales",
+      "diagnostico",
+      "temas",
+      "tema",
+      "problemas",
+      "problema",
+      "desafios",
+      "desafio",
+      "retos",
+      "prioridades",
+      "agenda",
+      "importante",
+      "importantes",
+      "principal",
+      "principales",
+      "saber",
+      "conocer",
+      "entender",
+      "tener",
+      "tengo",
+      "tenemos",
+      "tendria",
+      "claro",
+      "claros",
+      "pasando",
+      "pasa",
+      "esta",
+      "estan",
+      "este",
+      "estos",
+      "viene",
+      "vienen",
+      "anda",
+      "provincia",
+      "provincial",
+      "fueguina",
+      "fueguino",
+      "fueguinas",
+      "fueguinos",
+      "tierra",
+      "fuego",
+      "isla",
+      "actual",
+      "actualidad",
+      "ahora",
+      "proximos",
+      "futuro",
+      "cuales",
+      "sobre",
+      "para",
+      "donde",
+      "cosas",
+      "necesito",
+      "quiero",
+      "dame",
+      "ciudad",
+      "localidad",
+      "nuestra",
+      "nuestro",
+      "hacer",
+      "anos"
+    ]
+  },
   "provincia": {
     "id": "provincia",
     "titulo": "Tierra del Fuego · panorama general",
@@ -38,7 +120,6 @@
         "cuentaprop",
         "export",
         "inflacion",
-        "precios",
         "costo de vida",
         "inversion",
         "rigi",
@@ -46,7 +127,20 @@
         "acuicultur",
         "pesca",
         "ganader",
-        "ovin"
+        "ovin",
+        "laburo",
+        "changa",
+        "sin trabajo",
+        "negocios",
+        "ventas",
+        "consumo",
+        "fin de mes",
+        "bolsillo",
+        "poder adquisitivo",
+        "plata ",
+        "precio",
+        "monotribut",
+        "costos"
       ],
       "texto": [
         "Estructura: servicios 59,2% del valor agregado, sector secundario 32,1% y primario 8,7% (2023). La industria promovida, los hidrocarburos y el turismo son los motores diferenciales; el empleo público tiene un peso alto.",
@@ -54,7 +148,7 @@
         "Empleo privado registrado: 36.291 puestos en el 1.er trimestre de 2025 (37.395 en el 4.º de 2024). El empleo industrial pasó de 10.969 puestos en 2023 a 6.616 en marzo de 2026.",
         "Exportaciones de bienes 2025: USD 490 millones (+18,2% interanual), 71,6% combustibles y energía.",
         "Precios (nacional): la inflación fue de 31,5% en 2025 y de 33,1% interanual a octubre de 2026.",
-        "Inversiones: el RIGI (Ley nacional 27.742) está vigente; la adhesión provincial (proyecto 016/26) tiene dictamen de comisión del 29/04/2026, sin sanción confirmada."
+        "Inversiones: el RIGI (Ley nacional 27.742) está vigente y el plazo para adherir se prorrogó un año desde el 8 de julio de 2026 (Decreto 105/2026); la adhesión provincial (proyecto 016/26) tiene dictamen de comisión del 29/04/2026, sin sanción confirmada."
       ],
       "fuentes": "Ministerio de Economía, infografía provincial 2025; INDEC, EPH 2T 2026, IPC y OPEX 2025; IPIEC, PEP 1.er semestre 2025 (OEDE sobre SIPA); serie industrial citada en Tierra del Fuego 2027; Legislatura TDF."
     },
@@ -82,7 +176,11 @@
         "planta industrial",
         "plantas industriales",
         "newsan",
-        "mirgor"
+        "mirgor",
+        "uom",
+        "metalurg",
+        "operari",
+        "plantas fabriles"
       ],
       "texto": [
         "La Ley nacional 19.640 establece un régimen especial fiscal y aduanero para Tierra del Fuego. Sobre esa base funciona el subrégimen industrial (electrónica de consumo, como celulares, televisores, aires acondicionados y microondas, además de textiles y plásticos). Ley base y subrégimen industrial no son lo mismo; el régimen no garantiza empleo.",
@@ -109,7 +207,12 @@
         "yacimient",
         "vega pleyade",
         "terra ignis",
-        "gas "
+        "gas ",
+        "ypf",
+        "pozos",
+        "reversion",
+        "areas petroleras",
+        "areas hidrocarburiferas"
       ],
       "texto": [
         "Producción de gas 2025: 738,6 MMm³ en tierra; costa afuera, 613,0 MMm³ en aguas provinciales y 6.986,2 MMm³ en jurisdicción nacional de la cuenca Austral. Hasta las 12 millas cobra regalías la provincia; más allá, la Nación.",
@@ -140,15 +243,20 @@
         "paro docente",
         "universi",
         "untdf",
-        "escuela primaria",
         "nivel primario",
         "la primaria",
         "en primaria",
-        "escuela secundaria",
         "nivel secundario",
         "la secundaria",
         "en secundaria",
-        "secundaria completa"
+        "secundaria completa",
+        "dias de clase",
+        "perdieron clases",
+        "pierden clases",
+        "clases perdidas",
+        "ciclo lectivo",
+        "facultad",
+        "carrera universitaria"
       ],
       "texto": [
         "Matrícula: 52.421 estudiantes en 2025, 77,68% en escuelas de gestión pública.",
@@ -156,9 +264,10 @@
         "Aprendizajes: en Aprender 2024, 17% de los estudiantes de secundaria alcanzó nivel satisfactorio o avanzado en matemática y 60% en lengua. En sexto grado (Aprender 2025, nacional) lengua mejoró de 66,4% a 76,9% en niveles satisfactorio y avanzado.",
         "Nivel educativo adulto (Censo 2022): 66,5% de los mayores de 18 años terminó la secundaria; 55,1% en Tolhuin.",
         "Gestión nacional: Plan Nacional de Alfabetización (Decreto 579/2024). La política educativa, los salarios docentes y la infraestructura escolar son competencias provinciales (Ley provincial 1018).",
+        "Universidad: la Universidad Nacional de Tierra del Fuego (UNTDF) depende del financiamiento nacional; el convenio de 2024 con el CIN sumó $192.000 millones para gastos de funcionamiento del sistema universitario. PRONOIA no tiene datos propios de matrícula ni de presupuesto de la UNTDF.",
         "Faltan series por escuela, horas efectivas de clase y salarios reales; no atribuir los resultados de aprendizaje a una sola causa."
       ],
-      "fuentes": "Documento Tierra del Fuego 2027 (pp. 8–14); Aprender 2024 y 2025; Censo 2022 (procesamiento por radios, Poblaciones); Gestión Nacional; Biblioteca Normativa."
+      "fuentes": "Documento Tierra del Fuego 2027 (pp. 8–14); Aprender 2024 y 2025; Censo 2022 (procesamiento por radios, Poblaciones); Gestión Nacional; Biblioteca Normativa. Convenio CIN 2024 (Gestión Nacional)."
     },
     {
       "id": "salud",
@@ -179,8 +288,16 @@
         "mortalidad",
         "medico",
         "medica",
-        "medicament",
-        "medicina"
+        "medicina",
+        "pediatr",
+        "clinica",
+        "sanatorio",
+        "ambulancia",
+        "vacuna",
+        "remedios",
+        "farmacia",
+        "atencion primaria",
+        "centro de salud"
       ],
       "texto": [
         "Cobertura (Censo 2022): 73% de la población tiene obra social o prepaga (incluye PAMI), 11,7% programas o planes estatales y 15,3% depende solo del sistema público. En Río Grande y Tolhuin la dependencia del sistema público es mayor que en Ushuaia.",
@@ -213,7 +330,16 @@
         "planta estatal",
         "planta provincial",
         "planta permanente",
-        "finanzas municipales"
+        "empleados publicos",
+        "quebrad",
+        "sueldos estatales",
+        "pago de sueldos",
+        "aguinaldo",
+        "cuentas publicas",
+        "cuentas de la provincia",
+        "cuentas provinciales",
+        "endeudamiento",
+        "gasto en personal"
       ],
       "texto": [
         "Planta provincial registrada: 25.618 agentes en 2024, frente a 19.004 en 2019 (+34,8%). Excluye contratados, OSEF, empresas y cajas previsionales; el número no dice por sí solo si sobra o falta personal.",
@@ -230,7 +356,6 @@
       "terminos": [
         "vivienda",
         "habitacional",
-        "alquiler",
         "inquilin",
         "hacinamiento",
         "lote",
@@ -254,7 +379,15 @@
         "sin agua",
         "corte de agua",
         "cortes de agua",
-        "deficit habitacional"
+        "deficit habitacional",
+        "alquil",
+        "tomas de tierra",
+        "usurpac",
+        "ipv",
+        "instituto provincial de vivienda",
+        "casa propia",
+        "techo propio",
+        "deficit de vivienda"
       ],
       "texto": [
         "Censo 2022 (provincia): 66.187 hogares; 32,3% inquilinos, 13,4% con necesidades básicas insatisfechas y 7% con hacinamiento.",
@@ -282,7 +415,12 @@
         "adultos mayores",
         "pension",
         "desarrollo social",
-        "planes sociales"
+        "planes sociales",
+        "hambre",
+        "olla popular",
+        "ayuda social",
+        "asistencia alimentaria",
+        "tarjeta alimentar"
       ],
       "texto": [
         "Pobreza por ingresos (EPH, total de aglomerados urbanos): 52,9% de las personas en el primer semestre de 2024, 28,2% en el segundo de 2025 y 32,3% en el primero de 2026. Es un dato nacional, no fueguino.",
@@ -302,7 +440,6 @@
         "temporada",
         "hotel",
         "visitante",
-        "antartid",
         "puerto",
         "portuari",
         "muelle",
@@ -317,7 +454,9 @@
         "puerta austral",
         "parque nacional",
         "transporte aereo",
-        "transporte maritimo"
+        "transporte maritimo",
+        "guias de turismo",
+        "excursion"
       ],
       "texto": [
         "Ushuaia es puerta de entrada a la Antártida y destino de cruceros y turismo internacional; el turismo es uno de los motores de la economía junto con la industria y los hidrocarburos.",
@@ -342,7 +481,13 @@
         "violencia",
         "narco",
         "crimen",
-        "criminal"
+        "criminal",
+        "asalto",
+        "arrebato",
+        "motochorro",
+        "comisaria",
+        "patrullero",
+        "droga"
       ],
       "texto": [
         "El dato disponible en PRONOIA es nacional: la tasa de homicidios dolosos bajó de 4,4 por 100.000 habitantes en 2023 a 3,6 en 2025 (SNIC).",
@@ -359,7 +504,6 @@
         "electoral",
         "votos",
         "votar",
-        "votaron",
         "comicio",
         "escrutinio",
         "gobernacion",
@@ -372,16 +516,22 @@
         "oficialismo",
         "la libertad avanza",
         "lla ",
-        "concejo deliberante"
+        "diputad",
+        "senado",
+        "resultados electorales",
+        "como salio la eleccion",
+        "quien gano",
+        "legisladores",
+        "quien gobierna"
       ],
       "texto": [
         "Gobernación: Melella ganó en 2019 y fue reelecto en 2023 en primera vuelta, con 52.438 votos (65,37% de los afirmativos). En 2011 y 2015 se definió en segunda vuelta.",
         "Legislatura: 15 bancas por D'Hondt. En 2023 el blanco legislativo llegó a 25,31% de los votos válidos.",
         "Municipios 2023: Vuoto ganó en Ushuaia, Pérez en Río Grande y Harrington en Tolhuin.",
-        "Elecciones nacionales 2025: La Libertad Avanza obtuvo 40.118 votos al Senado (39,59% de afirmativos, 2 bancas) y 37.310 a Diputados (38,54%, 1 banca).",
+        "Elecciones nacionales del 26/10/2025 (escrutinio definitivo, participación 70,41%). Senado: La Libertad Avanza 40.118 votos (39,59% de los afirmativos, 2 bancas), Fuerza Patria 31.129 (30,72%) y Defendamos Tierra del Fuego 20.879 (20,60%). Diputados: La Libertad Avanza 37.310 (38,54%, 1 banca), Fuerza Patria 30.000 (30,99%) y Defendamos Tierra del Fuego 20.103 (20,77%).",
         "Las categorías tienen denominadores distintos (afirmativos o válidos) y los votos no se trasladan entre ellas; los resultados pasados no anticipan los futuros."
       ],
-      "fuentes": "Compilación electoral de PRONOIA (documento Tierra del Fuego 2027, pp. 32–35, 42–47 y 52)."
+      "fuentes": "Compilación electoral de PRONOIA (documento Tierra del Fuego 2027, pp. 32–35, 42–47 y 52); Junta Electoral Nacional, Acta 8 del 30/10/2025."
     },
     {
       "id": "opinion",
@@ -389,14 +539,19 @@
       "terminos": [
         "encuesta",
         "opinion publica",
-        "preocupa",
         "sondeo",
         "imagen de",
         "humor social",
         "clima social",
         "percepcion",
         "que piensa la gente",
-        "que opina la gente"
+        "que opina la gente",
+        "preocupa a la gente",
+        "preocupa a los",
+        "preocupaciones",
+        "que le preocupa",
+        "les preocupa",
+        "aprobacion de"
       ],
       "texto": [
         "Dos estudios privados de 2026, con metodologías distintas: Haime (450 entrevistas telefónicas, 27/05–04/06/2026) y Vox Populi (981 casos online ponderados, agosto de 2026). No forman una serie homogénea.",
@@ -404,6 +559,86 @@
         "Son estudios privados: requieren autorización para difundirse y no deben usarse para adaptar mensajes a perfiles de personas."
       ],
       "fuentes": "Haime 2026 y Vox Populi 2026, compilados en PRONOIA (sección Opinión pública)."
+    },
+    {
+      "id": "gestion_nacional",
+      "titulo": "Gestión nacional y contexto macroeconómico",
+      "terminos": [
+        "gobierno nacional",
+        "gestion nacional",
+        "medidas nacionales",
+        "nacion ",
+        "milei",
+        "casa rosada",
+        "gobierno de milei",
+        "politica nacional",
+        "superavit",
+        "equilibrio fiscal",
+        "motosierra",
+        "desregulac",
+        "dnu",
+        "ley de bases",
+        "ley bases",
+        "modernizacion laboral",
+        "reforma laboral"
+      ],
+      "texto": [
+        "Programa económico: superávit primario del Sector Público Nacional de aproximadamente 1,4% del PIB en 2025, y saldo primario positivo en enero–octubre de 2026 (Economía). Inflación anual: 211,4% en 2023, 117,8% en 2024 y 31,5% en 2025; en octubre de 2026, 2,2% mensual y 33,1% interanual (INDEC).",
+        "Reformas: DNU 70/2023 de desregulación (21/12/2023); Ley de Bases (julio de 2024), que creó el RIGI, cuyo plazo de adhesión se prorrogó un año desde el 8 de julio de 2026 (Decreto 105/2026); Ley de Modernización Laboral 27.802 (marzo de 2026); eliminación de derechos de exportación para 4.411 productos industriales (Decreto 305/2025).",
+        "Con impacto directo en Tierra del Fuego: arancel cero para la importación extrazona de determinados celulares desde el 15/01/2026 (Decreto 333/2025), que presiona sobre la industria local; canal simplificado de pequeños envíos para vender productos fueguinos en línea (julio de 2025); intervención (Resolución 4/2026) y plan de obras (Resolución 69/2026) del Puerto de Ushuaia; obras de Defensa en la Base Naval Integrada Ushuaia y en la Base Petrel (2025).",
+        "Son medidas de la gestión nacional: identificar organismo, fecha y estado, y no presentarlas como resultados locales."
+      ],
+      "fuentes": "Gestión Nacional de PRONOIA (Economía, INDEC, Boletín Oficial, Defensa); Biblioteca Normativa."
+    },
+    {
+      "id": "poblacion",
+      "titulo": "Población y territorio",
+      "terminos": [
+        "poblacion",
+        "habitantes",
+        "cuantos viven",
+        "cuantas personas viven",
+        "demograf",
+        "crecimiento poblacional",
+        "migra",
+        "insular",
+        "territorio provincial",
+        "cuantos somos",
+        "cuanta gente vive",
+        "cuanta gente hay"
+      ],
+      "texto": [
+        "Censo 2022 (definitivo): 185.732 habitantes. Río Grande 99.241 (53,4%), Ushuaia 80.371 (43,3%) y Tolhuin 6.039 (3,3%), por departamento, que no equivale al ejido municipal. El resultado provisorio difundido en 2023 (190.641) no debe mezclarse con el definitivo.",
+        "Población joven: 27,8% tiene hasta 17 años y 6,6% tiene 65 o más; Tolhuin es la más joven (32,5% hasta 17 años). Hay 66.187 hogares.",
+        "Territorio: la Isla Grande no tiene conexión terrestre propia con el resto del país; la Ruta Nacional 3 atraviesa territorio chileno y el estrecho de Magallanes. La provincia incluye en su denominación la Antártida y las islas del Atlántico Sur.",
+        "No hay datos oficiales de población por barrio (Margen Sur, chacras, barrios de Ushuaia): los indicadores censales disponibles son por departamento o por radio censal."
+      ],
+      "fuentes": "IPIEC/INDEC, Censo 2022 definitivo; indicadores por radio de De Grande y Salvia (Poblaciones, procesamiento REDATAM de INDEC)."
+    },
+    {
+      "id": "soberania",
+      "titulo": "Malvinas, Antártida y defensa",
+      "terminos": [
+        "malvinas",
+        "veterano",
+        "excombatiente",
+        "ex combatiente",
+        "2 de abril",
+        "antartid",
+        "base naval",
+        "armada",
+        "defensa nacional",
+        "soberania",
+        "petrel",
+        "atlantico sur"
+      ],
+      "texto": [
+        "Tierra del Fuego, Antártida e Islas del Atlántico Sur: la provincia comprende el reclamo argentino sobre Malvinas y el sector antártico. Los veteranos y excombatientes de Malvinas son actores centrales de la vida pública fueguina, y el 2 de abril es la fecha de mayor peso.",
+        "Gestión nacional: Defensa reorganizó por tandas la tramitación de expedientes de veteranos de Malvinas (2024, implementada). En 2025 TANDANOR terminó la platea de un galpón modular en la Base Naval Integrada Ushuaia y Defensa registró avances en dos módulos de la Base Petrel para apoyo científico y logístico antártico.",
+        "Ushuaia es la puerta de entrada a la Antártida; el plan Puerta Austral (propuesta del 30/09/2026, no aprobada) plantea un polo logístico antártico.",
+        "PRONOIA no tiene datos de cantidad de veteranos ni de pensiones: buscarlos en fuentes oficiales."
+      ],
+      "fuentes": "Gestión Nacional de PRONOIA (Ministerio de Defensa, TANDANOR); plan Puerta Austral."
     }
   ],
   "localidades": [

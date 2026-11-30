@@ -2,13 +2,12 @@ import assert from 'node:assert/strict';
 import {chromium,devices,dataset,app,username,password,server,base,contextOptions} from './qa-loopback.mjs';
 let browser;
 try {
+  // Acceso público autorizado por el propietario (30/11/2026): ninguna ruta pide credenciales.
   for (const route of ['/', '/index.html', '/calles-base.json', '/logo-lla.png', '/mapa-hidrocarburos.webp']) {
     const response = await fetch(base+route);
-    assert.equal(response.status,401);
-    assert.match(response.headers.get('www-authenticate'),/^Basic /);
+    assert.equal(response.status,200,route);
+    assert.equal(response.headers.has('www-authenticate'),false,route);
   }
-  const wrong = await fetch(base+'/',{headers:{authorization:'Basic '+Buffer.from(username+':incorrecta').toString('base64')}});
-  assert.equal(wrong.status,401);
   const authorized = {authorization:'Basic '+Buffer.from(username+':'+password).toString('base64')};
   const assetTypes = [['/calles-base.json', 'application/json'], ['/logo-lla.png', 'image/png'],
     ['/mapa-hidrocarburos.webp', 'image/webp']];
