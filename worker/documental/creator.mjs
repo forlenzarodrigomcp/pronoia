@@ -86,9 +86,12 @@ searchAssistantSources=function(query,limit,only,includeDocument,includeSource,m
  const focus=assistantFocus(p,engine,panorama.items);
  if(creatorTopic){
   creatorGaps=panorama.gaps;
+  // El perfil censal solo con población no suma a un texto de otro tema; con indicadores del tema, sí.
+  const demographic=/\b(poblacion|habitantes?|hogares?|demograf\w*|censo|vivienda\w*|barrios?)\b/.test(normal(creatorPrepared.material));
+  panorama.items=panorama.items.filter(item=>!/Censo 2022/.test(item.label)||demographic||String(item.body).split('\nAlcance:')[0].split('\n').length>2);
   // Con tres fichas curadas o más, el panorama alcanza; si no, se completa con lo que trata el tema.
   if(panorama.items.length>=3)return panorama.items.slice(0,4);
-  return (panorama.items.length?[...panorama.items,...focus]:engine).slice(0,4);
+  return [...panorama.items,...focus].slice(0,4);
  }
  // Material propio: a lo sumo dos fichas temáticas curadas (sin perfil censal ni coincidencias sueltas).
  return panorama.items.filter(item=>!/Censo 2022/.test(item.label)).slice(0,2);

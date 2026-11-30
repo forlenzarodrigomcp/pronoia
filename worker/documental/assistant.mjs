@@ -199,6 +199,18 @@ if(mesaProvider?.search){
   return [{title:first.title,label:'Mesa '+number+' · fuera de '+places.map(k=>mesaPlaceNames[k]).join(' y '),body,referenceText:'Mesa '+number+' · aclaración de sección\n'+body+'\nFuente: https://datos.mininterior.gob.ar/dataset/elecciones_legislativas_2025 (localesDeVotacionyMesas.csv).'}];
  };
 }
+// Dos fragmentos de una misma página con el mismo rótulo (por ejemplo, el mosaico de portada y el resumen):
+// se conserva el que tiene contenido; fragmentos completos distintos con igual rótulo se mantienen.
+function assistantDedupe(items){
+ const key=item=>(item.sourceId||item.page?.id||item.title||'')+'|'+normal(item.label);
+ const groups=new Map();
+ for(const item of items)groups.set(key(item),[...(groups.get(key(item))||[]),item]);
+ return items.filter(item=>{
+  const group=groups.get(key(item));
+  if(group.length<2||String(item.body||'').length>=160)return true;
+  return group.every(x=>String(x.body||'').length<160)&&group[0]===item;
+ });
+}
 let assistantRun=false,assistantGaps=[],assistantBroadRun=false,assistantTrace=null;
 const assistantEngine=searchAssistantSources;
 searchAssistantSources=function(query,limit=8,only=null){
@@ -211,6 +223,9 @@ searchAssistantSources=function(query,limit=8,only=null){
  if(assistantSpecific(p,query))return found;
  const relevant=found.filter(item=>!assistantPortNoise(p,item));
  let items=relevant;
+ // Preguntas puntuales: si una ficha curada nombra lo que se pregunta (dos términos o más), va primero.
+ // Así «cuántos puestos privados registrados hay» usa la serie más reciente y no solo tablas de 2023.
+ // (Revertido el 30/11: reemplazaba fichas del motor por equivalentes curados y bajaba el recall del banco.)
  if(broad||p.opinion){
   const panorama=assistantPanorama(query,p);
   assistantGaps=panorama.gaps;
@@ -224,7 +239,7 @@ searchAssistantSources=function(query,limit=8,only=null){
   const trace=assistantEngine.trace;
   assistantTrace=trace?{...trace,oversize:assistantFocus(p,trace.oversize||[],items)}:trace;
  }
- return items.slice(0,limit);
+ return assistantDedupe(items).slice(0,limit);
 };
 Object.defineProperty(searchAssistantSources,'trace',{get:()=>assistantTrace||assistantEngine.trace,set:v=>{assistantEngine.trace=v;},configurable:true});
 if(typeof researchReference==='function'){

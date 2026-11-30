@@ -69,7 +69,8 @@ test('Creador: referencias sin enlaces internos ni relaciones cruzadas',()=>{
 test('Creador: pedido temático usa el panorama curado y no suma discursos; invitaciones y crónicas acotan evidencia',()=>{
  const measure={sourceId:'gestion-nacional',recordId:'m',documentKind:'medida',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Programa nacional de alfabetización',body:'Medida nacional aprobada de alfabetización y educación.',referenceText:'Programa nacional de alfabetización'};
  const speech={sourceId:'gestion-nacional',recordId:'d',documentKind:'discurso',documentTopics:['Educación','Alfabetización'],scopeLabel:'nacional',label:'Discurso sobre alfabetización',body:'Discurso y declaraciones sobre el programa nacional de alfabetización.',referenceText:'Discurso sobre alfabetización'};
- const panorama={context:{cards:[{title:'Departamento Ushuaia · Censo 2022',body:'Población'},{title:'Escuelas Alfa en Red',body:'Dato curado'}],gaps:['turismo']}};
+ // Perfil censal con indicadores del tema (se conserva en pedidos temáticos).
+ const panorama={context:{cards:[{title:'Departamento Ushuaia · Censo 2022',body:'Población: 1\nHogares: 2\nAsistencia escolar: 3\nAlcance: departamento'},{title:'Escuelas Alfa en Red',body:'Dato curado'}],gaps:['turismo']}};
  const box=sandbox({window:{pronoiaActivityContext:()=>panorama}});
  box.assistantSources.set('gestion-nacional',{enumerate:()=>[measure,speech]});
  const run=material=>{box.creatorPrepared={material,format:'Libre'};return Array.from(box.searchAssistantSources('alfabetización',4,null,()=>true,()=>true,'editorial'),x=>x.label);};
@@ -84,6 +85,10 @@ test('Creador: pedido temático usa el panorama curado y no suma discursos; invi
  assert.deepEqual(run('Invitamos a la charla sobre alfabetización del sábado a las 17.'),[]);
  assert.deepEqual(run('Hoy se realizó una reunión sobre alfabetización con docentes.'),['Escuelas Alfa en Red']);
  assert.match(box.creatorPrompt('Libre','Hoy se realizó una reunión sobre alfabetización con docentes.',['Ficha curada']),/El hecho central es el del material/);
+ // Un perfil censal solo con población no acompaña un texto de otro tema.
+ panorama.context.cards[0].body='Población: 1\nHogares: 2\nAlcance: departamento';
+ assert.ok(!run('Copy sobre alfabetización').includes('Departamento Ushuaia · Censo 2022'));
+ assert.ok(run('Copy sobre la población de Ushuaia y la alfabetización').includes('Departamento Ushuaia · Censo 2022'));
  // Fuera del Creador, el motor responde como siempre.
  box.creatorPrepared=null;
  assert.ok(Array.from(box.searchAssistantSources('discurso sobre alfabetización',4,null,()=>true,()=>true,'editorial'),x=>x.recordId).includes('d'));
