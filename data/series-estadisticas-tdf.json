@@ -1281,5 +1281,219 @@
         ]
       }
     ]
+  },
+  {
+    "title": "Puestos asalariados registrados privados por rama de actividad · Tierra del Fuego",
+    "source": "IPIEC · PEP N.º 7, tabla 5.7, pág. 31 · OEDE sobre SIPA",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/11/PEP_-1-sem-25.pdf",
+    "limits": "Puestos asalariados registrados del sector privado provincial, no personas únicas ni empleo público. Clasificación sectorial de la tabla original; no equiparar sus letras con otras clasificaciones. Las ramas y los totales sectoriales excluyen actividades protegidas por secreto estadístico; no sumar para reconstruir el total provincial. El total ya figura en la tabla 5.2.a del catálogo. Extracción de cuadro publicado, no microdatos originales.",
+    "periods": [
+      "2°T 2023",
+      "3°T 2023",
+      "4°T 2023",
+      "1°T 2024",
+      "2°T 2024",
+      "3°T 2024",
+      "4°T 2024",
+      "1°T 2025"
+    ],
+    "series": [
+      {
+        "label": "Agricultura, ganadería, caza y silvicultura",
+        "unit": "puestos",
+        "values": [
+          471,
+          455,
+          509,
+          511,
+          461,
+          446,
+          511,
+          493
+        ]
+      },
+      {
+        "label": "Pesca y servicios conexos",
+        "unit": "puestos",
+        "values": [
+          462,
+          466,
+          461,
+          469,
+          441,
+          475,
+          516,
+          519
+        ]
+      },
+      {
+        "label": "Explotación de minas y canteras",
+        "unit": "puestos",
+        "values": [
+          824,
+          851,
+          947,
+          1147,
+          1046,
+          987,
+          987,
+          933
+        ]
+      },
+      {
+        "label": "Industria manufacturera",
+        "unit": "puestos",
+        "values": [
+          12297,
+          12800,
+          12823,
+          8518,
+          8526,
+          9633,
+          10700,
+          9693
+        ]
+      },
+      {
+        "label": "Electricidad, gas y agua",
+        "unit": "puestos",
+        "values": [
+          220,
+          222,
+          224,
+          226,
+          225,
+          223,
+          223,
+          218
+        ]
+      },
+      {
+        "label": "Construcción",
+        "unit": "puestos",
+        "values": [
+          2637,
+          2138,
+          2193,
+          1970,
+          1775,
+          1519,
+          1677,
+          1769
+        ]
+      },
+      {
+        "label": "Comercio al por mayor y al por menor",
+        "unit": "puestos",
+        "values": [
+          6592,
+          6605,
+          6806,
+          6750,
+          6507,
+          6550,
+          6748,
+          6812
+        ]
+      },
+      {
+        "label": "Hotelería y restaurantes",
+        "unit": "puestos",
+        "values": [
+          3481,
+          3662,
+          3806,
+          3711,
+          3376,
+          3511,
+          3521,
+          3421
+        ]
+      },
+      {
+        "label": "Transporte, almacenamiento y comunicaciones",
+        "unit": "puestos",
+        "values": [
+          3857,
+          4018,
+          4404,
+          4438,
+          3842,
+          3915,
+          4389,
+          4320
+        ]
+      },
+      {
+        "label": "Intermediación financiera y otros servicios financieros",
+        "unit": "puestos",
+        "values": [
+          450,
+          462,
+          447,
+          497,
+          508,
+          480,
+          465,
+          413
+        ]
+      },
+      {
+        "label": "Servicios inmobiliarios, empresariales y de alquiler",
+        "unit": "puestos",
+        "values": [
+          2588,
+          2548,
+          2528,
+          2409,
+          2201,
+          2134,
+          2143,
+          2168
+        ]
+      },
+      {
+        "label": "Enseñanza",
+        "unit": "puestos",
+        "values": [
+          2400,
+          2578,
+          2415,
+          2384,
+          2492,
+          2639,
+          2471,
+          2443
+        ]
+      },
+      {
+        "label": "Servicios sociales y de salud",
+        "unit": "puestos",
+        "values": [
+          1167,
+          1192,
+          1218,
+          1241,
+          1249,
+          1268,
+          1290,
+          1309
+        ]
+      },
+      {
+        "label": "Servicios comunitarios, sociales y personales n.c.p.",
+        "unit": "puestos",
+        "values": [
+          1734,
+          1840,
+          1808,
+          1838,
+          1788,
+          1795,
+          1754,
+          1780
+        ]
+      }
+    ]
   }
 ]
