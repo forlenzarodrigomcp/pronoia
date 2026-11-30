@@ -4327,6 +4327,236 @@
         "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
       },
       "checked": "2026-11-30"
+    },
+    {
+      "id": "patronatos-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Convenios con patronatos de liberados, incluido Tierra del Fuego",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Nación transfirió fondos a seis provincias, entre ellas Tierra del Fuego, para acompañar a personas egresadas del sistema penitenciario.",
+      "limits": "La memoria no individualiza el monto fueguino.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 199–200",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "alto-riesgo-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Población penitenciaria bajo régimen de alto riesgo",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Al cierre del año se registraron 134 personas en el dispositivo de los complejos federales I y II.",
+      "limits": "Es un recuento al cierre, sin rotación anual.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 197",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "peculio-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "reglamentada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Límite a la asignación de tareas generales remuneradas",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La Resolución 429/25 fijó en 5% de la población penitenciaria el máximo para asignar esta prestación.",
+      "limits": "El límite corresponde a tareas generales o de comisión.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "cofepe-convenios-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Intercambio penitenciario con siete provincias",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Consejo Federal Penitenciario trató el convenio de intercambio de internos de otra jurisdicción. Siete provincias suscribieron acuerdos marco.",
+      "limits": "La firma no cuantifica traslados.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "spf-edificios-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Relevamiento edilicio penitenciario federal",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Se completó la evaluación de 13 unidades y otras cuatro seguían en proceso.",
+      "limits": "Evaluar un inmueble no significa haberlo reparado.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "metan-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "documento",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Anteproyecto penitenciario de Metán",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "Seguridad y Salta elaboraron un anteproyecto con 464 plazas previstas para varones y 62 para mujeres.",
+      "limits": "Las plazas proyectadas no integran la capacidad operativa.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 198–199",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "prelibertad-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Cobertura federal del acompañamiento previo a la libertad",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El dispositivo llegó a todos los establecimientos federales. Registró 923 entrevistas y 1.631 llamados de seguimiento.",
+      "limits": "Son intervenciones y pueden corresponder a una misma persona.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 199",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "empleo-liberados-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Ingresos a Fomentar Empleo mediante acompañamiento penitenciario",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La articulación con Capital Humano produjo 64 ingresos efectivos al programa.",
+      "limits": "El ingreso al programa no acredita contratación laboral.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 199",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "afe-25",
+      "scope": "nacional",
+      "kind": "medida",
+      "status": "implementada",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Creación de la Agencia Federal de Emergencias",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "El Decreto 225/25 creó la agencia desconcentrada. Absorbió competencias del Servicio Nacional de Manejo del Fuego.",
+      "limits": "La coordinación federal se articula con jurisdicciones provinciales.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 212–213",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "precursores-fiscalizacion-25",
+      "scope": "nacional",
+      "kind": "indicador",
+      "status": "estadistico",
+      "date": "2025-12-31",
+      "org": "Ministerio de Seguridad Nacional",
+      "title": "Fiscalización de operadores de precursores químicos",
+      "topics": [
+        "Seguridad"
+      ],
+      "sources": [
+        "memoria2025"
+      ],
+      "summary": "La cartera informó 733 fiscalizaciones y 39 denuncias penales. Los allanamientos se mantuvieron en 15 frente a 2024.",
+      "limits": "Los datos del relevamiento ministerial son provisorios.",
+      "details": {
+        "Fuente y localización": "Memoria del estado de la Nación 2025, Ministerio de Seguridad Nacional, pág. 205–207",
+        "Fecha de referencia": "Cierre del período anual informado",
+        "Evidencia": "Rendición del Poder Ejecutivo ante el Congreso"
+      },
+      "checked": "2026-11-30"
     }
   ]
 }
