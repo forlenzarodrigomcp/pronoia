@@ -24,6 +24,12 @@ function activityHash() {
   return activityHashPromise ??= crypto.subtle.digest('SHA-256', new TextEncoder().encode(activityScript)).then(digest => "'sha256-"+btoa(String.fromCharCode(...new Uint8Array(digest)))+"'");
 }
 
+let contextualActivityHashPromise;
+function contextualActivityHash(html) {
+  const script=html.match(/<script id="pronoia-activity-context-script">([\s\S]*?)<\/script>/)?.[1];
+  if(!script)return Promise.resolve('');
+  return contextualActivityHashPromise ??= crypto.subtle.digest('SHA-256',new TextEncoder().encode(script)).then(digest=>" 'sha256-"+btoa(String.fromCharCode(...new Uint8Array(digest)))+"'");
+}
 export async function serve(request, _env, html) {
   const headers = {
     'Cache-Control': 'private, no-store',
@@ -31,7 +37,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-joBecH5M3pGr/guyqaWnmuQB10yNev0C5k1/yeO7ukA=' 'sha256-YRc55uQb5KOmsNdyMWoNPwwguTMhd3lVUZVKqrDcOc0=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4=' "+(await nationalHash())+" "+(await activityHash())+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-joBecH5M3pGr/guyqaWnmuQB10yNev0C5k1/yeO7ukA=' 'sha256-YRc55uQb5KOmsNdyMWoNPwwguTMhd3lVUZVKqrDcOc0=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4=' "+(await nationalHash())+" "+(await activityHash())+(await contextualActivityHash(html))+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });
