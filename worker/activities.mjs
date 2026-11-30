@@ -129,5 +129,5 @@ export function renderActivities(html, contextCatalog=null){
  const visibleMarkup=contextCatalog?replaceOne(markup,'<button type="button" id="act-generate">Preparar ficha de dos páginas</button>','<button type="button" id="act-context">Preparar ficha de dos páginas</button><button type="button" id="act-generate">Búsqueda documental específica</button>'):markup;
  html=replaceOne(html,'<section class="page" id="agenda">',visibleMarkup+'<section class="page" id="agenda">');
  html=replaceOne(html,'</style>',css+'</style>');
- return replaceOne(html,'</body>','<script>'+activityScript+'</script>'+(contextCatalog?'<script>'+renderContextualActivityScript(contextCatalog)+'</script>':'')+'</body>');
+ return replaceOne(html,'</body>','<script>'+activityScript+'</script>'+(contextCatalog?'<script id="pronoia-activity-context-script">'+renderContextualActivityScript(contextCatalog)+'</script>':'')+'</body>');
 }
