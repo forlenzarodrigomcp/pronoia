@@ -1,6 +1,6 @@
 # Definición editorial compartida entre Actividades y el Creador — 01/12/2026
 
-Rama `claude/pronoia-editorial-compartida`. **No publicado.**
+Rama `claude/pronoia-editorial-compartida`. **Publicado** con el PR #76 (`8ffa0ff`), versión `0f1f8fbe`.
 
 ## 1. Diagnóstico
 
