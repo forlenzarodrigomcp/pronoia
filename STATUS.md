@@ -2,7 +2,7 @@
 
 ## Revisión de guiones y ficha de actividad · 01/12/2026
 
-Rama aislada `codex/voz-actividad-dic` desde `ca2dfec` de main (#85). Las etapas A–F ya están en esta base (#84 y #85); la cabecera histórica inferior es anterior a esas fusiones. Esta revisión no consultó ni modificó producción.
+[PR #86 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/86), commit editorial `b139204`. Rama aislada `codex/voz-actividad-dic` desde `ca2dfec` de main (#85). Las etapas A–F ya están en esta base (#84 y #85); la cabecera histórica inferior es anterior a esas fusiones. Esta revisión no consultó ni modificó producción.
 
 El Asistente y la primera página conservan los criterios de investigación. La segunda página y el Creador comparten voz, ritmo y formato. La ficha pide identificar la actividad y trabajar con su propósito cuando todavía falta confirmar la participación. La consulta abreviada indica la revisión del manual y conserva las precauciones sobre participación y salvedades.
 
