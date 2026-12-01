@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {editorialV11} from '../worker/documental/editorial.mjs';
+import {editorialV12} from '../worker/documental/editorial.mjs';
 import {nucleo} from '../worker/documental/nucleo.mjs';
 import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
 import {serve} from '../worker/serve.mjs';
@@ -97,7 +97,7 @@ test('Asistente: panorama del tema, detalle sin marcar y consulta breve',()=>{
  assert.match(p,/^PREGUNTA\n¿Cómo está la educación en la provincia\?\n\nCÓMO RESPONDER\n/);
  assert.match(p,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\nMatrícula/);
  assert.doesNotMatch(p,/Detalle micro|ANTECEDENTES ESPECÍFICOS/);
- assert.ok(p.replace(editorialV11().common,'').length<3500,'Consulta extensa: '+p.length);
+ assert.ok(p.replace(editorialV12(true).common,'').length<3500,'Consulta extensa: '+p.length);
  // El usuario marca un antecedente de detalle: se suma sin enlaces internos.
  box.researchSelected.add(box.researchMatches[1]);box.prepareResearchPacket();
  assert.match(box.packet.value,/ANTECEDENTES ESPECÍFICOS ELEGIDOS\nFUENTE 1\nDetalle micro$/);
@@ -118,7 +118,7 @@ test('Actividades: consigna breve, panorama del tema y del lugar, relato literal
  assert.match(r.question,/45–60 segundos y 105–140 palabras, preferentemente 110–130/);
  assert.match(r.question,/Borrador para publicar después de la actividad/);
  assert.match(r.question,/Si no consta que el dirigente participó, no digas que estuvo/);
- assert.ok(r.question.replace(editorialV11().activity,'').replace(editorialV11().formats['Guion de video'],'').replace(editorialV11().formats['Publicación para redes'],'').length<1500,'Consigna extensa: '+r.question.length);
+ assert.ok(r.question.replace(editorialV12().activity,'').replace(editorialV12().formats['Guion de video'],'').replace(editorialV12().formats['Publicación para redes'],'').length<1500,'Consigna extensa: '+r.question.length);
  assert.ok(r.referenceText.includes(description));
  assert.deepEqual(Array.from(r.context.cards,c=>c.label),['Educación','Tolhuin · contexto local']);
  assert.match(r.referenceText,/percepciones, no hechos comprobados/);
@@ -133,7 +133,7 @@ test('Creador: redactar no es investigar; el contexto solo se suma a pedido',()=
  assert.ok(plain.includes(material));
  assert.doesNotMatch(plain,/CONTEXTO DE PRONOIA|Matrícula|Censo/);
  assert.match(plain,/cambiá solo lo indispensable/);
- assert.ok(plain.replace(editorialV11().common,'').replace(editorialV11().formats.Libre,'').length<2000,'Consigna extensa: '+plain.length);
+ assert.ok(plain.replace(editorialV12().common,'').replace(editorialV12().formats.Libre,'').length<2000,'Consigna extensa: '+plain.length);
  const base=pc.context('Gacetilla sobre el empleo industrial');
  const enriched=pc.creator('Gacetilla de prensa','Gacetilla sobre el empleo industrial',base,[]);
  assert.match(enriched,/CONTEXTO DE PRONOIA \(opcional: usá un dato solo si mejora el texto/);
@@ -213,11 +213,11 @@ test('Editorial: Actividades usa para guion y copy exactamente la definición de
  assert.doesNotMatch(pc.creator('Guion de video','Material de prueba'),/van en la página 1/);
 });
 
-test('Modelo v1.1 en las rutas de producción y en el HTML autónomo', async()=>{
- const {editorialV11}=await import('../worker/documental/editorial.mjs');
+test('Modelo v1.2 en las rutas de producción y en el HTML autónomo', async()=>{
+ const {editorialV12}=await import('../worker/documental/editorial.mjs');
  const html=read('index.html');
- assert.ok(html.includes(editorialV11.toString()),'Actualizar la copia autónoma del modelo');
- const policy=editorialV11();
+ assert.ok(html.includes(editorialV12.toString()),'Actualizar la copia autónoma del modelo');
+ const policy=editorialV12();
  const standalone=vm.runInNewContext(html.match(/\/\/ CREATOR_CORE_START([\s\S]*?)\/\/ CREATOR_CORE_END/)[1]+'\ncreatorPrompt');
  for(const [format,rule] of Object.entries(policy.formats)){
   for(const prompt of [pc.creator(format,'Material'),standalone(format,'Material')]){
@@ -227,7 +227,7 @@ test('Modelo v1.1 en las rutas de producción y en el HTML autónomo', async()=>
   }
  }
  const analysis=pc.packet('Analizá la coyuntura.',[],[]);
- assert.ok(analysis.includes(policy.common));
+ assert.ok(analysis.includes(editorialV12(true).common));
  assert.match(analysis,/neutralidad factual/);
  assert.doesNotMatch(analysis,/105–140|200–300|1–4 líneas/);
  const activity=pc.activity('Actividad prevista en Tolhuin');
@@ -238,7 +238,7 @@ test('Modelo v1.1 en las rutas de producción y en el HTML autónomo', async()=>
 });
 
 test('Los doce apartados aprobados llegan completos al producto correspondiente',()=>{
- const manual=read('docs/modelo-editorial-v1.1.md').replaceAll('\r\n','\n');
+ const manual=read('docs/modelo-editorial-v1.2.md').replaceAll('\r\n','\n');
  const sections=Array.from(manual.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm),m=>m[1].trim());
  assert.equal(sections.length,12);
  const assistant=pc.packet('Analizá la coyuntura.',[],[]);
@@ -250,6 +250,6 @@ test('Los doce apartados aprobados llegan completos al producto correspondiente'
   if(formats[number])assert.ok(pc.creator(formats[number],'Pedido').includes(section),section.split('\n')[0]);
   if([4,5,7].includes(number))assert.ok(fiche.includes(section));
   if([4,5,6,7,8].includes(number))assert.ok(!assistant.includes(section));
-  else for(const packet of [assistant,fiche,pc.creator('Libre','Corregí')])assert.ok(packet.includes(section));
+  else for(const packet of [fiche,pc.creator('Libre','Corregí')])assert.ok(packet.includes(section));
  }
 });

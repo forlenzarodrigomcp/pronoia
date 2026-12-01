@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Manual editorial v1.2 · 01/12/2026
+
+Rama `codex/manual-editorial-v12`, desde `a2783ee`. Actualizados manual, módulo compartido, HTML autónomo, hashes CSP y pruebas. Actividades y Creador desarrollan una posición respaldada y una conclusión específica. Asistente conserva neutralidad factual. Wrangler dry-run pasó las 123 pruebas. QA editorial y territorial sobre el paquete en escritorio y móvil aprobada. Verificada la distribución de consignas; pendiente validar la calidad de respuestas completas en uso real. Sin despliegue.
+
 Actualizado: 01/12/2026 (integración del manual editorial v1.1 con barrios y sectores, sin publicar; producción en la versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
 ## Integración del manual editorial v1.1 (PR #78) con barrios y sectores (01/12/2026) — rama `claude/pronoia-integracion-editorial`, sin publicar
