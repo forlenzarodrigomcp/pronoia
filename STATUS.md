@@ -34,13 +34,16 @@ Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publica
     - los datos de ciudad se ofrecen sin marcar; el código de radio entra automáticamente;
     - se reforzó el bloqueo de cruces electorales y perfiles políticos.
   - **Verificado:**
-    - suite 116/116;
+    - suite 116/116 (117/117 tras los ajustes);
     - QA Chromium en escritorio y móvil (`qa-demographic-browser.mjs` y `qa-knowledge-browser.mjs`);
     - 10 consultas inéditas evaluadas.
   - Informe: `docs/evaluacion/poblacion-radios/informe-poblacion-radios-20261201.md`.
+- **Ajustes previos a la publicación, pedidos por el propietario:**
+  - el núcleo reconoce «casilla» y «rancho» en Vivienda, sin cambios en los bancos de medición;
+  - una etiqueta única de ciudad identifica los radios mixtos de Río Grande (2 radios, 328 viviendas rurales) y de Tolhuin (2 radios, 69); esos agregados no se presentan como exclusivamente urbanos;
+  - suite 117/117 y QA de escritorio y móvil.
 - **Pendientes y observaciones (sin corregir):**
-  - el armado de contexto descarta la referencia geográfica de barrios (comportamiento previo);
-  - el vocabulario del núcleo no reconoce «casillas» ni «ranchos»;
+  - barrios: por decisión del propietario, sin estimaciones ni equivalencias imprecisas; el armado de contexto descarta su referencia geográfica (comportamiento previo);
   - el censo no informa conexión de gas ni calefacción;
   - la rama `qa-editorial-compartida` sigue en GitHub: el entorno no permite borrarla.
 - **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.

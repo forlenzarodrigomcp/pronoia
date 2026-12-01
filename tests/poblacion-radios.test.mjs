@@ -102,6 +102,33 @@ test('Radios 2022: comparación con la ciudad por cociente de sumas y asistente 
   assert.match(rural.label, /^Departamento Río Grande$/);
 });
 
+test('Radios 2022: los agregados de ciudad con radios mixtos se identifican como tales en todas las salidas', () => {
+  const L = extra.localities;
+  assert.equal(L['Río Grande'].etiqueta, 'Ciudad de Río Grande · localidad censal · incluye 2 radios mixtos con 328 viviendas de zona rural');
+  assert.equal(L.Tolhuin.etiqueta, 'Ciudad de Tolhuin · localidad censal · incluye 2 radios mixtos con 69 viviendas de zona rural');
+  assert.equal(L.Ushuaia.etiqueta, 'Ciudad de Ushuaia · localidad censal');
+  for (const [name, l] of Object.entries(L)) {
+    const codes = Object.keys(extra.radios).filter(c => extra.radios[c].loc[name]);
+    const mixed = codes.filter(c => Object.keys(extra.radios[c].loc).length > 1);
+    assert.deepEqual(l.radiosMixtos, mixed);
+    assert.equal(mixed.reduce((a, c) => a + Object.entries(extra.radios[c].loc).filter(([k]) => k !== name).reduce((b, [, v]) => b + v, 0), 0), l.viviendasOtrasLocalidades);
+    for (const c of mixed) assert.equal(base.features.find(f => f.code === c).type, 'M', c);
+  }
+  const core = censusScript.match(/\/\/ CENSUS_RESEARCH_START([\s\S]*?)\/\/ CENSUS_RESEARCH_END/)[1];
+  const provider = new Script(core + '\ncensusResearchProvider').runInNewContext()(merged);
+  for (const [q, city] of [['tasa de actividad en Río Grande, censo', 'Río Grande'], ['censo: hogares con NBI en Tolhuin', 'Tolhuin'], ['censo: hogares con NBI en Ushuaia', 'Ushuaia']]) {
+    const r = provider.search(q)[0], mixed = L[city].radiosMixtos.length > 0;
+    assert.ok(r.label.endsWith(L[city].etiqueta), r.label);
+    assert.equal(/radios mixtos/.test(r.label), mixed);
+    assert.equal(/No es una cifra exclusivamente urbana/.test(r.body), mixed);
+    if (mixed) for (const c of L[city].radiosMixtos) assert.ok(r.body.includes(c));
+  }
+  assert.equal(provider.reference(merged.features.find(f => f.code === '940080301')).label, L['Río Grande'].etiqueta);
+  const profile = censusScript.includes('data.localities[d].etiqueta') && censusScript.includes('data.localities[id.split(\'|\')[0]].etiqueta');
+  assert.ok(profile);
+  assert.doesNotMatch(censusScript, /zonas urbanas|área urbana censal/);
+});
+
 test('Radios 2022: ensamblaje en Geolocalización, pestañas, CSP y validación', async () => {
   const html = read('index.html');
   const page = renderCensusHtml(html, base, { groups: [] }, extra);

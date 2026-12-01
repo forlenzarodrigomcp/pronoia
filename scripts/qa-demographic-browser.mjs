@@ -80,6 +80,8 @@ try{
    await q('map').waitFor({state:'visible'});
    assert.equal(await q('dept').inputValue(),'C:Río Grande');
    assert.equal(await q('map').locator('[data-radio]').count(),108);
+   assert.match(await q('detail').innerText(),/incluye 2 radios mixtos con 328 viviendas de zona rural[\s\S]*No es una cifra exclusivamente urbana/);
+   assert.match(await q('dept').locator('option:checked').innerText(),/Río Grande · ciudad \(incluye radios mixtos\)/);
    await q('indicator').selectOption({label:'Tasa de desocupación'});
    assert.match(await q('detail').innerText(),/13,02 % de la población económicamente activa/);
    assert.match(await q('legend').innerText(),/Sin dato/);

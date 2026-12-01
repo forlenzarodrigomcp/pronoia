@@ -66,7 +66,7 @@ test('Perfil: navegación, comparación, calles y contexto IA en DOM simulado',(
  assert.equal(q('profile').hidden,false);assert.equal(q('map-view').hidden,true);
  assert.deepEqual(q('places').children.map(b=>b.textContent),['Toda la provincia','Río Grande','Ushuaia','Tolhuin']);
  assert.equal(q('places').children[0].getAttribute('aria-pressed'),'true');
- q('places').children[1].click();assert.equal(q('scope').value,'Río Grande|C');assert.ok(q('place-note').textContent.includes('108 radios con viviendas de la localidad censal Río Grande; 328 viviendas'));
+ q('places').children[1].click();assert.equal(q('scope').value,'Río Grande|C');assert.ok(q('place-note').textContent.includes('108 radios con viviendas de la localidad censal Río Grande; 2 son radios mixtos que suman 328 viviendas de zona rural, así que no es una cifra exclusivamente urbana'));
  assert.equal(q('places').children[1].getAttribute('aria-pressed'),'true');
  assert.equal(q('scope').options.length,9);assert.ok(q('scope').options.some(o=>o.value==='Río Grande'&&o.textContent.includes('completo')));
  q('profile-ai').click();assert.ok(context.item.label.includes('Ciudad de Río Grande · localidad censal'));

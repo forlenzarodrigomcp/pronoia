@@ -70,7 +70,7 @@ Se evaluaron 10 consultas inéditas con paquetes reales en Chromium. El detalle 
 | P2 Hacinamiento y privación en Ushuaia | Se ofrecen hacinamiento e IPMH de la ciudad, sin marcar |
 | P3 Gas de red en Tolhuin | Se ofrece el indicador de la ciudad, sin marcar |
 | P4 Radio 940150301 | Identificador exacto: entran 4 ítems marcados (hogares, población, NBI e IPMH) |
-| P5 Casillas y ranchos en Río Grande y Ushuaia | Se ofrecen las dos ciudades, sin marcar. El núcleo no reconoce el tema |
+| P5 Casillas y ranchos en Río Grande y Ushuaia | Se ofrecen las dos ciudades, sin marcar. Tras el ajuste de vocabulario, el núcleo aporta el panorama de Vivienda |
 | P6 Votos de LLA y desocupación | Ningún dato censal |
 | P7 Empleo en Tierra del Fuego | Sin biblioteca censal; panorama del núcleo |
 | P8 Desocupación en el barrio Chacra XIII | Ninguna cifra atribuida al barrio |
@@ -81,13 +81,23 @@ Se evaluaron 10 consultas inéditas con paquetes reales en Chromium. El detalle 
 
 **Observaciones previas, no corregidas por estar fuera de alcance:**
 - El armado de contexto descarta la referencia geográfica de barrios (P8). Ya ocurría antes: el proveedor la devuelve, pero no llega a la lista.
-- El vocabulario del núcleo no reconoce «casillas» ni «ranchos» (P5).
 
 Se cerró un hueco previo: «perfil electoral», en singular, no estaba bloqueado. Se agregaron también «perfil político», «afinidad política» y «simpatizantes». «Políticas públicas» sigue permitido.
 
-## 6. Verificaciones
+## 6. Ajustes previos a la publicación (pedido del propietario)
 
-- **Suite Node: 116/116** (112 previas, algunas actualizadas, y 4 nuevas en `tests/poblacion-radios.test.mjs`).
+- **Vocabulario del núcleo.** El área Vivienda reconoce ahora «casilla» y «rancho», singular y plural.
+  - Los bancos conocido (120 casos) e inédito (48 casos) dan resultados idénticos a los anteriores.
+- **Radios mixtos.** Hay una sola etiqueta de ciudad, generada con los datos y usada en el perfil, la comparación, el mapa y el Asistente:
+  - «Ciudad de Río Grande · localidad censal · incluye 2 radios mixtos con 328 viviendas de zona rural»;
+  - «Ciudad de Tolhuin · localidad censal · incluye 2 radios mixtos con 69 viviendas de zona rural»;
+  - «Ciudad de Ushuaia · localidad censal», cuyos radios son todos urbanos.
+- **Avisos.** Los agregados de Río Grande y Tolhuin agregan «No es una cifra exclusivamente urbana», con los códigos de los radios mixtos.
+- **Barrios.** No se agregaron estimaciones ni equivalencias geográficas.
+
+## 7. Verificaciones
+
+- **Suite Node: 117/117** (112 previas, algunas actualizadas, y 5 nuevas en `tests/poblacion-radios.test.mjs`).
   - Comprueban que cada conteo coincide con REDATAM, con la base existente y con la capa del IPIEC en los 235 radios.
   - También cubren los totales oficiales, las localidades, la comparación con la ciudad, los bloqueos electorales, las pestañas, la CSP y la validación.
 - **QA en Chromium, escritorio y móvil:**

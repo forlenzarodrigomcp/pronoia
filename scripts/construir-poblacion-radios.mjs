@@ -88,7 +88,13 @@ for (const name of ['Río Grande', 'Ushuaia', 'Tolhuin']) {
   const codes = Object.keys(radios).filter(c => radios[c].loc[name]);
   const own = codes.reduce((a, c) => a + radios[c].loc[name], 0);
   const total = codes.reduce((a, c) => a + radios[c].r[col('Viviendas particulares')], 0);
-  localities[name] = { radios: codes.length, viviendasLocalidad: own, viviendasEnRadios: total, viviendasOtrasLocalidades: total - own, radiosMixtos: codes.filter(c => Object.keys(radios[c].loc).length > 1) };
+  const mixed = codes.filter(c => Object.keys(radios[c].loc).length > 1);
+  const others = {};
+  for (const c of mixed) for (const [k, v] of Object.entries(radios[c].loc)) if (k !== name) others[k] = (others[k] ?? 0) + v;
+  const describe = Object.entries(others).map(([k, v]) => v.toLocaleString('es-AR') + ' viviendas ' + (k === 'ZONA RURAL' ? 'de zona rural' : 'de ' + k)).join(' y ');
+  // Etiqueta única para perfil, mapa, comparación y Asistente: un agregado con radios mixtos no se presenta como exclusivamente urbano.
+  const etiqueta = 'Ciudad de ' + name + ' · localidad censal' + (mixed.length ? ' · incluye ' + mixed.length + ' radios mixtos con ' + describe : '');
+  localities[name] = { radios: codes.length, viviendasLocalidad: own, viviendasEnRadios: total, viviendasOtrasLocalidades: total - own, radiosMixtos: mixed, otrasLocalidades: others, etiqueta };
 }
 
 const out = {
