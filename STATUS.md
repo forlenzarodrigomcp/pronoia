@@ -2,6 +2,28 @@
 
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. La reestructuración aprobada avanza en la rama `claude/confident-bardeen-1uw1vm`, **sin publicar**: producción sigue en la versión `396dd4fc` (Manual editorial v1.2), con acceso público. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
+## Reestructuración · Etapa D: caché privada de recursos estáticos y plan de páginas · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa C (`0d948b7`).
+- **Decisión 5 aplicada:** solo se reutilizan recursos estáticos no confidenciales, siempre detrás del acceso.
+  - **Logo y calles de referencia** (fuentes públicas): `Cache-Control: private, max-age=86400`, con ETag y respuesta 304.
+  - **Favicon:** misma caché privada.
+  - **Sin almacenar** (`private, no-store`): la página, por su contenido interno, y la imagen del informe de hidrocarburos, porque el informe fue aportado.
+  - **Sin credenciales:** ni siquiera la revalidación responde (401 sin ETag).
+- **Peso medido:** página 6.110.815 bytes; 1.606.727 con gzip y 1.557.682 con brotli. Unos 3,7 MB son datos de censo, barrios y calles que también usan la Consulta, la Ficha de actividad y la búsqueda global.
+- **Plan para dividir en páginas (E2):** documentado en [docs/reestructuracion/plan-tecnico-paginas-20261201.md](docs/reestructuracion/plan-tecnico-paginas-20261201.md).
+  - Tres documentos (`/`, `/preparar` y `/mapas`).
+  - Índice de búsqueda generado en el Worker, en lugar de recorrer el DOM.
+  - Sin cambios de CSP.
+  - Peso objetivo para `/`: menos de 1,5 MB sin comprimir.
+
+  No se implementó junto con la navegación porque cambia cómo se arma el corpus de búsqueda y exige comparar consultas antes y después.
+- **Verificación:**
+  - suite Node 132/132, con una prueba nueva de caché;
+  - paquete de Wrangler: 6.561,24 KiB, 1.885,76 KiB comprimido;
+  - `qa-knowledge-browser` sobre el paquete, en escritorio y móvil;
+  - acceso sin fugas.
+
 ## Reestructuración · Etapa C (E3): nueva navegación y arquitectura · 01/12/2026 — desarrollo, sin publicar
 
 - **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa B (`f071dfd`).

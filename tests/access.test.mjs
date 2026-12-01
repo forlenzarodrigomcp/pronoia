@@ -119,3 +119,30 @@ test('acceso restringido: la política de seguridad se conserva tras autenticar'
   assert.doesNotMatch(csp, /script-src[^;]*unsafe-inline/);
   assert.equal((await privateVisit('/', valid())).headers.get('X-Robots-Tag'), 'noindex, noarchive');
 });
+test('caché: solo recursos estáticos no confidenciales, privada y detrás del acceso', async () => {
+  const html = '<script type="application/json" id="e25-streets">{"calles":[]}</script>';
+  const visitWith = (path, headers = {}, method = 'GET') => {
+    const request = new Request('https://example.test' + path, { method, headers: { ...valid(), ...headers } });
+    return withAuth(request, env, () => serve(request, env, html));
+  };
+  for (const path of ['/logo-lla.png', '/calles-base.json']) {
+    const response = await visitWith(path);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get('Cache-Control'), 'private, max-age=86400', path);
+    const etag = response.headers.get('ETag');
+    assert.match(etag, /^"[A-Za-z0-9+/]{27}"$/);
+    const again = await visitWith(path, { 'If-None-Match': etag });
+    assert.equal(again.status, 304, path);
+    assert.equal(await again.text(), '');
+    assert.equal((await visitWith(path, { 'If-None-Match': 'W/' + etag })).status, 304);
+    assert.equal((await visitWith(path, { 'If-None-Match': '"otro"' })).status, 200);
+    // Sin credenciales, ni siquiera la revalidación responde: 401 sin contenido ni ETag.
+    const anonymous = await withAuth(new Request('https://example.test' + path, { headers: { 'If-None-Match': etag } }), env, () => serve(new Request('https://example.test' + path), env, html));
+    assert.equal(anonymous.status, 401);
+    assert.equal(anonymous.headers.has('ETag'), false);
+    assert.equal(anonymous.headers.get('Cache-Control'), 'private, no-store');
+  }
+  // La página (con contenido interno) y la imagen del informe de hidrocarburos no se almacenan.
+  for (const path of ['/', '/mapa-hidrocarburos.webp']) assert.equal((await visitWith(path)).headers.get('Cache-Control'), 'private, no-store', path);
+  assert.equal((await visitWith('/favicon.ico')).headers.get('Cache-Control'), 'private, max-age=86400');
+});
