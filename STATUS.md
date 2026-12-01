@@ -1,6 +1,238 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
+
+**Estado de la reestructuración aprobada:**
+- **Rama:** `claude/confident-bardeen-1uw1vm`, con las etapas A a F terminadas y verificadas. **No se publicó.**
+- **Producción:** sigue en la versión `396dd4fc` (Manual editorial v1.2), **con acceso público**: la exposición de material reservado persiste hasta publicar.
+- **Fusión:** pendiente de autorización. El disparador de Cloudflare compila solo `main`: fusionar la rama publica.
+- **Próximo paso:**
+  1. con autorización, publicar al menos la Etapa A (acceso restringido) o la rama completa;
+  2. después, E4 (Preparar unificado: selección de trabajo, lugar global, búsqueda Ctrl K, «Copiar con fuente», resultado imprimible);
+  3. después, E2 (división en páginas, según el [plan técnico](docs/reestructuracion/plan-tecnico-paginas-20261201.md));
+  4. por último, E5 (núcleo visible y fichas de lugar) y E6 (Inicio con novedades y lista compacta de Agenda). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+
+## Publicación de las etapas A–F · 01/12/2026 — verificación previa
+
+- **Autorización del propietario:** integrar y publicar las etapas A–F, previa verificación de conflictos y regresiones frente a `main`.
+- **Conflictos:** no hay. `main` sigue en `b0fcde1`, ancestro directo de la rama: la integración no tiene divergencias.
+- **Regresiones en las herramientas de IA:** banco de 120 casos conocidos (`docs/evaluacion/consolidacion-nucleo/banco-conocido.json`: 86 de Consulta, 18 de Actividades y 16 del Creador). Generado en Chromium contra el Worker real de `main` y de la rama: **120/120 consultas idénticas**, sin errores de página. `scripts/eval-herramientas.mjs` lee la ficha de Actividades de su propio campo.
+- **Versiones antiguas en Netlify:**
+  - La regla original del 24/11 mencionaba «la web existente en Netlify», pero ningún commit (755) registra su dirección ni su configuración.
+  - La búsqueda web no encontró sitios indexados.
+  - Este entorno no puede leer `netlify.app` (red bloqueada) y la lectura externa de seis direcciones probables tampoco resolvió.
+  - **No se puede confirmar ni descartar.** Queda como acción del propietario: revisar en app.netlify.com si el sitio sigue publicado y, si es así, despublicarlo o protegerlo.
+
+## Reestructuración · Etapa F: legibilidad y uso en celular · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa E (`aea0768`).
+- **Capa común de legibilidad** (`legibilityCss`, al final del ensamblado). Unifica mínimos entre módulos sin cambiar la jerarquía:
+  - texto de lectura ≥ 13 px: fuentes, metadatos de fichas, tablas electorales, «Cómo se calcula», leyendas;
+  - rótulos en mayúsculas y ejes ≥ 12 px;
+  - en celular, desplegables y enlaces de acción de ≥ 44 px.
+- **Escala de Continuidad escolar:** se retiró la marca «61,5»; quedan los extremos «0» y «123 jornadas».
+- **Medición en celular, antes → después:**
+
+  | Medida | Antes | Después |
+  |---|---|---|
+  | Texto < 12 px, Imagen de dirigentes | 73 | 0 |
+  | Texto < 12 px, Educación | 17 | 0 (incluidas las 4 marcas de escala de 10 px, ya corregidas) |
+  | Texto < 13 px, Banco legislativo | 448 | 1 |
+  | Texto < 13 px, Gestión Nacional | 186 | 1 |
+  | Controles < 32 px, Agenda | 100 | 1 |
+
+  Siguen bajo 32 px los enlaces dentro de líneas de fuente, que las pautas de accesibilidad (WCAG) exceptúan.
+- **Verificación:**
+  - suite Node 133/133;
+  - CSP de 13 scripts exacta;
+  - paquete de Wrangler: 6.561,80 KiB, 1.886,30 KiB comprimido;
+  - QA de navegador sobre el paquete en escritorio y móvil (`qa-knowledge-browser`, `qa-editorial-territorial`, `qa-barrios-herramientas`, `qa-demographic-browser`);
+  - acceso sin fugas.
+
+## Reestructuración · Etapa E: redundancias de contenido · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa D (`29e920e`).
+- **Imagen de dirigentes:**
+  - Las 14 tablas que repetían los cuatro valores de cada perfil se reemplazaron por **una tabla comparativa**, con dirigente, ámbito, las cuatro categorías y fuente.
+  - Los valores salen de las mismas tarjetas, y una tabla solo se quitó si coincidía exactamente.
+  - «No transcrito» se conserva como dato faltante.
+  - Las tarjetas y trayectorias de cada perfil no cambian.
+- **Ejes del Plan 2027:** el encabezado pasa a ser «Opciones en estudio · Plan 2027 · alternativas analíticas». Se oculta el título interno repetido «Posibles políticas públicas», que se conserva en el HTML porque delimita las vistas.
+- **Verificación:**
+  - suite Node 132/132 (cantidad de tablas: 68 → 55, con la comparativa);
+  - paquete de Wrangler: 6.560,84 KiB, 1.885,98 KiB comprimido;
+  - `qa-knowledge-browser` y `qa-editorial-territorial` sobre el paquete, en escritorio y móvil;
+  - sin desborde horizontal en Imagen de dirigentes;
+  - acceso sin fugas.
+
+## Reestructuración · Etapa D: caché privada de recursos estáticos y plan de páginas · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa C (`0d948b7`).
+- **Decisión 5 aplicada:** solo se reutilizan recursos estáticos no confidenciales, siempre detrás del acceso.
+  - **Logo y calles de referencia** (fuentes públicas): `Cache-Control: private, max-age=86400`, con ETag y respuesta 304.
+  - **Favicon:** misma caché privada.
+  - **Sin almacenar** (`private, no-store`): la página, por su contenido interno, y la imagen del informe de hidrocarburos, porque el informe fue aportado.
+  - **Sin credenciales:** ni siquiera la revalidación responde (401 sin ETag).
+- **Peso medido:** página 6.110.815 bytes; 1.606.727 con gzip y 1.557.682 con brotli. Unos 3,7 MB son datos de censo, barrios y calles que también usan la Consulta, la Ficha de actividad y la búsqueda global.
+- **Plan para dividir en páginas (E2):** documentado en [docs/reestructuracion/plan-tecnico-paginas-20261201.md](docs/reestructuracion/plan-tecnico-paginas-20261201.md).
+  - Tres documentos (`/`, `/preparar` y `/mapas`).
+  - Índice de búsqueda generado en el Worker, en lugar de recorrer el DOM.
+  - Sin cambios de CSP.
+  - Peso objetivo para `/`: menos de 1,5 MB sin comprimir.
+
+  No se implementó junto con la navegación porque cambia cómo se arma el corpus de búsqueda y exige comparar consultas antes y después.
+- **Verificación:**
+  - suite Node 132/132, con una prueba nueva de caché;
+  - paquete de Wrangler: 6.561,24 KiB, 1.885,76 KiB comprimido;
+  - `qa-knowledge-browser` sobre el paquete, en escritorio y móvil;
+  - acceso sin fugas.
+
+## Reestructuración · Etapa C (E3): nueva navegación y arquitectura · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa B (`f071dfd`).
+- **Registro único de la arquitectura** (`worker/navigation.mjs`): define secciones, etiquetas, títulos, rótulos y zonas. Genera el menú al final del ensamblado, en lugar del menú armado por anclajes de cada módulo. Es la base del registro de rutas para la división en páginas.
+- **Menú:** seis secciones en dos niveles, en lugar de 38 enlaces en hasta tres:
+  - Inicio;
+  - Preparar: Ficha de actividad, Contenido, Consulta y Manual editorial;
+  - Conocer Tierra del Fuego: Temas, Política y elecciones, Lugares y mapas, Datos y agenda;
+  - Plan 2027: Síntesis, Ejes (opciones en estudio), Proyectos y Escenario;
+  - Gestión Nacional;
+  - Biblioteca: Normativa, Banco legislativo, Índice de calidad institucional y Fuentes.
+
+  Un solo grupo abierto, el de la página actual, con punto de color por plano.
+- **Títulos y rótulos según la sección:**
+  - «Consulta» (antes «Asistente IA»), «Ficha de actividad», «Contenido», «Lugares y mapas», «Energía e hidrocarburos», «Elecciones 2025», «Índice de calidad institucional»;
+  - Plan 2027, Puerta Austral, Opinión pública e Imagen de dirigentes con identidad ámbar;
+  - los ejes del Plan se rotulan «PLAN 2027 · EJE · OPCIONES EN ESTUDIO».
+- **Temas:** el diagnóstico y los datos se ven en una sola página, con el resumen primero. `#tema/datos` redirige a `#tema` y todas las rutas anteriores siguen funcionando.
+- **Elecciones** (decisión 3): las «posibles políticas» genéricas se archivaron en `docs/historial/elecciones-posibles-politicas-20261201.html` antes de retirarlas; `#elecciones/politicas` redirige al panorama electoral.
+- **Inicio:**
+  - accesos por tarea («Preparar» y «Consultar»);
+  - se retiró el directorio «Explorar la base», que duplicaba el menú con otra clasificación;
+  - sin número de versión visible;
+  - acceso permanente «+ Preparar ficha» en la cabecera, reducido a un botón de 44 px en celular.
+- **Navegación entre páginas:** al cambiar de página se vuelve arriba sin animación. Antes el navegador saltaba al ancla de la sección y ocultaba la búsqueda.
+- **Verificación:**
+  - **Suite Node:** 131/131 (nueva `navigation.test.mjs`; `app.test.mjs` ajustada a las fichas archivadas).
+  - **CSP:** 13 scripts con hash exacto.
+  - **Paquete de Wrangler:** 6.560,31 KiB, 1.885,48 KiB comprimido.
+  - **QA de navegador sobre el paquete, escritorio y móvil:** `qa-knowledge-browser` (28 rutas), `qa-editorial-territorial`, `qa-barrios-herramientas` y `qa-demographic-browser`.
+  - **Acceso:** sin fugas.
+- **Pendiente:** en los ejes del Plan, el encabezado «Posibles políticas públicas» se repite y el resumen del tema repite cifras de «Lectura de conjunto». La depuración de contenido queda para la etapa de Conocer.
+
+## Reestructuración · Etapa B (E1): correcciones urgentes y decisiones 2–4 · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa A (`0f97ff0`).
+- **Ficha de actividad:**
+  - **Corrección:** la ficha se arma y se entrega en su propia página, con consulta editable, contexto incluido y barra de entrega. Antes saltaba al Asistente y escribía la consigna de 3.768 caracteres en su campo de pregunta. El contenido de la consulta es el mismo que antes.
+  - **Pruebas:** ahora exigen que Actividades no use `setAssistantContext`.
+- **Entrega a la IA, común a las tres herramientas** (`worker/handoff.mjs`), decisión 4:
+  - **IA del usuario:** selector ChatGPT / Claude / Gemini, con la cuenta propia. Solo copia el texto y abre la página elegida: sin servicios, conexiones ni envíos automáticos.
+  - **Modo abreviado opcional:** reemplaza los apartados del manual por una referencia y se activa solo si el usuario lo marca; la consulta completa sigue siendo la predeterminada. En la ficha de prueba, 4.677 caracteres en lugar de 12.067.
+  - **«Copiar manual para tu IA»:** el usuario lo carga una vez en su cuenta. El texto sale de la misma definición editorial (`window.pronoiaManual`, en el núcleo).
+  - **Preferencias:** IA y modo se guardan solo en el navegador.
+  - **Textos:** se reemplazaron las menciones exclusivas a ChatGPT.
+- **Manual editorial en lugar de la Base de conocimiento** (decisiones 2 y 3):
+  - **Archivo previo:** las 23 pautas, el módulo y sus pruebas se archivaron en `docs/historial/base-conocimiento-20261201/`, con un README que explica por qué el editor no tenía efecto: el núcleo reemplazaba sus funciones y ninguna pauta llegaba a las consultas.
+  - **Página nueva `#manual`** (`worker/manual.mjs`): de lectura, generada desde `editorialV12`, la misma definición que viaja en las consultas. Tiene índice de apartados y botón de copia; `#conocimiento` redirige a `#manual`.
+  - **Fuera de la búsqueda:** el manual no entra al corpus del Asistente.
+  - **Datos de versiones anteriores:** un panel reúne los que quedaron en el navegador (pautas editadas y registros del antiguo calendario de actividades). Aparece solo si hay datos; permite exportarlos y después borrarlos, con confirmación.
+- **Textos internos y formato:**
+  - 13 porcentajes con coma decimal en los gráficos estáticos;
+  - 8 rótulos numerados heredados (`01 / DOCUMENTACIÓN` … `08 / TRAZABILIDAD`) reemplazados por rótulos de la nueva arquitectura;
+  - Banco legislativo: «Nuevas fichas incorporadas» pasa a «Leyes sancionadas»;
+  - Geografía electoral: el control de integridad y el rango de líneas del CSV quedan en un desplegable, sin perder trazabilidad.
+- **Seguridad:** CSP con el hash exacto de cada script (12 en la página completa); se quitó el del script retirado y `connect-src 'none'` se mantiene.
+- **Verificación:**
+  - **Suite Node:** 128/128. Pruebas nuevas: `handoff.test.mjs` y `manual.test.mjs`; prueba de manual exportable y consulta abreviada en `nucleo.test.mjs`.
+  - **Paquete de Wrangler** (`deploy --dry-run`): 6.548,39 KiB, 1.881,63 KiB comprimido.
+  - **QA de navegador sobre el paquete**, en escritorio y móvil: `qa-knowledge-browser` (28 rutas, consultas, CSP y desbordes; incluye Manual, redirección, exportación y borrado de datos anteriores), `qa-editorial-territorial` y `qa-barrios-herramientas`. Las dos primeras se adaptaron al nuevo flujo de Actividades. `qa-demographic-browser`, sobre el código fuente.
+  - **Acceso:** 36 combinaciones sin credenciales, ninguna con contenido.
+- **Nombre «Preparar» evaluado:**
+  - **Alternativas comparadas:** «Herramientas» describe el contenedor, no la tarea; «Trabajar» es vago; «Crear» y «Redactar» no cubren la Consulta; «IA» sugiere que PRONOIA ejecuta IA.
+  - **Decisión:** se mantiene **«Preparar»**, con el subtítulo «Fichas, textos y consultas para tu IA».
+  - **Corrección a la propuesta:** la Agenda pasa a «Conocer Tierra del Fuego», porque las fechas fueguinas son conocimiento de la provincia y no una herramienta. Conserva su acción «Preparar publicación». Así, todo lo que está en Preparar produce una consulta.
+- **Pendiente para la Etapa C:** archivar y retirar las «posibles políticas» genéricas de Elecciones, junto con la reubicación de esa área.
+
+## Reestructuración · Etapa A: acceso restringido · 01/12/2026 — desarrollo, sin publicar
+
+- **Decisión del propietario (01/12/2026):** restringir el acceso a toda la aplicación y verificar que la información reservada no pueda recuperarse por recursos, rutas o archivos sin autenticación.
+- **Rama:** `claude/confident-bardeen-1uw1vm`. El commit de esta etapa **se puede publicar solo**, antes que el resto de la reestructuración. Producción sigue pública hasta que se autorice la publicación.
+- **Cambio:**
+  - `worker/auth.mjs` vuelve a exigir usuario `rodrigo` y la contraseña del secreto `OWNER_PASSWORD`. El secreto existe en Cloudflare (verificado por API, solo el nombre).
+  - **Comparación** de resúmenes en tiempo constante; límite de 4.096 caracteres para la cabecera.
+  - **Falla cerrada (503)** sin secreto.
+  - **Respuesta 401** con `no-store`, `noindex`, CSP `default-src 'none'` y sin contenido.
+  - `AGENTS.md` y `README.md` registran la nueva regla.
+- **Superficies revisadas:**
+
+  | Superficie | Situación |
+  |---|---|
+  | Rutas del Worker (`/`, `/index.html`, `/calles-base.json`, `/logo-lla.png`, `/mapa-hidrocarburos.webp`, `/favicon.ico`), inexistentes y con trucos de ruta (`/%2e%2e/…`, `//index.html`) | Pasan por `withAuth` |
+  | URL de vista previa | Desactivadas (`preview_urls: false`; subdominio con `previews_enabled: false`) |
+  | Dominios propios | Ninguno |
+  | Pages, KV, Logpush | No hay |
+  | Disparador de Workers Builds | Solo `main`: las ramas no se compilan ni publican |
+  | Repositorio | Privado, sin GitHub Pages |
+  | Otro Worker de la cuenta (`tfi-estudio`) | Proyecto distinto, con su propia clave; no se tocó |
+  | Copias antiguas en Netlify | **Pendiente:** no hay acceso desde este entorno; el propietario debe confirmar que no queden copias accesibles |
+
+- **Verificación:**
+  - **Suite Node:** 126/126, con 8 pruebas de acceso: 15 rutas × 7 métodos sin credenciales; 13 variantes de credenciales inválidas; credenciales válidas, incluso con UTF-8; falla cerrada; orden del control en `entry.mjs`; CSP tras autenticar.
+  - **Worker real en loopback y paquete de Wrangler** (`deploy --dry-run`: 6.551,89 KiB, 1.882,00 KiB comprimido): 36 combinaciones de ruta y método sin credenciales, todas 401 sin contenido; credenciales válidas 200; inválidas 401.
+- **Comprobado en producción (01/12/2026), solo lectura:** la versión pública `396dd4fc` responde 200 sin credenciales y entrega los 6,1 MB, incluidos el Plan 2027 y las encuestas. **La exposición persiste hasta publicar esta etapa.**
+- **Limitación:** la autenticación básica no limita intentos fallidos (el Worker no guarda estado). Se recomienda una contraseña larga y única.
+
+## Propuesta integral de reestructuración · 01/12/2026 — documental, sin cambios en la aplicación
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, a continuación de la auditoría (`596f789`), desde `main` `b0fcde1`. No hay PR: la integración en `main` queda **pendiente** y no activa publicación, porque solo agrega documentación.
+- **Entregable:** [docs/reestructuracion/propuesta-integral-20261201.md](docs/reestructuracion/propuesta-integral-20261201.md). Incluye:
+  - concepto y principios;
+  - evaluación de la hipótesis del propietario;
+  - arquitectura completa con rutas;
+  - destino de cada sección existente;
+  - sistema visual;
+  - integración entre herramientas;
+  - arquitectura técnica, rendimiento, accesibilidad y móvil;
+  - plan priorizado E0–E7;
+  - decisiones del propietario;
+  - fundamentación y riesgos.
+- **Prototipos:** 12 pantallas estáticas en `docs/reestructuracion/prototipos/`, 8 de escritorio y 4 móviles, con capturas en `docs/reestructuracion/capturas/`. Se generan con `generar.mjs` y `capturar.mjs`, sin red. No los usa la aplicación ni las pruebas.
+- **Propuesta:** seis secciones: Inicio · Preparar · Conocer Tierra del Fuego · Plan 2027 · Gestión Nacional · Biblioteca. Las ordenan tres planos de información (contexto, gestión y propuesta):
+  - **Territorio** se integra en Conocer como Lugares y Mapas;
+  - las **herramientas** pasan a ser la acción permanente **Preparar**;
+  - el **núcleo** se vuelve visible como «Lo esencial»;
+  - la aplicación pasa a **varias páginas** sin tocar la CSP.
+- **Mediciones nuevas:**
+  - de los 6,1 MB de la página, unos 3,7 MB son datos de mapas y censo;
+  - hay 5 bloques `:root` y 204 colores;
+  - en la consulta de prueba del Asistente, el 64 % es manual y consignas;
+  - paquete de Wrangler: 6.550 KiB, o 1.882 KiB comprimido (`deploy --dry-run`, sin publicar).
+- **Riesgo señalado:** el sitio público expone el documento interno de discusión, la organización del equipo y las encuestas privadas. Se recomienda restablecer el acceso restringido (decisión 1 de §10).
+- **Validación:** suite Node 123/123 sin cambios de código. Prototipos revisados por captura en escritorio y móvil.
+- **Producción:** sin cambios; sigue vigente el registro «Manual editorial v1.2».
+- **Próximo paso:** decisiones del propietario (E0) y, con autorización, la etapa E1: correcciones urgentes en la versión actual.
+
+## Auditoría integral de producto · 01/12/2026 — documental, sin cambios en la aplicación
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, desde `main` `b0fcde1` (PR #83). No hay PR: la integración en `main` queda **pendiente** y no activa publicación, porque solo agrega documentación.
+- **Entregable:** [docs/auditoria-producto-20261201.md](docs/auditoria-producto-20261201.md). Contiene:
+  - diagnóstico general;
+  - evaluación de las 28 secciones;
+  - arquitectura propuesta;
+  - propuesta visual y funcional;
+  - plan priorizado en fases 0 a 3;
+  - fundamentación.
+- **Método:** Worker real en loopback (`scripts/qa-loopback.mjs`), Chromium en escritorio (1440 px) y móvil (iPhone 13). Se recorrieron todas las secciones y se probaron búsqueda, Asistente, Actividades y Creador. Las salidas a ChatGPT estuvieron bloqueadas: no se evaluaron respuestas de IA. Sin despliegue y sin costos.
+- **Hallazgos principales:**
+  - Preparación de actividades salta al Asistente y sobrescribe su campo de pregunta con la consigna interna;
+  - lo electoral y lo censal aparecen en seis lugares cada uno;
+  - la Base de conocimiento funciona como una definición editorial paralela que no se aplica a las consignas;
+  - hay 38 enlaces de navegación en hasta tres niveles;
+  - hay cifras repetidas y texto interno expuesto;
+  - la página única pesa 6,1 MB.
+- **Producción:** sin cambios; sigue vigente el registro siguiente.
+- **Próximo paso:** superado por la propuesta integral de reestructuración. Su plan E0–E7 incorpora la Fase 0 de esta auditoría como etapa E1.
 
 ## Manual editorial v1.2 · 01/12/2026 — en producción
 

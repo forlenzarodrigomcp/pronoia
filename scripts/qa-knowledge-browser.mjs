@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import {editorialV12} from '../worker/documental/editorial.mjs';
-import {chromium,devices,dataset,app,username,password,server,base,contextOptions} from './qa-loopback.mjs';
+import {chromium,devices,app,username,password,server,base,contextOptions} from './qa-loopback.mjs';
 let browser;
 try {
-  // Acceso público autorizado por el propietario (30/11/2026): ninguna ruta pide credenciales.
-  for (const route of ['/', '/index.html', '/calles-base.json', '/logo-lla.png', '/mapa-hidrocarburos.webp']) {
-    const response = await fetch(base+route);
-    assert.equal(response.status,200,route);
-    assert.equal(response.headers.has('www-authenticate'),false,route);
+  // Acceso restringido por decisión del propietario (01/12/2026): sin credenciales, ninguna ruta entrega contenido.
+  for (const route of ['/', '/index.html', '/calles-base.json', '/logo-lla.png', '/mapa-hidrocarburos.webp', '/favicon.ico', '/ruta-inexistente']) {
+    for (const method of ['GET','HEAD','POST']) {
+      const response = await fetch(base+route,{method});
+      assert.equal(response.status,401,method+' '+route);
+      assert.match(response.headers.get('www-authenticate'),/^Basic /,route);
+      assert.ok((await response.arrayBuffer()).byteLength<60,route);
+    }
   }
   const authorized = {authorization:'Basic '+Buffer.from(username+':'+password).toString('base64')};
   const assetTypes = [['/calles-base.json', 'application/json'], ['/logo-lla.png', 'image/png'],
@@ -52,9 +55,6 @@ try {
       const noOverflow = async id => assert.ok(await page.evaluate(
         ()=>document.documentElement.scrollWidth<=innerWidth+2
       ),'Desborde horizontal en '+label+' · '+id);
-      const count = async n => assert.match(await page.locator('#kc-count').innerText(),new RegExp('^'+n+' de 23 criterios'));
-      const first = page.locator('[data-kc-id="e01"]');
-      const byTitle = title => page.locator('.kc-card').filter({has:page.locator('summary',{hasText:title})});
       const readPacket = () => page.locator('#packet').inputValue();
       const searchResearch = async query => {
         await page.locator('#research-question').fill(query);
@@ -77,75 +77,46 @@ try {
       assert.match(headers['cache-control'],/no-store/);
 
       if (label==='móvil') await page.locator('.mobile-menu').click();
-      const link = page.locator('a[data-id="conocimiento"]');
+      // Manual editorial: documento de consulta (la Base de conocimiento se archivó el 01/12/2026).
+      const link = page.locator('a[data-id="manual"]');
       if (!(await link.isVisible())) {
         await link.locator('xpath=ancestor::details[1]/summary').click();
       }
       await link.click();
-      await page.locator('#conocimiento.active').waitFor();
-      await count(23);
-      await noOverflow('conocimiento');
-      await page.locator('#kc-search').fill('edicion minima');
-      await count(1);
-      await page.locator('#kc-search').fill('ornitorrinco');
-      assert.equal(await page.locator('#kc-empty').isVisible(),true);
-      await page.locator('#kc-search').clear();
-      await page.locator('#kc-category').selectOption('Core');
-      await count(8);
-      await page.locator('#kc-category').selectOption('');
+      await page.locator('#manual.active').waitFor();
+      assert.equal(await page.locator('#manual .manual-body h2[id^="manual-"]').count(),13);
+      assert.equal(await page.locator('#manual textarea, #manual [contenteditable]').count(),0);
+      assert.equal(await page.locator('#manual-legacy').isVisible(),false);
+      await noOverflow('manual');
+      // La antigua ruta lleva al manual.
+      await page.evaluate(()=>{location.hash='conocimiento';});
+      await page.waitForFunction(()=>location.hash==='#manual');
+      // Datos de versiones anteriores: se muestran solo si existen, se exportan y se borran con confirmación.
+      await page.evaluate(()=>localStorage.setItem('pronoia:tdf:knowledge:v1',JSON.stringify({version:1,overrides:{e01:{body:'QA'}}})));
+      await page.reload();await go('manual');
+      assert.equal(await page.locator('#manual-legacy').isVisible(),true);
+      await page.locator('#manual-legacy summary').click();
+      const item = page.locator('[data-legacy-key="pronoia:tdf:knowledge:v1"]');
+      const [download] = await Promise.all([page.waitForEvent('download'), item.locator('[data-legacy-export]').click()]);
+      assert.equal(download.suggestedFilename(),'pronoia-pautas-editadas.json');
+      page.once('dialog',dialog=>dialog.accept());
+      await item.locator('[data-legacy-clear]').click();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:knowledge:v1')),null);
 
-      const original = dataset.records.find(record=>record.id==='e01');
-      const edited = 'Corrección local inequívoca de QA';
-      await first.locator('summary').click();
-      await first.locator('.kc-text').fill(edited);
-      await first.locator('.kc-save').click();
-      // Las pautas editables se conservan en la Base de conocimiento; el Creador usa su criterio breve propio.
+      // El Creador conserva su definición editorial única.
       let prompt = await creator('Libre','Corregí este ejemplo.');
-      assert.equal(prompt.split(edited).length-1,0);
       assert.match(prompt,/cambiá solo lo indispensable/);
       prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
       assert.match(prompt,/Gacetilla: título informativo/);
       prompt = await creator('Publicación para redes','Prepará un mensaje breve de ejemplo.');
       assert.match(prompt,/Publicación para redes: una idea en 1–4 líneas/);
-
-      await go('conocimiento');
-      await first.locator('.kc-active').uncheck();
-      await page.locator('#kc-filter').selectOption('inactive');
-      await count(1);
-      await page.reload();
-      await count(23);
-      await first.locator('summary').click();
-      assert.equal(await first.locator('.kc-active').isChecked(),false);
-      assert.equal(await first.locator('.kc-text').inputValue(),edited);
-      assert.doesNotMatch(await creator('Libre','Corregí este ejemplo.'),/Corrección local inequívoca|Edición mínima/);
-      await go('conocimiento');
-      await first.locator('.kc-active').check();
-      await go('conocimiento');
-      await first.locator('.kc-reset').click();
-      assert.equal(await first.locator('.kc-text').inputValue(),original.body);
-
-      const core = dataset.records.find(record=>record.title==='Denominadores compatibles');
-      const coreCard = byTitle(core.title);
-      await coreCard.locator('summary').click();
-      await coreCard.locator('.kc-ai').click();
-      await page.locator('#cuaderno.active').waitFor();
-      prompt=await readPacket();
-      // An explicitly selected criterion is sufficient; no redundant generic guidance is required.
-      assert.match(prompt,/CRITERIO CONSULTADO 1/);
-      assert.equal(prompt.split(core.body).length-1,1);
-      await go('conocimiento');
-      await coreCard.locator('.kc-active').uncheck();
+      // Sin criterios editables en la búsqueda del Asistente: el manual no es una fuente.
       await go('cuaderno');
-      assert.doesNotMatch(await searchResearch('criterios de metodología denominadores'),/Denominadores compatibles/);
-      assert.match(await searchResearch('Ley 1018 educación'),/FUENTE 1/);
+      const research = await searchResearch('criterios de metodología denominadores');
+      assert.doesNotMatch(research,/CRITERIO CONSULTADO|Denominadores compatibles/);
+      assert.match(await searchResearch('Ley 1018 educación'),/Ley 1018|FUENTE 1/);
       await noOverflow('cuaderno');
 
-      await go('conocimiento');
-      page.once('dialog',dialog=>dialog.accept());
-      await page.locator('#kc-restore').click();
-      await page.reload();
-      assert.match(await page.locator('#kc-count').innerText(),/23 activos/);
-      assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:knowledge:v1')),null);
       await go('gestion-nacional');
       await noOverflow('gestion-nacional');
       await page.getByRole('button',{name:'Medidas y resultados',exact:true}).click();
@@ -244,8 +215,11 @@ try {
       const activity='Visita de prueba <b>literal</b> a una escuela en Ushuaia para hablar de alfabetización.';
       await page.locator('#act-description').fill(activity);
       await page.locator('#act-context').click();
-      await page.locator('#cuaderno.active').waitFor();
-      const activityPacket=await readPacket();
+      await page.locator('#act-output').waitFor();
+      assert.equal(await page.locator('#actividades.active').isVisible(),true);
+      assert.doesNotMatch(await page.locator('#research-question').inputValue(),/PÁGINA 1|ficha de dos páginas|Visita de prueba/);
+      const activityPacket=await page.locator('#act-packet').inputValue();
+      assert.match(await page.locator('#act-open').innerText(),/Copiar y abrir (ChatGPT|Claude|Gemini)/);
       assert.ok(activityPacket.includes(activity));
       assert.match(activityPacket,/ficha de dos páginas/);
       assert.match(activityPacket,/PÁGINA 1 · INFORMACIÓN/);
@@ -258,18 +232,16 @@ try {
       {const policy=editorialV12();const own=[policy.common,policy.activity,policy.formats['Guion de video'],policy.formats['Publicación para redes']].reduce((t,x)=>t.replace(x,''),activityPacket);assert.ok(own.length<6000,'Ficha extensa: '+own.length);}
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
       assert.equal(await page.evaluate(()=>searchAssistantSources('Visita de prueba',8,'actividades-locales').length),0);
-      await page.locator('#research-map-clear').click();
       // La búsqueda documental es opcional: ofrece detalle sin marcar y solo suma lo que el usuario elige.
       await go('actividades');
       const security='Encuentro con vecinos de Margen Sur (Río Grande) sobre inseguridad, transporte y alumbrado.';
       await page.locator('#act-description').fill(security);
       await page.locator('#act-generate').click();
-      await page.locator('#cuaderno.active').waitFor();
-      const securityPacket=await readPacket();
+      await page.locator('#act-output').waitFor();
+      const securityPacket=await page.locator('#act-packet').inputValue();
       assert.match(securityPacket,/\nSeguridad\nEl dato disponible en PRONOIA es nacional/);
       assert.match(securityPacket,/Río Grande · contexto local/);
       assert.doesNotMatch(securityPacket,/ANTECEDENTES ESPECÍFICOS/);
-      await page.locator('#research-map-clear').click();
       await go('actividades');
       const hits=page.locator('#act-sources article');
       assert.ok(await hits.count()>0);
@@ -277,23 +249,17 @@ try {
       assert.equal(await hits.locator('input:checked').count(),0);
       await hits.first().locator('input').check();
       await page.locator('#act-send').click();
-      await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/ANTECEDENTES ESPECÍFICOS ELEGIDOS POR EL USUARIO/);
-      await page.locator('#research-map-clear').click();
+      assert.match(await page.locator('#act-packet').inputValue(),/ANTECEDENTES ESPECÍFICOS ELEGIDOS POR EL USUARIO/);
       await go('actividades');
       await hits.first().locator('input').uncheck();
       await page.locator('#act-send').click();
-      await page.locator('#cuaderno.active').waitFor();
-      const undone=await readPacket();
+      const undone=await page.locator('#act-packet').inputValue();
       assert.doesNotMatch(undone,/ANTECEDENTES ESPECÍFICOS/);
       assert.match(undone,/CONOCIMIENTO DE BASE DE PRONOIA/);
-      await page.locator('#research-map-clear').click();
       await go('actividades');
       await page.locator('#act-description').fill('Consulta ficticia sobre ornitorrincos.');
       await page.locator('#act-context').click();
-      await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/PRONOIA no tiene un panorama cargado para este tema/);
-      await page.locator('#research-map-clear').click();
+      assert.match(await page.locator('#act-packet').inputValue(),/PRONOIA no tiene un panorama cargado para este tema/);
 
       // Regression: no whole-library dumps, no irrelevant geographical directory, explicit evidence preserved.
       await go('cuaderno');
@@ -413,7 +379,7 @@ try {
       const routes = await page.locator('#navigation a[data-id]').evaluateAll(
         links=>[...new Set(links.map(link=>link.dataset.id))]
       );
-      assert.ok(routes.includes('conocimiento')&&routes.includes('perfil-sociodemografico'));
+      assert.ok(routes.includes('manual')&&routes.includes('perfil-sociodemografico'));
       for (const id of routes) {
         await go(id);
         await noOverflow(id);

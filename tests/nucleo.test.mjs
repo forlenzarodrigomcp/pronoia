@@ -253,3 +253,32 @@ test('Los doce apartados aprobados llegan completos al producto correspondiente'
   else for(const packet of [fiche,pc.creator('Libre','Corregí')])assert.ok(packet.includes(section));
  }
 });
+
+test('Manual exportable y consulta abreviada opcional: una sola definición, completa por defecto',()=>{
+ const box=load(),manual=box.window.pronoiaManual;
+ assert.ok(manual&&typeof manual.abbreviate==='function');
+ const doc=read('docs/modelo-editorial-v1.2.md').replaceAll('\r\n','\n');
+ const sections=Array.from(doc.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm),m=>m[1].trim());
+ assert.equal(sections.length,12);
+ // El manual que el usuario copia a su IA contiene los doce apartados aprobados, en orden.
+ let last=-1;
+ for(const section of sections){const i=manual.text.indexOf(section);assert.ok(i>last,section.split('\n')[0]);last=i;}
+ // La consulta completa sigue siendo la predeterminada: las funciones de armado no cambian.
+ const full=pc.packet('¿Cómo evolucionó el empleo en Río Grande?',[],[]);
+ assert.ok(full.includes(sections[0].split('\n')[0]));
+ const short=manual.abbreviate(full);
+ assert.ok(short.length<full.length*0.6,'la abreviada ahorra al menos 40%');
+ assert.match(short,/MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1\.2/);
+ assert.match(short,/^PREGUNTA\n¿Cómo evolucionó el empleo en Río Grande\?/);
+ assert.match(short,/Mantené neutralidad factual/);
+ for(const section of sections)assert.ok(!short.includes(section),'sin '+section.split('\n')[0]);
+ // Ficha de actividad y contenido: conservan pedido, formato breve y contexto; solo se reemplazan apartados.
+ const act=pc.activity('Visité la Escuela 2 de Río Grande para hablar de alfabetización.');
+ const fiche=act.question+'\n\n'+act.referenceText,shortFiche=manual.abbreviate(fiche);
+ assert.match(shortFiche,/PÁGINA 1 · INFORMACIÓN/);assert.match(shortFiche,/Visité la Escuela 2 de Río Grande/);
+ assert.match(shortFiche,/apartados 1, 2, 3, 4, 5, 7/);
+ const creator=pc.creator('Gacetilla de prensa','Presentamos un proyecto.');
+ assert.match(manual.abbreviate(creator),/Presentamos un proyecto\./);
+ // Un texto sin apartados del manual queda igual.
+ assert.equal(manual.abbreviate('PREGUNTA\nHola'),'PREGUNTA\nHola');
+});

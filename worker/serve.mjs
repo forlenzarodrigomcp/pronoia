@@ -6,6 +6,15 @@ import { activityScript } from './activities.mjs';
 import { contextScript } from './context-budget.mjs';
 import { bankScript } from './legislative-bank.mjs';
 import { censusScript } from './census2022-view.mjs';
+import { handoffScript } from './handoff.mjs';
+import { manualScript } from './manual.mjs';
+import { navigationScript } from './navigation.mjs';
+let navigationHashPromise;
+function navigationHash(){return navigationHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(navigationScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
+let manualHashPromise;
+function manualHash(){return manualHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(manualScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
+let handoffHashPromise;
+function handoffHash(){return handoffHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(handoffScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
 let censusHashPromise;
 function censusHash(){return censusHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(censusScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
 let bankHashPromise;
@@ -30,6 +39,22 @@ function contextualActivityHash(html) {
   if(!script)return Promise.resolve('');
   return contextualActivityHashPromise ??= crypto.subtle.digest('SHA-256',new TextEncoder().encode(script)).then(digest=>" 'sha256-"+btoa(String.fromCharCode(...new Uint8Array(digest)))+"'");
 }
+
+// Recursos estáticos no confidenciales (logo y calles de referencia de fuentes públicas): el navegador puede
+// reutilizarlos de forma privada, siempre detrás del control de acceso, y revalidarlos con ETag.
+// El HTML y la imagen del informe de hidrocarburos siguen sin almacenarse (no-store).
+const STATIC_MAX_AGE=86400;
+const etagCache=new Map();
+function staticEtag(key,text){
+  if(!etagCache.has(key))etagCache.set(key,crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(d=>'"'+btoa(String.fromCharCode(...new Uint8Array(d))).slice(0,27)+'"'));
+  return etagCache.get(key);
+}
+function staticResponse(request,headers,etag,body,type,extra={}){
+  const out={...headers,'Cache-Control':'private, max-age='+STATIC_MAX_AGE,'ETag':etag,'Content-Type':type,...extra};
+  const match=request.headers.get('If-None-Match');
+  if(match&&match.split(',').map(x=>x.trim().replace(/^W\//,'')).includes(etag))return new Response(null,{status:304,headers:out});
+  return new Response(request.method==='HEAD'?null:body(),{headers:out});
+}
 export async function serve(request, _env, html) {
   const headers = {
     'Cache-Control': 'private, no-store',
@@ -37,14 +62,14 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-M4xYLkl38VjHAIvVeJEuNQ2KxX/3CyBVLfmt6Hwew+s=' 'sha256-TQHWr0m1PBuRCQVBwcTyn1cNF1pKnPRinzJulj4dQ24=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' 'sha256-gyT4ZJeou/QBo9EovHaq4Ui8UWIHpVK2N5XZ3OaijE4=' "+(await nationalHash())+" "+(await activityHash())+(await contextualActivityHash(html))+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-OC8fD+Jnbeci6DvIa3pQ2Q8t/nX3It5cJnGNlnVqgBg=' 'sha256-ao3EV9PTs3BxSrFpbBKRf7fidC8BdAqMBuDAjjT0lTE=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' "+(await nationalHash())+" "+(await activityHash())+(await contextualActivityHash(html))+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+" "+(await handoffHash())+" "+(await manualHash())+" "+(await navigationHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
-    return new Response(null, { status: 204, headers });
+    return new Response(null, { status: 204, headers: { ...headers, 'Cache-Control': 'private, max-age=' + STATIC_MAX_AGE } });
   }
   if (new URL(request.url).pathname === '/logo-lla.png') {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
-    return new Response(request.method === 'HEAD' ? null : Uint8Array.from(atob(logoBase64), c => c.charCodeAt(0)), { headers: { ...headers, 'Content-Type': 'image/png', 'Content-Disposition': 'inline', 'Cross-Origin-Resource-Policy': 'same-origin' } });
+    return staticResponse(request, headers, await staticEtag('logo', logoBase64), () => Uint8Array.from(atob(logoBase64), c => c.charCodeAt(0)), 'image/png', { 'Content-Disposition': 'inline', 'Cross-Origin-Resource-Policy': 'same-origin' });
   }
   if (new URL(request.url).pathname === '/mapa-hidrocarburos.webp') {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
@@ -54,7 +79,7 @@ export async function serve(request, _env, html) {
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{...headers,Allow:'GET, HEAD'}});
     const data=html.match(/<script type="application\/json" id="e25-streets">([\s\S]*?)<\/script>/)?.[1];
     if(!data)return new Response(null,{status:404,headers});
-    return new Response(request.method==='HEAD'?null:data,{headers:{...headers,'Content-Type':'application/json; charset=utf-8','Content-Disposition':'attachment; filename="calles-base.json"'}});
+    return staticResponse(request,headers,await staticEtag('calles',data),()=>data,'application/json; charset=utf-8',{'Content-Disposition':'attachment; filename="calles-base.json"'});
   }
   if (!['/', '/index.html'].includes(new URL(request.url).pathname)) return new Response(null, { status: 404, headers });
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });

@@ -34,7 +34,10 @@ test('Actividades: contexto explícito distingue origen y no certifica territori
  assert.match(item.referenceText,/no constituye encuesta/);
  assert.match(item.body,/Localidad declarada: Ushuaia/);
  assert.match(item.body,/pendientes de comprobación/);
- assert.match(activityScript,/setAssistantContext\(\{/);
+ // La ficha se arma y se entrega en Actividades: nunca escribe la consigna en el campo de pregunta de la Consulta.
+ assert.doesNotMatch(activityScript,/setAssistantContext\(/);
+ assert.ok(activityScript.includes("field.value=prepared.question+'\\n\\n'+prepared.referenceText"));
+ assert.match(activityScript,/handoffChatPacket\(q\('packet'\),q\('handoff-status'\),q\('link'\)\)/);
  assert.match(activityScript,/registerAssistantSource\('actividades-locales',\{search:\(\)=>\[\]\}\)/);
  assert.match(activityScript,/searchAssistantSources\(searchTopic,6,null,\(\)=>true,\(\)=>true,'activity'\)/);
  assert.match(activityScript,/window\.pronoiaActivityContext\(description,extra\)/);

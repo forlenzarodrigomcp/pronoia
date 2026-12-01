@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { createHash } from 'node:crypto';
+import { readFileSync, existsSync } from 'node:fs';
+import { manualSections, manualMarkup, manualScript, renderManual, LEGACY_KEYS } from '../worker/manual.mjs';
+import { serve } from '../worker/serve.mjs';
+const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+
+test('Manual editorial: documento de consulta con los doce apartados aprobados, de la misma definición', () => {
+  const doc = read('docs/modelo-editorial-v1.2.md').replaceAll('\r\n', '\n');
+  const approved = Array.from(doc.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm), m => m[1].trim());
+  const sections = manualSections();
+  assert.deepEqual(sections.filter(s => /^## \d+\./.test(s)), approved);
+  assert.match(sections.at(-1), /^## 06/);
+  const html = manualMarkup();
+  assert.equal((html.match(/<h2 id="manual-\d+">/g) || []).length, 12);
+  assert.match(html, /<h2 id="manual-principios-rectores-de-pronoia">/);
+  assert.match(html, /data-handoff-manual/);
+  // Es de lectura: sin editor de pautas ni campos de edición.
+  assert.doesNotMatch(html, /<textarea|contenteditable|kc-/);
+  assert.match(html, /<details class="manual-legacy" id="manual-legacy" hidden>/);
+});
+
+test('Manual editorial: datos de versiones anteriores se exportan antes de borrarse, solo en el navegador', () => {
+  assert.deepEqual(LEGACY_KEYS.map(k => k.key), ['pronoia:tdf:knowledge:v1', 'pronoia:tdf:activities:v1']);
+  assert.doesNotThrow(() => new vm.Script(manualScript));
+  assert.doesNotMatch(manualScript, /\bfetch\s*\(|XMLHttpRequest|sendBeacon|__name\s*\(/);
+  assert.match(manualScript, /confirm\('¿Borrar estos datos de este navegador\? Exportalos antes/);
+  assert.match(manualScript, /location\.replace\('#manual'\)/);
+  // Actividades ya no tiene su propio bloque de registros anteriores: lo reúne el Manual.
+  assert.doesNotMatch(read('worker/activities.mjs'), /act-archive|pronoia:tdf:activities:v1/);
+});
+
+test('Base de conocimiento: archivada antes de retirarse y fuera del armado de la aplicación', async () => {
+  const dir = 'docs/historial/base-conocimiento-20261201/';
+  for (const f of ['README.md', 'knowledge-criteria.json', 'knowledge.mjs', 'knowledge.test.mjs.txt']) assert.ok(existsSync(new URL('../' + dir + f, import.meta.url)), f);
+  assert.equal(JSON.parse(read(dir + 'knowledge-criteria.json')).records.length, 23);
+  const entry = read('worker/entry.mjs');
+  assert.doesNotMatch(entry, /knowledge/);
+  assert.match(entry, /renderManual\(/);
+  // El manual no entra al corpus de búsqueda del Asistente: es la definición editorial, no una fuente.
+  assert.match(read('index.html'), /\['normativa','conocimiento','manual'\]\.includes\(r\.page\.id\)/);
+  const html = renderManual(read('index.html'));
+  assert.match(html, /data-id="manual" href="#manual">Manual editorial<\/a>/);
+  assert.doesNotMatch(html, /data-id="conocimiento"/);
+  const csp = (await serve(new Request('https://example.invalid/'), {}, html)).headers.get('Content-Security-Policy');
+  assert.ok(csp.includes("'sha256-" + createHash('sha256').update(manualScript).digest('base64') + "'"));
+});

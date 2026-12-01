@@ -31,7 +31,8 @@ try{
    // Versiones anteriores a la ficha contextual usaban un único botón de preparación.
    await page.locator((await page.locator('#act-context').count())?'#act-context':'#act-generate').click();
    await page.waitForTimeout(150);
-   packet=await page.locator('#packet').inputValue();
+   // Desde el 01/12/2026 la ficha se entrega en Actividades (#act-packet); antes, en la Consulta (#packet).
+   packet=await page.locator('#act-packet').count()?await page.locator('#act-packet').inputValue():await page.locator('#packet').inputValue();
    if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
   }else if(c.tool==='creador'){
    await go('editorial');
