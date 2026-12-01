@@ -2,6 +2,39 @@
 
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. La reestructuración aprobada avanza en la rama `claude/confident-bardeen-1uw1vm`, **sin publicar**: producción sigue en la versión `396dd4fc` (Manual editorial v1.2), con acceso público. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
+## Reestructuración · Etapa C (E3): nueva navegación y arquitectura · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa B (`f071dfd`).
+- **Registro único de la arquitectura** (`worker/navigation.mjs`): define secciones, etiquetas, títulos, rótulos y zonas. Genera el menú al final del ensamblado, en lugar del menú armado por anclajes de cada módulo. Es la base del registro de rutas para la división en páginas.
+- **Menú:** seis secciones en dos niveles, en lugar de 38 enlaces en hasta tres:
+  - Inicio;
+  - Preparar: Ficha de actividad, Contenido, Consulta y Manual editorial;
+  - Conocer Tierra del Fuego: Temas, Política y elecciones, Lugares y mapas, Datos y agenda;
+  - Plan 2027: Síntesis, Ejes (opciones en estudio), Proyectos y Escenario;
+  - Gestión Nacional;
+  - Biblioteca: Normativa, Banco legislativo, Índice de calidad institucional y Fuentes.
+
+  Un solo grupo abierto, el de la página actual, con punto de color por plano.
+- **Títulos y rótulos según la sección:**
+  - «Consulta» (antes «Asistente IA»), «Ficha de actividad», «Contenido», «Lugares y mapas», «Energía e hidrocarburos», «Elecciones 2025», «Índice de calidad institucional»;
+  - Plan 2027, Puerta Austral, Opinión pública e Imagen de dirigentes con identidad ámbar;
+  - los ejes del Plan se rotulan «PLAN 2027 · EJE · OPCIONES EN ESTUDIO».
+- **Temas:** el diagnóstico y los datos se ven en una sola página, con el resumen primero. `#tema/datos` redirige a `#tema` y todas las rutas anteriores siguen funcionando.
+- **Elecciones** (decisión 3): las «posibles políticas» genéricas se archivaron en `docs/historial/elecciones-posibles-politicas-20261201.html` antes de retirarlas; `#elecciones/politicas` redirige al panorama electoral.
+- **Inicio:**
+  - accesos por tarea («Preparar» y «Consultar»);
+  - se retiró el directorio «Explorar la base», que duplicaba el menú con otra clasificación;
+  - sin número de versión visible;
+  - acceso permanente «+ Preparar ficha» en la cabecera, reducido a un botón de 44 px en celular.
+- **Navegación entre páginas:** al cambiar de página se vuelve arriba sin animación. Antes el navegador saltaba al ancla de la sección y ocultaba la búsqueda.
+- **Verificación:**
+  - **Suite Node:** 131/131 (nueva `navigation.test.mjs`; `app.test.mjs` ajustada a las fichas archivadas).
+  - **CSP:** 13 scripts con hash exacto.
+  - **Paquete de Wrangler:** 6.560,31 KiB, 1.885,48 KiB comprimido.
+  - **QA de navegador sobre el paquete, escritorio y móvil:** `qa-knowledge-browser` (28 rutas), `qa-editorial-territorial`, `qa-barrios-herramientas` y `qa-demographic-browser`.
+  - **Acceso:** sin fugas.
+- **Pendiente:** en los ejes del Plan, el encabezado «Posibles políticas públicas» se repite y el resumen del tema repite cifras de «Lectura de conjunto». La depuración de contenido queda para la etapa de Conocer.
+
 ## Reestructuración · Etapa B (E1): correcciones urgentes y decisiones 2–4 · 01/12/2026 — desarrollo, sin publicar
 
 - **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa A (`0f97ff0`).

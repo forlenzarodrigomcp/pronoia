@@ -26,8 +26,10 @@ const localPage=renderManual(renderAgenda(renderLegislativeBank(renderCensusHtml
 import { renderActivities } from './activities.mjs';
 import { renderContextBudget } from './context-budget.mjs';
 import { renderHandoff } from './handoff.mjs';
+import { renderNavigation } from './navigation.mjs';
 import core from '../data/nucleo-pronoia.json';
-const page=renderHandoff(renderContextBudget(renderActivities(renderNationalManagement(localPage,national)),core));
+// La navegación se genera al final, desde el registro único de secciones (worker/navigation.mjs).
+const page=renderNavigation(renderHandoff(renderContextBudget(renderActivities(renderNationalManagement(localPage,national)),core)));
 export default { fetch: (request, env) => withAuth(request, env, () => {
   if (env.PRONOIA_INSTANCE !== 'tdf') {
     return new Response(null, {status:503, headers:{'Cache-Control':'private, no-store'}});

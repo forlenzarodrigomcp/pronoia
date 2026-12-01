@@ -206,7 +206,7 @@ test('énfasis editorial selectivo en las secciones',()=>{
     assert.ok(emphasis.length>0,id);
     count+=emphasis.length;
   }
-  assert.equal(count,199); // 16 resaltados duplicados retirados al consolidar las fichas.
+  assert.equal(count,198); // 16 resaltados duplicados retirados al consolidar las fichas; 1 más con las políticas genéricas de Elecciones, archivadas el 01/12/2026.
   assert.match(html,/\.page \.editorial-emphasis\{font-weight:730/);
   assert.equal([...html.matchAll(/<table\b/g)].length,68);
 });
@@ -293,6 +293,12 @@ test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()
       ['datos','#'+id+'/datos','Datos e indicadores'],
       ['politicas','#'+id+'/politicas','Posibles políticas públicas']]);
     const page=html.match(new RegExp('<section class="page" id="'+id+'">([\\s\\S]*?)</section>'))[1];
+    // Las «posibles políticas» genéricas de Elecciones se archivaron el 01/12/2026 (decisión del propietario).
+    if(id==='elecciones'){
+      assert.ok(!page.includes('class="policy-development"')&&!page.includes('id="sub-elecciones-2"'));
+      assert.match(readFileSync(new URL('../docs/historial/elecciones-posibles-politicas-20261201.html',import.meta.url),'utf8'),/Integridad estadística/);
+      continue;
+    }
     assert.ok(page.includes('class="policy-development"'));
     assert.ok(page.includes('data-area-content="politicas"'));
     assert.ok(page.includes('No constituyen decisiones adoptadas'));
@@ -305,8 +311,9 @@ test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()
     assert.equal(parse(id+'/politicas').view,'politicas');
   }
   assert.equal(parse('historia/politicas').view,'diagnostico');
-  assert.equal([...html.matchAll(/<b>Instrumento:<\/b>/g)].length,19);
-  assert.equal([...html.matchAll(/<b>Evaluación:<\/b>/g)].length,19);
+  // 19 fichas hasta el 01/12/2026; las 3 de Elecciones se archivaron con sus políticas genéricas.
+  assert.equal([...html.matchAll(/<b>Instrumento:<\/b>/g)].length,16);
+  assert.equal([...html.matchAll(/<b>Evaluación:<\/b>/g)].length,16);
   assert.match(html,/item\.node\.closest\('\[data-area-content\]'\)/);
   assert.match(html,/\.page\[data-area-view="diagnostico"\]>\[data-area-content\]:not/);
 });

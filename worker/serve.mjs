@@ -8,6 +8,9 @@ import { bankScript } from './legislative-bank.mjs';
 import { censusScript } from './census2022-view.mjs';
 import { handoffScript } from './handoff.mjs';
 import { manualScript } from './manual.mjs';
+import { navigationScript } from './navigation.mjs';
+let navigationHashPromise;
+function navigationHash(){return navigationHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(navigationScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
 let manualHashPromise;
 function manualHash(){return manualHashPromise??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(manualScript)).then(d=>"'sha256-"+btoa(String.fromCharCode(...new Uint8Array(d)))+"'");}
 let handoffHashPromise;
@@ -43,7 +46,7 @@ export async function serve(request, _env, html) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, noarchive',
-    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-OC8fD+Jnbeci6DvIa3pQ2Q8t/nX3It5cJnGNlnVqgBg=' 'sha256-ao3EV9PTs3BxSrFpbBKRf7fidC8BdAqMBuDAjjT0lTE=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' "+(await nationalHash())+" "+(await activityHash())+(await contextualActivityHash(html))+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+" "+(await handoffHash())+" "+(await manualHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'sha256-OC8fD+Jnbeci6DvIa3pQ2Q8t/nX3It5cJnGNlnVqgBg=' 'sha256-ao3EV9PTs3BxSrFpbBKRf7fidC8BdAqMBuDAjjT0lTE=' 'sha256-8ajf6lj66+yCdcJ4D7tmhR+UevLfHtUvaEvAPujsKBw=' 'sha256-iTWfOxdrtVGzOoc8+6tqCzboTkL3n6cynvCihuV2F2E=' 'sha256-pcbqTNPBcpJ2dTJmM0NjnauS8AfpAxcBP6yfP/6VdtE=' 'sha256-owCt26gUTjIx11AGsm4NIIT4wK+lOsWyiipxeiYiwa8=' "+(await nationalHash())+" "+(await activityHash())+(await contextualActivityHash(html))+" "+(await contextHash())+" "+(await bankHash())+" "+(await censusHash())+" "+(await handoffHash())+" "+(await manualHash())+" "+(await navigationHash())+"; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
   };
   if (new URL(request.url).pathname === '/favicon.ico' && ['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 204, headers });
