@@ -1,0 +1,87 @@
+[
+ {
+  "id": "E1-actividades",
+  "tool": "actividades",
+  "input": "Ayer recorrí con la directora la Escuela 40 de Margen Sur: hubo problemas de calefacción en invierno y faltan auxiliares."
+ },
+ {
+  "id": "E1-creador-guion",
+  "tool": "creador",
+  "format": "Guion de video",
+  "input": "Guion de 40 segundos, en primera persona, sobre esta actividad: Ayer recorrí con la directora la Escuela 40 de Margen Sur: hubo problemas de calefacción en invierno y faltan auxiliares."
+ },
+ {
+  "id": "E1-creador-redes",
+  "tool": "creador",
+  "format": "Publicación para redes",
+  "input": "Posteo sobre esta actividad: Ayer recorrí con la directora la Escuela 40 de Margen Sur: hubo problemas de calefacción en invierno y faltan auxiliares."
+ },
+ {
+  "id": "E2-actividades",
+  "tool": "actividades",
+  "input": "Hoy me reuní con la Cámara de Comercio de Río Grande por la caída de ventas y la competencia de las compras online."
+ },
+ {
+  "id": "E2-creador-guion",
+  "tool": "creador",
+  "format": "Guion de video",
+  "input": "Guion de 40 segundos, en primera persona, sobre esta actividad: Hoy me reuní con la Cámara de Comercio de Río Grande por la caída de ventas y la competencia de las compras online."
+ },
+ {
+  "id": "E2-creador-redes",
+  "tool": "creador",
+  "format": "Publicación para redes",
+  "input": "Posteo sobre esta actividad: Hoy me reuní con la Cámara de Comercio de Río Grande por la caída de ventas y la competencia de las compras online."
+ },
+ {
+  "id": "E3-actividades",
+  "tool": "actividades",
+  "input": "Esta mañana visité el Hospital Regional Ushuaia con médicos de guardia que reclaman por falta de especialistas y salarios."
+ },
+ {
+  "id": "E3-creador-guion",
+  "tool": "creador",
+  "format": "Guion de video",
+  "input": "Guion de 40 segundos, en primera persona, sobre esta actividad: Esta mañana visité el Hospital Regional Ushuaia con médicos de guardia que reclaman por falta de especialistas y salarios."
+ },
+ {
+  "id": "E3-creador-redes",
+  "tool": "creador",
+  "format": "Publicación para redes",
+  "input": "Posteo sobre esta actividad: Esta mañana visité el Hospital Regional Ushuaia con médicos de guardia que reclaman por falta de especialistas y salarios."
+ },
+ {
+  "id": "E4-actividades",
+  "tool": "actividades",
+  "input": "El jueves estuve con productores ovinos de la zona norte de Río Grande por el precio de la lana y el aumento de los costos."
+ },
+ {
+  "id": "E4-creador-guion",
+  "tool": "creador",
+  "format": "Guion de video",
+  "input": "Guion de 40 segundos, en primera persona, sobre esta actividad: El jueves estuve con productores ovinos de la zona norte de Río Grande por el precio de la lana y el aumento de los costos."
+ },
+ {
+  "id": "E4-creador-redes",
+  "tool": "creador",
+  "format": "Publicación para redes",
+  "input": "Posteo sobre esta actividad: El jueves estuve con productores ovinos de la zona norte de Río Grande por el precio de la lana y el aumento de los costos."
+ },
+ {
+  "id": "E5-actividades",
+  "tool": "actividades",
+  "input": "Participé del acto del 2 de abril en Río Grande junto a excombatientes de Malvinas y sus familias."
+ },
+ {
+  "id": "E5-creador-guion",
+  "tool": "creador",
+  "format": "Guion de video",
+  "input": "Guion de 40 segundos, en primera persona, sobre esta actividad: Participé del acto del 2 de abril en Río Grande junto a excombatientes de Malvinas y sus familias."
+ },
+ {
+  "id": "E5-creador-redes",
+  "tool": "creador",
+  "format": "Publicación para redes",
+  "input": "Posteo sobre esta actividad: Participé del acto del 2 de abril en Río Grande junto a excombatientes de Malvinas y sus familias."
+ }
+]

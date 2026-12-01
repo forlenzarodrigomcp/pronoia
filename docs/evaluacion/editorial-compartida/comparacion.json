@@ -1,0 +1,82 @@
+[
+ {
+  "caso": "E1",
+  "voz": true,
+  "guion": true,
+  "redes": true,
+  "fidelidad": true,
+  "base_actividades": [
+   "Educación",
+   "Río Grande · contexto local"
+  ],
+  "chars": {
+   "actividades": 4604,
+   "guion": 1171,
+   "redes": 1143
+  }
+ },
+ {
+  "caso": "E2",
+  "voz": true,
+  "guion": true,
+  "redes": true,
+  "fidelidad": true,
+  "base_actividades": [
+   "Economía, trabajo e ingresos",
+   "Río Grande · contexto local"
+  ],
+  "chars": {
+   "actividades": 4545,
+   "guion": 1165,
+   "redes": 1137
+  }
+ },
+ {
+  "caso": "E3",
+  "voz": true,
+  "guion": true,
+  "redes": true,
+  "fidelidad": true,
+  "base_actividades": [
+   "Salud",
+   "Ushuaia · contexto local"
+  ],
+  "chars": {
+   "actividades": 4022,
+   "guion": 1172,
+   "redes": 1144
+  }
+ },
+ {
+  "caso": "E4",
+  "voz": true,
+  "guion": true,
+  "redes": true,
+  "fidelidad": true,
+  "base_actividades": [
+   "Economía, trabajo e ingresos",
+   "Río Grande · contexto local"
+  ],
+  "chars": {
+   "actividades": 4553,
+   "guion": 1173,
+   "redes": 1145
+  }
+ },
+ {
+  "caso": "E5",
+  "voz": true,
+  "guion": true,
+  "redes": true,
+  "fidelidad": true,
+  "base_actividades": [
+   "Malvinas, Antártida y defensa",
+   "Río Grande · contexto local"
+  ],
+  "chars": {
+   "actividades": 3958,
+   "guion": 1148,
+   "redes": 1120
+  }
+ }
+]

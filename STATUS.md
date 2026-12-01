@@ -1,8 +1,55 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (actualización estadística verificada, sin publicar; producción en la versión 2654abd0). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producción en la versión 5e4bc6c7). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Actualización estadística verificada (01/12/2026) — rama `claude/pronoia-actualizacion-estadistica`, sin publicar
+## Definición editorial compartida (01/12/2026) — rama `claude/pronoia-editorial-compartida`, sin publicar
+- **Punto de partida:**
+  - `main` `5e95c5f`, en producción como versión `5e4bc6c7`.
+  - La rama sale de `claude/pronoia-actualizacion-estadistica` (`c921dad`), que contiene el STATUS pendiente de la publicación del PR #75, ahora recuperado.
+- **Cambio:**
+  - En `worker/documental/nucleo.mjs` la voz, la fidelidad y los formatos se definen una sola vez.
+  - El Creador queda idéntico, carácter por carácter, a lo publicado.
+  - La página 2 de Actividades reutiliza textualmente las definiciones de guion y de copy del Creador.
+  - Se elimina la redacción paralela anterior («cierre constructivo», «dos a cuatro líneas»).
+  - Actividades conserva su página 1, el contexto del tema y del lugar, las dos páginas, la duración, la primera persona, el pasado y el aviso de borrador.
+  - AGENTS.md registra la regla de una sola definición editorial.
+- **Verificado:**
+  - Suite 112/112, con una prueba nueva de consistencia editorial.
+  - QA Chromium en escritorio y móvil.
+  - Cinco casos equivalentes (Actividades frente al guion y al posteo del Creador): voz, guion, copy y fidelidad idénticos.
+  - Aclaración pedida por el propietario: las fuentes y los períodos van en la página 1; el guion y el copy no llevan citas ni referencias y conservan la exactitud.
+  - La consigna de Actividades crece 14% (4.127 → 4.706 caracteres).
+  - Informe: [docs/evaluacion/editorial-compartida](docs/evaluacion/editorial-compartida/informe-editorial-compartida-20261201.md).
+  - Se verificaron las instrucciones, no las respuestas de ChatGPT.
+- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
+
+## Publicación de la actualización estadística (01/12/2026) — **en producción**
+- **Autorización:** el propietario autorizó abrir el PR, la validación aislada y, si ambas daban bien, fusionar y publicar. Etapa cerrada; sin modificaciones adicionales.
+- **PR #75:** fusionado en `main` como `5e95c5f` (merge de `2a1f51f`).
+- **QA aislada en Cloudflare:**
+  - Rama `qa-actualizacion-estadistica`, commit `40aff1e` (= `2a1f51f` + guardia).
+  - Build `46fe51a9-0897-4015-b9c1-e9750138ea29`: 111/112. El único fallo es `QA_ONLY_INTENTIONAL_DEPLOY_BLOCK`, que impidió el despliegue.
+  - **La rama `qa-actualizacion-estadistica` nunca se fusiona.**
+- **Producción:**
+  - Build `22e016c9-c1e4-4d44-bee7-458135a3ee2d` de `5e95c5f`: 111/111, despliegue correcto.
+  - Versión activa al 100%: **`5e4bc6c7-68be-4fcb-bfab-3ef5697483af`** (despliegue `05902ca0`, 01/12/2026, 01:12 UTC). Reemplaza a `2654abd0`.
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: rutas 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, sin errores ni desbordes:
+    - **Asistente:** el empleo trae 31,2 mil y 6.845; las cuentas, el déficit de $230.578 y $117.536 millones; la consulta general, el panorama provincial actualizado; la ley 1071, su ficha.
+    - **Actividades:** la ficha sobre cruceros trae 145.477 pasajeros, sin detalle de biblioteca.
+    - **Creador:** la corrección no suma contexto; la gacetilla con datos trae Industria con el 8% del gasto tributario.
+    - **Biblioteca:** ningún antecedente de detalle marcado de forma automática en consultas sin identificador. Las series nuevas figuran en Indicadores.
+- **Observación sin corregir** (el vocabulario quedaba fuera de alcance): «natalidad» y «nacimientos» no son términos del área Población, así que esas consultas no reciben el panorama aunque el dato esté en el núcleo; sí lo reciben las que nombran habitantes o población, y el dato está en la biblioteca. Candidato para la próxima etapa: agregar esos dos términos.
+- **Próximo paso:** esperar indicaciones del propietario. Pendientes:
+  - pobreza propia de Ushuaia–Río Grande;
+  - vocabulario de natalidad;
+  - consultas generales con palabras de contexto;
+  - «energía» rural;
+  - biblioteca de catálogos;
+  - cierres de guiones.
+
+## Actualización estadística verificada (01/12/2026) — rama `claude/pronoia-actualizacion-estadistica` (fusionada en el PR #75)
 - **Punto de partida:**
   - `main` `f75f93f`, en producción como versión `2654abd0`.
   - La rama sale de `claude/pronoia-consolidacion-nucleo` (`9510381`), que contiene el registro pendiente de la publicación del PR #74 (sección siguiente), ahora recuperado.
