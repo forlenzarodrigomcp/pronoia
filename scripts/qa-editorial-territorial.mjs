@@ -41,17 +41,16 @@ try{
   await go('actividades');
   await page.locator('#act-description').fill('Reunión con vecinos del barrio Chacra XIII de Río Grande por problemas de cloacas y hacinamiento.');
   await page.locator('#act-generate').click();
-  await page.locator('#cuaderno.active').waitFor({state:'visible'});
-  p=await packet();
+  // La ficha se arma y se entrega en Actividades (01/12/2026): se lee de su propio campo.
+  await page.locator('#act-output').waitFor({state:'visible'});
+  p=await page.locator('#act-packet').inputValue();
   assert.ok(has(p,[...common,4,5,7]),'Actividades sin sus apartados');assert.ok(lacks(p,[6,8]),'Actividades con apartados ajenos');
   assert.match(p,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nVivienda, suelo y servicios básicos/);
   assert.doesNotMatch(p,/Chacra XIII · Río Grande · capa provincial/);
-  await go('actividades');
   const art=page.locator('#act-sources article',{hasText:'Chacra XIII · Río Grande · capa provincial'});
   await art.locator('input[type=checkbox]').check({force:true});
   await page.locator('#act-send').click({force:true});
-  await page.locator('#cuaderno.active').waitFor({state:'visible'});
-  p=await packet();
+  p=await page.locator('#act-packet').inputValue();
   assert.match(p,/ANTECEDENTES ESPECÍFICOS ELEGIDOS POR EL USUARIO[\s\S]*Chacra XIII · Río Grande[\s\S]*Área censal de referencia/);assert.ok(p.includes(metodo));
   assert.ok(has(p,[...common,4,5,7]));
   // Creador: cada formato recibe los comunes y solo su apartado; con datos, el barrio se ofrece y entra si se elige.

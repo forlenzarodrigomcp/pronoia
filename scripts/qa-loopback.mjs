@@ -22,7 +22,6 @@ registerHooks({
   }
 });
 const { default: app } = await import(bundle ? pathToFileURL(bundle).href : new URL('worker/entry.mjs',appRoot).href);
-const { default: dataset } = await import(new URL('data/knowledge-criteria.json',appRoot).href);
 const bindings = JSON.parse(readFileSync(new URL('wrangler.jsonc',appRoot),'utf8')).vars;
 const username = 'rodrigo';
 const password = randomBytes(24).toString('hex');
@@ -42,4 +41,4 @@ await new Promise((resolve,reject) => {
 });
 const base = 'http://127.0.0.1:'+server.address().port;
 const contextOptions = {httpCredentials:{username,password,origin:base},serviceWorkers:'block'};
-export { chromium, devices, dataset, bindings, app, username, password, server, base, contextOptions };
+export { chromium, devices, bindings, app, username, password, server, base, contextOptions };

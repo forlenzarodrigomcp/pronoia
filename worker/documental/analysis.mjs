@@ -1,5 +1,5 @@
 export const analysis = String.raw`// The retrieval layer operates on complete evidence records; never on a rendered library.
-const structuredPages=new Set(['legislativo','gestion-nacional','normativa','conocimiento','perfil-sociodemografico','agenda','actividades']);
+const structuredPages=new Set(['legislativo','gestion-nacional','normativa','manual','perfil-sociodemografico','agenda','actividades']);
 const electoralPages=new Set(['elecciones','geografia-electoral','geolocalizacion']);
 const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const tokens=s=>normal(s).match(/[a-z0-9]+/g)||[];

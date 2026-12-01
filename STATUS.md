@@ -2,6 +2,40 @@
 
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. La reestructuración aprobada avanza en la rama `claude/confident-bardeen-1uw1vm`, **sin publicar**: producción sigue en la versión `396dd4fc` (Manual editorial v1.2), con acceso público. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
+## Reestructuración · Etapa B (E1): correcciones urgentes y decisiones 2–4 · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa A (`0f97ff0`).
+- **Ficha de actividad:**
+  - **Corrección:** la ficha se arma y se entrega en su propia página, con consulta editable, contexto incluido y barra de entrega. Antes saltaba al Asistente y escribía la consigna de 3.768 caracteres en su campo de pregunta. El contenido de la consulta es el mismo que antes.
+  - **Pruebas:** ahora exigen que Actividades no use `setAssistantContext`.
+- **Entrega a la IA, común a las tres herramientas** (`worker/handoff.mjs`), decisión 4:
+  - **IA del usuario:** selector ChatGPT / Claude / Gemini, con la cuenta propia. Solo copia el texto y abre la página elegida: sin servicios, conexiones ni envíos automáticos.
+  - **Modo abreviado opcional:** reemplaza los apartados del manual por una referencia y se activa solo si el usuario lo marca; la consulta completa sigue siendo la predeterminada. En la ficha de prueba, 4.677 caracteres en lugar de 12.067.
+  - **«Copiar manual para tu IA»:** el usuario lo carga una vez en su cuenta. El texto sale de la misma definición editorial (`window.pronoiaManual`, en el núcleo).
+  - **Preferencias:** IA y modo se guardan solo en el navegador.
+  - **Textos:** se reemplazaron las menciones exclusivas a ChatGPT.
+- **Manual editorial en lugar de la Base de conocimiento** (decisiones 2 y 3):
+  - **Archivo previo:** las 23 pautas, el módulo y sus pruebas se archivaron en `docs/historial/base-conocimiento-20261201/`, con un README que explica por qué el editor no tenía efecto: el núcleo reemplazaba sus funciones y ninguna pauta llegaba a las consultas.
+  - **Página nueva `#manual`** (`worker/manual.mjs`): de lectura, generada desde `editorialV12`, la misma definición que viaja en las consultas. Tiene índice de apartados y botón de copia; `#conocimiento` redirige a `#manual`.
+  - **Fuera de la búsqueda:** el manual no entra al corpus del Asistente.
+  - **Datos de versiones anteriores:** un panel reúne los que quedaron en el navegador (pautas editadas y registros del antiguo calendario de actividades). Aparece solo si hay datos; permite exportarlos y después borrarlos, con confirmación.
+- **Textos internos y formato:**
+  - 13 porcentajes con coma decimal en los gráficos estáticos;
+  - 8 rótulos numerados heredados (`01 / DOCUMENTACIÓN` … `08 / TRAZABILIDAD`) reemplazados por rótulos de la nueva arquitectura;
+  - Banco legislativo: «Nuevas fichas incorporadas» pasa a «Leyes sancionadas»;
+  - Geografía electoral: el control de integridad y el rango de líneas del CSV quedan en un desplegable, sin perder trazabilidad.
+- **Seguridad:** CSP con el hash exacto de cada script (12 en la página completa); se quitó el del script retirado y `connect-src 'none'` se mantiene.
+- **Verificación:**
+  - **Suite Node:** 128/128. Pruebas nuevas: `handoff.test.mjs` y `manual.test.mjs`; prueba de manual exportable y consulta abreviada en `nucleo.test.mjs`.
+  - **Paquete de Wrangler** (`deploy --dry-run`): 6.548,39 KiB, 1.881,63 KiB comprimido.
+  - **QA de navegador sobre el paquete**, en escritorio y móvil: `qa-knowledge-browser` (28 rutas, consultas, CSP y desbordes; incluye Manual, redirección, exportación y borrado de datos anteriores), `qa-editorial-territorial` y `qa-barrios-herramientas`. Las dos primeras se adaptaron al nuevo flujo de Actividades. `qa-demographic-browser`, sobre el código fuente.
+  - **Acceso:** 36 combinaciones sin credenciales, ninguna con contenido.
+- **Nombre «Preparar» evaluado:**
+  - **Alternativas comparadas:** «Herramientas» describe el contenedor, no la tarea; «Trabajar» es vago; «Crear» y «Redactar» no cubren la Consulta; «IA» sugiere que PRONOIA ejecuta IA.
+  - **Decisión:** se mantiene **«Preparar»**, con el subtítulo «Fichas, textos y consultas para tu IA».
+  - **Corrección a la propuesta:** la Agenda pasa a «Conocer Tierra del Fuego», porque las fechas fueguinas son conocimiento de la provincia y no una herramienta. Conserva su acción «Preparar publicación». Así, todo lo que está en Preparar produce una consulta.
+- **Pendiente para la Etapa C:** archivar y retirar las «posibles políticas» genéricas de Elecciones, junto con la reubicación de esa área.
+
 ## Reestructuración · Etapa A: acceso restringido · 01/12/2026 — desarrollo, sin publicar
 
 - **Decisión del propietario (01/12/2026):** restringir el acceso a toda la aplicación y verificar que la información reservada no pueda recuperarse por recursos, rutas o archivos sin autenticación.

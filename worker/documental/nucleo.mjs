@@ -165,6 +165,32 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
  byId('research-find').onclick=findResearch;
 }
 
+// ---------- Manual editorial: copia para la IA del usuario y consulta abreviada ----------
+// Una sola definición: los apartados salen de editorialV12 (las mismas cadenas que viajan en las consultas).
+// La consulta completa es la predeterminada. La abreviada, opcional, reemplaza los apartados del manual
+// por una referencia, para quien ya cargó el manual en su propia cuenta de IA. No se envía nada a terceros.
+const coreManual=(()=>{
+ const texts=[coreEditorial.common,analysisEditorial.common,...Object.values(coreEditorial.formats),coreEditorial.activity];
+ const blocks=new Map();
+ for(const text of texts)for(const part of String(text).split(/\n\n(?=## )/))if(/^## /.test(part)&&!blocks.has(part))blocks.set(part,part.match(/^## (\d+)\./)?.[1]||'principios');
+ const order=k=>k==='principios'?99:Number(k);
+ const manual=[...blocks].filter(([part])=>!analysisEditorial.common.includes(part)||coreEditorial.common.includes(part))
+  .sort((a,b)=>order(a[1])-order(b[1]));
+ const text='PRONOIA · MANUAL EDITORIAL v1.2\nInstrucciones permanentes para las consultas abreviadas de PRONOIA. Aplicalas cuando una consulta lo indique.\n\n'+manual.map(([part])=>part).join('\n\n');
+ function abbreviate(packet){
+  let out=String(packet||'');const used=new Set();
+  for(const [part,label] of [...blocks].sort((a,b)=>b[0].length-a[0].length)){
+   if(out.includes(part)){out=out.split(part).join('\u0000');used.add(label);}
+  }
+  if(!used.size)return out;
+  const labels=[...used].sort((a,b)=>order(a)-order(b)).map(l=>l==='principios'?'principios rectores':l);
+  const reference='MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1.2 que cargaste en tu IA (apartados '+labels.join(', ')+'). Si no lo tenés cargado, pedí la consulta completa.';
+  return out.replace('\u0000',reference).replace(/\n*\u0000/g,'').replace(/\n{3,}/g,'\n\n');
+ }
+ return {text,abbreviate};
+})();
+if(typeof window!=='undefined')window.pronoiaManual=coreManual;
+
 // ---------- Definición editorial única ----------
 // Voz, fidelidad y formatos de PRONOIA. La usan el Creador de contenido y la página 2 de Actividades,
 // para que un guion o un copy salgan con el mismo criterio en ambas herramientas.
@@ -240,7 +266,7 @@ if(typeof regenerateCreator==='function'&&typeof byId==='function'&&byId('creato
   }
   regenerateCreator();creatorOutput.hidden=false;
   const base=creatorCandidates.filter(r=>creatorSelected.has(r)).length;
-  creatorStatus.textContent=creatorContext.checked?(base?'Consulta preparada con el panorama del tema. Revisala y abrila en ChatGPT.':'PRONOIA no tiene un panorama para este tema; la consulta usa solo tu material.')+(creatorCandidates.length>base?' Hay antecedentes de detalle sin incluir: sumalos solo si los necesitás.':''):'Consulta preparada con el criterio editorial de Pronoia. Abrila en ChatGPT.';
+  creatorStatus.textContent=creatorContext.checked?(base?'Consulta preparada con el panorama del tema. Revisala y abrila en tu IA.':'PRONOIA no tiene un panorama para este tema; la consulta usa solo tu material.')+(creatorCandidates.length>base?' Hay antecedentes de detalle sin incluir: sumalos solo si los necesitás.':''):'Consulta preparada con el criterio editorial de Pronoia. Abrila en ChatGPT.';
  };
 }
 if(typeof window!=='undefined')window.pronoiaCore={areas:coreAreas,places:corePlaces,context:coreContext,explicit:coreExplicit,packet:corePacket,activity:coreActivity,creator:coreCreatorPrompt,reference:coreReference};
