@@ -97,7 +97,7 @@ test('Asistente: panorama del tema, detalle sin marcar y consulta breve',()=>{
  assert.match(p,/^PREGUNTA\n¿Cómo está la educación en la provincia\?\n\nCÓMO RESPONDER\n/);
  assert.match(p,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\nMatrícula/);
  assert.doesNotMatch(p,/Detalle micro|ANTECEDENTES ESPECÍFICOS/);
- assert.ok(p.replace(editorialV12(true).common,'').length<3500,'Consulta extensa: '+p.length);
+ assert.ok(p.length<3500,'Consulta extensa: '+p.length);
  // El usuario marca un antecedente de detalle: se suma sin enlaces internos.
  box.researchSelected.add(box.researchMatches[1]);box.prepareResearchPacket();
  assert.match(box.packet.value,/ANTECEDENTES ESPECÍFICOS ELEGIDOS\nFUENTE 1\nDetalle micro$/);
@@ -117,8 +117,8 @@ test('Actividades: consigna breve, panorama del tema y del lugar, relato literal
  assert.match(r.question,/PÁGINA 1 · INFORMACIÓN[\s\S]*PÁGINA 2 · COMUNICACIÓN/);
  assert.match(r.question,/45–60 segundos y 105–140 palabras, preferentemente 110–130/);
  assert.match(r.question,/Borrador para publicar después de la actividad/);
- assert.match(r.question,/Si no consta que el dirigente participó, no digas que estuvo/);
- assert.ok(r.question.replace(editorialV12().activity,'').replace(editorialV12().formats['Guion de video'],'').replace(editorialV12().formats['Publicación para redes'],'').length<1500,'Consigna extensa: '+r.question.length);
+ assert.match(r.question,/Mientras falte confirmación/);
+ assert.ok(r.question.replace(editorialV12().common,'').replace(editorialV12().activity,'').replace(editorialV12().formats['Guion de video'],'').replace(editorialV12().formats['Publicación para redes'],'').length<2200,'Consigna extensa: '+r.question.length);
  assert.ok(r.referenceText.includes(description));
  assert.deepEqual(Array.from(r.context.cards,c=>c.label),['Educación','Tolhuin · contexto local']);
  assert.match(r.referenceText,/percepciones, no hechos comprobados/);
@@ -209,7 +209,7 @@ test('Editorial: Actividades usa para guion y copy exactamente la definición de
  // Sin restos de la redacción anterior ni extensiones contradictorias.
  assert.doesNotMatch(all,/cierre constructivo|dos a cuatro líneas|claro y natural, sin portada/);
  // Fuentes y períodos en la página informativa; la comunicación no lleva citas, pero conserva la exactitud.
- assert.match(act.question,/PÁGINA 2 · COMUNICACIÓN[\s\S]*Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud\./);
+ assert.match(act.question,/PÁGINA 2 · COMUNICACIÓN[\s\S]*consignala una sola vez fuera del guion y del copy/);
  assert.doesNotMatch(pc.creator('Guion de video','Material de prueba'),/van en la página 1/);
 });
 
@@ -227,13 +227,13 @@ test('Modelo v1.2 en las rutas de producción y en el HTML autónomo', async()=>
   }
  }
  const analysis=pc.packet('Analizá la coyuntura.',[],[]);
- assert.ok(analysis.includes(editorialV12(true).common));
+ assert.ok(!analysis.includes(policy.common));
  assert.match(analysis,/neutralidad factual/);
  assert.doesNotMatch(analysis,/105–140|200–300|1–4 líneas/);
  const activity=pc.activity('Actividad prevista en Tolhuin');
- assert.ok(activity.referenceText.includes(policy.common));
+ assert.ok(activity.question.split('PÁGINA 2 · COMUNICACIÓN')[1].includes(policy.common));
  assert.match(activity.question,/Hasta 420 palabras/);
- assert.match(activity.question,/primera persona solo con participación confirmada/);
+ assert.match(activity.question,/primera persona para relatar acciones solo con participación confirmada/);
  assert.doesNotMatch(activity.question+read('worker/activities.mjs'),/30\s*(?:a|[-–])\s*45\s*(?:s\b|segundos)/i);
 });
 
@@ -265,18 +265,13 @@ test('Manual exportable y consulta abreviada opcional: una sola definición, com
  for(const section of sections){const i=manual.text.indexOf(section);assert.ok(i>last,section.split('\n')[0]);last=i;}
  // La consulta completa sigue siendo la predeterminada: las funciones de armado no cambian.
  const full=pc.packet('¿Cómo evolucionó el empleo en Río Grande?',[],[]);
- assert.ok(full.includes(sections[0].split('\n')[0]));
- const short=manual.abbreviate(full);
- assert.ok(short.length<full.length*0.6,'la abreviada ahorra al menos 40%');
- assert.match(short,/MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1\.2/);
- assert.match(short,/^PREGUNTA\n¿Cómo evolucionó el empleo en Río Grande\?/);
- assert.match(short,/Mantené neutralidad factual/);
- for(const section of sections)assert.ok(!short.includes(section),'sin '+section.split('\n')[0]);
+ assert.equal(manual.abbreviate(full),full);
+ for(const section of sections)assert.ok(!full.includes(section));
  // Ficha de actividad y contenido: conservan pedido, formato breve y contexto; solo se reemplazan apartados.
  const act=pc.activity('Visité la Escuela 2 de Río Grande para hablar de alfabetización.');
  const fiche=act.question+'\n\n'+act.referenceText,shortFiche=manual.abbreviate(fiche);
  assert.match(shortFiche,/PÁGINA 1 · INFORMACIÓN/);assert.match(shortFiche,/Visité la Escuela 2 de Río Grande/);
- assert.match(shortFiche,/apartados 1, 2, 3, 4, 5, 7/);
+ assert.ok(shortFiche.length<fiche.length);assert.match(shortFiche,/no des por ocurrida una actividad prevista/);assert.match(shortFiche,/apartados 1, 2, 3, 4, 5, 7/);
  const creator=pc.creator('Gacetilla de prensa','Presentamos un proyecto.');
  assert.match(manual.abbreviate(creator),/Presentamos un proyecto\./);
  // Un texto sin apartados del manual queda igual.

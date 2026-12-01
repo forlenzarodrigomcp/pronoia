@@ -10,7 +10,7 @@ const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').re
 // Apartados del manual en orden: 1 a 12 y principios rectores (sin la variante de análisis).
 export function manualSections() {
   const policy = editorialV12();
-  const texts = [policy.common, ...Object.values(policy.formats), policy.activity];
+  const texts = [policy.common, ...Object.values(policy.formats), policy.activity, policy.principles];
   const blocks = [];
   for (const text of texts) for (const part of String(text).split(/\n\n(?=## )/)) {
     if (!/^## /.test(part) || blocks.some(b => b.text === part)) continue;

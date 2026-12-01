@@ -1,5 +1,16 @@
 # PRONOIA — estado operativo
 
+## Revisión de guiones y ficha de actividad · 01/12/2026
+
+Rama aislada `codex/voz-actividad-dic` desde `ca2dfec` de main (#85). Las etapas A–F ya están en esta base (#84 y #85); la cabecera histórica inferior es anterior a esas fusiones. Esta revisión no consultó ni modificó producción.
+
+El Asistente y la primera página conservan los criterios de investigación. La segunda página y el Creador comparten voz, ritmo y formato. La ficha pide identificar la actividad y trabajar con su propósito cuando todavía falta confirmar la participación. La consulta abreviada indica la revisión del manual y conserva las precauciones sobre participación y salvedades.
+
+Se guardaron las consignas íntegras [anteriores](docs/evaluacion/editorial-compartida/margen-sur-antes.json) y [revisadas](docs/evaluacion/editorial-compartida/margen-sur-despues.json) del núcleo con una entrada sintética sobre una reunión prevista. Actividades pasó de 11.056 a 4.012 caracteres; Creador, de 7.788 a 1.796; Asistente, de 6.578 a 1.344. El modo abreviado pasó respectivamente de 3.666 a 2.370, de 1.698 a 674 y de 2.183 a 1.344. El Asistente ya no invoca un manual de escritura.
+
+QA local: 136/136 pruebas, incluidos acceso y hashes CSP exactos. Flujos editoriales y selección de antecedentes en Edge de escritorio y emulación móvil sobre el Worker local. Se recuperaron los manuales v1.1 y v1.2; no se identificaron los guiones originales aprobados ni el DOCX en la copia del proyecto o entre los adjuntos devueltos por el chat. La actividad de prueba no reconstruye la ficha original. No se generaron respuestas con cuentas externas ni se evaluó fidelidad a la voz del autor. Queda pendiente contrastar piezas terminadas con originales identificables antes de dar por resuelta la calidad editorial. Sin despliegue, fusión ni consumo de API.
+
+
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
 
 **Estado de la reestructuración aprobada:**
