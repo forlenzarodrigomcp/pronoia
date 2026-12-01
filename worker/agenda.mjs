@@ -2,7 +2,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const order=a=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,'es'));
-const replaceOne=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Agenda: anclaje incompatible '+a.slice(0,100));return s.replace(a,()=>b);};
+const replaceOne=(s,a,b)=>{const i=s.indexOf(a);if(i<0||s.indexOf(a,i+a.length)>=0)throw Error('Agenda: anclaje incompatible '+a.slice(0,100));return s.slice(0,i)+b+s.slice(i+a.length);};
 const maxDay=[31,28,31,30,31,30,31,31,30,31,30,31];
 export function validateAgenda(data){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(data?.checked||'')||!Array.isArray(data.records)||!data.records.length)throw Error('Agenda inválida');

@@ -12,6 +12,29 @@ Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
   3. después, E2 (división en páginas, según el [plan técnico](docs/reestructuracion/plan-tecnico-paginas-20261201.md));
   4. por último, E5 (núcleo visible y fichas de lugar) y E6 (Inicio con novedades y lista compacta de Agenda). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
+## Publicación de las etapas A–F · 01/12/2026 — compilación rechazada y corrección del arranque
+
+- **Primer intento:** PR forlenzarodrigomcp/pronoia#84 fusionado como `b284535`. La compilación de Cloudflare `517f70f7-55d9-4fa0-8c9d-713f21ed67e0` pasó las pruebas (133/133), pero Cloudflare **rechazó la versión** porque el arranque del Worker superó el límite de CPU (error 10021). **Producción no cambió:** siguió la versión `396dd4fc` al 100 % y no hubo que revertir nada.
+- **Causa:** el Worker armaba la página de 6 MB al iniciar. Las pasadas nuevas (navegación, manual y entrega) la recorrían y copiaban unas 30 veces más. Medición local de CPU de arranque: `main` ~520 ms; versión rechazada ~950 ms; el paso de navegación solo, 346 ms.
+- **Corrección de fondo: la página se genera durante la compilación.**
+  - `worker/compose.mjs` reúne la composición.
+  - `scripts/prerender.mjs` escribe `build/pagina.html` (ignorado por Git). `wrangler.jsonc` lo ejecuta después de las pruebas: si algo falla, no se publica.
+  - `worker/entry.mjs` solo sirve la página.
+  - Arranque del paquete: **105 ms**, contra ~520 ms de `main`. Paquete: 1.857 KiB comprimido (antes 1.886).
+  - La navegación se arma en una sola pasada, y los anclajes de los módulos usan búsquedas sin copias intermedias.
+- **Regresión atrapada por la verificación:**
+  - **Síntoma:** con la página generada en Node, dos scripts (censo y núcleo) llegaban con un texto distinto del que el paquete usaba para calcular sus hashes. El navegador bloqueaba el script del núcleo y las consultas cambiaban: 0/120 idénticas y la QA principal falló.
+  - **Causa:** las funciones incrustadas con `toString()` (`editorialV12` y tres del censo) cambian de texto al empaquetarse.
+  - **Solución:** su texto se guarda como cadenas generadas (`worker/generado/fuentes-incrustadas.mjs`, `scripts/generar-fuentes-incrustadas.mjs`). Una prueba exige que coincidan con las funciones reales.
+  - **Sin cambios en el mecanismo de seguridad:** los hashes siguen calculándose como antes. Un intento de calcularlos desde la página servida fue bloqueado por el control de permisos y se descartó.
+- **Verificación sobre el paquete corregido:**
+  - suite 136/136 (nuevas `compose.test.mjs` y `fuentes-incrustadas.test.mjs`);
+  - página idéntica byte a byte a la ya verificada;
+  - los 13 scripts con su hash en la CSP;
+  - QA de navegador (`qa-knowledge-browser`, `qa-editorial-territorial`, `qa-barrios-herramientas`, `qa-demographic-browser`) en escritorio y móvil;
+  - acceso: 36 combinaciones sin credenciales, todas 401;
+  - **120/120 consultas idénticas a `main`**.
+
 ## Publicación de las etapas A–F · 01/12/2026 — verificación previa
 
 - **Autorización del propietario:** integrar y publicar las etapas A–F, previa verificación de conflictos y regresiones frente a `main`.

@@ -10,9 +10,10 @@
 //
 // Reemplaza a las capas anteriores assistant.mjs, creator.mjs, composition.mjs y al selector
 // de Actividades. El motor de búsqueda documental (retrieval.mjs) sigue disponible como biblioteca.
-import { editorialV12 } from './editorial.mjs';
+// Texto literal de editorialV12: idéntico en Node y en el paquete (ver scripts/generar-fuentes-incrustadas.mjs).
+import { editorialV12Source } from '../generado/fuentes-incrustadas.mjs';
 export const nucleo = String.raw`
-const buildEditorial=${editorialV12.toString()};
+const buildEditorial=${editorialV12Source};
 const coreEditorial=buildEditorial();
 const analysisEditorial=buildEditorial(true);
 const coreData=(()=>{try{return JSON.parse(document.getElementById('pronoia-nucleo').textContent);}catch{return null;}})();

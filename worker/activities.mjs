@@ -82,7 +82,7 @@ q('generate').addEventListener('click',()=>{
 q('send').addEventListener('click',send);
 q('description').addEventListener('input',()=>{description='';searchTopic='';hits=[];selected.clear();renderSources();status('');});
 })();`;
-function replaceOne(s,a,b){if(s.split(a).length!==2)throw Error('Actividades: anclaje incompatible '+a);return s.replace(a,()=>b);}
+function replaceOne(s,a,b){const i=s.indexOf(a);if(i<0||s.indexOf(a,i+a.length)>=0)throw Error('Actividades: anclaje incompatible '+a);return s.slice(0,i)+b+s.slice(i+a.length);}
 export function renderActivities(html){
  const anchor='<a class="nav-child" data-id="agenda" href="#agenda">Agenda y efemérides</a>';
  html=replaceOne(html,anchor,anchor+'<a class="nav-child" data-id="actividades" href="#actividades">Preparación de actividades</a>');

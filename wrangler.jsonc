@@ -8,7 +8,7 @@
     "PRONOIA_INSTANCE": "tdf"
   },
   "build": {
-    "command": "node --test tests/*.test.mjs"
+    "command": "node --test tests/*.test.mjs && node scripts/prerender.mjs"
   },
   "rules": [
     {
