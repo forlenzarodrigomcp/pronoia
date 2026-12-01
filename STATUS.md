@@ -1,8 +1,32 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publicar; producción en la versión 0f1f8fbe). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (población y condiciones de vida por radio, en producción como versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Población y condiciones de vida por radio censal (01/12/2026) — rama `claude/pronoia-poblacion-radios`, sin publicar
+## Publicación de población y condiciones de vida por radio (01/12/2026) — **en producción**
+- **Autorización:** el propietario pidió dos ajustes previos: reconocer «casillas» y «ranchos», e identificar los agregados de ciudad que incluyen radios mixtos. Autorizó PR, validación aislada, fusión y despliegue si todo daba bien.
+- **PR #77:** fusionado en `main` como `d76a68c` (merge de `37597ef`).
+- **QA aislada en Cloudflare:**
+  - Rama `qa-poblacion-radios`, commit `b9c7d7f` (= `37597ef` + guardia).
+  - Build `23ebd3e1-14c9-4082-90ad-b4fe0584f931`: 117/118. El único fallo es la guardia, que impidió el despliegue; producción siguió en `0f1f8fbe`.
+  - **La rama `qa-poblacion-radios` nunca se fusiona.** No puede borrarse desde el entorno, igual que `qa-editorial-compartida`.
+- **Producción:**
+  - Build `42a6f601-625d-456d-849c-22b8a88b011f` de `d76a68c`: 117/117, despliegue correcto.
+  - Versión activa al 100%: **`330534bd-abca-44df-bf21-eb32823d2b7d`** (despliegue `0cc21538`, 01/12/2026, 06:03 UTC). Reemplaza a `0f1f8fbe`.
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: inicio 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, 17 controles en cada uno, sin errores ni desbordes:
+    - **Pestañas:** Geolocalización muestra «Resultados electorales 2025» y «Población y condiciones de vida» en paneles separados; ningún mapa censal queda en el panel electoral ni al revés.
+    - **Río Grande:** la ciudad declara sus 2 radios mixtos (328 viviendas de zona rural) en el perfil y en el mapa, con el aviso «no es una cifra exclusivamente urbana». Ushuaia figura con todos sus radios urbanos.
+    - **Mapa:** 108 radios. El radio 940080301 se compara con la ciudad (13,02 %) y se señala como mixto.
+    - **Asistente:**
+      - la desocupación de Río Grande se ofrece sin marcar y con la etiqueta de radios mixtos;
+      - el radio exacto entra marcado;
+      - los votos y el perfil político no reciben datos censales;
+      - «casillas y ranchos» recibe el panorama de Vivienda.
+    - **Sin regresiones:** las cuentas provinciales y Actividades funcionan como antes.
+- **Próximo paso:** esperar indicaciones del propietario. Barrios: sin estimaciones ni equivalencias imprecisas, hasta nueva decisión.
+
+### Población y condiciones de vida por radio censal — desarrollo (rama `claude/pronoia-poblacion-radios`)
 - **Punto de partida:**
   - `main` `8ffa0ff` (PR #76), en producción como versión `0f1f8fbe`.
   - Se incorporó a esta rama el registro de la publicación del PR #76, que había quedado en `claude/pronoia-editorial-compartida`.
@@ -46,7 +70,6 @@ Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publica
   - barrios: por decisión del propietario, sin estimaciones ni equivalencias imprecisas; el armado de contexto descarta su referencia geográfica (comportamiento previo);
   - el censo no informa conexión de gas ni calefacción;
   - la rama `qa-editorial-compartida` sigue en GitHub: el entorno no permite borrarla.
-- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de la definición editorial compartida (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió aclarar que las fuentes y los períodos van en la página informativa, y autorizó PR, validación aislada, fusión y despliegue si todo daba bien («desplegalo»). Etapa cerrada; sin modificaciones adicionales.
