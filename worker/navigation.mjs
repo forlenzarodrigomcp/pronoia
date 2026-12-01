@@ -88,6 +88,7 @@ export const navigationCss = '#navigation .nav-fold-label{display:flex;align-ite
   '.page.zone-plan>.eyebrow,.page[data-area-view="politicas"]>.eyebrow{color:#8f5200}' +
   '.page.zone-plan>h1::before,.page[data-area-view="politicas"]>h1::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#c47a12;margin-bottom:12px}' +
   '.page.zone-nac>h1::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#6e269d;margin-bottom:12px}' +
+  '.page[data-area-view="politicas"]>h3.dossier-heading[id^="sub-"][id$="-2"]{display:none}'+
   '#inicio .shortcuts-main a{border-left:4px solid var(--brand,#6e269d)}' +
   '@media(max-width:760px){.top .top-cta{width:44px;padding:0;justify-content:center;font-size:1.4rem}.top .top-cta .cta-text{display:none}}';
 

@@ -2,6 +2,22 @@
 
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. La reestructuración aprobada avanza en la rama `claude/confident-bardeen-1uw1vm`, **sin publicar**: producción sigue en la versión `396dd4fc` (Manual editorial v1.2), con acceso público. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
+## Reestructuración · Etapa E: redundancias de contenido · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa D (`29e920e`).
+- **Imagen de dirigentes:**
+  - Las 14 tablas que repetían los cuatro valores de cada perfil se reemplazaron por **una tabla comparativa**, con dirigente, ámbito, las cuatro categorías y fuente.
+  - Los valores salen de las mismas tarjetas, y una tabla solo se quitó si coincidía exactamente.
+  - «No transcrito» se conserva como dato faltante.
+  - Las tarjetas y trayectorias de cada perfil no cambian.
+- **Ejes del Plan 2027:** el encabezado pasa a ser «Opciones en estudio · Plan 2027 · alternativas analíticas». Se oculta el título interno repetido «Posibles políticas públicas», que se conserva en el HTML porque delimita las vistas.
+- **Verificación:**
+  - suite Node 132/132 (cantidad de tablas: 68 → 55, con la comparativa);
+  - paquete de Wrangler: 6.560,84 KiB, 1.885,98 KiB comprimido;
+  - `qa-knowledge-browser` y `qa-editorial-territorial` sobre el paquete, en escritorio y móvil;
+  - sin desborde horizontal en Imagen de dirigentes;
+  - acceso sin fugas.
+
 ## Reestructuración · Etapa D: caché privada de recursos estáticos y plan de páginas · 01/12/2026 — desarrollo, sin publicar
 
 - **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa C (`0d948b7`).
