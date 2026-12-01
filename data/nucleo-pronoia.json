@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-11-30 (consolidación)",
+  "actualizado": "2026-12-01 (actualización estadística verificada)",
   "proposito": "Núcleo de conocimiento de PRONOIA: panorama estructural por grandes áreas, con pocos indicadores centrales y antecedentes de verdadera importancia. Es el único contexto que las herramientas incorporan automáticamente. Todo dato proviene de material ya publicado en PRONOIA (secciones temáticas, Censo 2022, series estadísticas, Gestión Nacional y Biblioteca Normativa); no es una base nueva. La información de detalle permanece en las bibliotecas y se incorpora solo a pedido.",
   "palabras_generales": {
     "descripcion": "Palabras de intención o de alcance general. Si una consulta sin área reconocida solo contiene estas palabras y nombres de lugar, es una pregunta general y recibe el panorama provincial. Si contiene otra palabra de contenido, no se le agrega el panorama genérico.",
@@ -89,12 +89,12 @@
     "titulo": "Tierra del Fuego · panorama general",
     "texto": [
       "Provincia insular y austral de 185.732 habitantes (Censo 2022 definitivo). Río Grande concentra 99.241, Ushuaia 80.371 y Tolhuin 6.039 (departamentos, no ejidos municipales).",
-      "Economía: los servicios generan el 59,2% del valor agregado, el sector secundario el 32,1% y el primario el 8,7% (2023). Lo distintivo es la industria amparada por el régimen de la Ley 19.640, los hidrocarburos (71,6% de las exportaciones de bienes en 2025) y el turismo.",
-      "Trabajo: desocupación de 8,1% en Ushuaia–Río Grande (EPH, 2.º trimestre de 2026), por encima de la Patagonia (6,3%). El empleo industrial pasó de 10.969 puestos en 2023 a 6.616 en marzo de 2026.",
-      "Estado: la planta provincial registrada creció de 19.004 agentes en 2019 a 25.618 en 2024; los recursos fiscales son aproximadamente mitad propios y mitad nacionales (2023).",
+      "Economía: los servicios generan el 59,5% del valor agregado, el sector secundario el 34,7% y el primario el 6,1% (2025, precios corrientes); en 2025 la economía creció 3,12% real. Lo distintivo es la industria amparada por el régimen de la Ley 19.640, los hidrocarburos (71,6% de las exportaciones de bienes en 2025) y el turismo.",
+      "Trabajo: desocupación de 8,1% en Ushuaia–Río Grande (EPH, 2.º trimestre de 2026), por encima de la Patagonia (6,3%). Los asalariados privados registrados bajaron de 39,2 mil en junio de 2023 a 31,2 mil en junio de 2026, y el personal industrial, de 11.814 en octubre de 2023 a 6.845 en octubre de 2026.",
+      "Estado: la planta provincial ocupada pasó de 19.109 cargos en 2019 a 25.422 en 2025; cerca de la mitad de los ingresos es de origen nacional. Las cuentas provinciales pasaron de un superávit financiero de $8.307 millones en 2024 a un déficit de $230.578 millones en 2025, que siguió en 2026.",
       "Agenda: el documento interno Tierra del Fuego 2027 (12/11/2026) ordena la discusión en educación (continuidad de clases y aprendizajes), salud (OSEF) y trabajo (empleo existente y diversificación productiva), además del rol del Estado."
     ],
-    "fuentes": "IPIEC/INDEC, Censo 2022; Ministerio de Economía, infografía provincial 2025; INDEC, EPH 2T 2026 y OPEX 2025; Vox Populi, empleo público 1992–2024 (origen DNAP); documento Tierra del Fuego 2027."
+    "fuentes": "IPIEC/INDEC, Censo 2022; IPIEC, PBG 2025 preliminar y planillas 03_1_15 y 14_3_01; INDEC, EPH 2T 2026 y OPEX 2025; Ministerio de Economía, DNAP (cuenta ahorro-inversión-financiamiento y ocupación); documento Tierra del Fuego 2027."
   },
   "areas": [
     {
@@ -143,14 +143,14 @@
         "costos"
       ],
       "texto": [
-        "Estructura: servicios 59,2% del valor agregado, sector secundario 32,1% y primario 8,7% (2023). La industria promovida, los hidrocarburos y el turismo son los motores diferenciales; el empleo público tiene un peso alto.",
+        "Estructura (PBG 2025, IPIEC, preliminar): servicios 59,5% del valor agregado a precios corrientes, sector secundario 34,7% (industria 23,6%) y primario 6,1%. En 2025 la economía creció 3,12% real: industria +9,26% y administración pública +7,94%; minas y canteras −25,76% y construcción −14,17%. La industria promovida, los hidrocarburos y el turismo son los motores diferenciales; el empleo público tiene un peso alto.",
         "Mercado de trabajo (EPH, 2.º trimestre de 2026, aglomerado Ushuaia–Río Grande): actividad 48,5%, empleo 44,5% y desocupación 8,1% (Patagonia 6,3%; 31 aglomerados 7,9%). Tolhuin no está relevado por la EPH.",
-        "Empleo privado registrado: 36.291 puestos en el 1.er trimestre de 2025 (37.395 en el 4.º de 2024). El empleo industrial pasó de 10.969 puestos en 2023 a 6.616 en marzo de 2026.",
+        "Asalariados privados registrados: 31,2 mil en junio de 2026, frente a 35,8 mil un año antes y 39,2 mil en junio de 2023 (sin estacionalidad, provisorio). Personal industrial: 6.845 en octubre de 2026, frente a 11.814 en octubre de 2023.",
         "Exportaciones de bienes 2025: USD 490 millones (+18,2% interanual), 71,6% combustibles y energía.",
-        "Precios (nacional): la inflación fue de 31,5% en 2025 y de 33,1% interanual a octubre de 2026.",
+        "Precios: en octubre de 2026 el IPC de la región Patagonia subió 2,5% mensual, 24,2% en el año y 30,4% interanual (nacional: 33,1% interanual).",
         "Inversiones: el RIGI (Ley nacional 27.742) está vigente y el plazo para adherir se prorrogó un año desde el 8 de julio de 2026 (Decreto 105/2026); la adhesión provincial (proyecto 016/26) tiene dictamen de comisión del 29/04/2026, sin sanción confirmada."
       ],
-      "fuentes": "Ministerio de Economía, infografía provincial 2025; INDEC, EPH 2T 2026, IPC y OPEX 2025; IPIEC, PEP 1.er semestre 2025 (OEDE sobre SIPA); serie industrial citada en Tierra del Fuego 2027; Legislatura TDF."
+      "fuentes": "IPIEC, PBG 2025 preliminar, planillas 03_1_15 (OEDE/SIPA) y 14_3_01, BEM N.º 268; INDEC, EPH 2T 2026, IPC y OPEX 2025; Legislatura TDF."
     },
     {
       "id": "industria",
@@ -184,11 +184,12 @@
       ],
       "texto": [
         "La Ley nacional 19.640 establece un régimen especial fiscal y aduanero para Tierra del Fuego. Sobre esa base funciona el subrégimen industrial (electrónica de consumo, como celulares, televisores, aires acondicionados y microondas, además de textiles y plásticos). Ley base y subrégimen industrial no son lo mismo; el régimen no garantiza empleo.",
-        "Empleo industrial: 10.969 puestos en 2023 y 6.616 en marzo de 2026 (−39,7%). Compara dos cortes y no prueba causas.",
+        "Costo fiscal: el régimen de la Ley 19.640 representa el 8% del gasto tributario nacional según el Consejo de Mayo (2025), uno de los ejes del debate sobre su continuidad.",
+        "Empleo industrial: 6.845 personas en octubre de 2026 (provisorio), frente a 11.814 en octubre de 2023; la electrónica, con 5.353, cayó 30,7% en el último año. Compara meses iguales y no prueba causas.",
         "Gestión nacional: el Decreto 333/2025 fijó en cero el derecho de importación extrazona de determinadas posiciones de teléfonos celulares desde el 15/01/2026 (implementada). Desde julio de 2025 rige un canal simplificado de pequeños envíos para comprar productos de empresas fueguinas en plataformas en línea.",
         "Debate abierto: transición laboral, cadena de proveedores y diversificación productiva hacia energía, logística, acuicultura, turismo y conocimiento."
       ],
-      "fuentes": "Biblioteca Normativa (Ley 19.640); IPIEC, producción industrial; serie industrial citada en Tierra del Fuego 2027; Gestión Nacional (Decreto 333/2025; régimen de pequeños envíos)."
+      "fuentes": "Biblioteca Normativa (Ley 19.640); IPIEC, planilla 14_3_01 y BEM N.º 268; Consejo de Mayo, Dossier BCN N.º 327; Gestión Nacional (Decreto 333/2025; régimen de pequeños envíos)."
     },
     {
       "id": "energia",
@@ -261,13 +262,13 @@
       "texto": [
         "Matrícula: 52.421 estudiantes en 2025, 77,68% en escuelas de gestión pública.",
         "Continuidad de clases: hasta el 31/08/2026, 64 de 123 jornadas de primaria tuvieron alguna afectación (40 paros completos, 19 medidas parciales, 5 de receso extendido). No equivale a 64 días perdidos en toda la provincia.",
-        "Aprendizajes: en Aprender 2024, 17% de los estudiantes de secundaria alcanzó nivel satisfactorio o avanzado en matemática y 60% en lengua. En sexto grado (Aprender 2025, nacional) lengua mejoró de 66,4% a 76,9% en niveles satisfactorio y avanzado.",
+        "Aprendizajes: en Aprender 2024, 17% de los estudiantes de secundaria alcanzó nivel satisfactorio o avanzado en matemática y 60% en lengua. En sexto grado (Aprender 2025) lo lograron 81,1% en lengua y 56,2% en matemática, por encima del total del país (76,9% y 55,0%).",
         "Nivel educativo adulto (Censo 2022): 66,5% de los mayores de 18 años terminó la secundaria; 55,1% en Tolhuin.",
         "Gestión nacional: Plan Nacional de Alfabetización (Decreto 579/2024). La política educativa, los salarios docentes y la infraestructura escolar son competencias provinciales (Ley provincial 1018).",
         "Universidad: la Universidad Nacional de Tierra del Fuego (UNTDF) depende del financiamiento nacional; el convenio de 2024 con el CIN sumó $192.000 millones para gastos de funcionamiento del sistema universitario. PRONOIA no tiene datos propios de matrícula ni de presupuesto de la UNTDF.",
         "Faltan series por escuela, horas efectivas de clase y salarios reales; no atribuir los resultados de aprendizaje a una sola causa."
       ],
-      "fuentes": "Documento Tierra del Fuego 2027 (pp. 8–14); Aprender 2024 y 2025; Censo 2022 (procesamiento por radios, Poblaciones); Gestión Nacional; Biblioteca Normativa. Convenio CIN 2024 (Gestión Nacional)."
+      "fuentes": "Documento Tierra del Fuego 2027 (pp. 8–14); Aprender 2024 y 2025 (6.º grado, tabulación de Argentinos por la Educación sobre datos oficiales); Censo 2022 (procesamiento por radios, Poblaciones); Gestión Nacional; Biblioteca Normativa. Convenio CIN 2024 (Gestión Nacional)."
     },
     {
       "id": "salud",
@@ -303,9 +304,10 @@
         "Cobertura (Censo 2022): 73% de la población tiene obra social o prepaga (incluye PAMI), 11,7% programas o planes estatales y 15,3% depende solo del sistema público. En Río Grande y Tolhuin la dependencia del sistema público es mayor que en Ushuaia.",
         "OSEF, la obra social provincial (Ley 1071), es el problema central: cerca de 59.000 afiliados según declaraciones de junio de 2026 y un reclamo de $15.416 millones por aportes y contribuciones adeudados al 30/10/2026 (afirmación atribuida, no auditoría).",
         "Las dimensiones del problema son distintas: financiamiento, prestaciones efectivas (turnos, derivaciones, medicamentos) y recursos humanos (especialidades, guardias, salarios).",
+        "Hechos vitales 2025: mortalidad infantil de 3,02 por mil nacidos vivos (4 casos; con tan pocos casos la tasa varía mucho de un año a otro).",
         "Faltan balances auditados, deuda por organismo, tiempos de espera y disponibilidad por especialidad. Tener cobertura no garantiza recibir atención."
       ],
-      "fuentes": "IPIEC/INDEC, Censo 2022; documento Tierra del Fuego 2027 (pp. 16–20); Biblioteca Normativa (Ley 1071)."
+      "fuentes": "IPIEC/INDEC, Censo 2022; documento Tierra del Fuego 2027 (pp. 16–20); Biblioteca Normativa (Ley 1071). Ministerio de Salud TDF, Hechos Vitales 2025."
     },
     {
       "id": "estado",
@@ -342,13 +344,12 @@
         "gasto en personal"
       ],
       "texto": [
-        "Planta provincial registrada: 25.618 agentes en 2024, frente a 19.004 en 2019 (+34,8%). Excluye contratados, OSEF, empresas y cajas previsionales; el número no dice por sí solo si sobra o falta personal.",
-        "Recursos: aproximadamente 50% propios y 50% de origen nacional (2023); las regalías hidrocarburíferas aportaron $39.571 millones en 2025.",
-        "Municipios: en 2024 la provincia transfirió por coparticipación unos $77.000 millones a Río Grande, $69.300 millones a Ushuaia y $12.300 millones a Tolhuin (pesos corrientes).",
+        "Planta ocupada de la administración provincial: 25.422 cargos en 2025, frente a 25.734 en 2024 y 19.109 en 2019; 139,7 empleados por cada mil habitantes (DNAP). El número no dice por sí solo si sobra o falta personal.",
+        "Finanzas: la provincia pasó de un superávit financiero de $8.307 millones en 2024 a un déficit de $230.578 millones en 2025, porque el gasto en personal ($868.210 millones) y en seguridad social ($262.526 millones) creció más que los ingresos ($1.412.750 millones); en enero–junio de 2026 el déficit fue de $117.536 millones (provisorio). Las regalías hidrocarburíferas aportaron $39.571 millones en 2025.",
         "Índice de calidad y riesgo democrático 2026 (Fundación Libertad): 7.º lugar de 24, con 6,84 sobre 10; señala rigidez del gasto y dificultades de acceso digital a la información.",
         "Para evaluar el Estado hay que separar dotación, costo, funciones y calidad de los servicios."
       ],
-      "fuentes": "Vox Populi, empleo público 1992–2024 (origen DNAP); Ministerio de Economía, infografía provincial 2025; Cuenta de Inversión 2025; Secretaría de Finanzas, Informe SF 34/2025; Fundación Libertad 2026."
+      "fuentes": "Ministerio de Economía, DNAP: cuenta ahorro-inversión-financiamiento APNF 2023–2026 y ocupación 2017–2025; Cuenta de Inversión 2025 (regalías); Fundación Libertad 2026."
     },
     {
       "id": "vivienda",
@@ -392,10 +393,11 @@
       "texto": [
         "Censo 2022 (provincia): 66.187 hogares; 32,3% inquilinos, 13,4% con necesidades básicas insatisfechas y 7% con hacinamiento.",
         "Servicios: 9,2% de los hogares no tiene cloaca, 6,5% no usa agua de red para beber y cocinar y 5,7% cocina con garrafa o leña.",
+        "Calidad del parque (Censo 2022): de 65.535 viviendas ocupadas, 5.913 son casillas o ranchos; además había 3.991 viviendas particulares deshabitadas.",
         "Diferencias territoriales: Tolhuin tiene los mayores déficits de infraestructura (33% sin cloaca, 23,9% sin agua de red); Ushuaia, la mayor proporción de inquilinos (36%); Río Grande, la mayor incidencia de NBI (15,7%).",
         "Son datos de 2022 por departamento (suma de radios censales); no hay apertura oficial por barrio en estos indicadores."
       ],
-      "fuentes": "Censo 2022, indicadores por radio de De Grande y Salvia (Poblaciones, procesamiento REDATAM de INDEC), sumados por departamento."
+      "fuentes": "Censo 2022, indicadores por radio de De Grande y Salvia (Poblaciones, procesamiento REDATAM de INDEC), sumados por departamento. INDEC, Censo 2022 (IPIEC, planillas 08_1_01 y 08_1_02)."
     },
     {
       "id": "social",
@@ -463,9 +465,9 @@
         "Puerto de Ushuaia: la Resolución 4/2026 dispuso una intervención administrativa nacional (enero de 2026) y la Resolución 69/2026 aprobó un plan de obras y prorrogó esas medidas (19/11/2026).",
         "Conectividad: la Ruta Nacional 3 y el transporte aéreo son críticos por la insularidad; el Decreto 599/2024 reglamentó el acceso al mercado aerocomercial.",
         "Propuestas: el plan Puerta Austral (30/09/2026) plantea energía, logística antártica, conexión marítima y turismo termal en Tolhuin; no está aprobado ni financiado.",
-        "PRONOIA no tiene series propias de turismo (llegadas, ocupación, cruceros): buscarlas en fuentes oficiales."
+        "Cruceros: la temporada 2025/2026 tuvo 556 recaladas y 145.477 pasajeros, dos tercios en viajes antárticos, por debajo del récord de 2023/2024 (173.211). PRONOIA no tiene series propias de llegadas aéreas ni de gasto turístico."
       ],
-      "fuentes": "Gestión Nacional (Resoluciones 4/2026 y 69/2026; Decreto 599/2024); plan Puerta Austral."
+      "fuentes": "Gestión Nacional (Resoluciones 4/2026 y 69/2026; Decreto 599/2024); plan Puerta Austral. IPIEC, planilla 16_1_03 (INFUETUR/UNTDF)."
     },
     {
       "id": "seguridad",
@@ -608,12 +610,13 @@
         "cuanta gente hay"
       ],
       "texto": [
-        "Censo 2022 (definitivo): 185.732 habitantes. Río Grande 99.241 (53,4%), Ushuaia 80.371 (43,3%) y Tolhuin 6.039 (3,3%), por departamento, que no equivale al ejido municipal. El resultado provisorio difundido en 2023 (190.641) no debe mezclarse con el definitivo.",
+        "Censo 2022 (definitivo): 185.732 habitantes. Río Grande 99.241 (53,4%), Ushuaia 80.371 (43,3%) y Tolhuin 6.039 (3,3%), por departamento, que no equivale al ejido municipal.",
         "Población joven: 27,8% tiene hasta 17 años y 6,6% tiene 65 o más; Tolhuin es la más joven (32,5% hasta 17 años). Hay 66.187 hogares.",
+        "Natalidad en baja: 1.325 nacimientos en 2025, menos de la mitad que en 2015 (2.973); tasa de 7,28 por mil. Para las tasas, los organismos usan la proyección INDEC de 182.003 habitantes en 2025, que no coincide con el censo: indicar siempre el denominador.",
         "Territorio: la Isla Grande no tiene conexión terrestre propia con el resto del país; la Ruta Nacional 3 atraviesa territorio chileno y el estrecho de Magallanes. La provincia incluye en su denominación la Antártida y las islas del Atlántico Sur.",
         "No hay datos oficiales de población por barrio (Margen Sur, chacras, barrios de Ushuaia): los indicadores censales disponibles son por departamento o por radio censal."
       ],
-      "fuentes": "IPIEC/INDEC, Censo 2022 definitivo; indicadores por radio de De Grande y Salvia (Poblaciones, procesamiento REDATAM de INDEC)."
+      "fuentes": "IPIEC/INDEC, Censo 2022 definitivo; indicadores por radio de De Grande y Salvia (Poblaciones, procesamiento REDATAM de INDEC). Ministerio de Salud TDF, Hechos Vitales 2025; DNAP."
     },
     {
       "id": "soberania",
