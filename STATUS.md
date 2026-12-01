@@ -1,6 +1,36 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare (la auditoría de producto de esta fecha es documental y no cambia producción). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare (la auditoría y la propuesta de reestructuración de esta fecha son documentales y no cambian producción). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+
+## Propuesta integral de reestructuración · 01/12/2026 — documental, sin cambios en la aplicación
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, a continuación de la auditoría (`596f789`), desde `main` `b0fcde1`. No hay PR: la integración en `main` queda **pendiente** y no activa publicación, porque solo agrega documentación.
+- **Entregable:** [docs/reestructuracion/propuesta-integral-20261201.md](docs/reestructuracion/propuesta-integral-20261201.md). Incluye:
+  - concepto y principios;
+  - evaluación de la hipótesis del propietario;
+  - arquitectura completa con rutas;
+  - destino de cada sección existente;
+  - sistema visual;
+  - integración entre herramientas;
+  - arquitectura técnica, rendimiento, accesibilidad y móvil;
+  - plan priorizado E0–E7;
+  - decisiones del propietario;
+  - fundamentación y riesgos.
+- **Prototipos:** 12 pantallas estáticas en `docs/reestructuracion/prototipos/`, 8 de escritorio y 4 móviles, con capturas en `docs/reestructuracion/capturas/`. Se generan con `generar.mjs` y `capturar.mjs`, sin red. No los usa la aplicación ni las pruebas.
+- **Propuesta:** seis secciones: Inicio · Preparar · Conocer Tierra del Fuego · Plan 2027 · Gestión Nacional · Biblioteca. Las ordenan tres planos de información (contexto, gestión y propuesta):
+  - **Territorio** se integra en Conocer como Lugares y Mapas;
+  - las **herramientas** pasan a ser la acción permanente **Preparar**;
+  - el **núcleo** se vuelve visible como «Lo esencial»;
+  - la aplicación pasa a **varias páginas** sin tocar la CSP.
+- **Mediciones nuevas:**
+  - de los 6,1 MB de la página, unos 3,7 MB son datos de mapas y censo;
+  - hay 5 bloques `:root` y 204 colores;
+  - en la consulta de prueba del Asistente, el 64 % es manual y consignas;
+  - paquete de Wrangler: 6.550 KiB, o 1.882 KiB comprimido (`deploy --dry-run`, sin publicar).
+- **Riesgo señalado:** el sitio público expone el documento interno de discusión, la organización del equipo y las encuestas privadas. Se recomienda restablecer el acceso restringido (decisión 1 de §10).
+- **Validación:** suite Node 123/123 sin cambios de código. Prototipos revisados por captura en escritorio y móvil.
+- **Producción:** sin cambios; sigue vigente el registro «Manual editorial v1.2».
+- **Próximo paso:** decisiones del propietario (E0) y, con autorización, la etapa E1: correcciones urgentes en la versión actual.
 
 ## Auditoría integral de producto · 01/12/2026 — documental, sin cambios en la aplicación
 
@@ -21,7 +51,7 @@ Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare (la au
   - hay cifras repetidas y texto interno expuesto;
   - la página única pesa 6,1 MB.
 - **Producción:** sin cambios; sigue vigente el registro siguiente.
-- **Próximo paso:** que el propietario decida qué fases autorizar. Se recomienda empezar por la Fase 0 (corrección del flujo de Actividades y depuración de navegación y textos).
+- **Próximo paso:** superado por la propuesta integral de reestructuración. Su plan E0–E7 incorpora la Fase 0 de esta auditoría como etapa E1.
 
 ## Manual editorial v1.2 · 01/12/2026 — en producción
 
