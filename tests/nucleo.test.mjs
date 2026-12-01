@@ -114,7 +114,7 @@ test('Actividades: consigna breve, panorama del tema y del lugar, relato literal
  const r=pc.activity(description,[]);
  assert.match(r.question,/ficha de dos páginas/);
  assert.match(r.question,/PÁGINA 1 · INFORMACIÓN[\s\S]*PÁGINA 2 · COMUNICACIÓN/);
- assert.match(r.question,/cierre constructivo, sin prometer lo que no está confirmado/);
+ assert.match(r.question,/guion de 30 a 45 segundos en primera persona del dirigente/);
  assert.match(r.question,/Borrador para publicar después de la actividad/);
  assert.match(r.question,/Si no consta que el dirigente participó, no digas que estuvo/);
  assert.ok(r.question.length<1500,'Consigna extensa: '+r.question.length);
@@ -186,4 +186,25 @@ test('Núcleo: los resultados electorales de 2025 llegan con votos y porcentajes
  assert.equal(cards[0].coreId,'politica');
  assert.match(cards[0].body,/Diputados: La Libertad Avanza 37\.310 \(38,54%, 1 banca\), Fuerza Patria 30\.000 \(30,99%\) y Defendamos Tierra del Fuego 20\.103 \(20,77%\)/);
  assert.match(cards[0].body,/participación 70,41%/);
+});
+
+test('Editorial: Actividades usa para guion y copy exactamente la definición del Creador de contenido',()=>{
+ const lineOf=(text,prefix)=>text.split('\n').find(l=>l.replace(/^- /,'').startsWith(prefix))?.replace(/^- /,'');
+ const act=pc.activity('Recorrí con la directora la Escuela 40 de Margen Sur por la calefacción.');
+ const all=act.question+'\n'+act.referenceText;
+ for(const [format,prefix] of [['Guion de video','Guion de video:'],['Publicación para redes','Publicación para redes:']]){
+  const creator=pc.creator(format,'Material de prueba');
+  const def=lineOf(creator,prefix);
+  assert.ok(def&&def.length>60,format);
+  assert.equal(lineOf(act.question,prefix),def,format);
+  assert.equal(all.split(def).length-1,1,format+' una sola vez');
+ }
+ // Voz y fidelidad: la misma línea en ambas herramientas, una sola vez cada una.
+ const creator=pc.creator('Guion de video','Material de prueba');
+ const voice=lineOf(creator,'Escribí en español rioplatense');
+ assert.ok(voice);assert.equal(all.split(voice).length-1,1);
+ const fidelity='Conservá hechos, nombres, cargos, cifras y citas del material; no inventes datos, declaraciones ni compromisos.';
+ assert.ok(creator.includes(fidelity));assert.equal(all.split(fidelity).length-1,1);
+ // Sin restos de la redacción anterior ni extensiones contradictorias.
+ assert.doesNotMatch(all,/cierre constructivo|dos a cuatro líneas|claro y natural, sin portada/);
 });

@@ -1,6 +1,26 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (actualización estadística publicada, versión 5e4bc6c7). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producción en la versión 5e4bc6c7). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Definición editorial compartida (01/12/2026) — rama `claude/pronoia-editorial-compartida`, sin publicar
+- **Punto de partida:**
+  - `main` `5e95c5f`, en producción como versión `5e4bc6c7`.
+  - La rama sale de `claude/pronoia-actualizacion-estadistica` (`c921dad`), que contiene el STATUS pendiente de la publicación del PR #75, ahora recuperado.
+- **Cambio:**
+  - En `worker/documental/nucleo.mjs` la voz, la fidelidad y los formatos se definen una sola vez.
+  - El Creador queda idéntico, carácter por carácter, a lo publicado.
+  - La página 2 de Actividades reutiliza textualmente las definiciones de guion y de copy del Creador.
+  - Se elimina la redacción paralela anterior («cierre constructivo», «dos a cuatro líneas»).
+  - Actividades conserva su página 1, el contexto del tema y del lugar, las dos páginas, la duración, la primera persona, el pasado y el aviso de borrador.
+  - AGENTS.md registra la regla de una sola definición editorial.
+- **Verificado:**
+  - Suite 112/112, con una prueba nueva de consistencia editorial.
+  - QA Chromium en escritorio y móvil.
+  - Cinco casos equivalentes (Actividades frente al guion y al posteo del Creador): voz, guion, copy y fidelidad idénticos.
+  - La consigna de Actividades crece 10% (4.127 → 4.552 caracteres).
+  - Informe: [docs/evaluacion/editorial-compartida](docs/evaluacion/editorial-compartida/informe-editorial-compartida-20261201.md).
+  - Se verificaron las instrucciones, no las respuestas de ChatGPT.
+- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de la actualización estadística (01/12/2026) — **en producción**
 - **Autorización:** el propietario autorizó abrir el PR, la validación aislada y, si ambas daban bien, fusionar y publicar. Etapa cerrada; sin modificaciones adicionales.

@@ -160,20 +160,35 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
  byId('research-find').onclick=findResearch;
 }
 
+// ---------- Definición editorial única ----------
+// Voz, fidelidad y formatos de PRONOIA. La usan el Creador de contenido y la página 2 de Actividades,
+// para que un guion o un copy salgan con el mismo criterio en ambas herramientas.
+const coreVoice='Escribí en español rioplatense, natural y directo, como lo diría una persona; sin fórmulas («en el día de hoy», «cabe destacar»), autobombo ni cierres de relleno.';
+const coreFidelity='Conservá hechos, nombres, cargos, cifras y citas del material; no inventes datos, declaraciones ni compromisos.';
+const coreFormats={
+ 'Gacetilla de prensa':'Gacetilla: título informativo con el hecho; bajada que sume un dato nuevo; primer párrafo con qué, quién, dónde y cuándo; después contexto y declaraciones textuales sin cambios. Si no se pide otra extensión, entre 150 y 300 palabras.',
+ 'Publicación para redes':'Publicación para redes: una idea central y lo importante primero, frases cortas y voseo. Sin hashtags ni emojis salvo que se pidan. Si no se pide otra extensión, de una a cuatro líneas.',
+ 'Guion de video':'Guion de video: para decir en voz alta, con apertura concreta, una idea por bloque y cierre con un dato o el próximo paso. Si se indica la duración, calculá unas 140 palabras por minuto.',
+ 'Libre':'Hacé exactamente lo que se pide: redactar, corregir, resumir o adaptar.'
+};
+
 // ---------- Preparación de actividades ----------
 const coreActivityTask=[
- 'Prepará una ficha de dos páginas para un dirigente de La Libertad Avanza en Tierra del Fuego sobre la actividad descripta abajo. Si podés generar archivos, entregala en PDF o DOCX; si no, en dos bloques «Página 1» y «Página 2». Hasta 420 palabras.',
+ 'Prepará una ficha de dos páginas para un dirigente de La Libertad Avanza en Tierra del Fuego sobre la actividad descripta abajo. Si podés generar archivos, entregala en PDF o DOCX; si no, en dos bloques «Página 1» y «Página 2». Hasta 420 palabras, sin portada.',
  '',
  'PÁGINA 1 · INFORMACIÓN',
  'Qué es la actividad y por qué importa. Después, el contexto del tema y del lugar: lo estructural, los problemas principales y lo que está en juego, con los datos justos para sostenerlo. Lo general va antes que los trámites o programas puntuales.',
  '',
  'PÁGINA 2 · COMUNICACIÓN',
- 'Idea central en una frase. Guion oral de 30 a 45 segundos en primera persona del dirigente: apertura con el hecho, desarrollo con por qué importa y cierre constructivo, sin prometer lo que no está confirmado. Copy para redes de dos a cuatro líneas con el mismo tono. Escribí la comunicación en pasado; si la actividad todavía no ocurrió, indicá una sola vez «Borrador para publicar después de la actividad». Si no consta que el dirigente participó, no digas que estuvo.'
+ 'Idea central en una frase. Después, un guion de 30 a 45 segundos en primera persona del dirigente y un copy para redes, escritos en pasado:',
+ '- '+coreFormats['Guion de video'],
+ '- '+coreFormats['Publicación para redes'],
+ 'Si la actividad todavía no ocurrió, indicá una sola vez «Borrador para publicar después de la actividad». Si no consta que el dirigente participó, no digas que estuvo.'
 ].join('\n');
 function coreActivity(description,extra=[]){
  const cards=coreContext(description,{places:true});
  const parts=[
-  'CRITERIOS\n'+coreCriteria+'\nLa descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados. Español rioplatense, claro y natural, sin portada ni conclusiones de relleno.',
+  'CRITERIOS\n'+coreCriteria+'\nLa descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados.\n'+coreVoice+'\n'+coreFidelity,
   'ACTIVIDAD (relato del usuario, sin verificar)\n'+description
  ];
  if(cards.length)parts.push(coreBaseHeading+'\n'+cards.map(c=>c.referenceText).join('\n\n'));
@@ -185,18 +200,12 @@ function coreActivity(description,extra=[]){
 if(typeof window!=='undefined')window.pronoiaActivityContext=coreActivity;
 
 // ---------- Creador de contenido ----------
-const coreFormats={
- 'Gacetilla de prensa':'Gacetilla: título informativo con el hecho; bajada que sume un dato nuevo; primer párrafo con qué, quién, dónde y cuándo; después contexto y declaraciones textuales sin cambios. Si no se pide otra extensión, entre 150 y 300 palabras.',
- 'Publicación para redes':'Publicación para redes: una idea central y lo importante primero, frases cortas y voseo. Sin hashtags ni emojis salvo que se pidan. Si no se pide otra extensión, de una a cuatro líneas.',
- 'Guion de video':'Guion de video: para decir en voz alta, con apertura concreta, una idea por bloque y cierre con un dato o el próximo paso. Si se indica la duración, calculá unas 140 palabras por minuto.',
- 'Libre':'Hacé exactamente lo que se pide: redactar, corregir, resumir o adaptar.'
-};
 function coreCreatorPrompt(format,material,base=[],specific=[]){
  if(!String(material).trim())return '';
  const lines=[
-  'Escribí en español rioplatense, natural y directo, como lo diría una persona; sin fórmulas («en el día de hoy», «cabe destacar»), autobombo ni cierres de relleno.',
+  coreVoice,
   coreFormats[format]||coreFormats.Libre,
-  'Si el pedido es corregir o pulir, cambiá solo lo indispensable y conservá la estructura y la voz del autor. Conservá hechos, nombres, cargos, cifras y citas del material; no inventes datos, declaraciones ni compromisos.',
+  'Si el pedido es corregir o pulir, cambiá solo lo indispensable y conservá la estructura y la voz del autor. '+coreFidelity,
   'Atribución: distinguí lo que hizo la gestión nacional, el protagonista (solo lo que figura en el material) y otros gobiernos. No presentes medidas de terceros como propias ni adaptes el mensaje a perfiles u opiniones de personas.',
   'Entregá el texto listo para usar. Si algo necesita verificación, anotalo aparte en una línea.'
  ];

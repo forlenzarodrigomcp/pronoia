@@ -249,7 +249,7 @@ try {
       assert.match(activityPacket,/ficha de dos páginas/);
       assert.match(activityPacket,/PÁGINA 1 · INFORMACIÓN/);
       assert.match(activityPacket,/PÁGINA 2 · COMUNICACIÓN/);
-      assert.match(activityPacket,/cierre constructivo/);
+      assert.match(activityPacket,/Guion de video: para decir en voz alta/);
       assert.match(activityPacket,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\n/);
       assert.match(activityPacket,/Ushuaia · contexto local/);
       assert.doesNotMatch(activityPacket,/GitHub|ANTECEDENTES ESPECÍFICOS/);
