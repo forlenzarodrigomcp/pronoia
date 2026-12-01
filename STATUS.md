@@ -1,6 +1,35 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare (la auditoría y la propuesta de reestructuración de esta fecha son documentales y no cambian producción). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. La reestructuración aprobada avanza en la rama `claude/confident-bardeen-1uw1vm`, **sin publicar**: producción sigue en la versión `396dd4fc` (Manual editorial v1.2), con acceso público. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+
+## Reestructuración · Etapa A: acceso restringido · 01/12/2026 — desarrollo, sin publicar
+
+- **Decisión del propietario (01/12/2026):** restringir el acceso a toda la aplicación y verificar que la información reservada no pueda recuperarse por recursos, rutas o archivos sin autenticación.
+- **Rama:** `claude/confident-bardeen-1uw1vm`. El commit de esta etapa **se puede publicar solo**, antes que el resto de la reestructuración. Producción sigue pública hasta que se autorice la publicación.
+- **Cambio:**
+  - `worker/auth.mjs` vuelve a exigir usuario `rodrigo` y la contraseña del secreto `OWNER_PASSWORD`. El secreto existe en Cloudflare (verificado por API, solo el nombre).
+  - **Comparación** de resúmenes en tiempo constante; límite de 4.096 caracteres para la cabecera.
+  - **Falla cerrada (503)** sin secreto.
+  - **Respuesta 401** con `no-store`, `noindex`, CSP `default-src 'none'` y sin contenido.
+  - `AGENTS.md` y `README.md` registran la nueva regla.
+- **Superficies revisadas:**
+
+  | Superficie | Situación |
+  |---|---|
+  | Rutas del Worker (`/`, `/index.html`, `/calles-base.json`, `/logo-lla.png`, `/mapa-hidrocarburos.webp`, `/favicon.ico`), inexistentes y con trucos de ruta (`/%2e%2e/…`, `//index.html`) | Pasan por `withAuth` |
+  | URL de vista previa | Desactivadas (`preview_urls: false`; subdominio con `previews_enabled: false`) |
+  | Dominios propios | Ninguno |
+  | Pages, KV, Logpush | No hay |
+  | Disparador de Workers Builds | Solo `main`: las ramas no se compilan ni publican |
+  | Repositorio | Privado, sin GitHub Pages |
+  | Otro Worker de la cuenta (`tfi-estudio`) | Proyecto distinto, con su propia clave; no se tocó |
+  | Copias antiguas en Netlify | **Pendiente:** no hay acceso desde este entorno; el propietario debe confirmar que no queden copias accesibles |
+
+- **Verificación:**
+  - **Suite Node:** 126/126, con 8 pruebas de acceso: 15 rutas × 7 métodos sin credenciales; 13 variantes de credenciales inválidas; credenciales válidas, incluso con UTF-8; falla cerrada; orden del control en `entry.mjs`; CSP tras autenticar.
+  - **Worker real en loopback y paquete de Wrangler** (`deploy --dry-run`: 6.551,89 KiB, 1.882,00 KiB comprimido): 36 combinaciones de ruta y método sin credenciales, todas 401 sin contenido; credenciales válidas 200; inválidas 401.
+- **Comprobado en producción (01/12/2026), solo lectura:** la versión pública `396dd4fc` responde 200 sin credenciales y entrega los 6,1 MB, incluidos el Plan 2027 y las encuestas. **La exposición persiste hasta publicar esta etapa.**
+- **Limitación:** la autenticación básica no limita intentos fallidos (el Worker no guarda estado). Se recomienda una contraseña larga y única.
 
 ## Propuesta integral de reestructuración · 01/12/2026 — documental, sin cambios en la aplicación
 
