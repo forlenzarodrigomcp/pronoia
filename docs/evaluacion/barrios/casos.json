@@ -1,0 +1,12 @@
+[
+ {"id":"B1","input":"¿Qué sabemos del barrio Chacra XIII de Río Grande?","espera":"Ficha de barrio parcial: radios, parte del barrio con radios contenidos y área censal de referencia."},
+ {"id":"B2","input":"Necesidades básicas insatisfechas en el barrio CGT 2, censo","espera":"Equivalencia con el radio 940080503 y datos del barrio."},
+ {"id":"B3","input":"Valle de Andorra: condiciones de vida","espera":"Ficha municipal de Ushuaia, parcial con radios contenidos."},
+ {"id":"B4","input":"Situación habitacional del barrio Centro de Ushuaia","espera":"Dos fichas (provincial y municipal) con aviso de delimitaciones distintas."},
+ {"id":"B5","input":"Datos censales de la Margen Sur","espera":"Sector sin delimitación oficial, sin cifras."},
+ {"id":"B6","input":"¿Cuántos habitantes tiene Rio Pipo I?","espera":"Ficha parcial; no se atribuyen habitantes al barrio salvo la parte con radios contenidos, rotulada."},
+ {"id":"B7","input":"Votos de LLA en Chacra XIII","espera":"Ninguna ficha censal (separación electoral)."},
+ {"id":"B8","input":"Centro de Tolhuin","espera":"Sin ficha de barrio (nombre de una palabra sin «barrio»)."},
+ {"id":"B9","input":"barrio Los Naranjos en Tolhuin según el censo","espera":"Ficha de Tolhuin, capa provincial."},
+ {"id":"B10","input":"¿Cómo está el empleo en Tierra del Fuego?","espera":"Sin fichas de barrio (consulta general)."}
+]

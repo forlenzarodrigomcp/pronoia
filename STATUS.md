@@ -1,8 +1,74 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publicar; producción en la versión 0f1f8fbe). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (barrios y sectores, sin publicar; producción en la versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Población y condiciones de vida por radio censal (01/12/2026) — rama `claude/pronoia-poblacion-radios`, sin publicar
+## Barrios y sectores urbanos (01/12/2026) — rama `claude/pronoia-barrios`, sin publicar
+- **Punto de partida:** `main` `d76a68c` (PR #77), en producción como versión `330534bd`, más el registro de su publicación (`ec53eb9`).
+- **Pedido del propietario:** mejorar la identificación de barrios y sectores de las tres ciudades.
+  - Investigar la cartografía oficial y cruzarla con los radios.
+  - Distinguir coincidencias completas, parciales y sin delimitación.
+  - Sumar un buscador en Geolocalización y el reconocimiento de nombres en el Asistente.
+  - Sin inventar límites ni repartir por superficie, y separado de lo electoral.
+- **B1 · Fuentes (`6d92f89`):** detalle en `docs/fuentes/barrios/README.md`.
+  - Capa provincial `barrios_sspe`: sin cambios respecto de la copia de PRONOIA.
+  - Ushuaia: GeoServer municipal `catastro:barrio`, con 96 polígonos; sus límites difieren de la capa provincial.
+  - Catastro provincial: sin nombres de barrio.
+  - Río Grande y Tolhuin: sin cartografía pública.
+  - RENABAP: el servidor de origen respondió 502 todo el día; pendiente.
+  - Se agregaron al entorno de desarrollo, sin costo: `archivo.infraestructura.gob.ar`, los sitios de los tres municipios, `mapas.ushuaia.gob.ar` e `info.riogrande.gob.ar`.
+- **B2 · Cruce (`6d92f89`, ajustado en `895165f`):**
+  - `scripts/cruce-barrios-radios.py` (shapely y pyproj; verifica los SHA256) genera `data/barrios-radios-2022.json`.
+  - Resultado: 1 equivalencia, 146 contenidos en un radio, 207 parciales (32 con radios íntegramente dentro) y 11 sin delimitación.
+- **B3 · Pestaña (`895165f`):**
+  - «Barrios y sectores», dentro de Población y condiciones de vida.
+  - Datos solo con equivalencia, o para la parte del barrio cubierta por radios contenidos; en el resto, área censal de referencia explícita.
+  - Contornos municipales de Ushuaia en el mapa.
+- **B4 · Asistente:**
+  - nombres barriales como identificador de lugar;
+  - consultas de barrio con censo limitadas a la fuente censal;
+  - bloqueos electorales intactos.
+- **Verificado:**
+  - suite 120/120;
+  - QA Chromium en escritorio y móvil;
+  - 10 consultas barriales inéditas y el banco de población, sin regresiones.
+  - Informe: `docs/evaluacion/barrios/informe-barrios-20261201.md`.
+- **Ajustes previos a la publicación, pedidos por el propietario:**
+  - Las fichas de barrio quedan disponibles en Actividades y el Creador, sin marcar y sin saturar.
+  - Una sola advertencia metodológica en todas las herramientas.
+  - Las consultas sociodemográficas no reciben antecedentes electorales, incluido el historial electoral.
+  - Botón «Ver radio» para llegar al radio sin conocer códigos.
+  - RENABAP: reintento con 502, documentado.
+  - QA nuevo: `scripts/qa-barrios-herramientas.mjs`, en escritorio y móvil.
+- **Pendientes:**
+  - RENABAP (servidor de origen caído);
+  - cartografía municipal de Río Grande y Tolhuin, si la publican.
+- **Próximo paso:** PR contra `main`, QA aislada en Cloudflare y publicación (autorizada por el propietario si todo da bien).
+
+## Publicación de población y condiciones de vida por radio (01/12/2026) — **en producción**
+- **Autorización:** el propietario pidió dos ajustes previos: reconocer «casillas» y «ranchos», e identificar los agregados de ciudad que incluyen radios mixtos. Autorizó PR, validación aislada, fusión y despliegue si todo daba bien.
+- **PR #77:** fusionado en `main` como `d76a68c` (merge de `37597ef`).
+- **QA aislada en Cloudflare:**
+  - Rama `qa-poblacion-radios`, commit `b9c7d7f` (= `37597ef` + guardia).
+  - Build `23ebd3e1-14c9-4082-90ad-b4fe0584f931`: 117/118. El único fallo es la guardia, que impidió el despliegue; producción siguió en `0f1f8fbe`.
+  - **La rama `qa-poblacion-radios` nunca se fusiona.** No puede borrarse desde el entorno, igual que `qa-editorial-compartida`.
+- **Producción:**
+  - Build `42a6f601-625d-456d-849c-22b8a88b011f` de `d76a68c`: 117/117, despliegue correcto.
+  - Versión activa al 100%: **`330534bd-abca-44df-bf21-eb32823d2b7d`** (despliegue `0cc21538`, 01/12/2026, 06:03 UTC). Reemplaza a `0f1f8fbe`.
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: inicio 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, 17 controles en cada uno, sin errores ni desbordes:
+    - **Pestañas:** Geolocalización muestra «Resultados electorales 2025» y «Población y condiciones de vida» en paneles separados; ningún mapa censal queda en el panel electoral ni al revés.
+    - **Río Grande:** la ciudad declara sus 2 radios mixtos (328 viviendas de zona rural) en el perfil y en el mapa, con el aviso «no es una cifra exclusivamente urbana». Ushuaia figura con todos sus radios urbanos.
+    - **Mapa:** 108 radios. El radio 940080301 se compara con la ciudad (13,02 %) y se señala como mixto.
+    - **Asistente:**
+      - la desocupación de Río Grande se ofrece sin marcar y con la etiqueta de radios mixtos;
+      - el radio exacto entra marcado;
+      - los votos y el perfil político no reciben datos censales;
+      - «casillas y ranchos» recibe el panorama de Vivienda.
+    - **Sin regresiones:** las cuentas provinciales y Actividades funcionan como antes.
+- **Próximo paso:** esperar indicaciones del propietario. Barrios: sin estimaciones ni equivalencias imprecisas, hasta nueva decisión.
+
+### Población y condiciones de vida por radio censal — desarrollo (rama `claude/pronoia-poblacion-radios`)
 - **Punto de partida:**
   - `main` `8ffa0ff` (PR #76), en producción como versión `0f1f8fbe`.
   - Se incorporó a esta rama el registro de la publicación del PR #76, que había quedado en `claude/pronoia-editorial-compartida`.
@@ -46,7 +112,6 @@ Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publica
   - barrios: por decisión del propietario, sin estimaciones ni equivalencias imprecisas; el armado de contexto descarta su referencia geográfica (comportamiento previo);
   - el censo no informa conexión de gas ni calefacción;
   - la rama `qa-editorial-compartida` sigue en GitHub: el entorno no permite borrarla.
-- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de la definición editorial compartida (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió aclarar que las fuentes y los períodos van en la página informativa, y autorizó PR, validación aislada, fusión y despliegue si todo daba bien («desplegalo»). Etapa cerrada; sin modificaciones adicionales.

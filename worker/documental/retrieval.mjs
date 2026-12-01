@@ -79,14 +79,22 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const accept=r=>admissible(p,r)&&(!comm||communicationEligible(evidenceRecord(r)));
  if(typeof registeredResearch!=='function')return selectComplete(priorSearch(query,limit,source,r=>includeDocument(r)&&accept(r),includeSource),budget,p.maxEach,researchReference,limit);
  if(comm&&(p.election||p.opinion||/\b(segmentar|persuadir|intencion de voto)\b/.test(p.n)))return [];
- if(/\bbarrio\b/.test(p.n)&&/\b(censo|censal|nbi)\b/.test(p.n)&&!radio)return [];
+ // Barrio y censo: solo la fuente censal, que identifica la relación barrio-radio; ningún otro material se atribuye al barrio.
+ const barrioCensus=/\bbarrio\b/.test(p.n)&&/\b(censo|censal|nbi)\b/.test(p.n)&&!radio;
+ // Un barrio o sector reconocido por su nombre oficial funciona como identificador de lugar, igual que un código de radio.
+ const barrioNamed=!radio&&typeof assistantSources!=='undefined'&&!!assistantSources.get('censo2022')?.barrios?.match(query).length;
+ const pinned=[];
+ // Consulta sociodemográfica sin intención electoral: no se recuperan antecedentes electorales.
+ const sociodemographic=!p.election&&(barrioNamed||/\b(censo|censal\w*|poblacion|habitantes|hogares?|viviendas?|hacinamiento|nbi|necesidades basicas|desocupacion|desempleo|cobertura de salud|condiciones de vida|barrios?|sector(?:es)?|radios? censal\w*)\b/.test(p.n));
+ const electoralRecord=item=>electoralPages.has(item.page?.id||'')||item.page?.id==='historia'||item.sourceId==='mesa-electoral'||/\b(electoral\w*|elecciones|escrutinio|votos?)\b/.test(normal(item.label||''));
  const structured=[],seenIds=new Set();
  const terms=[...new Set(lexemes(query))];
- if(!terms.length&&!source&&!p.topics.length)return [];
+ if(!terms.length&&!source&&!p.topics.length&&!barrioNamed)return [];
  const censusQuery=query.replace(/necesidades b[aá]sicas insatisfechas/gi,'NBI');
  for(const [id,provider] of typeof assistantSources==='undefined'?[]:assistantSources){
-  if((source&&source!==id)||!includeSource(id,provider))continue;
-  if(comm&&!publicSources.has(id))continue;
+  if((source&&source!==id)||(barrioCensus&&id!=='censo2022')||!includeSource(id,provider))continue;
+  // Las fichas de barrio (capas oficiales y censo) también sirven a Actividades y al Creador cuando el texto nombra un barrio.
+  if(comm&&!publicSources.has(id)&&!(barrioNamed&&id==='censo2022'))continue;
   try{
    if(provider.enumerate){
     structured.push(...catalogItems(provider));
@@ -100,8 +108,8 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  if(typeof assistantSources==='undefined'||!assistantSources.size)structured.push(...registeredResearch(query,12,source,includeSource));
  const all=getAssistantCorpus();
  const stats=corpusStats(all);
- const geographic=!source&&!legal.length&&p.geo?rankResearch(query,all.filter(r=>r.kind),12):[];
- const staticItems=source||legal.length?[]:all.filter(r=>!r.kind&&includeDocument(r));
+ const geographic=!barrioCensus&&!source&&!legal.length&&p.geo?rankResearch(query,all.filter(r=>r.kind),12):[];
+ const staticItems=barrioCensus||source||legal.length?[]:all.filter(r=>!r.kind&&includeDocument(r));
  const ranked=[];
  const quantitative=/\b(cuant\w*|matricula|serie|estadistic\w*|proporcion|porcentaje|tasa|indicador\w*)\b/.test(p.n);
  for(const item of [...structured,...staticItems,...geographic]){
@@ -109,6 +117,9 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(seenIds.has(record.id))continue;
   seenIds.add(record.id);
   // Evidence types follow explicit documentary intent; names are not requests for speeches.
+  if(barrioNamed&&item.sourceId==='censo2022'&&item.title==='Barrios y radios censales · Censo 2022'){pinned.push(item);continue;}
+  if(comm&&barrioNamed&&item.sourceId==='censo2022')continue;
+  if(sociodemographic&&electoralRecord(item)){trace.scope++;continue;}
   if(record.kind==='discurso'&&(p.omitSpeeches||!p.speechEvidence&&(mode==='activity'||p.measureEvidence))){trace.scope++;continue;}
   // Biblioteca de detalle: solo se respetan jurisdicción, identidad del instrumento e intención documental.
   if(record.sourceId==='recursos-publicos'&&record.scope==='rg'&&p.places.length&&!p.places.includes('rg')){trace.scope++;continue;}
@@ -157,6 +168,6 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const cutoff=legal.length||source?0:Math.max(5,top*ratio);
  const eligible=ranked.filter(x=>x.score>=cutoff).slice(0,80);
  const ordered=legal.length||source?eligible.map(x=>x.item):diversify(eligible,p);
- return selectComplete(ordered,budget,p.maxEach,researchReference,limit,trace);
+ return selectComplete([...pinned,...ordered],budget,p.maxEach,researchReference,limit,trace);
 };
 `;
