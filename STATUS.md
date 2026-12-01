@@ -1,10 +1,16 @@
 # PRONOIA — estado operativo
 
-## Manual editorial v1.2 · 01/12/2026
+Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
-Rama `codex/manual-editorial-v12`, desde `a2783ee`. Actualizados manual, módulo compartido, HTML autónomo, hashes CSP y pruebas. Actividades y Creador desarrollan una posición respaldada y una conclusión específica. Asistente conserva neutralidad factual. Wrangler dry-run pasó las 123 pruebas. QA editorial y territorial sobre el paquete en escritorio y móvil aprobada. Verificada la distribución de consignas; pendiente validar la calidad de respuestas completas en uso real. Sin despliegue.
+## Manual editorial v1.2 · 01/12/2026 — en producción
 
-Actualizado: 01/12/2026 (integración del manual editorial v1.1 con barrios y sectores, sin publicar; producción en la versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+- **GitHub:** PR #82 fusionado en `main`, commit `104f3995e48429a8ae1493b14663dc20774a4d05` (15:42 ART). Rama de desarrollo `codex/manual-editorial-v12`, desde `a2783ee`.
+- **Cloudflare:** build `cd498093-cd1f-4ae1-954a-a7269b12b860` exitoso, asociado al commit anterior. Versión activa al 100%: `396dd4fc-a74f-4e4e-a21b-8145c4d0d9dc`; despliegue `3ae1aa97-19ed-4163-85e1-73cf1d615775`, 15:43 ART.
+- **Cambios:** manual, módulo compartido, HTML autónomo, hashes CSP y pruebas. Actividades y Creador desarrollan una posición respaldada y una conclusión específica. Asistente conserva neutralidad factual.
+- **Validación:** 123/123 pruebas locales y QA editorial y territorial sobre el paquete de Wrangler en escritorio y móvil, según registro de desarrollo. Build de producción confirmado por Cloudflare; no se reejecutó la QA pública en esta revisión.
+- **Etapa anterior:** PR #81 fusionado y publicado como `5d52c1e4-3d3f-4c03-ab59-09f7d27d0f59`; la v1.2 lo sustituye. Las funciones territoriales de los PR #77–80 se conservan.
+- **Pendientes:** evaluar respuestas completas reales con la v1.2; estudiar exposición del manual en las consignas externas sin alterar funcionalidad; RENABAP y cartografía oficial faltante de Río Grande y Tolhuin.
+- **Próximo paso:** evaluación cualitativa de Asistente, Actividades y Creador con casos inéditos antes de ampliar funcionalidades.
 
 ## Integración del manual editorial v1.1 (PR #78) con barrios y sectores (01/12/2026) — rama `claude/pronoia-integracion-editorial`, sin publicar
 - **Punto de partida:** `main` `424043b` (PR #80), en producción como versión `3156a72c`. Se incorporó el registro pendiente de STATUS de la publicación de barrios (`d6eea36`).
