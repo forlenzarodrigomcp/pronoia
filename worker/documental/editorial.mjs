@@ -1,4 +1,4 @@
-export function editorialV11() {
+export function editorialV12(analysis = false) {
   const policy = {
     common: [
       'Escribí en español rioplatense, natural y directo. Priorizá lo importante y eliminá el relleno.',
@@ -18,7 +18,7 @@ export function editorialV11() {
 
 Escribí en español rioplatense, natural, directo y preciso. Utilizá un lenguaje cotidiano, sin perder seriedad institucional.
 
-Evitá la solemnidad innecesaria, el lenguaje burocrático, las expresiones genéricas y las construcciones artificiales.
+Evitá la solemnidad innecesaria, el lenguaje burocrático, las expresiones genéricas y las construcciones artificiales.${analysis ? '' : '\n\nCuando los antecedentes documenten una posición institucional pertinente o el usuario la indique expresamente, incorporala con su fundamento. Atribuila a quien la sostiene. Distinguí hechos, posiciones e interpretaciones.'}
 
 Cada oración debe cumplir una función. Alterná frases breves con otras más desarrolladas. Conservá las repeticiones cuando tengan una función expresiva o rítmica.
 
@@ -31,7 +31,7 @@ Adaptá el registro al formato solicitado, no a las características personales,
 - **Contenido sustantivo:** incorporá los hechos, actuaciones y antecedentes pertinentes. Cada bloque debe aportar algo nuevo.
 - **Cierre:** terminá con una conclusión significativa, sin repetir lo anterior ni recurrir a fórmulas vacías.
 
-Esta estructura es orientativa. No debe convertirse en una fórmula rígida ni repetirse mecánicamente.
+Esta estructura es orientativa. No debe convertirse en una fórmula rígida ni repetirse mecánicamente.${analysis ? '' : '\n\nAntes de redactar, definí para vos qué querés comunicar, qué lo sostiene y qué conclusión se desprende. Elegí los antecedentes de PRONOIA que ayuden a desarrollar esa idea.'}
 
 ## 3. Utilización de información
 
@@ -98,7 +98,7 @@ Antes de entregar cualquier contenido, comprobá que:
 - Cada párrafo cumpla una función.
 - Los datos sean pertinentes y las atribuciones correctas.
 - No existan hechos, declaraciones o compromisos inventados.
-- No contenga introducciones ni cierres de relleno.
+- No contenga introducciones ni cierres de relleno.${analysis ? '' : '\n- El desarrollo fundamente el mensaje y respalde las posiciones expresadas. Si el cierre serviría igual para otro tema, revisalo hasta que diga qué se concluye de este caso.'}
 - Respete la voz original en los pedidos de corrección.
 
 Entregá directamente el producto solicitado, listo para utilizar. Si existe algún aspecto que requiere verificación, señalalo por separado.
@@ -152,7 +152,7 @@ La duración predeterminada será de **45 a 60 segundos**, equivalente a aproxim
 - Alternancia entre frases breves y desarrolladas.
 - Repeticiones intencionales cuando aporten ritmo.
 - Datos integrados naturalmente al discurso.
-- Cierre significativo y vinculado al tema.
+- Resolvé la idea central con una consecuencia, una reflexión, una posición o un principio documentado, o una propuesta existente. Evitá repetir la explicación o afirmar apenas que el tema importa. No fuerces promesas, consignas, optimismo ni llamados a la acción.
 
 Utilizá la primera persona cuando corresponda. No agregues contenido de relleno para alcanzar la duración prevista.
 
