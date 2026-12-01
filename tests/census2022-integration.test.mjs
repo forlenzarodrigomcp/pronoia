@@ -26,7 +26,8 @@ test('Censo TDF: base exacta, cobertura y universos comprobados',()=>{
 test('Censo TDF: ensamblaje aislado y política CSP sin relajar conexiones',async()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const merged=renderCensusHtml(html,data);
-  assert.ok(merged.includes('id="census22-mode"')&&merged.includes('id="electoral25"'));
+  assert.ok(merged.includes('<nav class="geo-tabs"')&&merged.includes('id="electoral25"'));
+  assert.equal((merged.match(/<nav class="geo-tabs"/g)||[]).length,2);
   assert.ok(merged.includes('id="perfil-sociodemografico"')&&merged.includes('id="census22-map-view" hidden')&&merged.includes('id="census22-comparison" class="work-block" hidden'));
   assert.ok(merged.includes('data-id="perfil-sociodemografico" href="#perfil-sociodemografico"'));
   assert.deepEqual(JSON.parse(merged.match(/<script type="application\/json" id="census22-data">([\s\S]*?)<\/script>/)[1]),data);

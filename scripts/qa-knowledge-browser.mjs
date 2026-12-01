@@ -215,7 +215,7 @@ try {
       await go('perfil-sociodemografico');
       const cq = id=>page.locator('#census22-'+id);
       await cq('places').getByRole('button',{name:'Ushuaia',exact:true}).click();
-      assert.equal(await cq('scope').inputValue(),'Ushuaia|U');
+      assert.equal(await cq('scope').inputValue(),'Ushuaia|C');
       await cq('scope').locator('xpath=ancestor::details').evaluate(d=>{d.open=true;});
       await cq('scope').selectOption('Ushuaia');
       await cq('group').selectOption('Salud');
@@ -320,7 +320,9 @@ try {
       const census=await searchResearch('Censo 2022: cuántas personas tienen obra social en Ushuaia');
       assert.match(census,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nSalud\n/);
       assert.doesNotMatch(census,/Direcciones de sedes:/);
-      assert.match(await page.locator('#research-sources').innerText(),/60\.414|60414/);
+      // Con la ciudad definida por localidad censal, la consulta por Ushuaia usa la ciudad (100 radios), no el departamento.
+      assert.match(await page.locator('#research-sources').innerText(),/60\.007|60007/);
+      assert.match(await page.locator('#research-sources').innerText(),/Ciudad de Ushuaia · localidad censal/);
       const corpusStats=await page.evaluate(()=>({records:getAssistantCorpus().length,largest:Math.max(0,...getAssistantCorpus().map(r=>r.body.length)),structured:getAssistantCorpus().filter(r=>['legislativo','gestion-nacional','perfil-sociodemografico'].includes(r.page.id)).length}));
       assert.equal(corpusStats.structured,0);
       console.log(label+': índice factual '+JSON.stringify(corpusStats));

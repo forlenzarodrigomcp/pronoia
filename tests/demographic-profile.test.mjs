@@ -1,20 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {censusMarkup,censusScript} from '../worker/census2022-view.mjs';
+import {censusMarkup,censusScript,mergeCensusExtra} from '../worker/census2022-view.mjs';
 import {buildBarriosReference} from '../worker/barrios-reference.mjs';
 import {profileScript} from '../worker/demographic-profile.mjs';
 const data=JSON.parse(readFileSync(new URL('../data/censo2022-tdf.json',import.meta.url),'utf8'));
+const extra=JSON.parse(readFileSync(new URL('../data/poblacion-radios-2022.json',import.meta.url),'utf8'));
+const merged=mergeCensusExtra(JSON.parse(JSON.stringify(data)),extra);
 const barrios=buildBarriosReference(JSON.parse(readFileSync(new URL('../data/barrios_sspe.json',import.meta.url),'utf8')));
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const streetJson=html.match(/<script type="application\/json" id="e25-streets">([\s\S]*?)<\/script>/)[1];
-test('Perfil: nueve ámbitos y 23 indicadores, cociente de sumas y cobertura',()=>{
- const core=new Function(profileScript+'\nreturn demographicCore;')()(data);
+test('Perfil: nueve ámbitos (ciudades por localidad censal) y 38 indicadores, cociente de sumas y cobertura',()=>{
+ const core=new Function(profileScript+'\nreturn demographicCore;')()(merged);
+ assert.equal(new Function(profileScript+'\nreturn demographicCore;')()(data).scopes.length,6);
  assert.equal(core.scopes.length,9);
  assert.equal(core.summarize(core.list('province'),data.indicators[0]).value,184958);
  assert.equal(core.summarize(core.list('province'),data.indicators[5]).value,66187);
  assert.equal(core.summarize(core.list('province'),data.indicators[0]).valid,235);
- for(const s of core.scopes)for(const d of data.indicators){
+ for(const s of core.scopes)for(const d of merged.indicators){
   const list=core.list(s.id);
   const valid=list.filter(f=>f.stats&&Number.isFinite(f.stats[d.table][d.n])&&(d.d===null||(d.d==='area'?f.stats.area:f.stats[d.table][d.d])>0));
   const n=valid.reduce((a,f)=>a+f.stats[d.table][d.n],0),den=valid.reduce((a,f)=>a+(d.d==='area'?f.stats.area:d.d===null?0:f.stats[d.table][d.d]),0);
@@ -23,7 +26,10 @@ test('Perfil: nueve ámbitos y 23 indicadores, cociente de sumas y cobertura',()
   assert.equal(got.value,valid.length?(d.d===null?n:n/den*(d.d==='area'?1:100)):null);
  }
  assert.equal(core.list('Margen Sur').length,0);
- assert.equal(core.groups.slice(1).flatMap(g=>core.indicators(g)).length,23);
+ assert.equal(core.groups.slice(1).flatMap(g=>core.indicators(g)).length,38);
+ assert.deepEqual(['Río Grande','Ushuaia','Tolhuin'].map(c=>core.list(c+'|C').length),[108,100,12]);
+ assert.equal(core.summarize(core.list('Ushuaia|C'),merged.indicators[25]).value,30511);
+ assert.ok(core.groups.includes('Trabajo')&&core.groups.includes('Privaciones habitacionales'));
 });
 test('Perfil: navegación, comparación, calles y contexto IA en DOM simulado',()=>{
  class E{
@@ -49,26 +55,28 @@ test('Perfil: navegación, comparación, calles y contexto IA en DOM simulado',(
  const q=id=>nodes['census22-'+id];
  for(const view of ['profile','comparison','map-view']){const b=new E('button');b.dataset.view=view;q('tabs').append(b);}
  nodes['census22-data']=new E();nodes['census22-data'].textContent=JSON.stringify(data);
+ nodes['census22-extra']=new E();nodes['census22-extra'].textContent=JSON.stringify(extra);
  nodes['e25-streets']=new E();nodes['e25-streets'].textContent=streetJson;
  nodes['census22-neighborhood-data']=new E();nodes['census22-neighborhood-data'].textContent=JSON.stringify(barrios);
  let provider,context;
  const document={getElementById:id=>nodes[id]||null,createElement:t=>new E(t),createElementNS:(_,t)=>new E(t),createTextNode:t=>{const e=new E('#text');e.textContent=t;return e;}};
  new Function('document','registerAssistantSource','setAssistantContext','Event',censusScript)(document,(id,p)=>{assert.equal(id,'censo2022');provider=p;},(item,question)=>{context={item,question};},class{constructor(type){this.type=type;}});
- assert.equal(q('profile-content').children.length,10);
+ assert.equal(q('profile-content').children.length,13);
  assert.ok(q('profile-content').textContent.includes('184.958'));
  assert.equal(q('profile').hidden,false);assert.equal(q('map-view').hidden,true);
  assert.deepEqual(q('places').children.map(b=>b.textContent),['Toda la provincia','Río Grande','Ushuaia','Tolhuin']);
  assert.equal(q('places').children[0].getAttribute('aria-pressed'),'true');
- q('places').children[1].click();assert.equal(q('scope').value,'Río Grande|U');assert.ok(q('place-note').textContent.includes('no necesariamente todo el municipio'));
+ q('places').children[1].click();assert.equal(q('scope').value,'Río Grande|C');assert.ok(q('place-note').textContent.includes('108 radios con viviendas de la localidad censal Río Grande; 328 viviendas'));
  assert.equal(q('places').children[1].getAttribute('aria-pressed'),'true');
  assert.equal(q('scope').options.length,9);assert.ok(q('scope').options.some(o=>o.value==='Río Grande'&&o.textContent.includes('completo')));
- q('profile-ai').click();assert.ok(context.item.label.includes('área urbana censal'));
+ q('profile-ai').click();assert.ok(context.item.label.includes('Ciudad de Río Grande · localidad censal'));
  assert.ok(q('profile-content').textContent.includes('Cómo se calcula'));
  assert.ok(q('profile-content').textContent.includes(' de '));
  q('scope').value='Ushuaia';q('scope').onchange();q('group').value='Salud';q('group').onchange();assert.equal(q('profile-content').children.length,3);
  q('profile-ai').click();assert.equal(context.item.sourceId,'censo2022');assert.ok(context.item.body.includes('60.414'));assert.ok(context.item.body.includes('80.009'));
  q('tabs').children[1].click();assert.equal(q('comparison').hidden,false);q('other').value='Ushuaia';q('other').onchange();assert.equal(q('compare-ai').disabled,true);q('other').value='Río Grande';q('other').onchange();assert.equal(q('compare-ai').disabled,false);q('compare-ai').click();assert.ok(context.item.label.includes('Departamento Río Grande'));
- q('scope').value='Río Grande|U';q('scope').onchange();q('tabs').children[2].click();assert.equal(q('map-view').hidden,false);assert.equal(q('dept').value,'94008');assert.equal(q('type').value,'U');
+ q('scope').value='Río Grande|C';q('scope').onchange();q('tabs').children[2].click();assert.equal(q('map-view').hidden,false);assert.equal(q('dept').value,'C:Río Grande');assert.equal(q('type').value,'all');
+ assert.equal(q('map').querySelectorAll('[data-radio]').length,108);
  assert.ok(q('map').querySelectorAll('[data-radio]').length>0);
  assert.ok(q('map').querySelector('.census-streets').children.length>5000);
  q('neighborhood-search').value='Chacra XIII';q('neighborhood-search').oninput();
@@ -83,9 +91,9 @@ test('Perfil: navegación, comparación, calles y contexto IA en DOM simulado',(
  
  q('street-search').value='ALFONSINA';q('street-search').oninput();assert.ok(q('street-choice').children.length>1);q('street-choice').value='0';q('street-choice').onchange();assert.ok(q('map').querySelector('.census-street-marker'));assert.equal(q('map').querySelector('.census-neighborhood-layer'),null);assert.ok(q('street-note').textContent.includes('orientativa'));
  const initial=q('map').getAttribute('viewBox');q('plus').click();assert.notEqual(q('map').getAttribute('viewBox'),initial);
- q('map').querySelectorAll('[data-radio]')[0].click();assert.ok(q('detail').textContent.includes('Código censal'));
- q('ask-ai').click();assert.ok(context.item.label.includes('Radio '));
- q('scope').value='Tolhuin|U';q('scope').onchange();assert.equal(q('dept').value,'94011');assert.equal(q('type').value,'U');
+ q('map').querySelectorAll('[data-radio]')[0].click();assert.ok(q('detail').textContent.includes('Código censal'));assert.ok(q('detail').textContent.includes('Comparación con la ciudad'));assert.ok(q('detail').textContent.includes('Ciudad de Río Grande · localidad censal'));
+ q('ask-ai').click();assert.ok(context.item.label.includes('Radio ')&&context.item.label.includes('frente a Ciudad de Río Grande'));assert.ok(context.item.body.includes('Referencia para comparar'));
+ q('scope').value='Tolhuin|C';q('scope').onchange();assert.equal(q('dept').value,'C:Tolhuin');assert.equal(q('type').value,'all');
  assert.ok(provider.search('censo hogares con NBI Tolhuin').length);
  assert.equal(provider.search('censo barrio margen sur').length,0);
 });
