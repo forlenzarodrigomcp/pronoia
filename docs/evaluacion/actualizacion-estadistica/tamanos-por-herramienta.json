@@ -1,0 +1,23 @@
+[
+ {
+  "herramienta": "asistente",
+  "mediana_antes": 2298.5,
+  "mediana_despues": 2394,
+  "max_antes": 3750,
+  "max_despues": 3911
+ },
+ {
+  "herramienta": "actividades",
+  "mediana_antes": 3521,
+  "mediana_despues": 3621,
+  "max_antes": 4244,
+  "max_despues": 4683
+ },
+ {
+  "herramienta": "creador",
+  "mediana_antes": 1637.5,
+  "mediana_despues": 1641.5,
+  "max_antes": 2702,
+  "max_despues": 2799
+ }
+]

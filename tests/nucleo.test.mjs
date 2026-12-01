@@ -154,7 +154,8 @@ test('Núcleo: datos como bloque JSON no ejecutable y CSP sin cambios de políti
 test('Núcleo: si cita una serie cargada, usa su último dato (aviso de vigencia)',()=>{
  const text=entries.flatMap(e=>[].concat(e.texto)).join('\n');
  const fmt=v=>new Intl.NumberFormat('es-AR',{maximumFractionDigits:2}).format(v);
- const forms=v=>[fmt(v),new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Math.round(v/1e8)*100)].filter(x=>x.length>=5);
+ // Los negativos se citan en el texto sin signo («déficit de $230.578 millones»): se compara el valor absoluto.
+ const forms=v=>[fmt(Math.abs(v)),new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Math.round(Math.abs(v)/1e8)*100)].filter(x=>x.length>=5);
  const cited=v=>forms(v).some(f=>new RegExp('(^|[^\\d.,])'+f.replace(/\./g,'\\.')+'(?![\\d,])').test(text));
  const stale=[];
  for(const g of JSON.parse(read('data/series-estadisticas-tdf.json')))for(const s of g.series){

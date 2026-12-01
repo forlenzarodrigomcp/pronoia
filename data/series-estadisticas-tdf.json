@@ -1281,5 +1281,1538 @@
         ]
       }
     ]
+  },
+  {
+    "title": "Asalariados registrados del sector privado (mensual) · Tierra del Fuego",
+    "source": "IPIEC · planilla 03_1_15 (noviembre de 2026), en base a STEySS–OEDE sobre SIPA",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/03_1_15-1.xlsx",
+    "limits": "Miles de asalariados registrados del sector privado en la provincia. Datos de 2025 y 2026 provisorios. La serie sin estacionalidad se recalcula con cada dato nuevo (X-13-ARIMA-SEATS). No incluye empleo público ni trabajo no registrado.",
+    "periods": [
+      "ene/23",
+      "feb/23",
+      "mar/23",
+      "abr/23",
+      "may/23",
+      "jun/23",
+      "jul/23",
+      "ago/23",
+      "sep/23",
+      "oct/23",
+      "nov/23",
+      "dic/23",
+      "ene/24",
+      "feb/24",
+      "mar/24",
+      "abr/24",
+      "may/24",
+      "jun/24",
+      "jul/24",
+      "ago/24",
+      "sep/24",
+      "oct/24",
+      "nov/24",
+      "dic/24",
+      "ene/25",
+      "feb/25",
+      "mar/25",
+      "abr/25",
+      "may/25",
+      "jun/25",
+      "jul/25",
+      "ago/25",
+      "sep/25",
+      "oct/25",
+      "nov/25",
+      "dic/25",
+      "ene/26",
+      "feb/26",
+      "mar/26",
+      "abr/26",
+      "may/26",
+      "jun/26"
+    ],
+    "series": [
+      {
+        "label": "Sin estacionalidad",
+        "unit": "miles de asalariados",
+        "values": [
+          38.1,
+          39.1,
+          39.3,
+          39.0,
+          39.3,
+          39.2,
+          39.1,
+          39.2,
+          38.6,
+          38.3,
+          37.9,
+          36.5,
+          35.4,
+          35.5,
+          35.2,
+          34.8,
+          34.4,
+          34.4,
+          34.6,
+          34.8,
+          35.2,
+          35.5,
+          35.6,
+          36.1,
+          36.4,
+          36.1,
+          35.5,
+          36.0,
+          36.0,
+          35.8,
+          35.5,
+          35.3,
+          34.8,
+          34.3,
+          33.8,
+          34.0,
+          32.9,
+          32.7,
+          32.4,
+          32.0,
+          31.6,
+          31.2
+        ]
+      },
+      {
+        "label": "Con estacionalidad (serie original)",
+        "unit": "miles de asalariados",
+        "values": [
+          38.1,
+          38.5,
+          39.0,
+          38.3,
+          38.5,
+          38.6,
+          38.9,
+          39.1,
+          39.0,
+          39.3,
+          39.1,
+          37.3,
+          35.3,
+          34.9,
+          34.8,
+          34.1,
+          33.7,
+          33.9,
+          34.5,
+          34.7,
+          35.6,
+          36.4,
+          36.8,
+          36.9,
+          36.3,
+          35.6,
+          35.2,
+          35.2,
+          35.2,
+          35.2,
+          35.3,
+          35.3,
+          35.3,
+          35.2,
+          34.9,
+          34.8,
+          32.7,
+          32.3,
+          32.0,
+          31.3,
+          30.8,
+          30.6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego",
+    "source": "IPIEC · planilla 14_3_01 (noviembre de 2026), en base a la Subsecretaría de Industria provincial; BEM N.º 268",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/14_3_01_Personal_industria_rama1.xlsx",
+    "limits": "Personal activo en las principales industrias informado por la Subsecretaría de Industria; datos desde 2025 provisorios. El total es la suma de ramas calculada por PRONOIA. En septiembre de 2026 la planilla de origen muestra los valores de plásticas, textiles y pesqueras aparentemente desplazados entre columnas: usar el total. No es el empleo de toda la industria ni de toda la economía.",
+    "periods": [
+      "ene/23",
+      "feb/23",
+      "mar/23",
+      "abr/23",
+      "may/23",
+      "jun/23",
+      "jul/23",
+      "ago/23",
+      "sep/23",
+      "oct/23",
+      "nov/23",
+      "dic/23",
+      "ene/24",
+      "feb/24",
+      "mar/24",
+      "abr/24",
+      "may/24",
+      "jun/24",
+      "jul/24",
+      "ago/24",
+      "sep/24",
+      "oct/24",
+      "nov/24",
+      "dic/24",
+      "ene/25",
+      "feb/25",
+      "mar/25",
+      "abr/25",
+      "may/25",
+      "jun/25",
+      "jul/25",
+      "ago/25",
+      "sep/25",
+      "oct/25",
+      "nov/25",
+      "dic/25",
+      "ene/26",
+      "feb/26",
+      "mar/26",
+      "abr/26",
+      "may/26",
+      "jun/26",
+      "jul/26",
+      "ago/26",
+      "sep/26",
+      "oct/26"
+    ],
+    "series": [
+      {
+        "label": "Confeccionistas",
+        "unit": "personas",
+        "values": [
+          297,
+          292,
+          301,
+          296,
+          300,
+          299,
+          302,
+          300,
+          299,
+          284,
+          285,
+          269,
+          259,
+          292,
+          265,
+          258,
+          256,
+          247,
+          247,
+          245,
+          142,
+          128,
+          237,
+          223,
+          231,
+          234,
+          238,
+          246,
+          244,
+          244,
+          249,
+          250,
+          236,
+          75,
+          84,
+          83,
+          78,
+          72,
+          66,
+          131,
+          126,
+          108,
+          107,
+          52,
+          52,
+          52
+        ]
+      },
+      {
+        "label": "Electrónicas",
+        "unit": "personas",
+        "values": [
+          8188,
+          8312,
+          8582,
+          8515,
+          8936,
+          9235,
+          9227,
+          9407,
+          9435,
+          9472,
+          9030,
+          6741,
+          5269,
+          5153,
+          5306,
+          5205,
+          5338,
+          5840,
+          6306,
+          6504,
+          6591,
+          7925,
+          8257,
+          7804,
+          7604,
+          6891,
+          6731,
+          7045,
+          7326,
+          7833,
+          7632,
+          7718,
+          7736,
+          7724,
+          7569,
+          7317,
+          5425,
+          5473,
+          5097,
+          5003,
+          4900,
+          5039,
+          5115,
+          5091,
+          5131,
+          5353
+        ]
+      },
+      {
+        "label": "Plásticas",
+        "unit": "personas",
+        "values": [
+          717,
+          728,
+          722,
+          716,
+          699,
+          698,
+          716,
+          710,
+          718,
+          720,
+          725,
+          728,
+          761,
+          740,
+          728,
+          683,
+          642,
+          640,
+          617,
+          626,
+          646,
+          658,
+          662,
+          667,
+          652,
+          663,
+          652,
+          640,
+          631,
+          637,
+          633,
+          642,
+          636,
+          636,
+          613,
+          616,
+          604,
+          630,
+          664,
+          647,
+          644,
+          643,
+          645,
+          653,
+          208,
+          684
+        ]
+      },
+      {
+        "label": "Textiles",
+        "unit": "personas",
+        "values": [
+          676,
+          669,
+          637,
+          609,
+          613,
+          596,
+          592,
+          592,
+          387,
+          583,
+          583,
+          583,
+          555,
+          540,
+          526,
+          498,
+          493,
+          461,
+          440,
+          418,
+          93,
+          83,
+          256,
+          351,
+          342,
+          335,
+          326,
+          328,
+          333,
+          351,
+          342,
+          305,
+          256,
+          226,
+          227,
+          207,
+          206,
+          203,
+          200,
+          193,
+          194,
+          194,
+          192,
+          191,
+          652,
+          175
+        ]
+      },
+      {
+        "label": "Pesqueras",
+        "unit": "personas",
+        "values": [
+          193,
+          193,
+          193,
+          194,
+          204,
+          204,
+          203,
+          201,
+          201,
+          204,
+          203,
+          203,
+          203,
+          201,
+          201,
+          198,
+          194,
+          192,
+          192,
+          192,
+          192,
+          192,
+          198,
+          198,
+          210,
+          208,
+          219,
+          209,
+          210,
+          210,
+          201,
+          199,
+          202,
+          199,
+          199,
+          221,
+          221,
+          213,
+          211,
+          199,
+          205,
+          205,
+          214,
+          198,
+          189,
+          208
+        ]
+      },
+      {
+        "label": "Otras",
+        "unit": "personas",
+        "values": [
+          470,
+          553,
+          500,
+          547,
+          547,
+          555,
+          506,
+          579,
+          571,
+          551,
+          525,
+          443,
+          454,
+          450,
+          427,
+          422,
+          433,
+          433,
+          395,
+          412,
+          413,
+          406,
+          403,
+          402,
+          450,
+          457,
+          435,
+          468,
+          464,
+          456,
+          451,
+          470,
+          468,
+          463,
+          464,
+          417,
+          387,
+          382,
+          378,
+          376,
+          382,
+          381,
+          378,
+          379,
+          379,
+          373
+        ]
+      },
+      {
+        "label": "Total (suma de ramas)",
+        "unit": "personas",
+        "values": [
+          10541,
+          10747,
+          10935,
+          10877,
+          11299,
+          11587,
+          11546,
+          11789,
+          11611,
+          11814,
+          11351,
+          8967,
+          7501,
+          7376,
+          7453,
+          7264,
+          7356,
+          7813,
+          8197,
+          8397,
+          8077,
+          9392,
+          10013,
+          9645,
+          9489,
+          8788,
+          8601,
+          8936,
+          9208,
+          9731,
+          9508,
+          9584,
+          9534,
+          9323,
+          9156,
+          8861,
+          6921,
+          6973,
+          6616,
+          6549,
+          6451,
+          6570,
+          6651,
+          6564,
+          6611,
+          6845
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Empleo industrial por rama · variación interanual · octubre de 2026",
+    "source": "IPIEC · Boletín Estadístico Mensual N.º 268 (17/11/2026)",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "Variación de octubre de 2026 frente a octubre de 2025, datos provisorios.",
+    "periods": [
+      "oct/26 vs. oct/25"
+    ],
+    "series": [
+      {
+        "label": "Electrónica",
+        "unit": "% interanual",
+        "values": [
+          -30.7
+        ]
+      },
+      {
+        "label": "Confeccionista",
+        "unit": "% interanual",
+        "values": [
+          -30.7
+        ]
+      },
+      {
+        "label": "Textil",
+        "unit": "% interanual",
+        "values": [
+          -22.6
+        ]
+      },
+      {
+        "label": "Plástica",
+        "unit": "% interanual",
+        "values": [
+          7.5
+        ]
+      },
+      {
+        "label": "Pesquera",
+        "unit": "% interanual",
+        "values": [
+          4.5
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Valor agregado bruto por sector · Tierra del Fuego · 2025 (preliminar)",
+    "source": "IPIEC · Producto Bruto Geográfico base 2004, resultado preliminar 2025, Cuadro 1 (octubre de 2026, actualizado en noviembre)",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/Informe-PBG_2026_11.pdf",
+    "limits": "Variación real 2025/2024 a precios constantes de 2004. Datos preliminares. Las participaciones a precios de 2004 no describen la estructura actual; para estructura usar la serie a precios corrientes.",
+    "periods": [
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Agricultura, ganadería, caza y silvicultura",
+        "unit": "% de variación real",
+        "values": [
+          -6.76
+        ]
+      },
+      {
+        "label": "Pesca y servicios conexos",
+        "unit": "% de variación real",
+        "values": [
+          -20.21
+        ]
+      },
+      {
+        "label": "Explotación de minas y canteras",
+        "unit": "% de variación real",
+        "values": [
+          -25.76
+        ]
+      },
+      {
+        "label": "Industria manufacturera",
+        "unit": "% de variación real",
+        "values": [
+          9.26
+        ]
+      },
+      {
+        "label": "Electricidad, gas y agua",
+        "unit": "% de variación real",
+        "values": [
+          -0.29
+        ]
+      },
+      {
+        "label": "Construcción",
+        "unit": "% de variación real",
+        "values": [
+          -14.17
+        ]
+      },
+      {
+        "label": "Comercio",
+        "unit": "% de variación real",
+        "values": [
+          3.28
+        ]
+      },
+      {
+        "label": "Hotelería y restaurantes",
+        "unit": "% de variación real",
+        "values": [
+          1.27
+        ]
+      },
+      {
+        "label": "Transporte, almacenamiento y comunicaciones",
+        "unit": "% de variación real",
+        "values": [
+          0.5
+        ]
+      },
+      {
+        "label": "Intermediación financiera",
+        "unit": "% de variación real",
+        "values": [
+          11.81
+        ]
+      },
+      {
+        "label": "Servicios inmobiliarios, empresariales y de alquiler",
+        "unit": "% de variación real",
+        "values": [
+          1.37
+        ]
+      },
+      {
+        "label": "Administración pública, defensa y seguridad social",
+        "unit": "% de variación real",
+        "values": [
+          7.94
+        ]
+      },
+      {
+        "label": "Enseñanza",
+        "unit": "% de variación real",
+        "values": [
+          0.1
+        ]
+      },
+      {
+        "label": "Servicios sociales y de salud",
+        "unit": "% de variación real",
+        "values": [
+          6.66
+        ]
+      },
+      {
+        "label": "Otros servicios comunitarios",
+        "unit": "% de variación real",
+        "values": [
+          0.48
+        ]
+      },
+      {
+        "label": "Servicio doméstico",
+        "unit": "% de variación real",
+        "values": [
+          -1.07
+        ]
+      },
+      {
+        "label": "Total VAB",
+        "unit": "% de variación real",
+        "values": [
+          3.12
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Estructura del valor agregado a precios corrientes · Tierra del Fuego · 2025 (preliminar)",
+    "source": "Cálculo de PRONOIA sobre IPIEC, PBG 2025 preliminar, Cuadro 1 (valores a precios corrientes)",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/Informe-PBG_2026_11.pdf",
+    "limits": "Participación en el VAB a precios básicos corrientes (5.363.770.090,7 miles de pesos). Primario: letras A a C; secundario: D a F; terciario: G a P. Por redondeo puede no sumar 100.",
+    "periods": [
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Sector primario",
+        "unit": "% del VAB",
+        "values": [
+          6.1
+        ]
+      },
+      {
+        "label": "Sector secundario",
+        "unit": "% del VAB",
+        "values": [
+          34.7
+        ]
+      },
+      {
+        "label": "Sector terciario",
+        "unit": "% del VAB",
+        "values": [
+          59.5
+        ]
+      },
+      {
+        "label": "Industria manufacturera",
+        "unit": "% del VAB",
+        "values": [
+          23.6
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Índice de precios al consumidor · Región Patagonia · octubre de 2026",
+    "source": "IPIEC · BEM N.º 268, en base a INDEC, IPC Región Patagonia",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "Nivel general, región Patagonia (no es un índice exclusivo de Tierra del Fuego).",
+    "periods": [
+      "oct/26"
+    ],
+    "series": [
+      {
+        "label": "Variación mensual",
+        "unit": "%",
+        "values": [
+          2.5
+        ]
+      },
+      {
+        "label": "Variación acumulada en 2026",
+        "unit": "%",
+        "values": [
+          24.2
+        ]
+      },
+      {
+        "label": "Variación interanual",
+        "unit": "%",
+        "values": [
+          30.4
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual",
+    "source": "Ministerio de Economía · Dirección Nacional de Asuntos Provinciales (Coordinación Fiscal Provincial): serie AIF APNF 2025 y ejecución II trimestre 2026",
+    "url": "https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones",
+    "limits": "Base devengado, esquema homogéneo de la DNAP, millones de pesos corrientes redondeados. Puede diferir de la Cuenta de Inversión provincial y de los cuadros de responsabilidad fiscal (otro perímetro y criterio).",
+    "periods": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Ingresos totales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          373150,
+          1024604,
+          1412750
+        ]
+      },
+      {
+        "label": "Gastos totales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          390758,
+          1016297,
+          1643328
+        ]
+      },
+      {
+        "label": "Gasto en personal",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          187368,
+          513870,
+          868210
+        ]
+      },
+      {
+        "label": "Prestaciones de la seguridad social",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          51851,
+          146019,
+          262526
+        ]
+      },
+      {
+        "label": "Resultado primario",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          -876,
+          20318,
+          -216951
+        ]
+      },
+      {
+        "label": "Resultado financiero",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          -17608,
+          8307,
+          -230578
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026",
+    "source": "Ministerio de Economía · Dirección Nacional de Asuntos Provinciales (Coordinación Fiscal Provincial): serie AIF APNF 2025 y ejecución II trimestre 2026",
+    "url": "https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones",
+    "limits": "Acumulado al II trimestre de 2026, provisorio. Base devengado, esquema homogéneo de la DNAP, millones de pesos corrientes redondeados. No comparable con años completos.",
+    "periods": [
+      "ene–jun 2026"
+    ],
+    "series": [
+      {
+        "label": "Ingresos totales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          810050
+        ]
+      },
+      {
+        "label": "Gastos totales",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          927586
+        ]
+      },
+      {
+        "label": "Gasto en personal",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          504527
+        ]
+      },
+      {
+        "label": "Prestaciones de la seguridad social",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          163528
+        ]
+      },
+      {
+        "label": "Resultado primario",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          -108239
+        ]
+      },
+      {
+        "label": "Resultado financiero",
+        "unit": "millones de pesos corrientes",
+        "values": [
+          -117536
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Planta ocupada · Administración Pública No Financiera · Tierra del Fuego",
+    "source": "Ministerio de Economía · DNAP, Ocupación y salarios del sector público provincial 2017–2025",
+    "url": "https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ocupacion-y",
+    "limits": "Planta ocupada informada por la provincia (cargos), administración pública no financiera. Empleados cada 1.000 habitantes calculados por la DNAP con proyección de población INDEC. No es comparable de forma directa con series de otras fuentes (por ejemplo, la de Vox Populi usada antes por PRONOIA).",
+    "periods": [
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Planta ocupada",
+        "unit": "cargos",
+        "values": [
+          19475,
+          19066,
+          19109,
+          19732,
+          22323,
+          24539,
+          25248,
+          25734,
+          25422
+        ]
+      },
+      {
+        "label": "Empleados cada 1.000 habitantes",
+        "unit": "empleados",
+        "values": [
+          121.2,
+          114.9,
+          112.3,
+          113.8,
+          125.6,
+          136.6,
+          139.8,
+          142.0,
+          139.7
+        ]
+      },
+      {
+        "label": "Habitantes de referencia",
+        "unit": "personas",
+        "values": [
+          160720,
+          164944,
+          169183,
+          173432,
+          177697,
+          179645,
+          180555,
+          181263,
+          182003
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Hechos vitales · Tierra del Fuego",
+    "source": "Ministerio de Salud de Tierra del Fuego · Dirección de Epidemiología e Información en Salud, Hechos Vitales 2025, Tabla 3 (agosto de 2026)",
+    "url": "https://salud.tierradelfuego.gob.ar/wp-content/uploads/2026/09/Publicacion-Hechos-Vitales-2025-con-caratula-ofic.pdf",
+    "limits": "Tasas por 1.000 habitantes (natalidad) y por 1.000 nacidos vivos (mortalidad infantil), con proyecciones de población INDEC (desde 2022, en base al Censo 2022). Con pocos casos, la mortalidad infantil varía mucho de un año a otro.",
+    "periods": [
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Nacidos vivos",
+        "unit": "nacimientos",
+        "values": [
+          2973,
+          2770,
+          2661,
+          2646,
+          2355,
+          1866,
+          1715,
+          1524,
+          1414,
+          1248,
+          1325
+        ]
+      },
+      {
+        "label": "Tasa de natalidad",
+        "unit": "por 1.000 habitantes",
+        "values": [
+          19.52,
+          17.7,
+          16.56,
+          16.04,
+          13.92,
+          10.76,
+          9.65,
+          8.48,
+          7.83,
+          6.89,
+          7.28
+        ]
+      },
+      {
+        "label": "Defunciones generales",
+        "unit": "defunciones",
+        "values": [
+          448,
+          503,
+          489,
+          518,
+          514,
+          799,
+          775,
+          680,
+          634,
+          664,
+          668
+        ]
+      },
+      {
+        "label": "Defunciones de menores de 1 año",
+        "unit": "defunciones",
+        "values": [
+          18,
+          7,
+          12,
+          14,
+          9,
+          12,
+          6,
+          5,
+          10,
+          6,
+          4
+        ]
+      },
+      {
+        "label": "Tasa de mortalidad infantil",
+        "unit": "por 1.000 nacidos vivos",
+        "values": [
+          6.05,
+          2.53,
+          4.51,
+          5.29,
+          3.82,
+          6.43,
+          3.5,
+          3.28,
+          7.07,
+          4.81,
+          3.02
+        ]
+      },
+      {
+        "label": "Población de referencia",
+        "unit": "personas",
+        "values": [
+          152317,
+          156509,
+          160720,
+          164944,
+          169183,
+          173432,
+          177697,
+          179645,
+          180555,
+          181263,
+          182003
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Aprender · 6.º grado de primaria · Tierra del Fuego",
+    "source": "Secretaría de Educación de la Nación, Aprender 2016–2025, según la tabulación de Argentinos por la Educación (julio de 2026); la base oficial se descarga en Evaluación e Información Educativa",
+    "url": "https://argentinosporlaeducacion.org/wp-content/uploads/2026/07/Aprender-2025-resultados-para-la-primaria-argentina.pdf",
+    "limits": "Porcentaje de estudiantes en niveles satisfactorio y avanzado; participación sobre la matrícula evaluada. Verificación indirecta: la Secretaría no publica un informe provincial y los valores provienen de la tabulación del observatorio sobre los datos oficiales. Total país 2025: lengua 76,9%, matemática 55,0%.",
+    "periods": [
+      "2016",
+      "2018",
+      "2021",
+      "2023",
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Lengua",
+        "unit": "% satisfactorio o avanzado",
+        "values": [
+          69.8,
+          83.6,
+          76.8,
+          72.8,
+          81.1
+        ]
+      },
+      {
+        "label": "Matemática",
+        "unit": "% satisfactorio o avanzado",
+        "values": [
+          57.0,
+          56.9,
+          55.8,
+          52.9,
+          56.2
+        ]
+      },
+      {
+        "label": "Participación",
+        "unit": "%",
+        "values": [
+          67.6,
+          83.4,
+          82.6,
+          78.9,
+          80.8
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Crucerismo por temporada · Puerto de Ushuaia",
+    "source": "IPIEC · planilla 16_1_03 (octubre de 2026), en base a INFUETUR y UNTDF",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/10/16_1_03_Crucerismo.-Recaladas-y-cruceristas-por-tipo-de-viaje.xlsx",
+    "limits": "Temporadas de septiembre a abril. Cruceristas: pasajeros (no incluye tripulantes). Modalidades: antártico, regional e internacional.",
+    "periods": [
+      "2022/23",
+      "2023/24",
+      "2024/25",
+      "2025/26"
+    ],
+    "series": [
+      {
+        "label": "Recaladas",
+        "unit": "recaladas",
+        "values": [
+          509,
+          602,
+          565,
+          556
+        ]
+      },
+      {
+        "label": "Cruceristas",
+        "unit": "pasajeros",
+        "values": [
+          143182,
+          173211,
+          157082,
+          145477
+        ]
+      },
+      {
+        "label": "Cruceristas en viajes antárticos",
+        "unit": "pasajeros",
+        "values": [
+          96490,
+          111497,
+          105221,
+          98314
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Viviendas · Censo 2022 · Tierra del Fuego",
+    "source": "INDEC, Censo 2022, según IPIEC planillas 08_1_01 y 08_1_02",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2023/12/08_1_02_Viviendas_particulares_ocupadas._Tipo_Hogares_Poblacion.xlsx",
+    "limits": "Total provincial. Viviendas ocupadas: particulares habitadas con personas presentes. Casilla o rancho: suma calculada por PRONOIA.",
+    "periods": [
+      "2022"
+    ],
+    "series": [
+      {
+        "label": "Viviendas totales",
+        "unit": "viviendas",
+        "values": [
+          69833
+        ]
+      },
+      {
+        "label": "Viviendas particulares",
+        "unit": "viviendas",
+        "values": [
+          69757
+        ]
+      },
+      {
+        "label": "Particulares ocupadas con personas presentes",
+        "unit": "viviendas",
+        "values": [
+          65535
+        ]
+      },
+      {
+        "label": "Particulares deshabitadas",
+        "unit": "viviendas",
+        "values": [
+          3991
+        ]
+      },
+      {
+        "label": "Ocupadas: casa",
+        "unit": "viviendas",
+        "values": [
+          41468
+        ]
+      },
+      {
+        "label": "Ocupadas: departamento",
+        "unit": "viviendas",
+        "values": [
+          16880
+        ]
+      },
+      {
+        "label": "Ocupadas: casilla",
+        "unit": "viviendas",
+        "values": [
+          5445
+        ]
+      },
+      {
+        "label": "Ocupadas: rancho",
+        "unit": "viviendas",
+        "values": [
+          468
+        ]
+      },
+      {
+        "label": "Ocupadas: casilla o rancho",
+        "unit": "viviendas",
+        "values": [
+          5913
+        ]
+      },
+      {
+        "label": "Ocupadas: pieza en inquilinato, hotel o pensión",
+        "unit": "viviendas",
+        "values": [
+          953
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Producción de hidrocarburos · Tierra del Fuego · agosto de 2026",
+    "source": "IPIEC · BEM N.º 268",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "Producción mensual provincial informada en el boletín.",
+    "periods": [
+      "ago/26"
+    ],
+    "series": [
+      {
+        "label": "Petróleo",
+        "unit": "m³",
+        "values": [
+          11062
+        ]
+      },
+      {
+        "label": "Gas",
+        "unit": "miles de m³",
+        "values": [
+          111697
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Permisos de edificación · Ushuaia (septiembre de 2026) y Río Grande (octubre de 2026)",
+    "source": "IPIEC · BEM N.º 268, en base a los municipios",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "Último mes informado por cada municipio; variación frente al mismo mes del año anterior. Tolhuin no está relevado.",
+    "periods": [
+      "Ushuaia sep/26",
+      "Río Grande oct/26"
+    ],
+    "series": [
+      {
+        "label": "Permisos otorgados",
+        "unit": "permisos",
+        "values": [
+          31,
+          40
+        ]
+      },
+      {
+        "label": "Superficie autorizada",
+        "unit": "m²",
+        "values": [
+          4823,
+          5696
+        ]
+      },
+      {
+        "label": "Variación interanual de la superficie",
+        "unit": "%",
+        "values": [
+          -41.7,
+          -10.1
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Energía eléctrica facturada · último mes informado",
+    "source": "IPIEC · BEM N.º 268, en base a las distribuidoras",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "Ushuaia y Tolhuin: octubre de 2026; Río Grande: septiembre de 2026. Variación interanual del total facturado.",
+    "periods": [
+      "Total facturado (kWh)",
+      "Variación interanual (%)"
+    ],
+    "series": [
+      {
+        "label": "Ushuaia",
+        "unit": "kWh / %",
+        "values": [
+          20221499,
+          1.7
+        ]
+      },
+      {
+        "label": "Río Grande",
+        "unit": "kWh / %",
+        "values": [
+          27641363,
+          -7.6
+        ]
+      },
+      {
+        "label": "Tolhuin",
+        "unit": "kWh / %",
+        "values": [
+          1094610,
+          6.3
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Ocupación hotelera · Ushuaia · agosto de 2026",
+    "source": "IPIEC · BEM N.º 268, en base a INDEC, Encuesta de Ocupación Hotelera",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "84 establecimientos hoteleros y parahoteleros.",
+    "periods": [
+      "ago/26"
+    ],
+    "series": [
+      {
+        "label": "Tasa de ocupación de habitaciones",
+        "unit": "%",
+        "values": [
+          74.9
+        ]
+      },
+      {
+        "label": "Tasa de ocupación de plazas",
+        "unit": "%",
+        "values": [
+          61.9
+        ]
+      },
+      {
+        "label": "Pernoctaciones",
+        "unit": "pernoctes",
+        "values": [
+          106627
+        ]
+      },
+      {
+        "label": "Viajeros hospedados",
+        "unit": "viajeros",
+        "values": [
+          28640
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Coyuntura provincial · comercio, consumo, recaudación y canasta",
+    "source": "IPIEC · BEM N.º 268",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2026/11/BEM_268.pdf",
+    "limits": "Cada indicador corresponde al último mes informado: comercio exterior, septiembre de 2026; supermercados, agosto de 2026 (pesos corrientes); recaudación AREF, septiembre de 2026; Canasta Básica Total de la región Patagonia, junio de 2026 (adulto equivalente).",
+    "periods": [
+      "último mes"
+    ],
+    "series": [
+      {
+        "label": "Exportaciones (miles de USD FOB, sep/26)",
+        "unit": "valor",
+        "values": [
+          31365
+        ]
+      },
+      {
+        "label": "Importaciones (miles de USD CIF, sep/26)",
+        "unit": "valor",
+        "values": [
+          197837
+        ]
+      },
+      {
+        "label": "Ventas en supermercados (miles de $, ago/26)",
+        "unit": "valor",
+        "values": [
+          35943193
+        ]
+      },
+      {
+        "label": "Recaudación AREF (millones de $, sep/26)",
+        "unit": "valor",
+        "values": [
+          41827
+        ]
+      },
+      {
+        "label": "Canasta Básica Total Patagonia, adulto equivalente ($, jun/26)",
+        "unit": "valor",
+        "values": [
+          577633
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego",
+    "source": "IPIEC · planilla 13_2_06, en base a la Contaduría General de la Provincia",
+    "url": "https://ipiec.tierradelfuego.gob.ar/wp-content/uploads/2025/10/13_2_06_Stock_de_deuda_provincial.xlsx",
+    "limits": "Miles de pesos corrientes; 2024 provisorio. Administración central, organismos descentralizados y seguridad social. «Otras deudas» explica la mayor parte del aumento desde 2021. Perímetro distinto del de la DNAP.",
+    "periods": [
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "series": [
+      {
+        "label": "Total",
+        "unit": "miles de pesos",
+        "values": [
+          74040843.6,
+          270725815.99,
+          310641420.28
+        ]
+      },
+      {
+        "label": "Deuda externa directa",
+        "unit": "miles de pesos",
+        "values": [
+          21613520,
+          79228100,
+          101136000
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Gasto tributario nacional · régimen de la Ley 19.640",
+    "source": "Biblioteca del Congreso de la Nación · Dossier N.º 327 «Consejo de Mayo», recopilación oficial (diciembre de 2025), p. 278",
+    "url": "https://bcn.gob.ar/uploads/adjuntos/Dossier-327-Consejo-de-Mayo-dic-2025.pdf",
+    "limits": "Participación de cada régimen en el gasto tributario nacional según las recomendaciones del Consejo de Mayo.",
+    "periods": [
+      "2025"
+    ],
+    "series": [
+      {
+        "label": "Régimen de Promoción Económica de Tierra del Fuego (Ley 19.640)",
+        "unit": "% del gasto tributario",
+        "values": [
+          8
+        ]
+      },
+      {
+        "label": "Régimen MiPyME (Ley 27.264)",
+        "unit": "% del gasto tributario",
+        "values": [
+          9
+        ]
+      }
+    ]
   }
 ]

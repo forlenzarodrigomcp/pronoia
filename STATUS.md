@@ -1,6 +1,32 @@
 # PRONOIA — estado operativo
 
-Actualizado: 30/11/2026 (publicación de la consolidación, versión 2654abd0). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (actualización estadística verificada, sin publicar; producción en la versión 2654abd0). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Actualización estadística verificada (01/12/2026) — rama `claude/pronoia-actualizacion-estadistica`, sin publicar
+- **Punto de partida:**
+  - `main` `f75f93f`, en producción como versión `2654abd0`.
+  - La rama sale de `claude/pronoia-consolidacion-nucleo` (`9510381`), que contiene el registro pendiente de la publicación del PR #74 (sección siguiente), ahora recuperado.
+- **Trabajo:**
+  - El informe de Gemini se usó como guía; cada cifra se verificó en su fuente primaria (IPIEC, DNAP, Ministerio de Salud provincial, BCN y Aprender vía tabulación de los datos oficiales). Lo no verificable se descartó.
+  - 19 grupos nuevos en `data/series-estadisticas-tdf.json` (la cuenta fiscal de la DNAP, separada en anual y semestral).
+  - Reemplazos y agregados indispensables en el núcleo.
+  - Sin cambios en búsqueda, prioridades, consignas, vocabulario, diseño ni arquitectura.
+  - Informe: [docs/evaluacion/actualizacion-estadistica](docs/evaluacion/actualizacion-estadistica/informe-actualizacion-20261201.md).
+- **Verificado:**
+  - Suite 111/111. La prueba de vigencia ahora compara valores absolutos.
+  - Reconocimiento de temas idéntico: conocidos 98/98; inédito 30/30, 5/6, 8/8 y 4/4.
+  - Tamaño, mediana: Asistente +4,2%, Actividades +2,8%, Creador +0,2%.
+  - Biblioteca fuera del contexto automático: solo los identificadores exactos marcan detalle.
+  - QA Chromium en escritorio y móvil.
+- **Descartado:**
+  - el déficit y la deuda de Gemini (no coinciden con la DNAP);
+  - los pasajeros aéreos, el empleo turístico y el Parque Nacional (INFUETUR no accesible);
+  - las cifras de prensa;
+  - el déficit habitacional del CFI;
+  - las participaciones a precios de 2004.
+- **Entorno:** 15 dominios oficiales agregados al entorno personal «pronoia», sin costo.
+- **Pendiente:** autorización para abrir el PR y publicar. Sigue faltando la pobreza propia de Ushuaia–Río Grande.
+- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare con guardia de no publicación y publicación con confirmación.
 
 ## Publicación de la consolidación (30/11/2026) — **en producción**
 - **Autorización:** el propietario autorizó integrar y publicar el PR #74 tal como estaba, y aceptó por ahora el acceso público y los riesgos de exposición identificados (encuestas privadas y documento interno Tierra del Fuego 2027).
