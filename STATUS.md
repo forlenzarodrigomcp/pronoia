@@ -1,6 +1,42 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. La reestructuración aprobada avanza en la rama `claude/confident-bardeen-1uw1vm`, **sin publicar**: producción sigue en la versión `396dd4fc` (Manual editorial v1.2), con acceso público. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
+
+**Estado de la reestructuración aprobada:**
+- **Rama:** `claude/confident-bardeen-1uw1vm`, con las etapas A a F terminadas y verificadas. **No se publicó.**
+- **Producción:** sigue en la versión `396dd4fc` (Manual editorial v1.2), **con acceso público**: la exposición de material reservado persiste hasta publicar.
+- **Fusión:** pendiente de autorización. El disparador de Cloudflare compila solo `main`: fusionar la rama publica.
+- **Próximo paso:**
+  1. con autorización, publicar al menos la Etapa A (acceso restringido) o la rama completa;
+  2. después, E4 (Preparar unificado: selección de trabajo, lugar global, búsqueda Ctrl K, «Copiar con fuente», resultado imprimible);
+  3. después, E2 (división en páginas, según el [plan técnico](docs/reestructuracion/plan-tecnico-paginas-20261201.md));
+  4. por último, E5 (núcleo visible y fichas de lugar) y E6 (Inicio con novedades y lista compacta de Agenda). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+
+## Reestructuración · Etapa F: legibilidad y uso en celular · 01/12/2026 — desarrollo, sin publicar
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa E (`aea0768`).
+- **Capa común de legibilidad** (`legibilityCss`, al final del ensamblado). Unifica mínimos entre módulos sin cambiar la jerarquía:
+  - texto de lectura ≥ 13 px: fuentes, metadatos de fichas, tablas electorales, «Cómo se calcula», leyendas;
+  - rótulos en mayúsculas y ejes ≥ 12 px;
+  - en celular, desplegables y enlaces de acción de ≥ 44 px.
+- **Escala de Continuidad escolar:** se retiró la marca «61,5»; quedan los extremos «0» y «123 jornadas».
+- **Medición en celular, antes → después:**
+
+  | Medida | Antes | Después |
+  |---|---|---|
+  | Texto < 12 px, Imagen de dirigentes | 73 | 0 |
+  | Texto < 12 px, Educación | 17 | 0 (incluidas las 4 marcas de escala de 10 px, ya corregidas) |
+  | Texto < 13 px, Banco legislativo | 448 | 1 |
+  | Texto < 13 px, Gestión Nacional | 186 | 1 |
+  | Controles < 32 px, Agenda | 100 | 1 |
+
+  Siguen bajo 32 px los enlaces dentro de líneas de fuente, que las pautas de accesibilidad (WCAG) exceptúan.
+- **Verificación:**
+  - suite Node 133/133;
+  - CSP de 13 scripts exacta;
+  - paquete de Wrangler: 6.561,80 KiB, 1.886,30 KiB comprimido;
+  - QA de navegador sobre el paquete en escritorio y móvil (`qa-knowledge-browser`, `qa-editorial-territorial`, `qa-barrios-herramientas`, `qa-demographic-browser`);
+  - acceso sin fugas.
 
 ## Reestructuración · Etapa E: redundancias de contenido · 01/12/2026 — desarrollo, sin publicar
 

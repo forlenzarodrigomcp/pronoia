@@ -120,6 +120,18 @@ sync();
 if(location.hash)window.addEventListener('load',top,{once:true});
 })();`;
 
+// Capa común de legibilidad (01/12/2026): unifica tamaños mínimos entre módulos sin cambiar la jerarquía.
+// Texto de lectura ≥ 13 px; rótulos en mayúsculas ≥ 12 px; en celular, objetivos táctiles de 44 px.
+export const legibilityCss =
+  '.page .source,.page .gn-meta,.page .leg-meta,.page .agenda-meta,.page .data-row span,.page small,.page .stat .lbl,.page .stat .sub,' +
+  '.page .territorial-help,.page .territorial-limit,.page legend,.page details>summary,.page details>p,.page .risk .when,.page .e25-legend span,' +
+  '.page .research-intro span,.page .research-examples span,.page .subnav a,#electoral25 #e25-votes table{font-size:13px!important}' +
+  '.page .eyebrow,.page .summary-kicker,.page .data-kicker,.page .territory-kicker,.page .area-view-heading span,.page .image-cell span,' +
+  '.page .hc-chart-row span,.page .hc-chart-row b,.page figcaption,.page .data-export,.page .data-scale span{font-size:12px!important}' +
+  '@media(max-width:760px){.page details>summary{min-height:44px;align-content:center}' +
+  '.page .subnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px}' +
+  '.page a.normative-official,.page .agenda-card a{display:inline-flex;align-items:center;min-height:44px}}';
+
 function replaceOne(s, a, b) { if (s.split(a).length !== 2) throw Error('Navegación: anclaje incompatible ' + a.slice(0, 80)); return s.replace(a, () => b); }
 
 // Ajusta título y rótulo al comienzo de cada página según el registro.
@@ -160,6 +172,6 @@ export function renderNavigation(html) {
   const reference = html.indexOf('<details class="home-reference">', directory);
   if (directory < 0 || reference < 0) throw Error('Navegación: falta el directorio de Inicio');
   html = html.slice(0, directory) + html.slice(reference);
-  html = replaceOne(html, '</style>', navigationCss + '</style>');
+  html = replaceOne(html, '</style>', navigationCss + legibilityCss + '</style>');
   return replaceOne(html, '</body>', '<script>' + navigationScript + '</script></body>');
 }

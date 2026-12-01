@@ -52,3 +52,14 @@ test('Navegación: el tema muestra panorama y datos en una sola vista', () => {
   const css = read('index.html');
   assert.ok(css.includes('.page[data-area-view="diagnostico"]>[data-area-content]:not([data-area-content="diagnostico"]):not([data-area-content="datos"])'));
 });
+
+test('Legibilidad: capa común con mínimos de 13 px para lectura, 12 px para rótulos y 44 px táctiles en celular', async () => {
+  const { legibilityCss } = await import('../worker/navigation.mjs');
+  assert.match(legibilityCss, /\.page \.source,[^{]*\{font-size:13px!important\}/);
+  assert.match(legibilityCss, /\.page \.eyebrow,[^{]*\{font-size:12px!important\}/);
+  assert.match(legibilityCss, /@media\(max-width:760px\)\{\.page details>summary\{min-height:44px/);
+  const html = renderNavigation(read('index.html').replace('<section class="page" id="cuaderno">', '<section class="page" id="manual"><h1>M</h1></section><section class="page" id="actividades"><h1>A</h1></section><section class="page" id="agenda"><h1>A</h1></section><section class="page" id="gestion-nacional"><h1>G</h1></section><section class="page" id="perfil-sociodemografico"><h1>P</h1></section><section class="page" id="cuaderno">'));
+  assert.ok(html.includes(legibilityCss));
+  // Sin marcas de escala que no son valores de lectura.
+  assert.doesNotMatch(html, /<span>61,5<\/span>/);
+});
