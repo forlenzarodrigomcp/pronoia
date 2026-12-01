@@ -1,6 +1,49 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producción en la versión 5e4bc6c7). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publicar; producción en la versión 0f1f8fbe). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Población y condiciones de vida por radio censal (01/12/2026) — rama `claude/pronoia-poblacion-radios`, sin publicar
+- **Punto de partida:**
+  - `main` `8ffa0ff` (PR #76), en producción como versión `0f1f8fbe`.
+  - Se incorporó a esta rama el registro de la publicación del PR #76, que había quedado en `claude/pronoia-editorial-compartida`.
+- **Pedido del propietario:** ampliar Geolocalización con una pestaña «Población y condiciones de vida»:
+  - mapas temáticos, selector de ciudad e indicador, y valores por radio;
+  - comparación con la ciudad, respetando los denominadores;
+  - integración al Asistente para consultas territoriales explícitas;
+  - sin cruces electorales, sin confundir radios con barrios y sin extrapolar.
+- **Etapa 1 · Inventario:**
+  - Ya existía la página `#perfil-sociodemografico`, con perfil, comparación y mapa, y 23 indicadores por radio (Poblaciones).
+  - En esa página, la «ciudad» eran los radios urbanos del departamento.
+- **Etapa 2 · Fuentes (`f5879bd`):** detalle en `docs/fuentes/radios-2022/README.md`.
+  - **IDE TDF (IPIEC, dominio público):** 238 radios, coincidentes con REDATAM.
+  - **CONICET:** idéntico a la base existente.
+  - **REDATAM:** 15 variables por radio.
+  - **IPIEC:** totales de control.
+  - Para la descarga se agregaron al entorno de desarrollo `tiles.tierradelfuego.gob.ar`, `redatam.indec.gob.ar` y `ri.conicet.gov.ar`, sin costo.
+- **Etapas 3 y 4 · Datos y pestaña (`4297659`):**
+  - **Datos:** `data/poblacion-radios-2022.json`, generado por un script reproducible, con 15 indicadores nuevos y la localidad censal de cada radio.
+  - **Base existente:** sin cambios; conserva su hash.
+  - **Geolocalización:**
+    - pestañas «Resultados electorales 2025» y «Población y condiciones de vida», con la ruta conservada;
+    - ciudad = localidad censal del INDEC: Ushuaia 100 radios, Río Grande 108 y Tolhuin 12; los radios mixtos se informan;
+    - mapa temático por ciudad e indicador;
+    - comparación del radio con su ciudad por cociente de sumas.
+- **Etapa 5 · Asistente y QA:**
+  - **Asistente:**
+    - las consultas por ciudad, departamento o radio devuelven agregados con numerador, denominador, cobertura y fuente REDATAM;
+    - los datos de ciudad se ofrecen sin marcar; el código de radio entra automáticamente;
+    - se reforzó el bloqueo de cruces electorales y perfiles políticos.
+  - **Verificado:**
+    - suite 116/116;
+    - QA Chromium en escritorio y móvil (`qa-demographic-browser.mjs` y `qa-knowledge-browser.mjs`);
+    - 10 consultas inéditas evaluadas.
+  - Informe: `docs/evaluacion/poblacion-radios/informe-poblacion-radios-20261201.md`.
+- **Pendientes y observaciones (sin corregir):**
+  - el armado de contexto descarta la referencia geográfica de barrios (comportamiento previo);
+  - el vocabulario del núcleo no reconoce «casillas» ni «ranchos»;
+  - el censo no informa conexión de gas ni calefacción;
+  - la rama `qa-editorial-compartida` sigue en GitHub: el entorno no permite borrarla.
+- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de la definición editorial compartida (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió aclarar que las fuentes y los períodos van en la página informativa, y autorizó PR, validación aislada, fusión y despliegue si todo daba bien («desplegalo»). Etapa cerrada; sin modificaciones adicionales.
