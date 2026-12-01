@@ -1,6 +1,29 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (barrios y sectores, en producción como versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (integración del manual editorial v1.1 con barrios y sectores, sin publicar; producción en la versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Integración del manual editorial v1.1 (PR #78) con barrios y sectores (01/12/2026) — rama `claude/pronoia-integracion-editorial`, sin publicar
+- **Punto de partida:** `main` `424043b` (PR #80), en producción como versión `3156a72c`. Se incorporó el registro pendiente de STATUS de la publicación de barrios (`d6eea36`).
+- **Integración:** fusión de `codex/editorial-v11` (`eb455f4`, PR #78), merge `2947396`, sin conflictos.
+  - Los archivos del manual quedan **idénticos** a los del PR #78: `docs/modelo-editorial-v1.1.md`, `worker/documental/editorial.mjs`, `nucleo.mjs`, `index.html` (copia autónoma del Creador), `serve.mjs` y las pruebas.
+  - `worker/activities.mjs` combina el texto del manual («guion audiovisual breve») con el reconocimiento de barrios.
+  - La sección «Modelo editorial v1.1» del PR #78 se conserva en este archivo.
+- **Paquete de Wrangler:** `editorialV11` no tiene funciones internas, así que el empaquetado no le agrega `__name` y se incrusta sin riesgo.
+- **QA actualizada al texto aprobado** (sin cambiar el manual): `qa-knowledge-browser.mjs` esperaba los textos anteriores de los formatos de redes y guion, y medía la extensión con el manual incluido. Ahora la mide sin el texto del manual, como `tests/nucleo.test.mjs`.
+- **Nuevo QA:** `scripts/qa-editorial-territorial.mjs` verifica sobre las consignas reales de la interfaz:
+  - **Apartados por herramienta:** comunes (1–3 y 9–12) en las tres herramientas; 4, 5 y 7 en Actividades; en el Creador, solo el de su formato (4, 6, 7 u 8); en el Asistente, ninguno de los de producto (4 a 8).
+  - **Neutralidad factual** en el Asistente.
+  - **Antecedentes de barrio:** en el Asistente, Actividades y el Creador entran solo si el usuario los elige, con su advertencia metodológica.
+- **Verificado sobre el paquete real de Wrangler** (`wrangler deploy --dry-run`, `PRONOIA_QA_BUNDLE`), en escritorio y móvil, sin errores de página:
+  - `qa-editorial-territorial.mjs`;
+  - `qa-knowledge-browser.mjs` (28 rutas, CSP y sin desbordes);
+  - `qa-barrios-herramientas.mjs`;
+  - verificación completa de barrios (11 controles) y de población por radio (17 controles).
+- **Otras verificaciones:**
+  - suite Node 123/123;
+  - `qa-demographic-browser.mjs`, sobre el código fuente;
+  - evaluaciones del Asistente sobre el paquete: los mismos antecedentes territoriales que la versión publicada.
+- **Próximo paso:** PR contra `main`, QA aislada en Cloudflare y publicación (autorizada por el propietario si todo da bien).
 
 ## Publicación de barrios y sectores (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió, antes de publicar:
