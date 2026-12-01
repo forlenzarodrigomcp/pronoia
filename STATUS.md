@@ -1,8 +1,73 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producción en la versión 5e4bc6c7). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publicar; producción en la versión 0f1f8fbe). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Definición editorial compartida (01/12/2026) — rama `claude/pronoia-editorial-compartida`, sin publicar
+## Población y condiciones de vida por radio censal (01/12/2026) — rama `claude/pronoia-poblacion-radios`, sin publicar
+- **Punto de partida:**
+  - `main` `8ffa0ff` (PR #76), en producción como versión `0f1f8fbe`.
+  - Se incorporó a esta rama el registro de la publicación del PR #76, que había quedado en `claude/pronoia-editorial-compartida`.
+- **Pedido del propietario:** ampliar Geolocalización con una pestaña «Población y condiciones de vida»:
+  - mapas temáticos, selector de ciudad e indicador, y valores por radio;
+  - comparación con la ciudad, respetando los denominadores;
+  - integración al Asistente para consultas territoriales explícitas;
+  - sin cruces electorales, sin confundir radios con barrios y sin extrapolar.
+- **Etapa 1 · Inventario:**
+  - Ya existía la página `#perfil-sociodemografico`, con perfil, comparación y mapa, y 23 indicadores por radio (Poblaciones).
+  - En esa página, la «ciudad» eran los radios urbanos del departamento.
+- **Etapa 2 · Fuentes (`f5879bd`):** detalle en `docs/fuentes/radios-2022/README.md`.
+  - **IDE TDF (IPIEC, dominio público):** 238 radios, coincidentes con REDATAM.
+  - **CONICET:** idéntico a la base existente.
+  - **REDATAM:** 15 variables por radio.
+  - **IPIEC:** totales de control.
+  - Para la descarga se agregaron al entorno de desarrollo `tiles.tierradelfuego.gob.ar`, `redatam.indec.gob.ar` y `ri.conicet.gov.ar`, sin costo.
+- **Etapas 3 y 4 · Datos y pestaña (`4297659`):**
+  - **Datos:** `data/poblacion-radios-2022.json`, generado por un script reproducible, con 15 indicadores nuevos y la localidad censal de cada radio.
+  - **Base existente:** sin cambios; conserva su hash.
+  - **Geolocalización:**
+    - pestañas «Resultados electorales 2025» y «Población y condiciones de vida», con la ruta conservada;
+    - ciudad = localidad censal del INDEC: Ushuaia 100 radios, Río Grande 108 y Tolhuin 12; los radios mixtos se informan;
+    - mapa temático por ciudad e indicador;
+    - comparación del radio con su ciudad por cociente de sumas.
+- **Etapa 5 · Asistente y QA:**
+  - **Asistente:**
+    - las consultas por ciudad, departamento o radio devuelven agregados con numerador, denominador, cobertura y fuente REDATAM;
+    - los datos de ciudad se ofrecen sin marcar; el código de radio entra automáticamente;
+    - se reforzó el bloqueo de cruces electorales y perfiles políticos.
+  - **Verificado:**
+    - suite 116/116 (117/117 tras los ajustes);
+    - QA Chromium en escritorio y móvil (`qa-demographic-browser.mjs` y `qa-knowledge-browser.mjs`);
+    - 10 consultas inéditas evaluadas.
+  - Informe: `docs/evaluacion/poblacion-radios/informe-poblacion-radios-20261201.md`.
+- **Ajustes previos a la publicación, pedidos por el propietario:**
+  - el núcleo reconoce «casilla» y «rancho» en Vivienda, sin cambios en los bancos de medición;
+  - una etiqueta única de ciudad identifica los radios mixtos de Río Grande (2 radios, 328 viviendas rurales) y de Tolhuin (2 radios, 69); esos agregados no se presentan como exclusivamente urbanos;
+  - suite 117/117 y QA de escritorio y móvil.
+- **Pendientes y observaciones (sin corregir):**
+  - barrios: por decisión del propietario, sin estimaciones ni equivalencias imprecisas; el armado de contexto descarta su referencia geográfica (comportamiento previo);
+  - el censo no informa conexión de gas ni calefacción;
+  - la rama `qa-editorial-compartida` sigue en GitHub: el entorno no permite borrarla.
+- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
+
+## Publicación de la definición editorial compartida (01/12/2026) — **en producción**
+- **Autorización:** el propietario pidió aclarar que las fuentes y los períodos van en la página informativa, y autorizó PR, validación aislada, fusión y despliegue si todo daba bien («desplegalo»). Etapa cerrada; sin modificaciones adicionales.
+- **PR #76:** fusionado en `main` como `8ffa0ff` (merge de `1813610`).
+- **QA aislada en Cloudflare:**
+  - Rama `qa-editorial-compartida`, commit `4021c74` (= `1813610` + guardia `tests/zz-qa-guardia-no-publicar.test.mjs`).
+  - Build `13dd6ea2-7f35-4f9f-814d-0ffc318e1cb5`: 112/113. El único fallo es la guardia, que impidió el despliegue; producción siguió en `5e4bc6c7`.
+  - **La rama `qa-editorial-compartida` nunca se fusiona.** No pudo borrarse desde el entorno (el proxy no permite eliminar ramas); el disparador solo publica `main`.
+- **Producción:**
+  - Build `95eb3784-1ebb-4843-bf8d-96a3eaf24156` de `8ffa0ff`: 112/112, despliegue correcto.
+  - Versión activa al 100%: **`0f1f8fbe-31ff-406a-81cc-b24168333c91`** (despliegue `90e19ad6`, 01/12/2026, 04:31 UTC). Reemplaza a `5e4bc6c7`.
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: inicio 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, sin errores ni desbordes:
+    - **Actividades:** la página 2 trae el guion y el copy con la definición del Creador y la aclaración sobre fuentes y períodos.
+    - **Creador:** el guion conserva su definición y no lleva la aclaración. La corrección no suma contexto; la gacetilla con datos trae Industria.
+    - **Asistente:** empleo, cuentas, consulta general y ley 1071 como en la versión anterior.
+    - **Biblioteca:** ningún antecedente de detalle marcado de forma automática en consultas sin identificador.
+- **Próximo paso:** esperar indicaciones del propietario. Conviene comparar respuestas reales de ChatGPT con las consultas de `docs/evaluacion/editorial-compartida/consultas.json`.
+
+### Definición editorial compartida — desarrollo (rama `claude/pronoia-editorial-compartida`)
 - **Punto de partida:**
   - `main` `5e95c5f`, en producción como versión `5e4bc6c7`.
   - La rama sale de `claude/pronoia-actualizacion-estadistica` (`c921dad`), que contiene el STATUS pendiente de la publicación del PR #75, ahora recuperado.
@@ -21,7 +86,6 @@ Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producc
   - La consigna de Actividades crece 14% (4.127 → 4.706 caracteres).
   - Informe: [docs/evaluacion/editorial-compartida](docs/evaluacion/editorial-compartida/informe-editorial-compartida-20261201.md).
   - Se verificaron las instrucciones, no las respuestas de ChatGPT.
-- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de la actualización estadística (01/12/2026) — **en producción**
 - **Autorización:** el propietario autorizó abrir el PR, la validación aislada y, si ambas daban bien, fusionar y publicar. Etapa cerrada; sin modificaciones adicionales.

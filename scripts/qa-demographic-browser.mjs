@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
 import {renderCensusHtml} from '../worker/census2022-view.mjs';
 import {buildBarriosReference} from '../worker/barrios-reference.mjs';
 import {serve} from '../worker/serve.mjs';
@@ -10,7 +11,8 @@ import {serve} from '../worker/serve.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const census=JSON.parse(read('data/censo2022-tdf.json'));
 const barrios=buildBarriosReference(JSON.parse(read('data/barrios_sspe.json')));
-const html=renderCensusHtml(read('index.html'),census,barrios);
+const extra=JSON.parse(read('data/poblacion-radios-2022.json'));
+const html=renderCensusHtml(read('index.html'),census,barrios,extra);
 const server=createServer(async(req,res)=>{
  try{
   const r=await serve(new Request('http://127.0.0.1'+req.url,{method:req.method}),{},html);
@@ -40,15 +42,19 @@ try{
    assert.equal(response.status(),200);
    assert.ok(response.headers()['content-security-policy'].includes("connect-src 'none'"));
    await q('profile').waitFor({state:'visible'});
-   assert.equal(await q('profile-content').locator('.census-profile-card').count(),10);
+   assert.equal(await q('profile-content').locator('.census-profile-card').count(),13);
+   assert.equal(await page.locator('#perfil-sociodemografico .geo-tabs a[aria-current="page"]').innerText(),'Población y condiciones de vida');
    assert.match(await q('profile-content').innerText(),/184\.958/);
    assert.match(await q('profile-content').innerText(),/66\.187/);
    assert.equal(await page.locator('aside a[data-id="perfil-sociodemografico"][aria-current="page"]').count(),1);
    await overflow();
    assert.deepEqual(await q('places').locator('button').allTextContents(),['Toda la provincia','Río Grande','Ushuaia','Tolhuin']);
    await q('places').getByRole('button',{name:'Ushuaia',exact:true}).click();
-   assert.equal(await q('scope').inputValue(),'Ushuaia|U');
-   assert.match(await q('place-note').innerText(),/no necesariamente todo el municipio/);
+   assert.equal(await q('scope').inputValue(),'Ushuaia|C');
+   assert.match(await q('place-note').innerText(),/100 radios con viviendas de la localidad censal Ushuaia/);
+   await q('group').selectOption('Trabajo');
+   assert.match(await q('profile-content').innerText(),/Tasa de desocupación[\s\S]*8,7 %/);
+   await q('group').selectOption('Resumen');
    await q('scope').locator('xpath=ancestor::details').evaluate(d=>{d.open=true;});
    await q('scope').selectOption('Ushuaia');
    await q('group').selectOption('Salud');
@@ -72,8 +78,13 @@ try{
    await q('places').getByRole('button',{name:'Río Grande',exact:true}).click();
    await q('tabs').locator('[data-view="map-view"]').click();
    await q('map').waitFor({state:'visible'});
-   assert.equal(await q('dept').inputValue(),'94008');
-   assert.ok(await q('map').locator('[data-radio]').count()>0);
+   assert.equal(await q('dept').inputValue(),'C:Río Grande');
+   assert.equal(await q('map').locator('[data-radio]').count(),108);
+   assert.match(await q('detail').innerText(),/incluye 2 radios mixtos con 328 viviendas de zona rural[\s\S]*No es una cifra exclusivamente urbana/);
+   assert.match(await q('dept').locator('option:checked').innerText(),/Río Grande · ciudad \(incluye radios mixtos\)/);
+   await q('indicator').selectOption({label:'Tasa de desocupación'});
+   assert.match(await q('detail').innerText(),/13,02 % de la población económicamente activa/);
+   assert.match(await q('legend').innerText(),/Sin dato/);
    assert.ok(await q('map').locator('.census-streets path').count()>5000);
    const initial=await q('map').getAttribute('viewBox');
    await q('neighborhood-search').fill('Chacra XIII');
@@ -100,18 +111,29 @@ try{
    await q('map').locator('[data-radio]').first().focus();
    await page.keyboard.press('Enter');
    assert.match(await q('detail').textContent(),/Código censal/);
+   assert.match(await q('detail').innerText(),/Comparación con la ciudad[\s\S]*Ciudad de Río Grande · localidad censal[\s\S]*Diferencia del radio: [+−-]?[\d,]+ puntos porcentuales/);
+   await q('ask-ai').click();
+   await page.locator('#cuaderno.active').waitFor({state:'visible'});
+   assert.match(await page.locator('#packet').inputValue(),/Referencia para comparar[\s\S]*Ciudad de Río Grande · localidad censal[\s\S]*procesado con Redatam 7/);
+   await page.locator('#research-map-clear').click();
+   await go('perfil-sociodemografico');
    await q('places').getByRole('button',{name:'Tolhuin',exact:true}).click();
-   assert.equal(await q('dept').inputValue(),'94011');
+   assert.equal(await q('dept').inputValue(),'C:Tolhuin');
+   assert.equal(await q('map').locator('[data-radio]').count(),12);
    await overflow();
    await go('geolocalizacion');
    assert.equal(await page.locator('#electoral25').isVisible(),true);
    assert.equal(await page.locator('#perfil-sociodemografico').isVisible(),false);
-   assert.equal(await page.locator('#census22-mode a[href="#perfil-sociodemografico"]').count(),1);
-   await page.locator('#census22-mode a').click();
+   assert.equal(await page.locator('#geolocalizacion .geo-tabs a[aria-current="page"]').innerText(),'Resultados electorales 2025');
+   await page.locator('#geolocalizacion .geo-tabs a[href="#perfil-sociodemografico"]').click();
    await page.locator('#perfil-sociodemografico.active').waitFor({state:'visible'});
    assert.equal(errors.length,0,errors.join('\n'));
    assert.equal(failed.length,0,failed.join('\n'));
-   console.log('PASS navegador real '+viewport.width+'×'+viewport.height+' · perfil, comparación, mapa, barrios, calles, IA y geolocalización');
+   await page.locator('#perfil-sociodemografico .geo-tabs a[href="#geolocalizacion"]').click();
+   await page.locator('#geolocalizacion.active').waitFor({state:'visible'});
+   await overflow();
+   assert.equal(errors.length,0,errors.join('\n'));
+   console.log('PASS navegador real '+viewport.width+'×'+viewport.height+' · pestañas, perfil por ciudad, comparación, mapa temático, barrios, calles, IA y geolocalización');
   }finally{await context.close();}
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

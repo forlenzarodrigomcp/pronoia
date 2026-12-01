@@ -388,7 +388,9 @@
         "instituto provincial de vivienda",
         "casa propia",
         "techo propio",
-        "deficit de vivienda"
+        "deficit de vivienda",
+        "casilla",
+        "rancho"
       ],
       "texto": [
         "Censo 2022 (provincia): 66.187 hogares; 32,3% inquilinos, 13,4% con necesidades básicas insatisfechas y 7% con hacinamiento.",

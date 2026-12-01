@@ -3,6 +3,7 @@ import { serve } from './serve.mjs';
 import { withAuth } from './auth.mjs';
 import { renderCensusHtml } from './census2022-view.mjs';
 import census from '../data/censo2022-tdf.json';
+import population from '../data/poblacion-radios-2022.json';
 
 import barrios from '../data/barrios_sspe.json';
 import { buildBarriosReference } from './barrios-reference.mjs';
@@ -21,7 +22,7 @@ import { renderNationalManagement } from './national-management.mjs';
 import statisticalSeries from '../data/series-estadisticas-tdf.json';
 import { renderStatisticalSeries } from './statistical-series.mjs';
 
-const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(renderStatisticalSeries(html, statisticalSeries),census,buildBarriosReference(barrios)),legislativeBank),agenda),knowledge);
+const localPage=renderKnowledge(renderAgenda(renderLegislativeBank(renderCensusHtml(renderStatisticalSeries(html, statisticalSeries),census,buildBarriosReference(barrios),population),legislativeBank),agenda),knowledge);
 import { renderActivities } from './activities.mjs';
 import { renderContextBudget } from './context-budget.mjs';
 import core from '../data/nucleo-pronoia.json';

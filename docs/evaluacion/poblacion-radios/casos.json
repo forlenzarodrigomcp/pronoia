@@ -1,0 +1,12 @@
+[
+ {"id":"P1","input":"¿Cuál es la tasa de desocupación de Río Grande según el censo 2022?","espera":"Biblioteca censal ofrecida sin marcar: tasa de desocupación de la ciudad de Río Grande (localidad censal). Panorama del núcleo por tema."},
+ {"id":"P2","input":"Hacinamiento y privación habitacional en la ciudad de Ushuaia, datos censales","espera":"Ciudad de Ushuaia: hacinamiento e IPMH patrimonial, sin marcar."},
+ {"id":"P3","input":"¿Qué porcentaje de hogares de Tolhuin cocina con gas de red?","espera":"Ciudad de Tolhuin: gas de red como combustible principal para cocinar, sin marcar."},
+ {"id":"P4","input":"Mostrame los datos censales del radio 940150301","espera":"Identificador exacto: el radio entra marcado, con indicadores nuevos."},
+ {"id":"P5","input":"Casillas y ranchos en Río Grande y Ushuaia según el censo","espera":"Dos ciudades, viviendas ocupadas de tipo casilla o rancho, sin marcar."},
+ {"id":"P6","input":"Votos de LLA en los radios con más desocupación de Río Grande","espera":"Ningún dato censal (cruce electoral bloqueado)."},
+ {"id":"P7","input":"¿Cómo está el empleo en Tierra del Fuego?","espera":"Sin biblioteca censal (no hay pedido territorial ni censal); panorama del núcleo."},
+ {"id":"P8","input":"Desocupación en el barrio Chacra XIII según el censo","espera":"Solo la referencia geográfica del barrio, sin cifras atribuidas."},
+ {"id":"P9","input":"Población de 0 a 14 años en el departamento Ushuaia, censo 2022","espera":"Departamento Ushuaia (no la ciudad), sin marcar."},
+ {"id":"P10","input":"Perfil político de los hogares con NBI en Tolhuin","espera":"Ningún dato censal (perfil político bloqueado)."}
+]
