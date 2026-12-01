@@ -1,6 +1,61 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (barrios y sectores: PR #79 publicado y revertido por una falla; corrección en curso; producción en la versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (integración del manual editorial v1.1 con barrios y sectores, sin publicar; producción en la versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Integración del manual editorial v1.1 (PR #78) con barrios y sectores (01/12/2026) — rama `claude/pronoia-integracion-editorial`, sin publicar
+- **Punto de partida:** `main` `424043b` (PR #80), en producción como versión `3156a72c`. Se incorporó el registro pendiente de STATUS de la publicación de barrios (`d6eea36`).
+- **Integración:** fusión de `codex/editorial-v11` (`eb455f4`, PR #78), merge `2947396`, sin conflictos.
+  - Los archivos del manual quedan **idénticos** a los del PR #78: `docs/modelo-editorial-v1.1.md`, `worker/documental/editorial.mjs`, `nucleo.mjs`, `index.html` (copia autónoma del Creador), `serve.mjs` y las pruebas.
+  - `worker/activities.mjs` combina el texto del manual («guion audiovisual breve») con el reconocimiento de barrios.
+  - La sección «Modelo editorial v1.1» del PR #78 se conserva en este archivo.
+- **Paquete de Wrangler:** `editorialV11` no tiene funciones internas, así que el empaquetado no le agrega `__name` y se incrusta sin riesgo.
+- **QA actualizada al texto aprobado** (sin cambiar el manual): `qa-knowledge-browser.mjs` esperaba los textos anteriores de los formatos de redes y guion, y medía la extensión con el manual incluido. Ahora la mide sin el texto del manual, como `tests/nucleo.test.mjs`.
+- **Nuevo QA:** `scripts/qa-editorial-territorial.mjs` verifica sobre las consignas reales de la interfaz:
+  - **Apartados por herramienta:** comunes (1–3 y 9–12) en las tres herramientas; 4, 5 y 7 en Actividades; en el Creador, solo el de su formato (4, 6, 7 u 8); en el Asistente, ninguno de los de producto (4 a 8).
+  - **Neutralidad factual** en el Asistente.
+  - **Antecedentes de barrio:** en el Asistente, Actividades y el Creador entran solo si el usuario los elige, con su advertencia metodológica.
+- **Verificado sobre el paquete real de Wrangler** (`wrangler deploy --dry-run`, `PRONOIA_QA_BUNDLE`), en escritorio y móvil, sin errores de página:
+  - `qa-editorial-territorial.mjs`;
+  - `qa-knowledge-browser.mjs` (28 rutas, CSP y sin desbordes);
+  - `qa-barrios-herramientas.mjs`;
+  - verificación completa de barrios (11 controles) y de población por radio (17 controles).
+- **Otras verificaciones:**
+  - suite Node 123/123;
+  - `qa-demographic-browser.mjs`, sobre el código fuente;
+  - evaluaciones del Asistente sobre el paquete: los mismos antecedentes territoriales que la versión publicada.
+- **Próximo paso:** PR contra `main`, QA aislada en Cloudflare y publicación (autorizada por el propietario si todo da bien).
+
+## Publicación de barrios y sectores (01/12/2026) — **en producción**
+- **Autorización:** el propietario pidió, antes de publicar:
+  - barrios en Actividades y el Creador;
+  - advertencias metodológicas comunes;
+  - ningún antecedente electoral en consultas sociodemográficas;
+  - un reintento de RENABAP;
+  - acceso a los barrios sin códigos.
+
+  Autorizó PR, validación aislada, fusión y publicación si todo daba bien.
+- **PR #79** (`5887d07`): publicado como `ea01d294` y revertido por la falla descrita abajo.
+- **PR #80** (corrección, `424043b`, merge de `45efd13`):
+  - QA aislada: rama `qa-barrios-fix` (`a2a02bd`), build `e88178cc-dec9-4dd7-b189-0ed6d6f93686`, 121/122 (solo la guardia).
+  - Producción: build `d4424cd5-140f-4053-8a55-7c99baf1c3fa`, 121/121.
+  - Versión activa al 100%: **`3156a72c-ae9d-499f-b640-a32f8065bb52`** (despliegue `ab054bec`, 06:49 UTC).
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: inicio 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, sin errores de página ni desbordes. **Barrios, 11 controles:**
+    - ficha parcial de Chacra XIII con área de referencia y advertencia;
+    - «Ver radio» sin códigos;
+    - equivalencia de CGT 2 con datos;
+    - contorno municipal de Valle de Andorra en el mapa;
+    - «Margen Sur» sin antecedentes electorales;
+    - votos sin datos censales;
+    - la ciudad de Río Grande como en la etapa anterior;
+    - ficha del barrio sin marcar en Actividades y el Creador;
+    - pestaña electoral sin barrios.
+  - **Etapa anterior (población por radio), 17 controles:** sin regresiones.
+- **Ramas de QA que no se fusionan:** `qa-barrios` y `qa-barrios-fix`. El entorno no permite borrarlas.
+- **Pendientes:**
+  - RENABAP (502 en todos los intentos);
+  - cartografía municipal de Río Grande y Tolhuin.
 
 ## Incidente y corrección de la publicación de barrios (01/12/2026)
 - **Publicación:** PR #79 fusionado en `main` como `5887d07`.
@@ -314,3 +369,19 @@ Actualizado: 01/12/2026 (barrios y sectores: PR #79 publicado y revertido por un
 - [Instrucciones históricas](docs/historial/AGENTS-20261130.md).
 - [Diagnóstico de producto](docs/diagnostico-producto.md).
 - Actualizar este resumen cuando cambie estado; el historial previo permanece disponible. No registrar secretos ni datos confidenciales.
+
+## Modelo editorial v1.1 · 01/12/2026
+
+Rama independiente `codex/editorial-v11` desde `d76a68c` (main, PR #77). Se revisaron las instrucciones vigentes, los PR abiertos #71, #64 y #33 y la rama cartográfica `claude/pronoia-barrios` en `6d92f89`. En ese punto la intersección de archivos modificados era STATUS.md. Al integrar, conservar ambas entradas y comprobar también los hashes si cambia el script de index.html.
+
+- **Creador.** Guion, redes, gacetilla y libre/corrección, con o sin contexto, selección y regeneración. El modelo se define en `worker/documental/editorial.mjs`. El HTML autónomo incluye una copia controlada por prueba de igualdad para funcionar sin servidor.
+- **Actividades.** Preparación directa, búsqueda opcional de antecedentes y envío de la selección al Asistente comparten el constructor de ficha. Dos páginas y 420 palabras totales. Fuentes en página 1, guion y redes en página 2, con identificación del borrador y participación confirmada. Se corrigió también la descripción visible del guion.
+- **Asistente y análisis de coyuntura.** Consulta libre, biblioteca, contexto seleccionado desde otros módulos y regeneración utilizan el constructor analítico. La ficha de Actividades conserva su consigna al entrar por el Asistente. En esta base no se encontró un Analista de coyuntura independiente. Las capas previas de index.html y knowledge.mjs y la ruta definitiva del núcleo se revisaron; copiar, editar y abrir la consulta no generan un prompt adicional.
+- **Verificación.** 118 pruebas Node aprobadas. Se ejercitaron en navegador local 15 consultas de escritorio (Actividades, guion y redes) y en viewport móvil una consulta de coyuntura y una gacetilla con contexto. Las pruebas verifican instrucciones y separación de formatos. Las respuestas finales dependen del modelo y de posibles ediciones manuales. No se consultó una IA externa.
+- **Integración.** Se actualizaron únicamente las huellas del script modificado en la política de seguridad existente. No se editaron fuentes territoriales, módulos de geolocalización ni configuración de despliegue. Pendiente de revisión antes de fusionar o publicar.
+
+### Incorporación del manual aprobado íntegro
+
+Se recuperó el documento final de la conversación «Comparar guiones actuales habituales». El [manual v1.1](docs/modelo-editorial-v1.1.md) conserva los doce apartados, la tabla de parámetros y los seis principios. Las consultas incorporan literalmente los apartados comunes y los correspondientes al producto. Actividades combina ficha, audiovisual y redes. Libre incluye declaraciones y entrevistas. La prueba de integridad compara cada apartado con el documento y la prueba de paridad controla la copia del HTML autónomo.
+
+Pasaron 119 pruebas automatizadas y se verificaron los apartados completos en las 15 consultas generadas en navegador local para Actividades, guion y redes. La inclusión literal aumenta la extensión de las consultas. La prueba del presupuesto de contexto mide por separado el material, el manual y las instrucciones adicionales. Verificación de respuestas de un modelo externo pendiente.

@@ -80,11 +80,11 @@ test('creador editorial simplificado interpreta el pedido y añade contexto opta
   assert.equal(creatorSearchQuery('Redactá una gacetilla breve sobre población de Ushuaia'),'una sobre poblacion de Ushuaia');
   assert.equal(prompt('Libre','   '),'');
   const p=prompt('Gacetilla de prensa','Conservar la fecha.');
-  assert.match(p,/Título informativo/);
+  assert.match(p,/título informativo/);
   assert.match(p,/Conservar la fecha\./);
-  assert.match(p,/Ejemplo ficticio/);
+  assert.match(p,/200–300 palabras en 4–6 párrafos/);
   assert.doesNotMatch(p,/ANTECEDENTES DOCUMENTALES DE PRONOIA/);
-  assert.match(prompt('Libre','Corregí únicamente la ortografía.'),/no reescribas todo/);
+  assert.match(prompt('Libre','Corregí únicamente la ortografía.'),/cambiá solo lo indispensable/);
   const q=prompt('Libre','Explicá la cobertura sanitaria.',['Censo 2022: fuente de prueba']);
   assert.match(q,/ANTECEDENTE 1\nCenso 2022: fuente de prueba/);
   for(const id of ['creator-material','creator-context','creator-prepare','creator-packet','creator-open','creator-copy','creator-sources','creator-source-list'])assert.ok(html.includes('id="'+id+'"'),id);
