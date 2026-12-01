@@ -2,7 +2,26 @@
 
 Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producción en la versión 5e4bc6c7). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Definición editorial compartida (01/12/2026) — rama `claude/pronoia-editorial-compartida`, sin publicar
+## Publicación de la definición editorial compartida (01/12/2026) — **en producción**
+- **Autorización:** el propietario pidió aclarar que las fuentes y los períodos van en la página informativa, y autorizó PR, validación aislada, fusión y despliegue si todo daba bien («desplegalo»). Etapa cerrada; sin modificaciones adicionales.
+- **PR #76:** fusionado en `main` como `8ffa0ff` (merge de `1813610`).
+- **QA aislada en Cloudflare:**
+  - Rama `qa-editorial-compartida`, commit `4021c74` (= `1813610` + guardia `tests/zz-qa-guardia-no-publicar.test.mjs`).
+  - Build `13dd6ea2-7f35-4f9f-814d-0ffc318e1cb5`: 112/113. El único fallo es la guardia, que impidió el despliegue; producción siguió en `5e4bc6c7`.
+  - **La rama `qa-editorial-compartida` nunca se fusiona.** No pudo borrarse desde el entorno (el proxy no permite eliminar ramas); el disparador solo publica `main`.
+- **Producción:**
+  - Build `95eb3784-1ebb-4843-bf8d-96a3eaf24156` de `8ffa0ff`: 112/112, despliegue correcto.
+  - Versión activa al 100%: **`0f1f8fbe-31ff-406a-81cc-b24168333c91`** (despliegue `90e19ad6`, 01/12/2026, 04:31 UTC). Reemplaza a `5e4bc6c7`.
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: inicio 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, sin errores ni desbordes:
+    - **Actividades:** la página 2 trae el guion y el copy con la definición del Creador y la aclaración sobre fuentes y períodos.
+    - **Creador:** el guion conserva su definición y no lleva la aclaración. La corrección no suma contexto; la gacetilla con datos trae Industria.
+    - **Asistente:** empleo, cuentas, consulta general y ley 1071 como en la versión anterior.
+    - **Biblioteca:** ningún antecedente de detalle marcado de forma automática en consultas sin identificador.
+- **Próximo paso:** esperar indicaciones del propietario. Conviene comparar respuestas reales de ChatGPT con las consultas de `docs/evaluacion/editorial-compartida/consultas.json`.
+
+### Definición editorial compartida — desarrollo (rama `claude/pronoia-editorial-compartida`)
 - **Punto de partida:**
   - `main` `5e95c5f`, en producción como versión `5e4bc6c7`.
   - La rama sale de `claude/pronoia-actualizacion-estadistica` (`c921dad`), que contiene el STATUS pendiente de la publicación del PR #75, ahora recuperado.
@@ -21,7 +40,6 @@ Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producc
   - La consigna de Actividades crece 14% (4.127 → 4.706 caracteres).
   - Informe: [docs/evaluacion/editorial-compartida](docs/evaluacion/editorial-compartida/informe-editorial-compartida-20261201.md).
   - Se verificaron las instrucciones, no las respuestas de ChatGPT.
-- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de la actualización estadística (01/12/2026) — **en producción**
 - **Autorización:** el propietario autorizó abrir el PR, la validación aislada y, si ambas daban bien, fusionar y publicar. Etapa cerrada; sin modificaciones adicionales.
