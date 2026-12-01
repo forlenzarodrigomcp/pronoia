@@ -85,7 +85,7 @@ for(const item of page.querySelectorAll('[data-legacy-key]')){
 document.getElementById('manual-legacy').hidden=!any;
 })();`;
 
-function replaceOne(s, a, b) { if (s.split(a).length !== 2) throw Error('Manual: anclaje incompatible ' + a); return s.replace(a, () => b); }
+function replaceOne(s, a, b) { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + a.length) >= 0) throw Error('Manual' + ': anclaje incompatible ' + a.slice(0, 80)); return s.slice(0, i) + b + s.slice(i + a.length); }
 export function renderManual(html) {
   const nav = '<a class="nav-link" data-id="cuaderno" href="#cuaderno">Asistente IA</a>';
   html = replaceOne(html, nav, nav + '<a class="nav-link" data-id="manual" href="#manual">Manual editorial</a>');

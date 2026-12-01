@@ -1,9 +1,9 @@
 // Real Chromium against the production entry point, confined to loopback.
 import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire, registerHooks } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const require = createRequire(import.meta.url);
@@ -21,6 +21,11 @@ registerHooks({
     return nextLoad(url, context);
   }
 });
+// Desde el 01/12/2026 la página se genera en la compilación: sin paquete, se genera antes de importar el Worker.
+if (!bundle) {
+  const prerenderScript = new URL('scripts/prerender.mjs', appRoot);
+  if (existsSync(prerenderScript)) await (await import(prerenderScript.href)).prerender(fileURLToPath(appRoot));
+}
 const { default: app } = await import(bundle ? pathToFileURL(bundle).href : new URL('worker/entry.mjs',appRoot).href);
 const bindings = JSON.parse(readFileSync(new URL('wrangler.jsonc',appRoot),'utf8')).vars;
 const username = 'rodrigo';

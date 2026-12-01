@@ -36,9 +36,9 @@ test('Base de conocimiento: archivada antes de retirarse y fuera del armado de l
   const dir = 'docs/historial/base-conocimiento-20261201/';
   for (const f of ['README.md', 'knowledge-criteria.json', 'knowledge.mjs', 'knowledge.test.mjs.txt']) assert.ok(existsSync(new URL('../' + dir + f, import.meta.url)), f);
   assert.equal(JSON.parse(read(dir + 'knowledge-criteria.json')).records.length, 23);
-  const entry = read('worker/entry.mjs');
-  assert.doesNotMatch(entry, /knowledge/);
-  assert.match(entry, /renderManual\(/);
+  const compose = read('worker/compose.mjs');
+  assert.doesNotMatch(compose + read('worker/entry.mjs'), /knowledge/);
+  assert.match(compose, /renderManual\(/);
   // El manual no entra al corpus de búsqueda del Asistente: es la definición editorial, no una fuente.
   assert.match(read('index.html'), /\['normativa','conocimiento','manual'\]\.includes\(r\.page\.id\)/);
   const html = renderManual(read('index.html'));

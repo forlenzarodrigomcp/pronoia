@@ -132,16 +132,13 @@ export const legibilityCss =
   '.page .subnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px}' +
   '.page a.normative-official,.page .agenda-card a{display:inline-flex;align-items:center;min-height:44px}}';
 
-function replaceOne(s, a, b) { if (s.split(a).length !== 2) throw Error('Navegación: anclaje incompatible ' + a.slice(0, 80)); return s.replace(a, () => b); }
+function replaceOne(s, a, b) { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + a.length) >= 0) throw Error('Navegación' + ': anclaje incompatible ' + a.slice(0, 80)); return s.slice(0, i) + b + s.slice(i + a.length); }
 
-// Ajusta título y rótulo al comienzo de cada página según el registro.
-function applyPage(html, id, spec) {
-  const start = html.indexOf('<section class="page" id="' + id + '">');
-  if (start < 0) throw Error('Navegación: falta la página ' + id);
-  const end = html.indexOf('<section class="page"', start + 10);
-  let head = html.slice(start, end < 0 ? undefined : end);
-  const original = head;
-  if (spec.zone) head = head.replace('<section class="page" id="' + id + '">', '<section class="page zone-' + spec.zone + '" id="' + id + '">');
+// Ajusta título y rótulo al comienzo de una página según el registro. Trabaja solo sobre el comienzo
+// de la sección: el arranque del Worker no debe recorrer ni copiar la página completa por cada sección.
+function applyHead(part, id, spec) {
+  const cut = Math.min(part.length, 4000);
+  let head = part.slice(0, cut);
   if (spec.eyebrow) {
     const at = head.search(/<div class="eyebrow">[^<]*<\/div>/);
     const h1 = head.indexOf('<h1');
@@ -149,29 +146,54 @@ function applyPage(html, id, spec) {
     else if (h1 >= 0) head = head.slice(0, h1) + '<div class="eyebrow">' + esc(spec.eyebrow) + '</div>' + head.slice(h1);
   }
   if (spec.title) head = head.replace(/<h1>[^<]*<\/h1>/, '<h1>' + esc(spec.title) + '</h1>');
-  return html.replace(original, () => head);
+  return head + part.slice(cut);
 }
 
+const SECTION = '<section class="page"';
+const SECTION_OPEN = '<section class="page';
 export function renderNavigation(html) {
-  // 1. Menú: se reemplaza el armado por anclajes con el generado desde el registro.
-  const navStart = html.indexOf('<nav id="navigation">'), navEnd = html.indexOf('</nav>', navStart);
+  // Una sola división por secciones: parts[0] es la cabecera (estilos, menú y búsqueda).
+  // Cada parte empieza con ` id="…">`; la etiqueta se rearma al unir.
+  const parts = html.split(SECTION);
+  let shell = parts[0];
+  // 1. Menú generado desde el registro.
+  const navStart = shell.indexOf('<nav id="navigation">'), navEnd = shell.indexOf('</nav>', navStart);
   if (navStart < 0 || navEnd < 0) throw Error('Navegación: falta el menú');
-  html = html.slice(0, navStart) + navigationMarkup() + html.slice(navEnd + 6);
-  // 2. Títulos y rótulos de cada página.
-  for (const [id, spec] of Object.entries(PAGES)) html = applyPage(html, id, spec);
-  // 3. Acceso permanente a Preparar en la cabecera.
-  html = replaceOne(html, 'id="search" placeholder="Buscar temas, cifras o expedientes…" type="search"/>', 'id="search" placeholder="Buscar temas, cifras o expedientes…" type="search"/><a class="top-cta" href="#actividades" aria-label="Preparar una ficha de actividad"><span aria-hidden="true">+</span><span class="cta-text">Preparar ficha</span></a>');
-  // 4. Inicio: accesos por tarea, sin el directorio que duplicaba el menú.
-  const shortcuts = html.indexOf('<h2 class="home-heading">Accesos rápidos</h2><div class="shortcuts">');
-  const shortcutsEnd = html.indexOf('</div>', shortcuts) + 6;
-  html = html.slice(0, shortcuts) +
+  shell = shell.slice(0, navStart) + navigationMarkup() + shell.slice(navEnd + 6);
+  // 2. Acceso permanente a Preparar en la cabecera.
+  shell = replaceOne(shell, 'id="search" placeholder="Buscar temas, cifras o expedientes…" type="search"/>', 'id="search" placeholder="Buscar temas, cifras o expedientes…" type="search"/><a class="top-cta" href="#actividades" aria-label="Preparar una ficha de actividad"><span aria-hidden="true">+</span><span class="cta-text">Preparar ficha</span></a>');
+  shell = replaceOne(shell, '</style>', navigationCss + legibilityCss + '</style>');
+  parts[0] = shell;
+  // 3. Títulos y rótulos de cada página, e Inicio por tareas.
+  const seen = new Set();
+  for (let n = 1; n < parts.length; n++) {
+    const id = parts[n].match(/^ id="([^"]+)">/)?.[1];
+    if (!id) continue;
+    seen.add(id);
+    if (PAGES[id]) parts[n] = applyHead(parts[n], id, PAGES[id]);
+    if (id === 'inicio') parts[n] = renderHome(parts[n]);
+  }
+  for (const id of Object.keys(PAGES)) if (!seen.has(id)) throw Error('Navegación: falta la página ' + id);
+  // 4. Script de navegación al final del documento.
+  parts[parts.length - 1] = replaceOne(parts[parts.length - 1], '</body>', '<script>' + navigationScript + '</script></body>');
+  // Una sola unión: las zonas (Plan 2027, Gestión Nacional) suman su clase a la etiqueta de la sección.
+  return parts[0] + parts.slice(1).map(p => {
+    const zone = PAGES[p.match(/^ id="([^"]+)">/)?.[1]]?.zone;
+    return SECTION_OPEN + (zone ? ' zone-' + zone : '') + '"' + p;
+  }).join('');
+}
+
+// Inicio: accesos por tarea, sin el directorio que duplicaba el menú.
+function renderHome(part) {
+  const start = part.indexOf('<h2 class="home-heading">Accesos rápidos</h2><div class="shortcuts">');
+  if (start < 0) throw Error('Navegación: faltan los accesos de Inicio');
+  const end = part.indexOf('</div>', start) + 6;
+  part = part.slice(0, start) +
     '<h2 class="home-heading">Preparar</h2><div class="shortcuts shortcuts-main"><a href="#actividades">Ficha de actividad ↗<small>Dos páginas: información y comunicación</small></a><a href="#editorial">Contenido ↗<small>Gacetillas, publicaciones, guiones y correcciones</small></a><a href="#cuaderno">Consulta ↗<small>Preguntá con fuentes y llevalo a tu IA</small></a></div>' +
     '<h2 class="home-heading">Consultar</h2><div class="shortcuts"><a href="#perfil-sociodemografico">Lugares y mapas ↗<small>Ciudades, barrios, radios y mapa electoral</small></a><a href="#indicadores">Indicadores ↗<small>Trabajo, exportaciones y series</small></a><a href="#gestion-nacional">Gestión Nacional ↗<small>Medidas e indicadores, con su estado</small></a><a href="#marco">Plan 2027 ↗<small>Síntesis, ejes y proyectos</small></a><a href="#normativa">Normativa ↗<small>Normas y antecedentes legislativos</small></a></div>' +
-    html.slice(shortcutsEnd);
-  const directory = html.indexOf('<h2 class="home-heading">Explorar la base</h2>');
-  const reference = html.indexOf('<details class="home-reference">', directory);
+    part.slice(end);
+  const directory = part.indexOf('<h2 class="home-heading">Explorar la base</h2>');
+  const reference = part.indexOf('<details class="home-reference">', directory);
   if (directory < 0 || reference < 0) throw Error('Navegación: falta el directorio de Inicio');
-  html = html.slice(0, directory) + html.slice(reference);
-  html = replaceOne(html, '</style>', navigationCss + legibilityCss + '</style>');
-  return replaceOne(html, '</body>', '<script>' + navigationScript + '</script></body>');
+  return part.slice(0, directory) + part.slice(reference);
 }

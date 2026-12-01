@@ -80,7 +80,7 @@ for(const tool of Object.values(tools)){const field=document.getElementById(tool
 window.pronoiaHandoffSync=sync;
 sync();
 })();`;
-function replaceOne(s, a, b) { if (s.split(a).length !== 2) throw Error('Entrega: anclaje incompatible ' + a); return s.replace(a, () => b); }
+function replaceOne(s, a, b) { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + a.length) >= 0) throw Error('Entrega' + ': anclaje incompatible ' + a.slice(0, 80)); return s.slice(0, i) + b + s.slice(i + a.length); }
 export function renderHandoff(html) {
   // Barras de entrega antes de los botones existentes de Consulta y Contenido; Actividades la trae en su marcado.
   html = replaceOne(html, '<div class="actions"><button id="research-open" type="button">', handoffToolbar('research') + '<div class="actions"><button id="research-open" type="button">');

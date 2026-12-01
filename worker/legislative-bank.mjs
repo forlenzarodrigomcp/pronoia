@@ -1,7 +1,7 @@
 // Preserve the existing bank; append source-labelled records before the base page initializes.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ordered=(a)=>[...new Set(a)].sort((a,b)=>a.localeCompare(b,'es'));
-const replaceOne=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Banco: anclaje incompatible: '+a.slice(0,100));return s.replace(a,()=>b);};
+const replaceOne=(s,a,b)=>{const i=s.indexOf(a);if(i<0||s.indexOf(a,i+a.length)>=0)throw Error('Banco: anclaje incompatible: '+a.slice(0,100));return s.slice(0,i)+b+s.slice(i+a.length);};
 const opts=arr=>'<option value="">Todos</option>'+ordered(arr).map(v=>'<option>'+esc(v)+'</option>').join('');
 export function validateBank(data){
  if(data?.checked!=='2026-11-26'||!Array.isArray(data.records)||!data.records.length)throw Error('Banco: datos inválidos');
