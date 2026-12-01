@@ -12,6 +12,17 @@ Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
   3. después, E2 (división en páginas, según el [plan técnico](docs/reestructuracion/plan-tecnico-paginas-20261201.md));
   4. por último, E5 (núcleo visible y fichas de lugar) y E6 (Inicio con novedades y lista compacta de Agenda). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
 
+## Publicación de las etapas A–F · 01/12/2026 — verificación previa
+
+- **Autorización del propietario:** integrar y publicar las etapas A–F, previa verificación de conflictos y regresiones frente a `main`.
+- **Conflictos:** no hay. `main` sigue en `b0fcde1`, ancestro directo de la rama: la integración no tiene divergencias.
+- **Regresiones en las herramientas de IA:** banco de 120 casos conocidos (`docs/evaluacion/consolidacion-nucleo/banco-conocido.json`: 86 de Consulta, 18 de Actividades y 16 del Creador). Generado en Chromium contra el Worker real de `main` y de la rama: **120/120 consultas idénticas**, sin errores de página. `scripts/eval-herramientas.mjs` lee la ficha de Actividades de su propio campo.
+- **Versiones antiguas en Netlify:**
+  - La regla original del 24/11 mencionaba «la web existente en Netlify», pero ningún commit (755) registra su dirección ni su configuración.
+  - La búsqueda web no encontró sitios indexados.
+  - Este entorno no puede leer `netlify.app` (red bloqueada) y la lectura externa de seis direcciones probables tampoco resolvió.
+  - **No se puede confirmar ni descartar.** Queda como acción del propietario: revisar en app.netlify.com si el sitio sigue publicado y, si es así, despublicarlo o protegerlo.
+
 ## Reestructuración · Etapa F: legibilidad y uso en celular · 01/12/2026 — desarrollo, sin publicar
 
 - **Rama:** `claude/confident-bardeen-1uw1vm`, sobre la Etapa E (`aea0768`).
