@@ -1,6 +1,42 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (población y condiciones de vida por radio, en producción como versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (barrios y sectores, sin publicar; producción en la versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Barrios y sectores urbanos (01/12/2026) — rama `claude/pronoia-barrios`, sin publicar
+- **Punto de partida:** `main` `d76a68c` (PR #77), en producción como versión `330534bd`, más el registro de su publicación (`ec53eb9`).
+- **Pedido del propietario:** mejorar la identificación de barrios y sectores de las tres ciudades.
+  - Investigar la cartografía oficial y cruzarla con los radios.
+  - Distinguir coincidencias completas, parciales y sin delimitación.
+  - Sumar un buscador en Geolocalización y el reconocimiento de nombres en el Asistente.
+  - Sin inventar límites ni repartir por superficie, y separado de lo electoral.
+- **B1 · Fuentes (`6d92f89`):** detalle en `docs/fuentes/barrios/README.md`.
+  - Capa provincial `barrios_sspe`: sin cambios respecto de la copia de PRONOIA.
+  - Ushuaia: GeoServer municipal `catastro:barrio`, con 96 polígonos; sus límites difieren de la capa provincial.
+  - Catastro provincial: sin nombres de barrio.
+  - Río Grande y Tolhuin: sin cartografía pública.
+  - RENABAP: el servidor de origen respondió 502 todo el día; pendiente.
+  - Se agregaron al entorno de desarrollo, sin costo: `archivo.infraestructura.gob.ar`, los sitios de los tres municipios, `mapas.ushuaia.gob.ar` e `info.riogrande.gob.ar`.
+- **B2 · Cruce (`6d92f89`, ajustado en `895165f`):**
+  - `scripts/cruce-barrios-radios.py` (shapely y pyproj; verifica los SHA256) genera `data/barrios-radios-2022.json`.
+  - Resultado: 1 equivalencia, 146 contenidos en un radio, 207 parciales (32 con radios íntegramente dentro) y 11 sin delimitación.
+- **B3 · Pestaña (`895165f`):**
+  - «Barrios y sectores», dentro de Población y condiciones de vida.
+  - Datos solo con equivalencia, o para la parte del barrio cubierta por radios contenidos; en el resto, área censal de referencia explícita.
+  - Contornos municipales de Ushuaia en el mapa.
+- **B4 · Asistente:**
+  - nombres barriales como identificador de lugar;
+  - consultas de barrio con censo limitadas a la fuente censal;
+  - bloqueos electorales intactos.
+- **Verificado:**
+  - suite 120/120;
+  - QA Chromium en escritorio y móvil;
+  - 10 consultas barriales inéditas y el banco de población, sin regresiones.
+  - Informe: `docs/evaluacion/barrios/informe-barrios-20261201.md`.
+- **Pendientes:**
+  - RENABAP (reintentar);
+  - cartografía municipal de Río Grande y Tolhuin, si la publican;
+  - ruido previo del armado general en consultas con lugar.
+- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
 
 ## Publicación de población y condiciones de vida por radio (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió dos ajustes previos: reconocer «casillas» y «ranchos», e identificar los agregados de ciudad que incluyen radios mixtos. Autorizó PR, validación aislada, fusión y despliegue si todo daba bien.
