@@ -114,7 +114,7 @@ test('Actividades: consigna breve, panorama del tema y del lugar, relato literal
  const r=pc.activity(description,[]);
  assert.match(r.question,/ficha de dos páginas/);
  assert.match(r.question,/PÁGINA 1 · INFORMACIÓN[\s\S]*PÁGINA 2 · COMUNICACIÓN/);
- assert.match(r.question,/guion de 30 a 45 segundos en primera persona del dirigente/);
+ assert.match(r.question,/45–60 segundos y 105–140 palabras, preferentemente 110–130/);
  assert.match(r.question,/Borrador para publicar después de la actividad/);
  assert.match(r.question,/Si no consta que el dirigente participó, no digas que estuvo/);
  assert.ok(r.question.length<1500,'Consigna extensa: '+r.question.length);
@@ -210,4 +210,28 @@ test('Editorial: Actividades usa para guion y copy exactamente la definición de
  // Fuentes y períodos en la página informativa; la comunicación no lleva citas, pero conserva la exactitud.
  assert.match(act.question,/PÁGINA 2 · COMUNICACIÓN[\s\S]*Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud\./);
  assert.doesNotMatch(pc.creator('Guion de video','Material de prueba'),/van en la página 1/);
+});
+
+test('Modelo v1.1 en las rutas de producción y en el HTML autónomo', async()=>{
+ const {editorialV11}=await import('../worker/documental/editorial.mjs');
+ const html=read('index.html');
+ assert.ok(html.includes(editorialV11.toString()),'Actualizar la copia autónoma del modelo');
+ const policy=editorialV11();
+ const standalone=vm.runInNewContext(html.match(/\/\/ CREATOR_CORE_START([\s\S]*?)\/\/ CREATOR_CORE_END/)[1]+'\ncreatorPrompt');
+ for(const [format,rule] of Object.entries(policy.formats)){
+  for(const prompt of [pc.creator(format,'Material'),standalone(format,'Material')]){
+   assert.ok(prompt.includes(policy.common));
+   assert.ok(prompt.includes(rule));
+   for(const other of Object.values(policy.formats).filter(r=>r!==rule))assert.ok(!prompt.includes(other));
+  }
+ }
+ const analysis=pc.packet('Analizá la coyuntura.',[],[]);
+ assert.ok(analysis.includes(policy.common));
+ assert.match(analysis,/neutralidad factual/);
+ assert.doesNotMatch(analysis,/105–140|200–300|1–4 líneas/);
+ const activity=pc.activity('Actividad prevista en Tolhuin');
+ assert.ok(activity.referenceText.includes(policy.common));
+ assert.match(activity.question,/Hasta 420 palabras/);
+ assert.match(activity.question,/primera persona solo con participación confirmada/);
+ assert.doesNotMatch(activity.question+read('worker/activities.mjs'),/30\s*(?:a|[-–])\s*45\s*(?:s\b|segundos)/i);
 });

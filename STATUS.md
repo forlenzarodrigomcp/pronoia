@@ -235,3 +235,13 @@ Actualizado: 01/12/2026 (población y condiciones de vida por radio, sin publica
 - [Instrucciones históricas](docs/historial/AGENTS-20261130.md).
 - [Diagnóstico de producto](docs/diagnostico-producto.md).
 - Actualizar este resumen cuando cambie estado; el historial previo permanece disponible. No registrar secretos ni datos confidenciales.
+
+## Modelo editorial v1.1 · 01/12/2026
+
+Rama independiente `codex/editorial-v11` desde `d76a68c` (main, PR #77). Se revisaron las instrucciones vigentes, los PR abiertos #71, #64 y #33 y la rama cartográfica `claude/pronoia-barrios` en `6d92f89`. En ese punto la intersección de archivos modificados era STATUS.md. Al integrar, conservar ambas entradas y comprobar también los hashes si cambia el script de index.html.
+
+- **Creador.** Guion, redes, gacetilla y libre/corrección, con o sin contexto, selección y regeneración. El modelo se define en `worker/documental/editorial.mjs`. El HTML autónomo incluye una copia controlada por prueba de igualdad para funcionar sin servidor.
+- **Actividades.** Preparación directa, búsqueda opcional de antecedentes y envío de la selección al Asistente comparten el constructor de ficha. Dos páginas y 420 palabras totales. Fuentes en página 1, guion y redes en página 2, con identificación del borrador y participación confirmada. Se corrigió también la descripción visible del guion.
+- **Asistente y análisis de coyuntura.** Consulta libre, biblioteca, contexto seleccionado desde otros módulos y regeneración utilizan el constructor analítico. La ficha de Actividades conserva su consigna al entrar por el Asistente. En esta base no se encontró un Analista de coyuntura independiente. Las capas previas de index.html y knowledge.mjs y la ruta definitiva del núcleo se revisaron; copiar, editar y abrir la consulta no generan un prompt adicional.
+- **Verificación.** 118 pruebas Node aprobadas. Se ejercitaron en navegador local 15 consultas de escritorio (Actividades, guion y redes) y en viewport móvil una consulta de coyuntura y una gacetilla con contexto. Las pruebas verifican instrucciones y separación de formatos. Las respuestas finales dependen del modelo y de posibles ediciones manuales. No se consultó una IA externa.
+- **Integración.** Se actualizaron únicamente las huellas del script modificado en la política de seguridad existente. No se editaron fuentes territoriales, módulos de geolocalización ni configuración de despliegue. Pendiente de revisión antes de fusionar o publicar.
