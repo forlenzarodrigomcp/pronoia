@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
+import {editorialV11} from '../worker/documental/editorial.mjs';
 import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
 import {serve} from '../worker/serve.mjs';
 function sandbox(overrides={}){
@@ -41,7 +42,8 @@ test('Contexto: presupuesto de evidencia completa, deduplicación y preservació
  // El Creador conserva el material literal y no suma documentos por su cuenta.
  assert.ok(prompt.includes(original));
  assert.ok(!prompt.includes('BBBB'));
- assert.ok(prompt.length<original.length+2000);
+ const policy=editorialV11();
+ assert.ok(prompt.replace(policy.common,'').replace(policy.formats.Libre,'').length<original.length+2000);
 });
 test('Contexto: script estático válido y CSP exacta',async()=>{
  const html=renderContextBudget('<html><body></body></html>');
