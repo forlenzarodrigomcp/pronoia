@@ -17,7 +17,8 @@ Actualizado: 01/12/2026 (definición editorial compartida, sin publicar; producc
   - Suite 112/112, con una prueba nueva de consistencia editorial.
   - QA Chromium en escritorio y móvil.
   - Cinco casos equivalentes (Actividades frente al guion y al posteo del Creador): voz, guion, copy y fidelidad idénticos.
-  - La consigna de Actividades crece 10% (4.127 → 4.552 caracteres).
+  - Aclaración pedida por el propietario: las fuentes y los períodos van en la página 1; el guion y el copy no llevan citas ni referencias y conservan la exactitud.
+  - La consigna de Actividades crece 14% (4.127 → 4.706 caracteres).
   - Informe: [docs/evaluacion/editorial-compartida](docs/evaluacion/editorial-compartida/informe-editorial-compartida-20261201.md).
   - Se verificaron las instrucciones, no las respuestas de ChatGPT.
 - **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.

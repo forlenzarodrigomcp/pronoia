@@ -183,6 +183,7 @@ const coreActivityTask=[
  'Idea central en una frase. Después, un guion de 30 a 45 segundos en primera persona del dirigente y un copy para redes, escritos en pasado:',
  '- '+coreFormats['Guion de video'],
  '- '+coreFormats['Publicación para redes'],
+ 'Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud.',
  'Si la actividad todavía no ocurrió, indicá una sola vez «Borrador para publicar después de la actividad». Si no consta que el dirigente participó, no digas que estuvo.'
 ].join('\n');
 function coreActivity(description,extra=[]){

@@ -40,12 +40,12 @@ Para cada actividad se generaron en Chromium, sobre la aplicación completa, tre
 | E5 Acto del 2 de abril, Río Grande | idéntica | idéntica | idéntica | idéntica | Malvinas, Antártida y defensa + Río Grande |
 
 **Diferencias que se mantienen por diseño:**
-- Actividades suma la página 1, el panorama del núcleo y el criterio común de exactitud («citá fuente y período de las cifras»). Ese criterio rige el informe; en la comunicación, la definición de guion pide decir los datos en voz alta. No se agregó una aclaración para no alargar la consigna.
+- Actividades suma la página 1, el panorama del núcleo y el criterio común de exactitud («citá fuente y período de las cifras»). **Aclaración agregada a pedido del propietario:** «Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud». Está solo en Actividades; el Creador no cambia. La consigna de Actividades queda en 4.706 caracteres en el caso de referencia (+14% frente a la publicada).
 - El Creador conserva su propia línea de atribución, centrada en el protagonista y el material, y la entrega «lista para usar». No contradicen el criterio común de Actividades.
 
 **Alcance de la verificación:** se comprobó la igualdad de las instrucciones, que es lo que el código controla. La calidad narrativa final depende del modelo. Para confirmarla con respuestas reales, conviene pegar en ChatGPT las consultas de [consultas.json](consultas.json) y comparar el guion de la ficha con el del Creador.
 
 ## 4. Verificaciones
 
-- Suite Node 112/112. Prueba nueva: las líneas de guion, copy, voz y fidelidad de Actividades son exactamente las del Creador, aparecen una sola vez y no quedan restos de la redacción anterior.
+- Suite Node 112/112. La prueba de consistencia verifica también que la aclaración sobre fuentes esté en la página 2 de Actividades y no en el Creador. Prueba nueva: las líneas de guion, copy, voz y fidelidad de Actividades son exactamente las del Creador, aparecen una sola vez y no quedan restos de la redacción anterior.
 - QA Chromium (`qa-knowledge-browser.mjs`) en escritorio y móvil: 28 rutas, CSP y sin desbordes.

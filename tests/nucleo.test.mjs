@@ -207,4 +207,7 @@ test('Editorial: Actividades usa para guion y copy exactamente la definición de
  assert.ok(creator.includes(fidelity));assert.equal(all.split(fidelity).length-1,1);
  // Sin restos de la redacción anterior ni extensiones contradictorias.
  assert.doesNotMatch(all,/cierre constructivo|dos a cuatro líneas|claro y natural, sin portada/);
+ // Fuentes y períodos en la página informativa; la comunicación no lleva citas, pero conserva la exactitud.
+ assert.match(act.question,/PÁGINA 2 · COMUNICACIÓN[\s\S]*Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud\./);
+ assert.doesNotMatch(pc.creator('Guion de video','Material de prueba'),/van en la página 1/);
 });
