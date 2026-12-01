@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {editorialV11} from '../worker/documental/editorial.mjs';
 import {nucleo} from '../worker/documental/nucleo.mjs';
 import {contextScript,renderContextBudget} from '../worker/context-budget.mjs';
 import {serve} from '../worker/serve.mjs';
@@ -96,7 +97,7 @@ test('Asistente: panorama del tema, detalle sin marcar y consulta breve',()=>{
  assert.match(p,/^PREGUNTA\n¿Cómo está la educación en la provincia\?\n\nCÓMO RESPONDER\n/);
  assert.match(p,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\nMatrícula/);
  assert.doesNotMatch(p,/Detalle micro|ANTECEDENTES ESPECÍFICOS/);
- assert.ok(p.length<3500,'Consulta extensa: '+p.length);
+ assert.ok(p.replace(editorialV11().common,'').length<3500,'Consulta extensa: '+p.length);
  // El usuario marca un antecedente de detalle: se suma sin enlaces internos.
  box.researchSelected.add(box.researchMatches[1]);box.prepareResearchPacket();
  assert.match(box.packet.value,/ANTECEDENTES ESPECÍFICOS ELEGIDOS\nFUENTE 1\nDetalle micro$/);
@@ -117,7 +118,7 @@ test('Actividades: consigna breve, panorama del tema y del lugar, relato literal
  assert.match(r.question,/45–60 segundos y 105–140 palabras, preferentemente 110–130/);
  assert.match(r.question,/Borrador para publicar después de la actividad/);
  assert.match(r.question,/Si no consta que el dirigente participó, no digas que estuvo/);
- assert.ok(r.question.length<1500,'Consigna extensa: '+r.question.length);
+ assert.ok(r.question.replace(editorialV11().activity,'').replace(editorialV11().formats['Guion de video'],'').replace(editorialV11().formats['Publicación para redes'],'').length<1500,'Consigna extensa: '+r.question.length);
  assert.ok(r.referenceText.includes(description));
  assert.deepEqual(Array.from(r.context.cards,c=>c.label),['Educación','Tolhuin · contexto local']);
  assert.match(r.referenceText,/percepciones, no hechos comprobados/);
@@ -132,7 +133,7 @@ test('Creador: redactar no es investigar; el contexto solo se suma a pedido',()=
  assert.ok(plain.includes(material));
  assert.doesNotMatch(plain,/CONTEXTO DE PRONOIA|Matrícula|Censo/);
  assert.match(plain,/cambiá solo lo indispensable/);
- assert.ok(plain.length<2000,'Consigna extensa: '+plain.length);
+ assert.ok(plain.replace(editorialV11().common,'').replace(editorialV11().formats.Libre,'').length<2000,'Consigna extensa: '+plain.length);
  const base=pc.context('Gacetilla sobre el empleo industrial');
  const enriched=pc.creator('Gacetilla de prensa','Gacetilla sobre el empleo industrial',base,[]);
  assert.match(enriched,/CONTEXTO DE PRONOIA \(opcional: usá un dato solo si mejora el texto/);
@@ -234,4 +235,21 @@ test('Modelo v1.1 en las rutas de producción y en el HTML autónomo', async()=>
  assert.match(activity.question,/Hasta 420 palabras/);
  assert.match(activity.question,/primera persona solo con participación confirmada/);
  assert.doesNotMatch(activity.question+read('worker/activities.mjs'),/30\s*(?:a|[-–])\s*45\s*(?:s\b|segundos)/i);
+});
+
+test('Los doce apartados aprobados llegan completos al producto correspondiente',()=>{
+ const manual=read('docs/modelo-editorial-v1.1.md').replaceAll('\r\n','\n');
+ const sections=Array.from(manual.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm),m=>m[1].trim());
+ assert.equal(sections.length,12);
+ const assistant=pc.packet('Analizá la coyuntura.',[],[]);
+ const activity=pc.activity('Visita prevista');
+ const fiche=activity.question+'\n'+activity.referenceText;
+ const formats={4:'Guion de video',6:'Gacetilla de prensa',7:'Publicación para redes',8:'Libre'};
+ for(const [index,section] of sections.entries()){
+  const number=index+1;
+  if(formats[number])assert.ok(pc.creator(formats[number],'Pedido').includes(section),section.split('\n')[0]);
+  if([4,5,7].includes(number))assert.ok(fiche.includes(section));
+  if([4,5,6,7,8].includes(number))assert.ok(!assistant.includes(section));
+  else for(const packet of [assistant,fiche,pc.creator('Libre','Corregí')])assert.ok(packet.includes(section));
+ }
 });

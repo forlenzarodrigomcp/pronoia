@@ -171,6 +171,7 @@ const coreFormats=coreEditorial.formats;
 
 // ---------- Preparación de actividades ----------
 const coreActivityTask=[
+ coreEditorial.activity,
  'Prepará una ficha de dos páginas para un dirigente de La Libertad Avanza en Tierra del Fuego sobre la actividad descripta abajo. Si podés generar archivos, entregala en PDF o DOCX; si no, en dos bloques «Página 1» y «Página 2». Hasta 420 palabras, sin portada.',
  '',
  'PÁGINA 1 · INFORMACIÓN',
