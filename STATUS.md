@@ -1,8 +1,26 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (integración del manual editorial v1.1 con barrios y sectores, sin publicar; producción en la versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (manual editorial v1.1 integrado con barrios y sectores, en producción como versión 5d52c1e4). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
 
-## Integración del manual editorial v1.1 (PR #78) con barrios y sectores (01/12/2026) — rama `claude/pronoia-integracion-editorial`, sin publicar
+## Publicación del manual editorial v1.1 con barrios y sectores (01/12/2026) — **en producción**
+- **Autorización:** el propietario autorizó integración y despliegue si todas las comprobaciones resultaban satisfactorias, incluidas las del paquete real de Wrangler.
+- **PR #81:** fusionado en `main` como `a2783ee` (merge de `50afc16`). Contiene los commits del PR #78 (`e274e4d`, `eb455f4`).
+- **QA aislada en Cloudflare:** rama `qa-integracion-editorial` (`07fb5ec`), build `43def5ab-677a-458b-ad84-0c473905b6f6`, 123/124 (solo la guardia); producción siguió en `3156a72c`.
+- **Producción:**
+  - Build `f487bd0c-0d7f-4b74-8a7a-b9d50bab1914` de `a2783ee`: 123/123, despliegue correcto.
+  - Versión activa al 100%: **`5d52c1e4-3d3f-4c03-ab59-09f7d27d0f59`** (despliegue `5512e4db`, 07:04 UTC). Reemplaza a `3156a72c`.
+- **Verificación sobre el sitio público** (Chromium en escritorio y móvil, sin errores de página):
+  - acceso sin clave: inicio 200, inexistente 404, `noindex`;
+  - **Manual v1.1 por herramienta:**
+    - Asistente: apartados comunes y neutralidad factual, sin apartados de producto;
+    - Actividades: comunes más 4, 5 y 7, con el panorama del núcleo;
+    - Creador: comunes más el apartado de cada formato, sin los ajenos.
+  - **Antecedentes de barrio:** Chacra XIII en el Asistente y en Actividades, Valle de Andorra en el Creador; entran solo si el usuario los elige y con su advertencia metodológica.
+  - **Barrios** (11 controles) y **población por radio** (17 controles): sin regresiones.
+- **Ramas de QA que no se fusionan:** `qa-integracion-editorial`, `qa-barrios`, `qa-barrios-fix` y las anteriores; el entorno no permite borrarlas.
+- **Próximo paso:** esperar indicaciones del propietario. Pendientes: RENABAP; cartografía municipal de Río Grande y Tolhuin.
+
+### Integración del manual editorial v1.1 (PR #78) con barrios y sectores — desarrollo (rama `claude/pronoia-integracion-editorial`)
 - **Punto de partida:** `main` `424043b` (PR #80), en producción como versión `3156a72c`. Se incorporó el registro pendiente de STATUS de la publicación de barrios (`d6eea36`).
 - **Integración:** fusión de `codex/editorial-v11` (`eb455f4`, PR #78), merge `2947396`, sin conflictos.
   - Los archivos del manual quedan **idénticos** a los del PR #78: `docs/modelo-editorial-v1.1.md`, `worker/documental/editorial.mjs`, `nucleo.mjs`, `index.html` (copia autónoma del Creador), `serve.mjs` y las pruebas.
@@ -23,7 +41,6 @@ Actualizado: 01/12/2026 (integración del manual editorial v1.1 con barrios y se
   - suite Node 123/123;
   - `qa-demographic-browser.mjs`, sobre el código fuente;
   - evaluaciones del Asistente sobre el paquete: los mismos antecedentes territoriales que la versión publicada.
-- **Próximo paso:** PR contra `main`, QA aislada en Cloudflare y publicación (autorizada por el propietario si todo da bien).
 
 ## Publicación de barrios y sectores (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió, antes de publicar:
