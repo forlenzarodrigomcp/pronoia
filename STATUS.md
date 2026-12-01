@@ -1,6 +1,20 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (barrios y sectores, sin publicar; producción en la versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (barrios y sectores: PR #79 publicado y revertido por una falla; corrección en curso; producción en la versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Incidente y corrección de la publicación de barrios (01/12/2026)
+- **Publicación:** PR #79 fusionado en `main` como `5887d07`.
+  - QA aislada: build `89d702a6-2f17-440a-a05b-6eed474a4c16`, 120/121 (solo la guardia; rama `qa-barrios`, `b0fe234`).
+  - Producción: build `ecd707b8-32bd-4be0-b20e-c77105f51ba6`, 120/120, versión `ea01d294`.
+- **Falla detectada al verificar el sitio público:** el script censal del navegador se interrumpía con `__name is not defined`, y la pestaña «Barrios y sectores» no abría.
+  - **Causa:** el empaquetado de Wrangler (esbuild con `keepNames`) agrega `__name(...)` dentro de las funciones; las funciones incrustadas en el navegador con `toString()` lo arrastraban sin su definición.
+  - **Por qué no se detectó antes:** las pruebas y la QA corrieron sobre el código sin empaquetar.
+- **Mitigación inmediata:** se restauró la versión anterior `330534bd` al 100% (despliegue `cd8d530b`), sin cambios de código.
+- **Corrección** (rama `claude/pronoia-barrios-fix`):
+  - el script censal define al inicio un `__name` neutro;
+  - prueba nueva que lo exige;
+  - QA de navegador repetida **sobre el paquete de Wrangler** (`PRONOIA_QA_BUNDLE=<outdir>/entry.js`, generado con `npx wrangler deploy --dry-run --outdir <dir>`): `qa-barrios-herramientas.mjs`, `qa-knowledge-browser.mjs` y la verificación completa de barrios, en escritorio y móvil, sin errores.
+- **Práctica que se adopta:** antes de publicar, correr la QA de navegador sobre el paquete de Wrangler, además del código fuente.
 
 ## Barrios y sectores urbanos (01/12/2026) — rama `claude/pronoia-barrios`, sin publicar
 - **Punto de partida:** `main` `d76a68c` (PR #77), en producción como versión `330534bd`, más el registro de su publicación (`ec53eb9`).
