@@ -68,6 +68,11 @@ test('Barrios: reconocimiento de nombres, datos solo con equivalencia justificad
   assert.match(item.body, /Contenido en un radio[\s\S]*Área censal de referencia: radio \d{9}\. Incluye zonas fuera del barrio/);
   assert.doesNotMatch(item.body, /Población en hogares familiares:|Hogares con NBI:/);
   for (const q of ['votos en Chacra XIII', 'perfil electoral de Valle de Andorra', 'resultados electorales del barrio Centro de Ushuaia', 'intención de voto en Margen Sur']) assert.equal(one(q).length, 0, q);
+  // Advertencia metodológica única: misma frase en ficha, Asistente, Actividades y Creador, definida una sola vez.
+  const metodo = provider.barrios.metodo;
+  assert.equal((censusScript.match(/no se distribuyen habitantes/g) || []).length, 1);
+  for (const r of [...chacra, cgt, ...centro, ...margen]) assert.equal(r.body.split(metodo).length, 2, r.label);
+  assert.match(chacra[0].body, /se consultan por el nombre del barrio en Geolocalización › Población y condiciones de vida › Barrios y sectores/);
   const d = provider.barrios.detail(crosswalk.barrios.find(b => b.nombre === 'Valle de Andorra'));
   assert.equal(d.fuenteCorta, 'catastro municipal');
   assert.ok(d.datos && d.referencia && d.mapa);

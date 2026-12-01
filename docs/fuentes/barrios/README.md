@@ -11,7 +11,7 @@ Revisión del 01/12/2026. El objetivo es identificar barrios y sectores de Río 
 | **Catastro provincial (DGC)** · parcelario urbano, macizos y secciones (IDE TDF) | Sin atributo de barrio: solo códigos catastrales | No sirve para delimitar barrios |
 | **Municipio de Río Grande** (`riogrande.gob.ar`, `info.riogrande.gob.ar`) | Sin cartografía barrial pública: `info.riogrande.gob.ar` es el portal de noticias | — |
 | **Municipio de Tolhuin** (`tolhuin.gob.ar`) | Solo mapas turísticos en imagen y comunicados de ordenamiento territorial | — |
-| **RENABAP** · Registro Nacional de Barrios Populares (datos.gob.ar, recursos del 27/08/2025 en `archivo.infraestructura.gob.ar`) | El servidor de origen respondió «502 Bad Gateway» en todos los intentos del 01/12/2026. No se usaron copias de terceros | Pendiente |
+| **RENABAP** · Registro Nacional de Barrios Populares (datos.gob.ar, recursos del 27/08/2025 en `archivo.infraestructura.gob.ar`) | El servidor de origen respondió «502 Bad Gateway» en todos los intentos del 01/12/2026, incluido un último reintento antes de publicar. No se usaron copias de terceros | Pendiente: no está incorporado |
 
 ### Las dos fuentes de Ushuaia no coinciden
 

@@ -22,7 +22,9 @@ function activitySearchTopic(value){
  // An unnamed program or initiative is not a documentary subject.
  if(/^(?:(?:un|una|el|la) )?(?:programa|proyecto|iniciativa|medida|politica publica)(?: (?:municipal|provincial|nacional|local|public[oa]))?$/.test(subject))return '';
  const places=['margen sur','rio grande','ushuaia','tolhuin','tierra del fuego'].filter(p=>n.includes(p));
- return [subject,...places.filter(place=>!subject.includes(place))].join(' ');
+ // Los barrios y sectores reconocidos se conservan como lugar, igual que las ciudades.
+ const barrios=(typeof assistantSources!=='undefined'&&assistantSources.get('censo2022')?.barrios?.match(value)||[]).map(b=>b.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
+ return [subject,...[...places,...barrios].filter(place=>!subject.includes(place))].join(' ');
 }
 function retrieve(){
  if(typeof searchAssistantSources!=='function')return [];

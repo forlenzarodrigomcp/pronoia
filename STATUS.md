@@ -32,11 +32,17 @@ Actualizado: 01/12/2026 (barrios y sectores, sin publicar; producción en la ver
   - QA Chromium en escritorio y móvil;
   - 10 consultas barriales inéditas y el banco de población, sin regresiones.
   - Informe: `docs/evaluacion/barrios/informe-barrios-20261201.md`.
+- **Ajustes previos a la publicación, pedidos por el propietario:**
+  - Las fichas de barrio quedan disponibles en Actividades y el Creador, sin marcar y sin saturar.
+  - Una sola advertencia metodológica en todas las herramientas.
+  - Las consultas sociodemográficas no reciben antecedentes electorales, incluido el historial electoral.
+  - Botón «Ver radio» para llegar al radio sin conocer códigos.
+  - RENABAP: reintento con 502, documentado.
+  - QA nuevo: `scripts/qa-barrios-herramientas.mjs`, en escritorio y móvil.
 - **Pendientes:**
-  - RENABAP (reintentar);
-  - cartografía municipal de Río Grande y Tolhuin, si la publican;
-  - ruido previo del armado general en consultas con lugar.
-- **Próximo paso:** con autorización, PR contra `main`, QA aislada en Cloudflare y publicación.
+  - RENABAP (servidor de origen caído);
+  - cartografía municipal de Río Grande y Tolhuin, si la publican.
+- **Próximo paso:** PR contra `main`, QA aislada en Cloudflare y publicación (autorizada por el propietario si todo da bien).
 
 ## Publicación de población y condiciones de vida por radio (01/12/2026) — **en producción**
 - **Autorización:** el propietario pidió dos ajustes previos: reconocer «casillas» y «ranchos», e identificar los agregados de ciudad que incluyen radios mixtos. Autorizó PR, validación aislada, fusión y despliegue si todo daba bien.

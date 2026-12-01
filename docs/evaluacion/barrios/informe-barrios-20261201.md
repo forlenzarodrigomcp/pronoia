@@ -59,6 +59,23 @@ Se evaluaron 10 consultas inéditas sobre paquetes reales en Chromium; el detall
 
 El banco de población anterior no tiene regresiones. P8, la desocupación en Chacra XIII, ahora ofrece la ficha del barrio con su área de referencia en lugar de nada.
 
+## Ajustes previos a la publicación (pedido del propietario)
+
+- **Actividades y Creador:**
+  - Cuando el relato o el material nombra un barrio o sector, su ficha se ofrece sin marcar entre los antecedentes opcionales, en Actividades con «generar» y en el Creador con «Incorporar datos».
+  - No entra a la consigna salvo que el usuario la elija.
+  - Actividades conserva el barrio en el tema de búsqueda, igual que las ciudades.
+- **Advertencia metodológica única:** una sola frase, definida una vez, en la ficha de la pestaña, la nota del mapa y la ficha que reciben el Asistente, Actividades y el Creador.
+- **Sin antecedentes electorales en consultas sociodemográficas:**
+  - En consultas sobre censo, población, vivienda, barrios o sectores sin intención electoral, se excluyen las páginas y fichas electorales.
+  - Se incluye el historial electoral, que se colaba antes, por ejemplo en la consulta por «Margen Sur».
+  - Las consultas electorales no cambian y no reciben datos censales.
+- **Consulta sin códigos:**
+  - Cada radio de la ficha tiene un botón «Ver radio» que abre el mapa en ese radio.
+  - El área de referencia indica dónde consultarla por nombre.
+  - El Asistente reconoce los nombres.
+- **RENABAP:** el último reintento volvió a dar 502; queda documentado y pendiente.
+
 ## Verificaciones
 
 - **Suite Node:** 120/120, con 3 pruebas nuevas en `tests/barrios-radios.test.mjs`. Cubren:
@@ -68,5 +85,9 @@ El banco de población anterior no tiene regresiones. P8, la desocupación en Ch
   - que cada radio pertenezca a la ciudad del barrio;
   - el reconocimiento de nombres y los bloqueos electorales;
   - la pestaña, la CSP y la validación.
+- **QA de las tres herramientas en escritorio y móvil** (`scripts/qa-barrios-herramientas.mjs`):
+  - Asistente: «Margen Sur» sin antecedentes electorales; la consulta electoral no recibe datos censales.
+  - Actividades y Creador ofrecen la ficha sin marcar y con la misma advertencia.
+  - El botón «Ver radio» abre el radio en el mapa desde el nombre del barrio.
 - **QA en Chromium, escritorio y móvil:** `qa-demographic-browser.mjs` (equivalencia, barrio municipal en el mapa, sector sin delimitación, Asistente y separación de la pestaña electoral) y `qa-knowledge-browser.mjs` (28 rutas, CSP y sin desbordes).
-- **Observación previa, no corregida:** para algunas consultas con lugar, el armado general también ofrece antecedentes municipales de otros temas, por ejemplo electorales por municipio para «Margen Sur». Son ítems separados que no se cruzan con los datos censales.
+- **Observación previa, corregida antes de publicar:** el historial electoral se colaba en consultas sociodemográficas con lugar.
