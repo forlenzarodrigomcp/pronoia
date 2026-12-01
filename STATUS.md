@@ -1,6 +1,38 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026 (barrios y sectores: PR #79 publicado y revertido por una falla; corrección en curso; producción en la versión 330534bd). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+Actualizado: 01/12/2026 (barrios y sectores, en producción como versión 3156a72c). Registro de continuidad; comprobar el HEAD y Cloudflare al retomar. No confundir trabajo desarrollado, fusionado y publicado.
+
+## Publicación de barrios y sectores (01/12/2026) — **en producción**
+- **Autorización:** el propietario pidió, antes de publicar:
+  - barrios en Actividades y el Creador;
+  - advertencias metodológicas comunes;
+  - ningún antecedente electoral en consultas sociodemográficas;
+  - un reintento de RENABAP;
+  - acceso a los barrios sin códigos.
+
+  Autorizó PR, validación aislada, fusión y publicación si todo daba bien.
+- **PR #79** (`5887d07`): publicado como `ea01d294` y revertido por la falla descrita abajo.
+- **PR #80** (corrección, `424043b`, merge de `45efd13`):
+  - QA aislada: rama `qa-barrios-fix` (`a2a02bd`), build `e88178cc-dec9-4dd7-b189-0ed6d6f93686`, 121/122 (solo la guardia).
+  - Producción: build `d4424cd5-140f-4053-8a55-7c99baf1c3fa`, 121/121.
+  - Versión activa al 100%: **`3156a72c-ae9d-499f-b640-a32f8065bb52`** (despliegue `ab054bec`, 06:49 UTC).
+- **Verificación sobre el sitio público:**
+  - Acceso sin clave: inicio 200, inexistente 404, `noindex`.
+  - Chromium en escritorio y móvil, sin errores de página ni desbordes. **Barrios, 11 controles:**
+    - ficha parcial de Chacra XIII con área de referencia y advertencia;
+    - «Ver radio» sin códigos;
+    - equivalencia de CGT 2 con datos;
+    - contorno municipal de Valle de Andorra en el mapa;
+    - «Margen Sur» sin antecedentes electorales;
+    - votos sin datos censales;
+    - la ciudad de Río Grande como en la etapa anterior;
+    - ficha del barrio sin marcar en Actividades y el Creador;
+    - pestaña electoral sin barrios.
+  - **Etapa anterior (población por radio), 17 controles:** sin regresiones.
+- **Ramas de QA que no se fusionan:** `qa-barrios` y `qa-barrios-fix`. El entorno no permite borrarlas.
+- **Pendientes:**
+  - RENABAP (502 en todos los intentos);
+  - cartografía municipal de Río Grande y Tolhuin.
 
 ## Incidente y corrección de la publicación de barrios (01/12/2026)
 - **Publicación:** PR #79 fusionado en `main` como `5887d07`.
