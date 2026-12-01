@@ -78,6 +78,16 @@ test('Barrios: reconocimiento de nombres, datos solo con equivalencia justificad
   assert.ok(d.datos && d.referencia && d.mapa);
 });
 
+test('Barrios: las funciones incrustadas funcionan también empaquetadas (esbuild agrega __name)', () => {
+  assert.match(censusScript, /^\(\(\)=>\{\n\/\/[^\n]*\nconst __name=f=>f;\n/);
+  // Simula el empaquetado: cada función incrustada recibe llamadas a __name, como en el Worker publicado.
+  const bundled = censusScript.replace(/function (\w+)\(([^)]*)\)\{/g, (m, name) => m + '__name(' + name + ',"' + name + '");');
+  assert.ok(bundled.split('__name(').length > 5);
+  const nodes = {}; const el = () => ({ append() {}, replaceChildren() {}, setAttribute() {}, addEventListener() {}, querySelectorAll: () => [], querySelector: () => null, dataset: {}, style: {}, classList: { toggle() {} }, children: [], options: [], selectedOptions: [], textContent: '', value: '' });
+  const document = { getElementById: id => nodes[id] || null, createElement: el, createElementNS: el, createTextNode: el };
+  assert.doesNotThrow(() => new Function('document', bundled)(document));
+});
+
 test('Barrios: ensamblaje de la pestaña, CSP y validación del cruce', async () => {
   const html = read('index.html').toString('utf8');
   const page = renderCensusHtml(html, base, { groups: [] }, extra, crosswalk);
