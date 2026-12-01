@@ -27,7 +27,7 @@ try{
   await page.locator('#research-question').fill('Necesidades básicas insatisfechas en el barrio Chacra XIII según el censo');
   await page.locator('#research-find').click();
   let p=await packet();
-  assert.ok(has(p,[3,9,10,11]),'Asistente sin apartados comunes');assert.ok(lacks(p,[4,5,6,7,8]),'Asistente con apartados de producto');
+  assert.ok(lacks(p,common),'Asistente contiene instrucciones de escritura');assert.ok(lacks(p,[4,5,6,7,8]),'Asistente con apartados de producto');
   assert.match(p,/neutralidad factual/);
   assert.match(p,/posiciones institucionales atribuidas/);
   assert.doesNotMatch(p,/Antes de redactar, definí para vos|Resolvé la idea central|el cierre serviría igual/);
@@ -36,7 +36,7 @@ try{
   await barrio.locator('input[type=checkbox]').check();
   p=await packet();
   assert.match(p,/Chacra XIII · Río Grande[\s\S]*Coincidencia parcial[\s\S]*Área censal de referencia/);assert.ok(p.includes(metodo));
-  assert.ok(has(p,[3,9,10,11]));
+  assert.ok(lacks(p,common));
   // Actividades: ficha con 5, 4 y 7 más los comunes; panorama del núcleo; barrio elegido entre los antecedentes.
   await go('actividades');
   await page.locator('#act-description').fill('Reunión con vecinos del barrio Chacra XIII de Río Grande por problemas de cloacas y hacinamiento.');

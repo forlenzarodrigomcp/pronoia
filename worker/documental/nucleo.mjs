@@ -15,7 +15,7 @@ import { editorialV12Source } from '../generado/fuentes-incrustadas.mjs';
 export const nucleo = String.raw`
 const buildEditorial=${editorialV12Source};
 const coreEditorial=buildEditorial();
-const analysisEditorial=buildEditorial(true);
+
 const coreData=(()=>{try{return JSON.parse(document.getElementById('pronoia-nucleo').textContent);}catch{return null;}})();
 const coreNormal=s=>' '+String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9.]+/g,' ')+' ';
 // Coincidencia por comienzo de palabra: «escuel» reconoce escuela y escuelas.
@@ -114,7 +114,7 @@ const coreBaseHeading='CONOCIMIENTO DE BASE DE PRONOIA (panorama general: punto 
 function corePacket(question,base,specific){
  const guide='Mantené neutralidad factual. Diferenciá hechos, interpretaciones y posiciones institucionales atribuidas. Respondé como un analista que conoce bien Tierra del Fuego. Si la pregunta es puntual, contestala directo; si es amplia, ofrecé un panorama jerarquizado, con lo principal primero y el detalle solo si suma. Interpretá y sintetizá con tus palabras: los datos sostienen las ideas, no hace falta enumerarlos.';
  const empty=!base.length&&!specific.length?'\n\nPRONOIA no tiene un panorama cargado para esta pregunta: respondé con tu conocimiento y fuentes oficiales, y aclará lo que no puedas verificar.':'';
- return 'PREGUNTA\n'+question+'\n\nCÓMO RESPONDER\n'+guide+'\n'+analysisEditorial.common+'\n'+coreCriteria+coreBlock(coreBaseHeading,base)+coreSources(specific)+empty;
+ return 'PREGUNTA\n'+question+'\n\nCÓMO RESPONDER\n'+guide+'\n'+coreCriteria+coreBlock(coreBaseHeading,base)+coreSources(specific)+empty;
 }
 if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-find')){
  const row=(item,checked,note)=>{
@@ -171,21 +171,21 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
 // La consulta completa es la predeterminada. La abreviada, opcional, reemplaza los apartados del manual
 // por una referencia, para quien ya cargó el manual en su propia cuenta de IA. No se envía nada a terceros.
 const coreManual=(()=>{
- const texts=[coreEditorial.common,analysisEditorial.common,...Object.values(coreEditorial.formats),coreEditorial.activity];
+ const texts=[coreEditorial.common,coreEditorial.principles,...Object.values(coreEditorial.formats),coreEditorial.activity];
  const blocks=new Map();
  for(const text of texts)for(const part of String(text).split(/\n\n(?=## )/))if(/^## /.test(part)&&!blocks.has(part))blocks.set(part,part.match(/^## (\d+)\./)?.[1]||'principios');
  const order=k=>k==='principios'?99:Number(k);
- const manual=[...blocks].filter(([part])=>!analysisEditorial.common.includes(part)||coreEditorial.common.includes(part))
+ const manual=[...blocks]
   .sort((a,b)=>order(a[1])-order(b[1]));
- const text='PRONOIA · MANUAL EDITORIAL v1.2\nInstrucciones permanentes para las consultas abreviadas de PRONOIA. Aplicalas cuando una consulta lo indique.\n\n'+manual.map(([part])=>part).join('\n\n');
+ const text='PRONOIA · MANUAL EDITORIAL v1.2 (revisión voz y actividad, 01/12)\nInstrucciones permanentes para las consultas abreviadas de PRONOIA. Aplicalas cuando una consulta lo indique.\n\n'+manual.map(([part])=>part).join('\n\n');
  function abbreviate(packet){
   let out=String(packet||'');const used=new Set();
   for(const [part,label] of [...blocks].sort((a,b)=>b[0].length-a[0].length)){
-   if(out.includes(part)){out=out.split(part).join('\u0000');used.add(label);}
+   if(out.includes(part)){out=out.replace(part,'\u0000');used.add(label);}
   }
   if(!used.size)return out;
   const labels=[...used].sort((a,b)=>order(a)-order(b)).map(l=>l==='principios'?'principios rectores':l);
-  const reference='MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1.2 que cargaste en tu IA (apartados '+labels.join(', ')+'). Si no lo tenés cargado, pedí la consulta completa.';
+  const reference='MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1.2 revisado el 01/12 (voz y actividad) que cargaste en tu IA (apartados '+labels.join(', ')+'). Si tu copia es anterior, pedí la consulta completa. Conservá la voz, nombrá la actividad cuando corresponda y cerrá con su consecuencia concreta. Separá las salvedades y no des por ocurrida una actividad prevista.';
   return out.replace('\u0000',reference).replace(/\n*\u0000/g,'').replace(/\n{3,}/g,'\n\n');
  }
  return {text,abbreviate};
@@ -199,23 +199,18 @@ const coreFormats=coreEditorial.formats;
 
 // ---------- Preparación de actividades ----------
 const coreActivityTask=[
- coreEditorial.activity,
- 'Prepará una ficha de dos páginas para un dirigente de La Libertad Avanza en Tierra del Fuego sobre la actividad descripta abajo. Si podés generar archivos, entregala en PDF o DOCX; si no, en dos bloques «Página 1» y «Página 2». Hasta 420 palabras, sin portada.',
- '',
+ 'Prepará una ficha de dos páginas para un dirigente de La Libertad Avanza en Tierra del Fuego. Hasta 420 palabras, sin portada. Entregá PDF o DOCX si podés generar archivos; si no, dos bloques.',
  'PÁGINA 1 · INFORMACIÓN',
- 'Qué es la actividad y por qué importa. Después, el contexto del tema y del lugar: lo estructural, los problemas principales y lo que está en juego, con los datos justos para sostenerlo. Lo general va antes que los trámites o programas puntuales.',
- '',
+ 'Presentá actividad, propósito, contexto del lugar y antecedentes pertinentes. Consigná aquí fuentes, períodos y límites.',
+ coreCriteria,
  'PÁGINA 2 · COMUNICACIÓN',
- 'Idea central en una frase. Después, un guion y un copy para redes, en pasado, en primera persona solo con participación confirmada:',
- '- '+coreFormats['Guion de video'],
- '- '+coreFormats['Publicación para redes'],
- 'Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud.',
- 'Si la actividad todavía no ocurrió, indicá una sola vez «Borrador para publicar después de la actividad». Si no consta que el dirigente participó, no digas que estuvo.'
+ 'Una frase con la idea central, un guion y un copy. Escribí para público general, sin segmentación política. Respetá los límites de la IA que recibe el pedido.',
+ coreEditorial.activity, coreEditorial.common, coreFormats['Guion de video'], coreFormats['Publicación para redes']
 ].join('\n');
 function coreActivity(description,extra=[]){
  const cards=coreContext(description,{places:true});
  const parts=[
-  'CRITERIOS\n'+coreEditorial.common+'\n'+coreCriteria+'\nLa descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados.',
+  'La descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados.',
   'ACTIVIDAD (relato del usuario, sin verificar)\n'+description
  ];
  if(cards.length)parts.push(coreBaseHeading+'\n'+cards.map(c=>c.referenceText).join('\n\n'));
@@ -231,11 +226,10 @@ function coreCreatorPrompt(format,material,base=[],specific=[]){
  if(!String(material).trim())return '';
  const lines=[
   coreEditorial.common,
-  coreAttribution,
-  coreFormats[format]||coreFormats.Libre,
-  'Entregá el texto listo para usar. Si algo necesita verificación, anotalo aparte en una línea.'
+  'Escribí para público general, sin segmentación política. Respetá los límites de la IA que recibe el pedido.',
+  coreFormats[format]||coreFormats.Libre
  ];
- const context=base.length||specific.length?coreBlock('CONTEXTO DE PRONOIA (opcional: usá un dato solo si mejora el texto, con su fuente)',base)+coreSources(specific):'';
+ const context=base.length||specific.length?coreBlock('CONTEXTO DE PRONOIA (opcional: usá un dato solo si mejora el texto, sin agregar investigación)',base)+coreSources(specific):'';
  return 'TAREA EDITORIAL · PRONOIA\nFormato: '+format+'\n\nCRITERIOS\n'+lines.join('\n')+'\n\nPEDIDO Y MATERIAL DEL USUARIO\n'+material+context;
 }
 if(typeof window!=='undefined')window.pronoiaCreatorPrompt=coreCreatorPrompt;
