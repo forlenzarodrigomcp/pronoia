@@ -1,6 +1,27 @@
 # PRONOIA — estado operativo
 
-Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare. El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare (la auditoría de producto de esta fecha es documental y no cambia producción). El historial posterior a esta cabecera conserva el estado de cada etapa en su momento; no confundir desarrollo, fusión y publicación.
+
+## Auditoría integral de producto · 01/12/2026 — documental, sin cambios en la aplicación
+
+- **Rama:** `claude/confident-bardeen-1uw1vm`, desde `main` `b0fcde1` (PR #83). No hay PR: la integración en `main` queda **pendiente** y no activa publicación, porque solo agrega documentación.
+- **Entregable:** [docs/auditoria-producto-20261201.md](docs/auditoria-producto-20261201.md). Contiene:
+  - diagnóstico general;
+  - evaluación de las 28 secciones;
+  - arquitectura propuesta;
+  - propuesta visual y funcional;
+  - plan priorizado en fases 0 a 3;
+  - fundamentación.
+- **Método:** Worker real en loopback (`scripts/qa-loopback.mjs`), Chromium en escritorio (1440 px) y móvil (iPhone 13). Se recorrieron todas las secciones y se probaron búsqueda, Asistente, Actividades y Creador. Las salidas a ChatGPT estuvieron bloqueadas: no se evaluaron respuestas de IA. Sin despliegue y sin costos.
+- **Hallazgos principales:**
+  - Preparación de actividades salta al Asistente y sobrescribe su campo de pregunta con la consigna interna;
+  - lo electoral y lo censal aparecen en seis lugares cada uno;
+  - la Base de conocimiento funciona como una definición editorial paralela que no se aplica a las consignas;
+  - hay 38 enlaces de navegación en hasta tres niveles;
+  - hay cifras repetidas y texto interno expuesto;
+  - la página única pesa 6,1 MB.
+- **Producción:** sin cambios; sigue vigente el registro siguiente.
+- **Próximo paso:** que el propietario decida qué fases autorizar. Se recomienda empezar por la Fase 0 (corrección del flujo de Actividades y depuración de navegación y textos).
 
 ## Manual editorial v1.2 · 01/12/2026 — en producción
 
