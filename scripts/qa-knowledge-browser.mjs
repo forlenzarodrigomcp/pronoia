@@ -232,7 +232,7 @@ try {
       assert.equal(await cq('radio').inputValue(),'');
       await cq('neighborhood-ai').click();
       await page.locator('#cuaderno.active').waitFor();
-      assert.match(await readPacket(),/No contiene población/);
+      assert.match(await readPacket(),/Chacra XIII · Río Grande[\s\S]*Relación con el Censo 2022: Coincidencia parcial[\s\S]*Área censal de referencia/);
       await page.locator('#research-map-clear').click();
 
       // Single-input preparation, two-page output contract, essential context, privacy and secondary search.

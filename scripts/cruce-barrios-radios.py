@@ -18,6 +18,7 @@ Criterios (ver docs/fuentes/barrios/README.md):
 import csv
 import hashlib
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -79,7 +80,9 @@ def main(radios_csv):
             clase = 'contenido_en_radio'
         else:
             clase = 'parcial'
-        rounded = [{'radio': h['radio'], 'delBarrio': round(h['delBarrio'], 3), 'delRadio': round(h['delRadio'], 3)} for h in sig]
+        # Se trunca (no se redondea) para que los valores guardados respeten los umbrales de la clasificación.
+        cut = lambda v: math.floor(min(v, 1) * 1000) / 1000
+        rounded = [{'radio': h['radio'], 'delBarrio': cut(h['delBarrio']), 'delRadio': cut(h['delRadio'])} for h in sig]
         return clase, rounded, [h['radio'] for h in inside]
 
     out = []

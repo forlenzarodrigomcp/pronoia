@@ -12,7 +12,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const census=JSON.parse(read('data/censo2022-tdf.json'));
 const barrios=buildBarriosReference(JSON.parse(read('data/barrios_sspe.json')));
 const extra=JSON.parse(read('data/poblacion-radios-2022.json'));
-const html=renderCensusHtml(read('index.html'),census,barrios,extra);
+const crosswalk=JSON.parse(read('data/barrios-radios-2022.json'));
+const html=renderCensusHtml(read('index.html'),census,barrios,extra,crosswalk);
 const server=createServer(async(req,res)=>{
  try{
   const r=await serve(new Request('http://127.0.0.1'+req.url,{method:req.method}),{},html);
@@ -95,7 +96,7 @@ try{
    assert.match(await q('neighborhood-note').innerText(),/no al barrio/);
    await q('neighborhood-ai').click();
    await page.locator('#cuaderno.active').waitFor({state:'visible'});
-   assert.match(await page.locator('#packet').inputValue(),/No contiene población/);
+   assert.match(await page.locator('#packet').inputValue(),/Chacra XIII · Río Grande[\s\S]*Coincidencia parcial[\s\S]*Área censal de referencia/);
    await page.locator('#research-map-clear').click();
    await go('perfil-sociodemografico');
    await q('street-details').locator('summary').click();
@@ -121,8 +122,37 @@ try{
    assert.equal(await q('dept').inputValue(),'C:Tolhuin');
    assert.equal(await q('map').locator('[data-radio]').count(),12);
    await overflow();
+   await go('perfil-sociodemografico');
+   await q('tabs').locator('[data-view="barrios-view"]').click();
+   await q('barrios-view').waitFor({state:'visible'});
+   await q('barrio-city').selectOption('Río Grande');
+   await q('barrio-search').fill('CGT 2');
+   await q('barrio-choice').selectOption('Río Grande|CGT 2');
+   assert.match(await q('barrio-card').innerText(),/Equivalencia[\s\S]*Datos censales del barrio \(equivale a los radios 940080503\)[\s\S]*Hogares con NBI: 17,3 %/);
+   await q('barrio-city').selectOption('Ushuaia');
+   await q('barrio-search').fill('Valle de Andorra');
+   await q('barrio-choice').selectOption({index:1});
+   const andorra=await q('barrio-card').innerText();
+   assert.match(andorra,/Capa municipal de barrios[\s\S]*Coincidencia parcial[\s\S]*Parte del barrio:[\s\S]*Área censal de referencia/);
+   await q('barrio-map').click();
+   await q('map').waitFor({state:'visible'});
+   assert.equal(await q('dept').inputValue(),'C:Ushuaia');
+   assert.ok(await q('map').locator('.census-neighborhood').count()>0);
+   await q('tabs').locator('[data-view="barrios-view"]').click();
+   await q('barrio-city').selectOption('Río Grande');
+   await q('barrio-search').fill('Margen Sur');
+   await q('barrio-choice').selectOption({index:1});
+   assert.match(await q('barrio-card').innerText(),/Sin delimitación utilizable[\s\S]*No tiene polígono/);
+   assert.equal(await q('barrio-map').isDisabled(),true);
+   assert.equal(await q('barrio-card').locator('.census-barrio-data').count(),0);
+   await q('barrio-ai').click();
+   await page.locator('#cuaderno.active').waitFor({state:'visible'});
+   assert.match(await page.locator('#packet').inputValue(),/Margen Sur · Río Grande[\s\S]*Sin delimitación utilizable/);
+   await page.locator('#research-map-clear').click();
+   await overflow();
    await go('geolocalizacion');
    assert.equal(await page.locator('#electoral25').isVisible(),true);
+   assert.equal(await page.locator('#geolocalizacion #census22-barrios-view').count(),0);
    assert.equal(await page.locator('#perfil-sociodemografico').isVisible(),false);
    assert.equal(await page.locator('#geolocalizacion .geo-tabs a[aria-current="page"]').innerText(),'Resultados electorales 2025');
    await page.locator('#geolocalizacion .geo-tabs a[href="#perfil-sociodemografico"]').click();
@@ -133,7 +163,7 @@ try{
    await page.locator('#geolocalizacion.active').waitFor({state:'visible'});
    await overflow();
    assert.equal(errors.length,0,errors.join('\n'));
-   console.log('PASS navegador real '+viewport.width+'×'+viewport.height+' · pestañas, perfil por ciudad, comparación, mapa temático, barrios, calles, IA y geolocalización');
+   console.log('PASS navegador real '+viewport.width+'×'+viewport.height+' · pestañas, perfil por ciudad, comparación, mapa temático, barrios y sectores, calles, IA y geolocalización');
   }finally{await context.close();}
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
