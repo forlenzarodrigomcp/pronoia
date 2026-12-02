@@ -1,5 +1,17 @@
 # PRONOIA — estado operativo
 
+## Ejemplos de formato en las consultas · 01/12/2026
+
+Sobre la rama de reforma editorial transversal (#87), se agrega un bloque de dos ejemplos ficticios por formato, derivado de convenciones formales generales observadas en la revisión del corpus. No son transcripciones ni se incorporan textos políticos o privados. El bloque viaja separado del material y del contexto en Creador (incluido HTML autónomo) y en la página 2 de Actividades; no interviene en Asistente. Se conserva también en consultas abreviadas. El manual explica el alcance. Se agrega una prueba de selección por formato y aislamiento. Verificación puntual en JavaScript del núcleo y del Creador autónomo: ocho combinaciones de formato y superficie, consultas abreviadas, Ficha de actividad, aislamiento del Asistente, formato desconocido, correspondencia de la definición generada y hash CSP. Pendientes suite completa, navegador y evaluación de respuestas reales: no se considera demostrada una mejora editorial. Sin fusión ni despliegue.
+
+## Reforma editorial transversal · 01/12/2026
+
+Rama independiente desde ca2dfec. La PR #86 sigue aparte en borrador. Se estudió localmente el inventario de 58 registros, con 15 entradas de guiones, variantes, otros formatos y material de procedencia incierta. El orden de envío no acredita autoría, aprobación ni publicación. Solo se incorporaron convenciones formales.
+
+El Asistente construye el pedido de investigación con pregunta, evidencia seleccionada, atribuciones y límites. El Creador recibe pedido y material, formato y antecedentes elegidos. Actividades separa respaldo en la primera página y producción de guion y copy en la segunda. La ruta Libre cubre declaraciones, entrevistas y corrección. El HTML autónomo conserva Asistente y Creador; el Worker integra las tres superficies. El manual visible, la descarga TXT, la copia y la referencia abreviada comparten las secciones de la política editorial; el análisis ya es autónomo. La entrega a la cuenta elegida sigue siendo manual.
+
+Verificación local: 136 pruebas aprobadas, página ensamblada, hashes CSP y fuentes incrustadas comprobados. En Edge se verificaron Asistente, Actividades y Creador con selección de antecedentes en escritorio y móvil. [Diez comparaciones de piezas sintéticas](docs/evaluacion/reforma-editorial.md) documentan también los casos donde la alternativa pierde precisión. Pendiente evaluación independiente con modelos externos. Sin fusión ni despliegue. La configuración y el estado actuales de acceso en producción no se comprobaron.
+
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
 
 **Estado de la reestructuración aprobada:**
@@ -650,3 +662,5 @@ Rama independiente `codex/editorial-v11` desde `d76a68c` (main, PR #77). Se revi
 Se recuperó el documento final de la conversación «Comparar guiones actuales habituales». El [manual v1.1](docs/modelo-editorial-v1.1.md) conserva los doce apartados, la tabla de parámetros y los seis principios. Las consultas incorporan literalmente los apartados comunes y los correspondientes al producto. Actividades combina ficha, audiovisual y redes. Libre incluye declaraciones y entrevistas. La prueba de integridad compara cada apartado con el documento y la prueba de paridad controla la copia del HTML autónomo.
 
 Pasaron 119 pruebas automatizadas y se verificaron los apartados completos en las 15 consultas generadas en navegador local para Actividades, guion y redes. La inclusión literal aumenta la extensión de las consultas. La prueba del presupuesto de contexto mide por separado el material, el manual y las instrucciones adicionales. Verificación de respuestas de un modelo externo pendiente.
+
+Revisión de la PR #87: se corrigió una instrucción heredada que obligaba a incorporar posiciones encontradas en antecedentes. El usuario define la voz y la posición; al explicar posiciones de terceros se conserva la atribución. El Creador dejó de recibir la identidad partidaria del entorno como instrucción de escritura. Las diez comparaciones anteriores son ilustrativas; no validan el efecto del sistema. Suite tras la corrección: 136/136.

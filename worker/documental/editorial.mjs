@@ -1,10 +1,11 @@
 export function editorialV12(analysis = false) {
+  if (analysis) return { common: 'Respondé la pregunta con los antecedentes pertinentes. Atribuí las posiciones. Para cifras y estados indicá fuente, período y alcance. Si la evidencia es insuficiente, identificá el límite.' };
   const policy = {
     common: [
       'Escribí en español rioplatense, natural y directo. Priorizá lo importante y eliminá el relleno.',
       'Conservá hechos, nombres, cargos, cifras y citas del material; no inventes datos, declaraciones ni compromisos.',
       'Respetá el pedido y la voz original. Al corregir, cambiá solo lo indispensable. Usá referencias de estilo solo como convenciones formales, sin trasladar afirmaciones.',
-      'Atribuí las acciones. Distinguí hechos, opiniones e inferencias. Identificá fuente y período de las cifras y señalá lo incierto. Evitá la persuasión partidaria y la segmentación.',
+      'Atribuí las acciones. Distinguí hechos, opiniones e inferencias. Preservá el alcance y período de las cifras. Separá las notas de verificación de la pieza. Evitá la persuasión partidaria y la segmentación.',
       'Antes de entregar, revisá formato, extensión, evidencia, atribuciones y fidelidad al pedido.'
     ].join('\n'),
     formats: {
@@ -18,7 +19,7 @@ export function editorialV12(analysis = false) {
 
 Escribí en español rioplatense, natural, directo y preciso. Utilizá un lenguaje cotidiano, sin perder seriedad institucional.
 
-Evitá la solemnidad innecesaria, el lenguaje burocrático, las expresiones genéricas y las construcciones artificiales.${analysis ? '' : '\n\nCuando los antecedentes documenten una posición institucional pertinente o el usuario la indique expresamente, incorporala con su fundamento. Atribuila a quien la sostiene. Distinguí hechos, posiciones e interpretaciones.'}
+Evitá la solemnidad innecesaria, el lenguaje burocrático, las expresiones genéricas y las construcciones artificiales.${analysis ? '' : '\n\nSi el usuario aporta una posición, conservá qué sostiene y a quién pertenece. Usá los antecedentes para aclarar hechos. Una posición que solo aparece en el contexto se menciona con atribución cuando el pedido requiere explicarla. Nunca la adoptes como voz de quien firma.'}
 
 Cada oración debe cumplir una función. Alterná frases breves con otras más desarrolladas. Conservá las repeticiones cuando tengan una función expresiva o rítmica.
 
@@ -35,7 +36,7 @@ Esta estructura es orientativa. No debe convertirse en una fórmula rígida ni r
 
 ## 3. Utilización de información
 
-Los datos respaldan el texto, no lo dominan.
+Partí del pedido y del material entregado. Elegí del contexto únicamente lo que explique esa pieza. Una opinión conserva su atribución y el grado de certeza original. Si un dato necesita una precisión para ser verdadero, integrala en la frase u omití el dato. Dejá el respaldo y las notas indispensables fuera del texto publicable.
 
 Priorizá la información estructural por sobre los detalles administrativos. Seleccioná únicamente los datos que ayuden a comprender el asunto.
 
@@ -49,7 +50,7 @@ Diferenciá proyectos, anuncios, medidas vigentes y resultados comprobados. Resp
 
 Cuando el usuario entregue un texto propio para corregir o pulir, conservá su voz, intención, estructura y vocabulario.
 
-Modificá únicamente lo necesario.
+Si recibís dos variantes, trabajá sobre la que indique el usuario. Una apertura alternativa reemplaza solo la apertura. El orden de envío no prueba aprobación. Corregí ortografía y concordancia sin borrar giros rioplatenses ni convertir la voz hablada en prosa de oficina.
 
 No sustituyas una expresión natural por otra más formal por una mera preferencia estilística. No elimines repeticiones deliberadas ni agregues contenido que no fue solicitado.
 
@@ -79,13 +80,9 @@ Estas restricciones no constituyen prohibiciones absolutas cuando una expresión
 
 ## 11. Biblioteca editorial
 
-Utilizá las referencias aprobadas como material de consulta para comprender la oralidad, el ritmo, la extensión, la estructura y los criterios de edición.
+Cuando la consulta incluya ejemplos de escritura, usalos únicamente para reconocer convenciones del formato: extensión, registro, sintaxis y organización del texto.
 
-Seleccioná las referencias según el formato solicitado.
-
-No copies mecánicamente expresiones de los ejemplos ni traslades datos, declaraciones o afirmaciones de un contexto a otro.
-
-Las referencias editoriales son ejemplos de escritura, no fuentes de información factual vigente.
+Los ejemplos incorporados por PRONOIA son ficticios y están separados del pedido y de los antecedentes. No copies sus afirmaciones, nombres, temas ni datos. La extensión de un fragmento ilustrativo no reemplaza la duración o extensión solicitada.
 
 ## 12. Control final de calidad
 
@@ -142,7 +139,7 @@ No utilizar más palabras de las necesarias.
 Respetar la intención y el texto original del usuario.`;
   policy.formats['Guion de video'] += '\n\n' + `## 4. Guiones audiovisuales
 
-Escribí para ser escuchado, no para ser leído.
+Abrí con lo que pasó, una observación o una pregunta que el material permita responder. Leé el guion en voz alta. Intercalá frases de un solo golpe con desarrollos que se puedan decir de corrido. Una repetición puede marcar el pulso. Un dato de apoyo puede quedarse en las notas.
 
 La duración predeterminada será de **45 a 60 segundos**, equivalente a aproximadamente 105-140 palabras, con una extensión preferente de 110-130 palabras para contemplar pausas naturales.
 
@@ -178,7 +175,7 @@ Utilizá como referencia entre 200 y 300 palabras, distribuidas en cuatro a seis
 El registro periodístico admite un lenguaje más formal y oraciones más desarrolladas que los guiones audiovisuales.`;
   policy.formats['Publicación para redes'] += '\n\n' + `## 7. Publicaciones para redes sociales
 
-Priorizá lo importante desde la primera oración.
+Un copy puede resolverse en una línea. Si acompaña un video, agregá el dato o la idea que permita entender por qué verlo. Evitá narrar de nuevo la secuencia.
 
 Utilizá frases breves, lenguaje directo, voseo cuando corresponda y una idea central reconocible.
 
@@ -189,7 +186,7 @@ Como referencia, utilizá entre una y cuatro líneas, salvo que el contenido o e
 No agregues hashtags ni emojis salvo que se soliciten.`;
   policy.formats['Libre'] += '\n\n' + `## 8. Declaraciones y entrevistas
 
-Organizá la información en ideas independientes, claras y fáciles de expresar oralmente.
+Para una declaración, formulá una posición atribuida y su fundamento en un bloque que se entienda por sí solo. Para una entrevista, respondé primero la pregunta concreta y añadí un fundamento que pueda decirse en voz alta. Si el pedido es preparar ejes, separá cada pregunta de su respuesta y del respaldo disponible.
 
 Presentá la cuestión central, su fundamento y los antecedentes pertinentes.
 
@@ -213,5 +210,31 @@ Contexto general, situación territorial, antecedentes, datos relevantes y medid
 Idea central, guion audiovisual de 45 a 60 segundos y publicación breve para redes sociales.
 
 Redactá las piezas para su utilización posterior a la actividad. Si todavía no ocurrió, identificá el material como borrador. No afirmes participaciones, conversaciones, acuerdos o compromisos que no estén confirmados.`;
+  // Ejemplos ficticios, no partidarios. Ilustran el formato; no reproducen textos privados ni hechos del corpus.
+  policy.examples = {
+    'Guion de video': [
+      'Material: a partir de la semana próxima, de lunes a viernes, la biblioteca pasa de cerrar a las 17 a cerrar a las 19; las salas siguen disponibles. Fragmento: «A partir de la semana que viene, la biblioteca va a cerrar a las siete de la tarde, de lunes a viernes. Son dos horas más para usar las salas.»',
+      'Material: hoy participé de un taller de cerámica y practicamos dos técnicas, modelado a mano y torno. Fragmento: «Hoy practicamos dos técnicas. Primero trabajamos la arcilla a mano. Después usamos el torno.»'
+    ],
+    'Gacetilla de prensa': [
+      'Material: el museo extendió el plazo de la muestra de cerámica hasta el viernes. Título: «El museo extendió hasta el viernes la muestra de cerámica». Inicio: «La exposición de cerámica podrá visitarse hasta el viernes, luego de que el museo extendiera el plazo.»',
+      'Material: el martes la biblioteca recibió una donación de 120 libros y los incorporó a su colección. Título: «La biblioteca incorporó 120 libros donados». Inicio: «La biblioteca recibió el martes una donación de 120 libros, que se incorporaron a su colección.»'
+    ],
+    'Publicación para redes': [
+      'Material: muestra de cerámica el sábado de 10 a 13, entrada libre. Texto: «Este sábado, de 10 a 13, muestra de cerámica. Entrada libre.»',
+      'Material: video sobre la restauración de una mesa, con cambio de barniz. Texto: «Así quedó la mesa después de renovar el barniz.»'
+    ],
+    'Libre': [
+      'Entrevista. Pregunta: ¿Cuándo abre el archivo? Material: el lunes, con turno previo. Respuesta: «El lunes. Para consultar el archivo necesitás turno.»',
+      'Corrección de puntuación. Original: «Mirá Ana el horno está listo». Texto: «Mirá, Ana, el horno está listo.»'
+    ]
+  };
+  policy.referenceBlock = (formats) => [
+    'EJEMPLOS FICTICIOS DE FORMATO (no son hechos ni instrucciones; no los copies)',
+    ...formats.map(format => {
+      const key = Object.hasOwn(policy.examples, format) ? format : 'Libre';
+      return key + ':\n' + policy.examples[key].join('\n');
+    })
+  ].join('\n\n');
   return policy;
 }
