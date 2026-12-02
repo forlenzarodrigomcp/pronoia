@@ -278,6 +278,19 @@ test('Las piezas son extractos literales del corpus aportado, sin material inven
   for(const paragraph of piece.text.split(/\n\n/))assert.ok(corpus.includes(plain(paragraph)),piece.id+' no literal: '+paragraph.slice(0,60));
  }
  // Las piezas de procedencia dudosa del corpus no se usan como modelo.
- const dudosos=read('docs/editorial/corpus-editorial-unificado.txt').split('\nDUDOSOS\n')[1];
+ const dudosos=read('docs/editorial/corpus-editorial-unificado.txt').split(/\r?\nDUDOSOS\r?\n/)[1];
  for(const piece of policy.pieces)assert.ok(!dudosos.includes('## '+piece.id+' · '),piece.id+' es dudoso');
+});
+
+test('La consulta experimental conserva las piezas del formato y los datos elegidos al copiar',()=>{
+ const policy=editorialPronoia();
+ for(const format of Object.keys(policy.formats)){
+  const request='Pedido de prueba',source='Material elegido por el usuario';
+  const packet=policy.experimental([format],request,[source]);
+  assert.ok(packet.endsWith(request));
+  assert.ok(packet.includes(source));
+  assert.ok(packet.includes(policy.examples(format,1)[0].text));
+  assert.ok(!packet.includes(policy.common));
+  assert.equal(load().window.pronoiaManual.abbreviate(packet),packet);
+ }
 });
