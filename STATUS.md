@@ -1,5 +1,13 @@
 # PRONOIA — estado operativo
 
+## Modalidad experimental de redacción · 02/12/2026
+
+[PR #91 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/91), abierto contra main. Commit de implementación 1571b75. Suite local: 138 pruebas aprobadas.
+
+Implementación en la rama codex/modalidad-redaccion-experimental, creada desde main en d3d99e7. Redacción experimental aparece primero y se selecciona al iniciar sin preferencia guardada. Una elección manual, incluida Redacción estándar, se conserva al recargar. El Creador y Actividades muestran una sugerencia opcional debajo de la descripción. El selector guarda la elección en este navegador y la aplica a la próxima consulta. En el Asistente, «Investigación» mantiene el recorrido documental y elegir un formato prepara una pieza. Actividades mantiene el respaldo documental de la primera página.
+
+La modalidad experimental reúne una consigna breve, piezas existentes del formato, el material elegido y el pedido. Admite una aclaración final sobre duración o enfoque. QA local en Edge a 390 y 1366 píxeles: comparación literal de los tres prompts estándar con la página compilada de main, copia del experimental en las tres herramientas, formatos del Creador, recarga, vuelta al estándar e investigación con el experimental activo. Evaluación de calidad a cargo del equipo en ChatGPT. Sin fusión ni despliegue.
+
 ## Publicación de la reforma editorial v2 · 02/12/2026
 
 - **Autorización:** el propietario autorizó el despliegue.

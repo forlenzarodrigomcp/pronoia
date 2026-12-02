@@ -154,7 +154,9 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
   const selected=researchMatches.filter(r=>researchSelected.has(r)).map(resolveAssistantItem).filter(Boolean);
   const explicit=typeof mapResearchContext!=='undefined'?mapResearchContext:null;
   byId('research-count').textContent=selected.length+' de '+researchMatches.length+' incluidos';
-  if(explicit?.sourceId==='actividades-locales'){
+  if(typeof assistantWritingFormat==='function'&&assistantWritingFormat()){
+   packet.value=coreEditorial.experimental([assistantWritingFormat()],preparedQuestion,selected.map(coreReference));
+  }else if(explicit?.sourceId==='actividades-locales'){
    packet.value=preparedQuestion+'\n\n'+explicit.referenceText;
   }else{
    packet.value=corePacket(preparedQuestion,selected.filter(r=>r.sourceId==='nucleo-pronoia'),selected.filter(r=>r.sourceId!=='nucleo-pronoia'));
@@ -213,7 +215,10 @@ function coreActivity(description,extra=[]){
  if(extra.length)parts.push('ANTECEDENTES ESPECÍFICOS ELEGIDOS POR EL USUARIO\n'+extra.join('\n\n---\n\n'));
  parts.push('ACTIVIDAD (relato del usuario: lo que opinan los participantes es lo que dijeron, no un hecho comprobado)\n'+description);
  const body='Descripción aportada por el usuario (relato sin verificar):\n'+description;
- return {question:coreActivityTask,context:{cards},body,referenceText:parts.join('\n\n')};
+ const question=typeof experimentalWriting==='function'&&experimentalWriting()
+  ? 'Prepará una ficha de dos páginas en PDF o DOCX, o en dos bloques. Página 1: explicá la actividad con datos, fuentes y períodos. Página 2: prepará el guion y la publicación para redes. Respetá si la actividad está prevista o realizada.'+'\n\n'+coreEditorial.experimental(['Guion de video','Publicación para redes'],'Prepará las piezas con el relato que figura al final.')
+  : coreActivityTask;
+ return {question,context:{cards},body,referenceText:parts.join('\n\n')};
 }
 if(typeof window!=='undefined')window.pronoiaActivityContext=coreActivity;
 
@@ -222,6 +227,7 @@ if(typeof window!=='undefined')window.pronoiaActivityContext=coreActivity;
 function coreCreatorPrompt(format,material,base=[],specific=[],options={}){
  if(!String(material).trim())return '';
  const key=Object.hasOwn(coreFormats,format)?format:'Libre';
+ if(typeof experimentalWriting==='function'&&experimentalWriting())return coreEditorial.experimental([key],material,[...base,...specific].map(coreReference));
  const context=base.length||specific.length?'\n\nDATOS DE PRONOIA (para consultar: usá un dato solo si fortalece la pieza, y sin citar fuentes dentro de ella)'+coreBlock('',base).replace(/^\n\n\n/,'\n')+coreSources(specific):'';
  return 'Necesito '+coreFormatAsk[key]+' para un dirigente de La Libertad Avanza en Tierra del Fuego. Primero te cuento cómo trabajamos; el pedido está al final.\n\n'+
   coreEditorial.common+'\n\n'+coreFormats[key]+'\n\n'+coreEditorial.referenceBlock([key],options)+context+'\n\nPEDIDO\n'+String(material).trim();

@@ -130,5 +130,17 @@ Página 2 · Para publicar después. Idea central en una frase, un guion de vide
     return '## Piezas del equipo: ' + title + '\n\nSon trabajos reales del equipo sobre otros temas. Escuchá en ellos la voz, el largo y el ritmo; no copies sus temas, datos ni frases.\n\n' +
       policy.examples(key, options.limit, options.exclude).map(pieceText).join('\n\n');
   }).join('\n\n');
+  policy.experimental = (formats, request, sources = []) => {
+    const examples = formats.flatMap(format => policy.examples(format, 3));
+    return [
+      'Redactá en español rioplatense para el equipo de La Libertad Avanza en Tierra del Fuego. Seguí el pedido y tomá la voz de los ejemplos, sin trasladar sus hechos ni copiar sus frases.',
+      'Conservá las atribuciones, fuentes, fechas y alcance. Distinguí propuestas, anuncios y resultados. No inventes hechos, citas ni compromisos. Señalá aparte lo que requiera verificación. No adaptes mensajes a perfiles de votantes.',
+      'Entregá la pieza. Si ayuda, agregá al final una aclaración breve sobre duración o enfoque.',
+      'Formato: ' + formats.join(' y '),
+      'Ejemplos del equipo\n' + examples.map(pieceText).join('\n\n'),
+      sources.length && 'Material de consulta\n' + sources.join('\n\n'),
+      'Pedido\n' + request.trim()
+    ].filter(Boolean).join('\n\n');
+  };
   return policy;
 }
