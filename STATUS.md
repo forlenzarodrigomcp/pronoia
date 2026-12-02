@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Ayudas para escribir pedidos de IA · 02/12/2026
+
+PR #95 · ux/guia-pedidos-ia. La revisión 9764129 sobre 498a8a0 reemplaza las ayudas permanentes por una orientación en cada campo vacío y «Cómo escribirlo» junto a la etiqueta. La explicación y el ejemplo se despliegan a pedido. Se conservan los prompts. QA local: compilación correcta, 140/140 pruebas y seis recorridos en Edge a 390 y 1366 píxeles. Se verificaron las capturas, la apertura táctil y por teclado, el cierre y la conservación del borrador. Pendiente de revisión del usuario antes de fusionar o desplegar.
+
 ## Actividades · publicación posterior · 02/12/2026
 
 Desde main en 39e2dd3, ambas modalidades piden guion y copy en pasado aunque el pedido esté en futuro. Para actividades pendientes, el aviso de borrador va fuera de las piezas. El prompt prohíbe inventar conversaciones, testimonios, acuerdos y resultados.
