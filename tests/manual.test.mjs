@@ -7,15 +7,19 @@ import { manualSections, manualMarkup, manualScript, renderManual, LEGACY_KEYS }
 import { serve } from '../worker/serve.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
-test('Manual editorial: documento de consulta con los doce apartados aprobados, de la misma definición', () => {
-  const doc = read('docs/modelo-editorial-v1.3.md').replaceAll('\r\n', '\n');
-  const approved = Array.from(doc.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm), m => m[1].trim());
+test('Manual editorial: documento de consulta con los apartados de la definición única, en orden', () => {
+  const doc = read('docs/modelo-editorial-v2.md').replaceAll('\r\n', '\n');
   const sections = manualSections();
-  assert.deepEqual(sections.filter(s => /^## \d+\./.test(s)), approved);
-  assert.match(sections.at(-1), /^## 06/);
+  let last = -1;
+  for (const section of sections) { const i = doc.indexOf(section); assert.ok(i > last, section.split('\n')[0]); last = i; }
+  const titles = sections.map(s => s.split('\n')[0]);
+  assert.deepEqual(titles.slice(0, 5), ['## Quién escribe', '## Cómo se piensa una pieza', '## Cómo suena', '## Lo que no se negocia', '## Entrega']);
+  assert.ok(titles.includes('## Ficha de actividad') && titles.includes('## Piezas del equipo: guion de video'));
+  assert.equal(titles.at(-1), '## Cómo responder');
   const html = manualMarkup();
-  assert.equal((html.match(/<h2 id="manual-\d+">/g) || []).length, 12);
-  assert.match(html, /<h2 id="manual-principios-rectores-de-pronoia">/);
+  assert.equal((html.match(/<h2 id="manual-[a-z0-9-]+">/g) || []).length, sections.length);
+  assert.equal((html.match(/data-manual-target=/g) || []).length, sections.length);
+  assert.match(html, /<h2 id="manual-quien-escribe">/);
   assert.match(html, /data-handoff-manual/);
   // Es de lectura: sin editor de pautas ni campos de edición.
   assert.doesNotMatch(html, /<textarea|contenteditable|kc-/);

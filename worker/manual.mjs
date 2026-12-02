@@ -2,22 +2,20 @@
 // Una sola definición: el texto se arma con los mismos apartados de editorialV12 que viajan en las consultas.
 // Reemplaza a la Base de conocimiento, cuyo editor de pautas se archivó en docs/historial/base-conocimiento-20261201/.
 // Incluye el panel de datos que versiones anteriores dejaron en el navegador, para exportarlos antes de borrarlos.
-import { editorialV12 } from './documental/editorial.mjs';
+import { editorialPronoia } from './documental/editorial.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/«([^»]+)»/g, '«$1»');
+const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Apartados del manual en orden: 1 a 12 y principios rectores (sin la variante de análisis).
+// Apartados del manual en el orden de la definición: voz, formatos, ficha, piezas del equipo y análisis.
+// Son exactamente los bloques que viajan en las consultas (ver coreManual en documental/nucleo.mjs).
 export function manualSections() {
-  const policy = editorialV12();
-  const texts = [policy.common, ...Object.values(policy.formats), policy.activity];
+  const policy = editorialPronoia(), analysis = editorialPronoia(true);
+  const texts = [policy.common, ...Object.values(policy.formats), policy.activity, policy.referenceBlock(Object.keys(policy.formats)), analysis.common];
   const blocks = [];
-  for (const text of texts) for (const part of String(text).split(/\n\n(?=## )/)) {
-    if (!/^## /.test(part) || blocks.some(b => b.text === part)) continue;
-    const number = part.match(/^## (\d+)\./)?.[1];
-    blocks.push({ text: part, order: number ? Number(number) : 99 + blocks.length });
-  }
-  return blocks.sort((a, b) => a.order - b.order).map(b => b.text);
+  for (const text of texts) for (const part of String(text).split(/\n\n(?=## )/)) if (/^## /.test(part) && !blocks.includes(part)) blocks.push(part);
+  return blocks;
 }
 
 // Conversión mínima del formato del manual (títulos, párrafos, listas y negritas) a HTML estático.
@@ -27,8 +25,7 @@ function toHtml(markdown) {
     const lines = block.split('\n');
     if (/^## /.test(lines[0])) {
       const title = lines.shift().slice(3);
-      const id = 'manual-' + (title.match(/^(\d+)\./)?.[1] || title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
-      out.push(/^\d{2}$/.test(title) ? '<h4>' + esc(title) + '</h4>' : '<h2 id="' + id + '">' + esc(title) + '</h2>');
+      out.push('<h2 id="manual-' + slug(title) + '">' + esc(title) + '</h2>');
       if (!lines.length) continue;
     }
     if (lines.every(l => /^- /.test(l))) out.push('<ul>' + lines.map(l => '<li>' + inline(l.slice(2)) + '</li>').join('') + '</ul>');
@@ -44,11 +41,11 @@ export const LEGACY_KEYS = [
 
 export function manualMarkup() {
   const sections = manualSections();
-  const index = sections.map(s => s.split('\n')[0].slice(3)).filter(t => /^\d+\./.test(t))
-    .map(t => '<a href="#manual" data-manual-target="manual-' + t.match(/^(\d+)/)[1] + '">' + esc(t) + '</a>').join('');
+  const index = sections.map(s => s.split('\n')[0].slice(3))
+    .map(t => '<a href="#manual" data-manual-target="manual-' + slug(t) + '">' + esc(t) + '</a>').join('');
   const legacy = LEGACY_KEYS.map(k => '<div class="manual-legacy-item" data-legacy-key="' + k.key + '" data-legacy-file="' + k.file + '" hidden><p>' + esc(k.label) + '</p><div class="actions"><button type="button" data-legacy-export>Exportar</button><button type="button" class="research-secondary" data-legacy-clear>Borrar de este navegador</button></div></div>').join('');
   return '<section class="page" id="manual"><div class="eyebrow">PREPARAR · MANUAL EDITORIAL</div><h1>Manual editorial</h1>' +
-    '<p class="lead">Voz, fidelidad y formatos de PRONOIA. La Ficha de actividad y el Creador incorporan los apartados correspondientes y referencias originales de formato; el Asistente conserva sus propios criterios de investigación.</p>' +
+    '<p class="lead">Cómo escribimos en PRONOIA: quién habla, cómo se arma y cómo suena una pieza, los formatos y las piezas reales del equipo que sirven de modelo. El Creador y la Ficha de actividad envían estos mismos apartados; el Asistente usa el último, «Cómo responder».</p>' +
     '<div class="manual-tools"><button type="button" data-handoff-manual>Copiar manual para tu IA</button> <button type="button" data-download-manual>Descargar manual (.txt)</button><p class="handoff-note" data-handoff-note role="status"></p>' +
     '<p class="manual-hint">Si lo cargás una vez en las instrucciones permanentes o en un proyecto de tu IA, podés usar la consulta abreviada. La consulta completa sigue siendo la predeterminada.</p></div>' +
     '<nav class="manual-index" aria-label="Apartados del manual">' + index + '</nav>' +
@@ -66,7 +63,7 @@ export const manualScript = String.raw`(()=>{
 document.querySelector("[data-download-manual]")?.addEventListener("click",()=>{
  const text=window.pronoiaManual?.text; if(!text)return;
  const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
- const link=document.createElement("a");link.href=url;link.download="PRONOIA-manual-editorial-v1.3.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const link=document.createElement("a");link.href=url;link.download="PRONOIA-manual-editorial-v2.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 const page=document.getElementById('manual');if(!page)return;
 // La antigua ruta de la Base de conocimiento lleva al manual.
