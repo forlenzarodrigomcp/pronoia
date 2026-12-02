@@ -2,7 +2,7 @@
 
 ## Ayudas para escribir pedidos de IA · 02/12/2026
 
-Rama ux/guia-pedidos-ia desde main f9bce29. Actividades, Creador y Asistente muestran orientación y un ejemplo junto al campo. Las ayudas permanecen visibles al escribir y cada campo las asocia mediante aria-describedby. QA local: 140/140 pruebas, compilación y seis recorridos en Edge a 390 y 1366 píxeles. Pendiente de revisión para producción.
+PR #95 · ux/guia-pedidos-ia. La revisión 9764129 sobre 498a8a0 reemplaza las ayudas permanentes por una orientación en cada campo vacío y «Cómo escribirlo» junto a la etiqueta. La explicación y el ejemplo se despliegan a pedido. Se conservan los prompts. QA local: compilación correcta, 140/140 pruebas y seis recorridos en Edge a 390 y 1366 píxeles. Se verificaron las capturas, la apertura táctil y por teclado, el cierre y la conservación del borrador. Pendiente de revisión del usuario antes de fusionar o desplegar.
 
 ## Actividades · publicación posterior · 02/12/2026
 
