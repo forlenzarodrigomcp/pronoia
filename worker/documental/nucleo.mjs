@@ -177,7 +177,7 @@ const coreManual=(()=>{
  const order=k=>k==='principios'?99:Number(k);
  const manual=[...blocks].filter(([part])=>!analysisEditorial.common.includes(part)||coreEditorial.common.includes(part))
   .sort((a,b)=>order(a[1])-order(b[1]));
- const text='PRONOIA · MANUAL EDITORIAL v1.2\nInstrucciones permanentes para las consultas abreviadas de PRONOIA. Aplicalas cuando una consulta lo indique.\n\n'+manual.map(([part])=>part).join('\n\n');
+ const text='PRONOIA · MANUAL EDITORIAL v1.3\nInstrucciones permanentes para las consultas abreviadas de PRONOIA. Aplicalas cuando una consulta lo indique.\n\n'+manual.map(([part])=>part).join('\n\n');
  function abbreviate(packet){
   let out=String(packet||'');const used=new Set();
   for(const [part,label] of [...blocks].sort((a,b)=>b[0].length-a[0].length)){
@@ -185,7 +185,7 @@ const coreManual=(()=>{
   }
   if(!used.size)return out;
   const labels=[...used].sort((a,b)=>order(a)-order(b)).map(l=>l==='principios'?'principios rectores':l);
-  const reference='MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1.2 que cargaste en tu IA (apartados '+labels.join(', ')+'). Si no lo tenés cargado, pedí la consulta completa.';
+  const reference='MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1.3 que cargaste en tu IA (apartados '+labels.join(', ')+'). Si no lo tenés cargado, pedí la consulta completa.';
   return out.replace('\u0000',reference).replace(/\n*\u0000/g,'').replace(/\n{3,}/g,'\n\n');
  }
  return {text,abbreviate};
@@ -206,7 +206,7 @@ const coreActivityTask=[
  'Qué es la actividad y por qué importa. Después, el contexto del tema y del lugar: lo estructural, los problemas principales y lo que está en juego, con los datos justos para sostenerlo. Lo general va antes que los trámites o programas puntuales.',
  '',
  'PÁGINA 2 · COMUNICACIÓN',
- 'Idea central en una frase. Después, un guion y un copy para redes, en pasado, en primera persona solo con participación confirmada:',
+ 'Idea central en una frase. Después, un guion y un copy para redes, con el tiempo verbal que corresponda a los hechos confirmados y en primera persona solo con participación confirmada:',
  '- '+coreFormats['Guion de video'],
  '- '+coreFormats['Publicación para redes'],
  'Las fuentes y los períodos de los datos van en la página 1; en el guion y en el copy los datos se dicen sin citas ni referencias, con la misma exactitud.',
@@ -215,7 +215,7 @@ const coreActivityTask=[
 function coreActivity(description,extra=[]){
  const cards=coreContext(description,{places:true});
  const parts=[
-  'CRITERIOS\n'+coreEditorial.common+'\n'+coreCriteria+'\nLa descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados.',
+  'CRITERIOS\n'+coreEditorial.common+'\nPÁGINA 1 · RESPALDO DOCUMENTAL\n'+coreCriteria+'\nLa descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados.',
   'ACTIVIDAD (relato del usuario, sin verificar)\n'+description
  ];
  if(cards.length)parts.push(coreBaseHeading+'\n'+cards.map(c=>c.referenceText).join('\n\n'));

@@ -8,7 +8,7 @@ import { serve } from '../worker/serve.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('Manual editorial: documento de consulta con los doce apartados aprobados, de la misma definición', () => {
-  const doc = read('docs/modelo-editorial-v1.2.md').replaceAll('\r\n', '\n');
+  const doc = read('docs/modelo-editorial-v1.3.md').replaceAll('\r\n', '\n');
   const approved = Array.from(doc.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm), m => m[1].trim());
   const sections = manualSections();
   assert.deepEqual(sections.filter(s => /^## \d+\./.test(s)), approved);

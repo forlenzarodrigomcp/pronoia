@@ -1,5 +1,13 @@
 # PRONOIA — estado operativo
 
+## Reforma editorial transversal · 01/12/2026
+
+Rama independiente desde ca2dfec. La PR #86 sigue aparte en borrador. Se estudió localmente el inventario de 58 registros, con 15 entradas de guiones, variantes, otros formatos y material de procedencia incierta. El orden de envío no acredita autoría, aprobación ni publicación. Solo se incorporaron convenciones formales.
+
+El Asistente construye el pedido de investigación con pregunta, evidencia seleccionada, atribuciones y límites. El Creador recibe pedido y material, formato y antecedentes elegidos. Actividades separa respaldo en la primera página y producción de guion y copy en la segunda. La ruta Libre cubre declaraciones, entrevistas y corrección. El HTML autónomo conserva Asistente y Creador; el Worker integra las tres superficies. El manual visible, la descarga TXT, la copia y la referencia abreviada comparten las secciones de la política editorial; el análisis ya es autónomo. La entrega a la cuenta elegida sigue siendo manual.
+
+Verificación local: 136 pruebas aprobadas, página ensamblada, hashes CSP y fuentes incrustadas comprobados. En Edge se verificaron Asistente, Actividades y Creador con selección de antecedentes en escritorio y móvil. [Diez comparaciones de piezas sintéticas](docs/evaluacion/reforma-editorial.md) documentan también los casos donde la alternativa pierde precisión. Pendiente evaluación independiente con modelos externos. Sin fusión ni despliegue. La configuración y el estado actuales de acceso en producción no se comprobaron.
+
 Actualizado: 01/12/2026. Estado vigente verificado en GitHub y Cloudflare.
 
 **Estado de la reestructuración aprobada:**

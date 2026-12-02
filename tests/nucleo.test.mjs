@@ -238,7 +238,7 @@ test('Modelo v1.2 en las rutas de producción y en el HTML autónomo', async()=>
 });
 
 test('Los doce apartados aprobados llegan completos al producto correspondiente',()=>{
- const manual=read('docs/modelo-editorial-v1.2.md').replaceAll('\r\n','\n');
+ const manual=read('docs/modelo-editorial-v1.3.md').replaceAll('\r\n','\n');
  const sections=Array.from(manual.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm),m=>m[1].trim());
  assert.equal(sections.length,12);
  const assistant=pc.packet('Analizá la coyuntura.',[],[]);
@@ -257,7 +257,7 @@ test('Los doce apartados aprobados llegan completos al producto correspondiente'
 test('Manual exportable y consulta abreviada opcional: una sola definición, completa por defecto',()=>{
  const box=load(),manual=box.window.pronoiaManual;
  assert.ok(manual&&typeof manual.abbreviate==='function');
- const doc=read('docs/modelo-editorial-v1.2.md').replaceAll('\r\n','\n');
+ const doc=read('docs/modelo-editorial-v1.3.md').replaceAll('\r\n','\n');
  const sections=Array.from(doc.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm),m=>m[1].trim());
  assert.equal(sections.length,12);
  // El manual que el usuario copia a su IA contiene los doce apartados aprobados, en orden.
@@ -265,10 +265,8 @@ test('Manual exportable y consulta abreviada opcional: una sola definición, com
  for(const section of sections){const i=manual.text.indexOf(section);assert.ok(i>last,section.split('\n')[0]);last=i;}
  // La consulta completa sigue siendo la predeterminada: las funciones de armado no cambian.
  const full=pc.packet('¿Cómo evolucionó el empleo en Río Grande?',[],[]);
- assert.ok(full.includes(sections[0].split('\n')[0]));
  const short=manual.abbreviate(full);
- assert.ok(short.length<full.length*0.6,'la abreviada ahorra al menos 40%');
- assert.match(short,/MANUAL EDITORIAL: aplicá el Manual editorial de PRONOIA v1\.2/);
+ assert.equal(short,full,'El análisis conserva sus criterios de investigación sin depender del manual de escritura');
  assert.match(short,/^PREGUNTA\n¿Cómo evolucionó el empleo en Río Grande\?/);
  assert.match(short,/Mantené neutralidad factual/);
  for(const section of sections)assert.ok(!short.includes(section),'sin '+section.split('\n')[0]);

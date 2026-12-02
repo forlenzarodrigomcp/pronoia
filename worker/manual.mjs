@@ -49,7 +49,7 @@ export function manualMarkup() {
   const legacy = LEGACY_KEYS.map(k => '<div class="manual-legacy-item" data-legacy-key="' + k.key + '" data-legacy-file="' + k.file + '" hidden><p>' + esc(k.label) + '</p><div class="actions"><button type="button" data-legacy-export>Exportar</button><button type="button" class="research-secondary" data-legacy-clear>Borrar de este navegador</button></div></div>').join('');
   return '<section class="page" id="manual"><div class="eyebrow">PREPARAR · MANUAL EDITORIAL</div><h1>Manual editorial</h1>' +
     '<p class="lead">Voz, fidelidad y formatos de PRONOIA. Es la única definición editorial: la Ficha de actividad y el Creador de contenido incorporan los apartados que corresponden a cada formato, y el Asistente, los apartados 1–3 y 9–12.</p>' +
-    '<div class="manual-tools"><button type="button" data-handoff-manual>Copiar manual para tu IA</button><p class="handoff-note" data-handoff-note role="status"></p>' +
+    '<div class="manual-tools"><button type="button" data-handoff-manual>Copiar manual para tu IA</button> <button type="button" data-download-manual>Descargar manual (.txt)</button><p class="handoff-note" data-handoff-note role="status"></p>' +
     '<p class="manual-hint">Si lo cargás una vez en las instrucciones permanentes o en un proyecto de tu IA, podés usar la consulta abreviada. La consulta completa sigue siendo la predeterminada.</p></div>' +
     '<nav class="manual-index" aria-label="Apartados del manual">' + index + '</nav>' +
     '<article class="manual-body">' + toHtml(sections.join('\n\n')) + '</article>' +
@@ -63,6 +63,11 @@ export const manualCss = '#manual .manual-tools{display:flex;flex-wrap:wrap;gap:
   '#manual .manual-body p,#manual .manual-body li{line-height:1.6}#manual .manual-legacy{margin-top:20px;border:1px solid var(--line,#e3dce9);border-radius:10px;padding:10px 14px;background:#fff}#manual [hidden]{display:none!important}@media(max-width:700px){#manual .manual-index{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#manual .manual-index a{white-space:nowrap}#manual .manual-body{padding:4px 14px 14px}}';
 
 export const manualScript = String.raw`(()=>{
+document.querySelector("[data-download-manual]")?.addEventListener("click",()=>{
+ const text=window.pronoiaManual?.text; if(!text)return;
+ const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download="PRONOIA-manual-editorial-v1.3.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 const page=document.getElementById('manual');if(!page)return;
 // La antigua ruta de la Base de conocimiento lleva al manual.
 if(location.hash==='#conocimiento')location.replace('#manual');

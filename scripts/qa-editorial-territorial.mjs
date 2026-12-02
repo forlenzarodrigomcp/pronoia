@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium,server,base,contextOptions} from './qa-loopback.mjs';
-const manual=readFileSync(new URL('../docs/modelo-editorial-v1.2.md',import.meta.url),'utf8').replaceAll('\r\n','\n');
+const manual=readFileSync(new URL('../docs/modelo-editorial-v1.3.md',import.meta.url),'utf8').replaceAll('\r\n','\n');
 const sections=Array.from(manual.matchAll(/^(## \d+\. [\s\S]*?)(?=^## (?:\d+\.|Parámetros))/gm),m=>m[1].trim());
 assert.equal(sections.length,12);
 const S=n=>sections[n-1];
@@ -12,7 +12,7 @@ const common=[1,2,3,9,10,11,12];
 const metodo='Método: la superficie solo clasifica la relación entre el barrio y los radios';
 const has=(text,ns)=>ns.every(n=>text.includes(S(n)));
 const lacks=(text,ns)=>ns.every(n=>!text.includes(S(n)));
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.PRONOIA_CHROMIUM});
 try{
  for(const [label,viewport] of [['escritorio',{width:1440,height:900}],['móvil',{width:390,height:844}]]){
   const context=await browser.newContext({...contextOptions,viewport});
@@ -27,7 +27,7 @@ try{
   await page.locator('#research-question').fill('Necesidades básicas insatisfechas en el barrio Chacra XIII según el censo');
   await page.locator('#research-find').click();
   let p=await packet();
-  assert.ok(has(p,[3,9,10,11]),'Asistente sin apartados comunes');assert.ok(lacks(p,[4,5,6,7,8]),'Asistente con apartados de producto');
+  assert.ok(lacks(p,[3,9,10,11]),'Asistente con instrucciones de redacción');assert.ok(lacks(p,[4,5,6,7,8]),'Asistente con apartados de producto');
   assert.match(p,/neutralidad factual/);
   assert.match(p,/posiciones institucionales atribuidas/);
   assert.doesNotMatch(p,/Antes de redactar, definí para vos|Resolvé la idea central|el cierre serviría igual/);
@@ -36,7 +36,7 @@ try{
   await barrio.locator('input[type=checkbox]').check();
   p=await packet();
   assert.match(p,/Chacra XIII · Río Grande[\s\S]*Coincidencia parcial[\s\S]*Área censal de referencia/);assert.ok(p.includes(metodo));
-  assert.ok(has(p,[3,9,10,11]));
+  assert.ok(lacks(p,[3,9,10,11]));
   // Actividades: ficha con 5, 4 y 7 más los comunes; panorama del núcleo; barrio elegido entre los antecedentes.
   await go('actividades');
   await page.locator('#act-description').fill('Reunión con vecinos del barrio Chacra XIII de Río Grande por problemas de cloacas y hacinamiento.');
@@ -75,7 +75,7 @@ try{
   assert.match(c,/Valle de Andorra · Ushuaia[\s\S]*Coincidencia parcial/);assert.ok(c.includes(metodo));assert.ok(has(c,[...common,7]));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'desborde');
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log(label+': manual v1.2 por herramienta y antecedentes territoriales elegidos OK');
+  console.log(label+': manual v1.3 por herramienta y antecedentes territoriales elegidos OK');
   await context.close();
  }
 }finally{await browser.close();server.close();}
