@@ -1,5 +1,38 @@
 # PRONOIA — estado operativo
 
+## Reforma editorial v2 · 02/12/2026 — desarrollo, sin fusionar ni publicar
+
+- **Punto de partida:** `main` y `origin/main` en `1360fde` (producción: versión `5d84609d`, según el registro anterior; no se volvió a comprobar Cloudflare). Rama `claude/nice-euler-h338t6`, creada desde `1360fde`. Suite de partida: 138/138.
+- **Pedido del propietario:** replantear desde cero el sistema editorial, porque las piezas eran genéricas, burocráticas y sin voz. Había que estudiar los 58 registros del corpus y evaluar piezas completas reales antes de decidir la arquitectura.
+- **Método:** cada consulta armada por el código se entregó a una instancia nueva de modelo, sin contexto previo (Claude Sonnet; Claude Haiku para robustez). Se generaron 52 piezas en cuatro rondas: base, v2, v3 y final. Siete casos reconstruyen piezas reales del corpus, que se reservaron como patrón y se excluyeron de los modelos. La validación final usó diez casos inéditos. No se probaron ChatGPT ni Gemini, porque no hay acceso sin costo desde este entorno. Detalle completo: [informe](docs/evaluacion/reforma-editorial-v2/informe.md), con consultas y piezas de cada ronda.
+- **Diagnóstico:** la consigna v1.3 tenía unos 10.000 caracteres de reglas abstractas y neutralizantes («evitá la persuasión partidaria», «no fuerces consignas») y ejemplos fragmentarios. Producía piezas sin posición, con voz diluida, ritmo artificial y notas de verificación de relleno.
+- **Arquitectura nueva** (`worker/documental/editorial.mjs`, `editorialPronoia`, definición única):
+  - quién escribe, cómo se piensa una pieza, cómo suena, lo que no se negocia (hechos y atribución) y entrega;
+  - formatos con extensiones medidas sobre el corpus (guion de 80 a 130 palabras);
+  - 23 piezas reales completas como modelo, por formato y sin «Dudosos»;
+  - el pedido va al final de la consulta;
+  - el Asistente tiene su propia consigna breve de análisis.
+
+  El Creador, la Ficha, el Manual (v2, `docs/modelo-editorial-v2.md`, generado), la consulta abreviada y el HTML autónomo usan la misma definición. Manual v1.3 archivado en `docs/historial/`. La interfaz no cambia de estructura; solo cambia el rótulo del estilo en el Creador.
+- **Resultado:** las piezas nuevas toman posición, hablan en primera persona, traducen cifras y cierran con frases propias o la consigna de la casa, sin notas de relleno. Las gacetillas sin cita llevan citas propuestas, siempre marcadas para confirmar. Dos tics que aparecieron en las rondas (copia de fórmulas y exceso de «yo le pido») se corrigieron en la definición y se reverificaron. Límites: el filo de algunas piezas originales no se alcanza si el pedido no trae la crítica, y faltan pruebas con otros proveedores.
+- **Verificación local:**
+  - suite Node 137/137: se reescribieron las pruebas editoriales para el nuevo diseño y se fusionaron dos del diseño anterior;
+  - QA de navegador en escritorio y móvil: `qa-editorial-territorial`, `qa-knowledge-browser` (28 rutas, CSP y desbordes), `qa-barrios-herramientas` y `qa-demographic-browser`;
+  - página compilada con `scripts/prerender.mjs`;
+  - CSP: se reemplazaron solo los dos hashes del script principal (página base y página transformada por el módulo censal), sin relajar la política;
+  - acceso: sin rutas nuevas.
+  - El banco de 120 consultas de `eval-herramientas.mjs` ya no da resultados idénticos a `main`: es el cambio buscado en Creador, Actividades y Asistente.
+- **Decisiones para que el propietario confirme:**
+  - citas propuestas en gacetillas;
+  - se retira «evitá la persuasión partidaria» y se mantiene la prohibición de segmentar;
+  - se omite el párrafo «son delincuentes» de SP-2198 como modelo;
+  - guion de 80 a 130 palabras.
+- **Pendientes:**
+  - prueba del propietario con pedidos reales en ChatGPT y Gemini;
+  - PR y fusión, que publican y requieren autorización;
+  - verificar Cloudflare después de una eventual publicación.
+- **Próximo paso:** que el propietario revise las piezas de `docs/evaluacion/reforma-editorial-v2/piezas-final/` y autorice la PR.
+
 ## Publicación del corpus editorial original · 01/12/2026
 
 PR #88 fusionado (`7e5c0b3`). Cloudflare rechazó inicialmente la compilación por cuatro comprobaciones CSP del script principal transformado por el módulo censal (134/138). Se corrigió el hash correspondiente sin relajar la política de seguridad en `b6901d9`. Compilación `6f7bbea3-ce5d-41a6-9523-2f0e183e0728`: éxito, 138/138 pruebas en las dos ejecuciones de compilación, incluido control de literalidad del corpus. Versión `5d84609d-d3b3-4e27-a15e-458daf245693` activa al 100 % desde las 21:59:34 ART, verificada en Cloudflare. Los 58 registros están archivados; ocho extractos originales sustituyen las referencias ficticias. No se ha evaluado todavía la calidad editorial de las respuestas de los modelos ni se ha efectuado QA manual de navegador autenticado de esta versión. Sin modificaciones de acceso ni costos adicionales autorizados.

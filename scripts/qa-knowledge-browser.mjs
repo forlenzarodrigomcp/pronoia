@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {editorialV12} from '../worker/documental/editorial.mjs';
+import {editorialPronoia} from '../worker/documental/editorial.mjs';
+import {manualSections} from '../worker/manual.mjs';
 import {chromium,devices,app,username,password,server,base,contextOptions} from './qa-loopback.mjs';
 let browser;
 try {
@@ -84,7 +85,7 @@ try {
       }
       await link.click();
       await page.locator('#manual.active').waitFor();
-      assert.equal(await page.locator('#manual .manual-body h2[id^="manual-"]').count(),13);
+      assert.equal(await page.locator('#manual .manual-body h2[id^="manual-"]').count(),manualSections().length);
       assert.equal(await page.locator('#manual textarea, #manual [contenteditable]').count(),0);
       assert.equal(await page.locator('#manual-legacy').isVisible(),false);
       await noOverflow('manual');
@@ -105,11 +106,11 @@ try {
 
       // El Creador conserva su definición editorial única.
       let prompt = await creator('Libre','Corregí este ejemplo.');
-      assert.match(prompt,/cambiá solo lo indispensable/);
+      assert.match(prompt,/Corrección: corregí solo ortografía/);
       prompt = await creator('Gacetilla de prensa','Escribí una gacetilla de ejemplo.');
-      assert.match(prompt,/Gacetilla: título informativo/);
+      assert.ok(prompt.includes(editorialPronoia().formats['Gacetilla de prensa']));
       prompt = await creator('Publicación para redes','Prepará un mensaje breve de ejemplo.');
-      assert.match(prompt,/Publicación para redes: una idea en 1–4 líneas/);
+      assert.ok(prompt.includes(editorialPronoia().formats['Publicación para redes'])&&prompt.endsWith('PEDIDO\nPrepará un mensaje breve de ejemplo.'));
       // Sin criterios editables en la búsqueda del Asistente: el manual no es una fuente.
       await go('cuaderno');
       const research = await searchResearch('criterios de metodología denominadores');
@@ -222,14 +223,14 @@ try {
       assert.match(await page.locator('#act-open').innerText(),/Copiar y abrir (ChatGPT|Claude|Gemini)/);
       assert.ok(activityPacket.includes(activity));
       assert.match(activityPacket,/ficha de dos páginas/);
-      assert.match(activityPacket,/PÁGINA 1 · INFORMACIÓN/);
-      assert.match(activityPacket,/PÁGINA 2 · COMUNICACIÓN/);
-      assert.match(activityPacket,/Guion de video: oral, con apertura concreta/);
+      assert.match(activityPacket,/Página 1 · Para saber antes de ir/);
+      assert.match(activityPacket,/Página 2 · Para publicar después/);
+      assert.ok(activityPacket.includes(editorialPronoia().formats['Guion de video']));
       assert.match(activityPacket,/CONOCIMIENTO DE BASE DE PRONOIA[^\n]*\nEducación\n/);
       assert.match(activityPacket,/Ushuaia · contexto local/);
       assert.doesNotMatch(activityPacket,/GitHub|ANTECEDENTES ESPECÍFICOS/);
-      // El manual v1.2 viaja completo: la extensión se mide sin su texto, como en tests/nucleo.test.mjs.
-      {const policy=editorialV12();const own=[policy.common,policy.activity,policy.formats['Guion de video'],policy.formats['Publicación para redes']].reduce((t,x)=>t.replace(x,''),activityPacket);assert.ok(own.length<6000,'Ficha extensa: '+own.length);}
+      // La definición editorial viaja completa: la extensión se mide sin su texto ni las piezas del equipo.
+      {const policy=editorialPronoia();const own=[policy.common,policy.activity,policy.formats['Guion de video'],policy.formats['Publicación para redes'],policy.referenceBlock(['Guion de video','Publicación para redes'],{limit:3})].reduce((t,x)=>t.replace(x,''),activityPacket);assert.ok(own.length<6000,'Ficha extensa: '+own.length);}
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:activities:v1')),null);
       assert.equal(await page.evaluate(()=>searchAssistantSources('Visita de prueba',8,'actividades-locales').length),0);
       // La búsqueda documental es opcional: ofrece detalle sin marcar y solo suma lo que el usuario elige.
@@ -308,7 +309,7 @@ try {
       assert.ok(Object.values(libraryStats).every(x=>x.max<8000));
       console.log(label+': fichas individuales del cuaderno '+JSON.stringify(libraryStats));
       const marg=await searchResearch('¿Qué información económica oficial existe para Margen Sur y Río Grande?');
-      assert.ok(marg.length>0&&marg.replace(editorialV12(true).common,'').length<=8500);
+      assert.ok(marg.length>0&&marg.replace(editorialPronoia(true).common,'').length<=8500);
       assert.doesNotMatch(marg,/Direcciones de sedes:|recuento provisorio DINE/);
       assert.match(marg,/INDEC|IPIEC|Fuente:/i);
       console.log(label+': consulta territorial factual '+marg.length+' caracteres');
@@ -371,8 +372,8 @@ try {
       const exactMaterial='Corregí este texto sin cambiar nombres.\nFUENTE 1\nContenido literal de QA.';
       const editorialAudit=await creator('Libre',exactMaterial);
       assert.ok(editorialAudit.includes(exactMaterial));
-      {const policy=editorialV12();const own=editorialAudit.replace(policy.common,'').replace(policy.formats.Libre,'');assert.ok(own.length<=4000,'Edición textual: '+own.length+' caracteres sin el manual');}
-      assert.doesNotMatch(editorialAudit,/CONTEXTO DE PRONOIA|ANTECEDENTES ESPECÍFICOS/);
+      {const policy=editorialPronoia();const own=editorialAudit.replace(policy.common,'').replace(policy.formats.Libre,'').replace(policy.referenceBlock(['Libre']),'');assert.ok(own.length<=4000,'Edición textual: '+own.length+' caracteres sin el manual');}
+      assert.doesNotMatch(editorialAudit,/DATOS DE PRONOIA|ANTECEDENTES ESPECÍFICOS/);
       console.log(label+': edición textual '+editorialAudit.length+' caracteres');
       await go('cuaderno');
 
