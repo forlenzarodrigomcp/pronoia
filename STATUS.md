@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Publicación del corpus editorial original · 01/12/2026
+
+PR #88 fusionado (`7e5c0b3`). Cloudflare rechazó inicialmente la compilación por cuatro comprobaciones CSP del script principal transformado por el módulo censal (134/138). Se corrigió el hash correspondiente sin relajar la política de seguridad en `b6901d9`. Compilación `6f7bbea3-ce5d-41a6-9523-2f0e183e0728`: éxito, 138/138 pruebas en las dos ejecuciones de compilación, incluido control de literalidad del corpus. Versión `5d84609d-d3b3-4e27-a15e-458daf245693` activa al 100 % desde las 21:59:34 ART, verificada en Cloudflare. Los 58 registros están archivados; ocho extractos originales sustituyen las referencias ficticias. No se ha evaluado todavía la calidad editorial de las respuestas de los modelos ni se ha efectuado QA manual de navegador autenticado de esta versión. Sin modificaciones de acceso ni costos adicionales autorizados.
+
 ## Corpus editorial original · 01/12/2026
 
 El propietario autorizó la incorporación del material original al repositorio privado. Se archivó el texto completo del corpus disponible (803 líneas, 58 registros, incluidas variantes y material dudoso). Se reemplazaron los ocho ejemplos ficticios de #87 por ocho extractos literales identificados por registro, dos por formato. Se conserva su condición de material histórico, no verificado ni atribuible al pedido actual; la selección es únicamente por formato. Se mantienen Creador, Actividades, consulta abreviada y HTML autónomo; Asistente de investigación no recibe referencias editoriales automáticamente. Se actualizan manual, definición incrustada, CSP y pruebas de fidelidad textual. Validación puntual del armado en JavaScript realizada antes de guardar el commit. Pendientes suite completa, navegador, evaluación editorial de salidas y despliegue de esta revisión.
