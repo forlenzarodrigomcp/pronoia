@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Ayudas para escribir pedidos de IA · 02/12/2026
+
+Rama ux/guia-pedidos-ia desde main f9bce29. Actividades, Creador y Asistente muestran orientación y un ejemplo junto al campo. Las ayudas permanecen visibles al escribir y cada campo las asocia mediante aria-describedby. QA local: 140/140 pruebas, compilación y seis recorridos en Edge a 390 y 1366 píxeles. Pendiente de revisión para producción.
+
 ## Actividades · publicación posterior · 02/12/2026
 
 Desde main en 39e2dd3, ambas modalidades piden guion y copy en pasado aunque el pedido esté en futuro. Para actividades pendientes, el aviso de borrador va fuera de las piezas. El prompt prohíbe inventar conversaciones, testimonios, acuerdos y resultados.
