@@ -1,5 +1,11 @@
 # PRONOIA — estado operativo
 
+## Selector de contexto del Creador · 02/12/2026
+
+Rama codex/contexto-creador desde main en 533aa2b. El Creador lee las síntesis y los bloques de las secciones y del núcleo existentes. En Trabajo y Estado utiliza la síntesis del núcleo para conservar los últimos cortes cargados. Los datos de los dossiers históricos se ofrecen por separado. Las secciones pertinentes se seleccionan por tema y los antecedentes específicos quedan desmarcados. Las correcciones de estilo u ortografía pueden prepararse sin contexto. La casilla general sigue siendo opcional.
+
+QA local: 140 pruebas Node aprobadas y página compilada. El recorrido reproducible en scripts/qa-contexto-creador.mjs usa diez pedidos sobre educación, salud, salarios, planta estatal, energía, vivienda, educación–salud–empleo, Ley 19.640, un pedido sin antecedentes y corrección. Verifica el contador, las vistas previas, el texto incluido y excluido al cambiar casillas, los cortes de empleo y planta, y las síntesis de las tres áreas de la consulta transversal. Navegador Edge a 390 y 1366 píxeles; modalidades experimental y estándar respectivamente. No se generaron respuestas con IA. Sin fusión ni despliegue.
+
 ## Modalidad experimental de redacción · 02/12/2026
 
 [PR #91 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/91), abierto contra main. Commit de implementación 1571b75. Suite local: 138 pruebas aprobadas.
