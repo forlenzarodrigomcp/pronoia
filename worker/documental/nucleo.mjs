@@ -216,7 +216,7 @@ function coreActivity(description,extra=[]){
  parts.push('ACTIVIDAD (relato del usuario: lo que opinan los participantes es lo que dijeron, no un hecho comprobado)\n'+description);
  const body='Descripción aportada por el usuario (relato sin verificar):\n'+description;
  const question=typeof experimentalWriting==='function'&&experimentalWriting()
-  ? 'Prepará una ficha de dos páginas en PDF o DOCX, o en dos bloques. Página 1: explicá la actividad con datos, fuentes y períodos. Página 2: prepará el guion y la publicación para redes. Respetá si la actividad está prevista o realizada.'+'\n\n'+coreEditorial.experimental(['Guion de video','Publicación para redes'],'Prepará las piezas con el relato que figura al final.')
+  ? 'Prepará una ficha de dos páginas en PDF o DOCX, o en dos bloques. Página 1: explicá la actividad con datos, fuentes y períodos. Página 2: prepará el guion y la publicación para redes. Redactá siempre el guion y la publicación para redes en pasado, para publicar después de la actividad, aunque el usuario la describa en futuro. Si todavía no ocurrió, encabezá la página con «Borrador: revisar después de la actividad», fuera del texto de las piezas. No inventes conversaciones, testimonios, acuerdos ni resultados.'+'\n\n'+coreEditorial.experimental(['Guion de video','Publicación para redes'],'Prepará las piezas con el relato que figura al final.')
   : coreActivityTask;
  return {question,context:{cards},body,referenceText:parts.join('\n\n')};
 }

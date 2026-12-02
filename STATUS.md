@@ -1,5 +1,11 @@
 # PRONOIA — estado operativo
 
+## Actividades · publicación posterior · 02/12/2026
+
+Desde main en 39e2dd3, ambas modalidades piden guion y copy en pasado aunque el pedido esté en futuro. Para actividades pendientes, el aviso de borrador va fuera de las piezas. El prompt prohíbe inventar conversaciones, testimonios, acuerdos y resultados.
+
+QA local: 140/140 pruebas Node, compilación y ocho consultas en Edge (390 y 1366 píxeles, estándar y experimental, actividad futura y realizada). Se verificó el prompt generado sin consultar una IA externa.
+
 ## Selector de contexto del Creador · 02/12/2026
 
 [PR #92 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/92), implementación 94a899c. Rama codex/contexto-creador desde main en 533aa2b. El Creador lee las síntesis y los bloques de las secciones y del núcleo existentes. En Trabajo y Estado utiliza la síntesis del núcleo para conservar los últimos cortes cargados. Los datos de los dossiers históricos se ofrecen por separado. Las secciones pertinentes se seleccionan por tema y los antecedentes específicos quedan desmarcados. Las correcciones de estilo u ortografía pueden prepararse sin contexto. La casilla general sigue siendo opcional.

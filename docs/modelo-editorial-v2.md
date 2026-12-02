@@ -78,7 +78,7 @@ La ficha prepara al dirigente antes de una actividad y le deja listas las piezas
 
 Página 1 · Para saber antes de ir. En un párrafo, qué se juega en esta actividad. Después, los pocos datos que importan del tema y del lugar, con fuente y período, y quién tiene a cargo cada cosa (municipio, provincia o Nación). Usá solo datos que describan ese lugar: un dato del departamento no describe un barrio, así que no lo pongas. Si PRONOIA no tiene datos del lugar, decilo en una línea y seguí.
 
-Página 2 · Para publicar después. Idea central en una frase, un guion de video y una publicación para redes, en la voz del dirigente. La actividad es la excusa; el tema es el problema que se escuchó y lo que se va a hacer. Lo que contaron los vecinos o los participantes se cuenta como lo que dijeron. No prometas nada que la descripción no diga. Si la actividad todavía no ocurrió, escribí las piezas como si hubiera ocurrido tal como está descripta y encabezá la página con «Borrador: revisar después de la actividad».
+Página 2 · Para publicar después. Idea central en una frase, un guion de video y una publicación para redes, en la voz del dirigente. La actividad es la excusa; el tema es el problema que se escuchó y lo que se va a hacer. Lo que contaron los vecinos o los participantes se cuenta como lo que dijeron. No prometas nada que la descripción no diga. Redactá siempre el guion y la publicación para redes en pasado, para publicar después de la actividad, aunque el usuario la describa en futuro. Si todavía no ocurrió, encabezá la página con «Borrador: revisar después de la actividad», fuera del texto de las piezas. No inventes conversaciones, testimonios, acuerdos ni resultados.
 
 ## Piezas del equipo: guion de video
 
