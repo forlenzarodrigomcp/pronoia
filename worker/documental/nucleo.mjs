@@ -28,7 +28,7 @@ function coreScore(n,terms){
 // Áreas temáticas de la consulta: como máximo dos, y la segunda solo si pesa al menos tres cuartos de la primera.
 // Cada tramo del texto cuenta una sola vez, para el término más largo que lo cubre: «empleo público»
 // es Estado, no también Economía. El puntaje es la cantidad de términos distintos de cada área.
-function coreAreas(text){
+function coreAreas(text,all=false){
  if(!coreData)return [];
  const n=coreNormal(text),hits=[];
  coreData.areas.forEach((area,order)=>{for(const t of area.terminos)for(let i=n.indexOf(' '+t);i>=0;i=n.indexOf(' '+t,i+1))hits.push({order,t,start:i+1,end:i+1+t.length});});
@@ -41,7 +41,7 @@ function coreAreas(text){
   f.terms.add(h.t);f.first=Math.min(f.first,h.start);found.set(h.order,f);
  }
  const ranked=[...found.values()].map(f=>({...f,score:f.terms.size})).sort((a,b)=>b.score-a.score||a.first-b.first||a.order-b.order);
- return ranked.filter((x,i)=>i===0||i===1&&x.score*4>=ranked[0].score*3).map(x=>x.area);
+ return ranked.filter((x,i)=>all||i===0||i===1&&x.score*4>=ranked[0].score*3).map(x=>x.area);
 }
 function corePlaces(text){
  if(!coreData)return [];
@@ -234,35 +234,9 @@ function coreCreatorPrompt(format,material,base=[],specific=[],options={}){
 }
 if(typeof window!=='undefined')window.pronoiaCreatorPrompt=coreCreatorPrompt;
 if(typeof creatorPrompt==='function')creatorPrompt=(format,material)=>coreCreatorPrompt(format,material);
-if(typeof regenerateCreator==='function'&&typeof byId==='function'&&byId('creator-prepare')){
- regenerateCreator=function(){
-  if(!creatorPrepared)return;
-  const chosen=creatorCandidates.filter(item=>creatorSelected.has(item));
-  creatorPacket.value=coreCreatorPrompt(creatorPrepared.format,creatorPrepared.material,chosen.filter(r=>r.sourceId==='nucleo-pronoia'),chosen.filter(r=>r.sourceId!=='nucleo-pronoia'));
-  creatorSnapshot=creatorPacket.value;
- };
- byId('creator-prepare').onclick=function(){
-  const material=creatorMaterial.value,format=document.querySelector('input[name="creator-format"]:checked')?.value||'Libre';
-  creatorSourceList.replaceChildren();creatorSources.hidden=true;creatorCandidates=[];creatorSelected=new Set();
-  if(!material.trim()){creatorPrepared=null;creatorOutput.hidden=true;creatorPacket.value='';creatorStatus.textContent='Escribí tu pedido o pegá el material primero.';return}
-  creatorPrepared={material,format};
-  // Redactar no es investigar: solo con «Incorporar datos» se suma el panorama del tema.
-  if(creatorContext.checked){
-   const base=coreContext(material,{places:false}),optional=coreLibrary(material,4,'editorial');
-   creatorCandidates=[...base,...optional];creatorSelected=new Set(base);creatorSources.hidden=!creatorCandidates.length;
-   for(const item of creatorCandidates){
-    const wrap=make('div','');wrap.className='research-source';
-    const label=make('label',''),check=document.createElement('input');check.type='checkbox';check.checked=creatorSelected.has(item);
-    label.append(check,make('span',item.title+' · '+item.label+(creatorSelected.has(item)?'':' · detalle disponible: marcalo para sumarlo')));
-    check.onchange=()=>{if(creatorPacket.value!==creatorSnapshot&&!window.confirm('Se reemplazarán tus cambios manuales en la consulta. ¿Continuar?')){check.checked=creatorSelected.has(item);return}if(check.checked)creatorSelected.add(item);else creatorSelected.delete(item);regenerateCreator()};
-    const detail=make('details','');detail.append(make('summary','Ver fragmento y referencias'),make('p',coreReference(item)));
-    wrap.append(label,make('p',item.body.slice(0,220)+(item.body.length>220?'…':'')),detail);creatorSourceList.append(wrap);
-   }
-  }
-  regenerateCreator();creatorOutput.hidden=false;
-  const base=creatorCandidates.filter(r=>creatorSelected.has(r)).length;
-  creatorStatus.textContent=creatorContext.checked?(base?'Consulta preparada con el panorama del tema. Revisala y abrila en tu IA.':'PRONOIA no tiene un panorama para este tema; la consulta usa solo tu material.')+(creatorCandidates.length>base?' Hay antecedentes de detalle sin incluir: sumalos solo si los necesitás.':''):'Consulta preparada con la voz y las piezas del equipo. Abrila en tu IA.';
- };
+if(typeof window!=='undefined'){
+ window.creatorAreaCards=query=>coreAreas(query,true).map(area=>coreCard(area,'area'));
+ window.creatorSpecificDocs=query=>coreLibrary(query,12,'editorial');
 }
 if(typeof window!=='undefined')window.pronoiaCore={areas:coreAreas,places:corePlaces,context:coreContext,explicit:coreExplicit,packet:corePacket,activity:coreActivity,creator:coreCreatorPrompt,reference:coreReference};
 `;
