@@ -149,7 +149,7 @@ Estas restricciones no constituyen prohibiciones absolutas cuando una expresión
 
 Cuando la consulta incluya ejemplos de escritura, usalos únicamente para reconocer convenciones del formato: extensión, registro, sintaxis y organización del texto.
 
-Los ejemplos incorporados por PRONOIA son ficticios y están separados del pedido y de los antecedentes. No copies sus afirmaciones, nombres, temas ni datos. La extensión de un fragmento ilustrativo no reemplaza la duración o extensión solicitada.
+Las referencias de PRONOIA son extractos literales del corpus aportado por el usuario, identificados por registro. Son material histórico de consulta, separado del pedido y de los antecedentes. No se consideran declaraciones verificadas, posiciones del pedido actual ni evidencia de vigencia. No traslades sus afirmaciones, nombres, temas ni datos. La extensión de un fragmento no reemplaza la duración o extensión solicitada.
 
 ## 12. Control final de calidad
 

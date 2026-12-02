@@ -1,0 +1,803 @@
+CORPUS EDITORIAL · WHATSAPP 2026
+
+INVENTARIO
+
+ID;Chat;Fecha y hora local exportada;Clasificación;Grupo temático;Orden de envío dentro del grupo;Observación
+NG-0007;Natalia Gracianìa;2026-06-12 21:13:11;Otros formatos;Selección del Defensor;1;
+NG-0033;Natalia Gracianìa;2026-06-15 20:06:18;Otros formatos;Gacetilla sobre concurso;1;
+SP-0071;Santiago Pauli PL;2026-06-17 23:57:38;Otros formatos;Gacetilla universitaria;1;
+NG-0044;Natalia Gracianìa;2026-06-18 21:34:50;Otros formatos;Proyecto Causa Malvinas;1;
+NG-0052;Natalia Gracianìa;2026-06-23 23:31:48;Otros formatos;Selección del Defensor;2;
+NG-0058;Natalia Gracianìa;2026-06-27 15:57:44;Otros formatos;Selección del Defensor;3;
+NG-0107;Natalia Gracianìa;2026-07-11 15:05:23;Otros formatos;Margen Sur;1;
+NG-0110;Natalia Gracianìa;2026-07-28 14:31:17;Guiones;Adhesión al RIGI;1;El mensaje incluye datos de apoyo al final. Después el remitente indicó «lo del dato no va».
+SP-0444;Santiago Pauli PL;2026-07-28 14:34:24;Guiones;Situación provincial;1;El mensaje incluye datos de apoyo al final.
+SP-0512;Santiago Pauli PL;2026-08-01 19:00:49;Otros formatos;Ejes Banco Central;1;
+NG-0147;Natalia Gracianìa;2026-08-03 12:35:42;Guiones;Educación y salarios;1;
+NG-0150;Natalia Gracianìa;2026-08-03 12:38:16;Guiones;Educación y salarios;2;
+SP-0588;Santiago Pauli PL;2026-08-05 19:15:36;Dudosos;Texto reenviado sobre comisiones;1;
+SP-0868;Santiago Pauli PL;2026-08-21 15:23:50;Otros formatos;Gacetilla Defensor del Niño;1;
+SP-0983;Santiago Pauli PL;2026-09-02 17:01:00;Otros formatos;Debate legislativo;1;
+SP-0990;Santiago Pauli PL;2026-09-02 17:12:28;Otros formatos;Debate legislativo;2;
+SP-0991;Santiago Pauli PL;2026-09-02 17:13:20;Otros formatos;Debate legislativo;3;
+SP-0992;Santiago Pauli PL;2026-09-02 17:13:58;Otros formatos;Debate legislativo;4;
+SP-1032;Santiago Pauli PL;2026-09-03 21:18:35;Otros formatos;Malvinas;1;
+SP-1033;Santiago Pauli PL;2026-09-03 21:18:57;Otros formatos;Malvinas;2;
+SP-1034;Santiago Pauli PL;2026-09-03 21:20:10;Otros formatos;Malvinas;3;
+SP-1042;Santiago Pauli PL;2026-09-03 21:24:18;Otros formatos;Malvinas;4;
+SP-1050;Santiago Pauli PL;2026-09-03 21:26:31;Otros formatos;Malvinas;5;
+SP-1092;Santiago Pauli PL;2026-09-03 22:05:11;Guiones;Defensa y soberanía;1;
+SP-1106;Santiago Pauli PL;2026-09-03 22:47:16;Otros formatos;Respuestas públicas;1;
+SP-1113;Santiago Pauli PL;2026-09-03 22:50:35;Otros formatos;Respuestas públicas;2;
+SP-1125;Santiago Pauli PL;2026-09-03 23:04:22;Otros formatos;Respuestas públicas;3;
+SP-1179;Santiago Pauli PL;2026-09-04 16:06:41;Otros formatos;Declaración para prensa;1;
+SP-1183;Santiago Pauli PL;2026-09-04 16:32:11;Otros formatos;Declaración para prensa;2;
+NG-0180;Natalia Gracianìa;2026-09-08 13:56:50;Guiones;Cinco semanas sin clases;1;
+SP-1253;Santiago Pauli PL;2026-09-08 17:58:15;Guiones;Abandono provincial;1;
+SP-1360;Santiago Pauli PL;2026-09-15 17:29:01;Otros formatos;Cooperación internacional;1;
+SP-1374;Santiago Pauli PL;2026-09-15 17:53:14;Otros formatos;Cooperación internacional;2;
+SP-1466;Santiago Pauli PL;2026-09-18 16:34:43;Dudosos;Inversión en Chubut;1;
+SP-1489;Santiago Pauli PL;2026-09-22 17:05:33;Dudosos;Radar de Tolhuin;1;
+SP-1623;Santiago Pauli PL;2026-09-30 21:34:05;Guiones;Intereses extranjeros;1;
+SP-1667;Santiago Pauli PL;2026-10-06 14:23:32;Dudosos;Ingresos provinciales;1;
+SP-1675;Santiago Pauli PL;2026-10-06 17:34:49;Dudosos;Ingresos provinciales;2;
+SP-1725;Santiago Pauli PL;2026-10-10 11:39:17;Guiones;Reclamo de Catena;1;
+SP-1727;Santiago Pauli PL;2026-10-10 11:40:10;Guiones;Reclamo de Catena;2;Apertura alternativa únicamente.
+SP-1811;Santiago Pauli PL;2026-10-13 20:38:13;Dudosos;Policías territoriales;1;
+SP-1933;Santiago Pauli PL;2026-10-21 19:36:01;Dudosos;Aranceles y prestaciones;1;
+SP-1936;Santiago Pauli PL;2026-10-21 19:40:48;Guiones;Discapacidad;1;
+SP-1984;Santiago Pauli PL;2026-10-22 16:26:20;Otros formatos;Cierres para video;1;
+SP-1991;Santiago Pauli PL;2026-10-22 16:30:33;Otros formatos;Cierres para video;2;
+SP-2016;Santiago Pauli PL;2026-10-24 20:43:29;Otros formatos;Formación de dirigentes;1;
+SP-2040;Santiago Pauli PL;2026-10-26 18:58:13;Dudosos;Salarios públicos;1;
+NG-0240;Natalia Gracianìa;2026-11-04 15:31:19;Dudosos;Catena en la Legislatura;1;
+SP-2198;Santiago Pauli PL;2026-11-11 04:04:52;Otros formatos;Líneas para entrevista;1;Extracto literal desde el inicio de las líneas para entrevista.
+SP-2235;Santiago Pauli PL;2026-11-12 17:13:59;Guiones;Educación esencial;1;
+SP-2238;Santiago Pauli PL;2026-11-12 17:26:09;Guiones;Matriz productiva;1;
+SP-2253;Santiago Pauli PL;2026-11-13 15:23:19;Dudosos;Matriz productiva breve;1;
+SP-2285;Santiago Pauli PL;2026-11-15 14:48:32;Otros formatos;Educación y salarios;1;
+SP-2342;Santiago Pauli PL;2026-11-18 17:23:04;Guiones;Sesión sobre soberanía;1;
+SP-2346;Santiago Pauli PL;2026-11-18 19:16:28;Otros formatos;Cierre sobre soberanía;1;
+SP-2390;Santiago Pauli PL;2026-11-24 19:26:58;Otros formatos;Texto junto a video de Catena;1;
+SP-2418;Santiago Pauli PL;2026-11-26 19:24:08;Guiones;Presupuesto 2027;1;
+SP-2447;Santiago Pauli PL;2026-11-27 00:00:21;Otros formatos;Presupuesto breve;1;
+
+
+============================================================
+
+GUIONES
+
+## SP-0444 · Situación provincial
+
+Santiago Pauli PL | 2026-07-28 14:34:24 | Envío 1 del grupo
+
+El mensaje incluye datos de apoyo al final.
+
+Tierra del fuego está fundida, somos una provincia deficitaria con una deuda que crece de a 27 mil millones de pesos por mes y viviendo de adelantos del gobierno nacional. Nuestra obra social está fundida, nuestras escuelas y hospitales se caen a pedazos y nuestros policias arriesgan su vida para cuidarnos cobrando miserias. 
+
+Nos cerramos al mundo y peleamos contra el gobierno nacional en el momento donde más deberíamos aprovechar para hacer reformas.
+
+Es momento de fijar las prioridades donde corresponden. Es momento de que la libertad avance.
+
+Dato: El ministro de Economía provincial expuso en la Legislatura que la deuda flotante supera los $180.000 millones y crece a razón de $27.000 millones por mes, más una deuda por uso del Fondo de Garantía de $70.000 millones. También quedó expuesto que los cuatro adelantos de coparticipación de $20.000 millones cada uno equivalen a un tercio de la masa salarial estatal: los sueldos se pagan en tiempo y forma gracias a esos anticipos del Tesoro nacional.
+Fuente: https://www.letrap.com.ar/politica/el-ministro-economia-melella-blanqueo-la-legislatura-un-deficit-dramatico-tierra-del-fuego-n5422634
+
+============================================================
+
+## SP-1092 · Defensa y soberanía
+
+Santiago Pauli PL | 2026-09-03 22:05:11 | Envío 1 del grupo
+
+Parece que para el kirchnerismo y la izquierda defender nuestra soberanía e invertir en defensa es trabajar para el Pentagono. 
+
+Hablemos con propiedad. Una base en Tierra del Fuego implica el desarrollo de un muelle militar, de un centro logístico modular, de talleres orientados a la reparación naval, de infraestructura integral y de inversión en materia de telecomunicaciones y vigilancia. 
+
+Entiendo que muchos no estén acostumbrados a la idea de que para defender nuestro territorio hay que invertir en defensa, pero el camino que se está construyendo es uno de defensa de nuestro territorio como pocas veces en la historia. La libertad y la patria avanzan.
+
+============================================================
+
+## SP-1253 · Abandono provincial
+
+Santiago Pauli PL | 2026-09-08 17:58:15 | Envío 1 del grupo
+
+En tierra del fuego el abandono se transformó en regla. No es normal que los chicos estén cinco semanas sin clases, no es normal que el estado funda a la obra social y no se haga cargo y sobre todo no es normal que con todo lo que tiene nuestra provincia se viva como se vive.
+
+Mientras la política discute internas y cargos la gente de bien se va. Porque mientras otras provincias argentinas se están desarrollando y generando nuevos puestos de trabajo acá reina el abandono. 
+
+Hoy le quiero pedir al gobernador y los intendentes que se hagan cargo. Tierra del fuego no merece estar así, tierra del fuego necesita estar mejor.
+
+============================================================
+
+## SP-1623 · Intereses extranjeros
+
+Santiago Pauli PL | 2026-09-30 21:34:05 | Envío 1 del grupo
+
+Hace años insistimos con que la izquierda y el kirchnerismo son funcionales a intereses extranjeros.
+
+En el Congreso no puede haber lugar para que una diputada argentina mencione a nuestras Malvinas como “Falklands” con total naturalidad.
+
+Por eso presentamos un proyecto para remover a Romina del Plá de la Cámara de Diputados.
+
+Las Malvinas fueron, son y serán argentinas.
+
+============================================================
+
+## SP-1725 · Reclamo de Catena
+
+Santiago Pauli PL | 2026-10-10 11:39:17 | Envío 1 del grupo
+
+Mil millones de pesos le reclama Horacio Catena a la provincia de Tierra del Fuego.
+
+El que dice representar a los docentes y luchar por cada peso, hoy le exige a todos los fueguinos que le paguemos una supuesta indemnización por daño moral e internas sindicales. Esa plata alcanzaría para pagarle un bono de más de 120 mil pesos a cada maestro de la provincia, pero cada uno tiene sus prioridades.
+
+Entre daño moral, perjuicios y varias locuras más, Catena pretende seguir explotando a los trabajadores fueguinos, a los docentes y a todos los pagadores de impuestos para financiar la buena vida que vive.
+
+Seamos claros: esta gente es la responsable de la destrucción de nuestra provincia. La responsable del atraso, de que tus hijos no tengan clases y del quiebre económico de la provincia. Los únicos que viven bien son ellos.
+
+Necesitamos que la libertad avance.
+
+============================================================
+
+## SP-1727 · Reclamo de Catena
+
+Santiago Pauli PL | 2026-10-10 11:40:10 | Envío 2 del grupo
+
+Apertura alternativa únicamente.
+
+Mil millones de pesos nos puede terminar costando a los fueguinos el reclamo judicial de Horacio Catena.
+
+============================================================
+
+## SP-1936 · Discapacidad
+
+Santiago Pauli PL | 2026-10-21 19:40:48 | Envío 1 del grupo
+
+Las personas con discapacidad y sus familias no pueden vivir pendientes de una emergencia que se prorroga año tras año.
+
+Por eso queremos hacer cambios de raíz y dejar de enfocarnos en parches
+
+Punto uno
+
+Presupuesto garantizado para que no se interrumpan las prestaciones; un mismo arancel para obras sociales, prepagas y Estado; pensiones para quienes las necesitan, sin que trabajar implique perderlas; cobertura de salud e incentivos para la contratación.
+
+Dos
+
+saldar las deudas con los prestadores, hacer auditorías más eficientes y transparentes, y garantizar controles con respeto, sin trámites innecesarios.
+
+la discapacidad no puede depender de los políticos de turno. Los derechos tienen que estar garantizados por ley.
+
+============================================================
+
+## SP-2235 · Educación esencial
+
+Santiago Pauli PL | 2026-11-12 17:13:59 | Envío 1 del grupo
+
+Casi el 80% de los chicos de Tierra del Fuego va a escuelas públicas. Este año, 1 de cada 2 días de clase estuvo afectado por las medidas de fuerza de Catena.
+
+No es normal que nuestros chicos no estén en las aulas. No es normal que el sindicalismo juegue con la educación de nuestros hijos. No es normal que los sindicatos representen sus intereses y no de sus representados.
+
+Hace años venimos insistiendo con que se apruebe la ley para declarar la educación como servicio esencial y que los reclamos se hagan con los chicos en las aulas.
+
+Se tiene que terminar la extorsión sindical. Es momento de que la libertad avance.
+
+============================================================
+
+## SP-2238 · Matriz productiva
+
+Santiago Pauli PL | 2026-11-12 17:26:09 | Envío 1 del grupo
+
+Todos sabemos lo importante que es el sector industrial en Río Grande, eso no se discute. Pero nuestra ciudad llegó a un punto en el que depende de un solo sector, cuando tiene todo para desarrollarse en serio.
+
+Tierra del Fuego necesita abrirse a nuevas industrias. Necesitamos apostar por la salmonicultura, por los hidrocarburos y, sobre todo, necesitamos de una vez por todas el RIGI.
+
+Estamos viendo a provincias como Neuquén o Chubut crecer y generar puestos de trabajo, mientras nosotros seguimos siendo rehenes de una economía que no se moderniza.
+
+Es momento de que la libertad avance en Tierra del Fuego.
+
+============================================================
+
+## SP-2342 · Sesión sobre soberanía
+
+Santiago Pauli PL | 2026-11-18 17:23:04 | Envío 1 del grupo
+
+Lo que pasó hoy en Diputados es grave. A esta hora deberíamos estar tratando la Ley de Defensa de la Soberanía Nacional, pero por mezquindades políticas, parte de la oposición decidió no dar quórum.
+
+El proyecto buscaba fortalecer las herramientas del Estado nacional para defender nuestra soberanía, endurecer las sanciones económicas contra las empresas que exploten ilegalmente nuestros recursos en Malvinas y consolidar la posición de la Argentina en la defensa de sus intereses estratégicos.
+
+La famosa rosca política nunca puede estar por encima de la Patria. Una vez más la política no estuvo a la altura.
+
+============================================================
+
+## SP-2418 · Presupuesto 2027
+
+Santiago Pauli PL | 2026-11-26 19:24:08 | Envío 1 del grupo
+
+Hoy aprobamos en Diputados la ley de leyes: el Presupuesto Nacional 2027.
+
+Un presupuesto que incrementa un 31,5% la inversión en defensa, contempla aumentos por encima de la inflación en el sistema de salud y, sobre todo, sigue priorizando el crecimiento económico y el equilibrio fiscal.
+
+Sé que a veces el camino parece difícil y que podemos preguntarnos si vale la pena el esfuerzo. Pero el cambio que estamos logrando en la Argentina está sentando los cimientos para volver a ser un país serio.
+
+Sigamos trabajando por la patria y que la libertad avance.
+
+============================================================
+
+## NG-0110 · Adhesión al RIGI
+
+Natalia Gracianìa | 2026-07-28 14:31:17 | Envío 1 del grupo
+
+El mensaje incluye datos de apoyo al final. Después el remitente indicó «lo del dato no va».
+
+1) 17  provincias argentinas adhirieron al RIGI. Tierra del Fuego no.
+Mientras, ya hay dieciocho proyectos aprobados en nueve provincias con inversiones por más de veintidós mil millones de dólares nuestra provincia sigue negandose a renovar su matriz productiva.
+En la Legislatura presentamos y empujamos mas de una vez la adhesión. Pero quedó trabado en comisiones.
+
+No podemos quedarnos mirando el exito ajeno mientras desaprovechamos una oportunidad historica de crecimiento.
+
+No hacer nada tiene costo. En Tierra del Fuego necesitamos que La libertad Avance
+Dato: A junio de 2026 el Gobierno nacional tenía 18 proyectos RIGI aprobados en nueve provincias por US$22.541 millones: Neuquén, Río Negro, San Juan, Mendoza, Salta, Buenos Aires, Catamarca, Jujuy y Santa Fe.  Además, la ventana para solicitar el ingreso al régimen se cierra en julio de 2027.
+
+============================================================
+
+## NG-0147 · Educación y salarios
+
+Natalia Gracianìa | 2026-08-03 12:35:42 | Envío 1 del grupo
+
+Nuestros docentes merecen sueldos dignos. De eso no hay ninguna duda. Pero nuestros hijos también merecen estar en las aulas.
+
+Por eso presenté un proyecto de ley para declarar la educación como un servicio esencial, garantizando como mínimo el 75% de las clases en toda la provincia.
+
+Los chicos no pueden seguir siendo rehenes de la desidia y el abandono de la política. Es momento de poner la educación por encima del fracaso de la política fueguina y empezar a cambiar las cosas.
+
+============================================================
+
+## NG-0150 · Educación y salarios
+
+Natalia Gracianìa | 2026-08-03 12:38:16 | Envío 2 del grupo
+
+Nuestros docentes merecen sueldos dignos. De eso no hay ninguna duda. Pero nuestros hijos también merecen estar en las aulas.
+
+Por eso presenté un proyecto de ley para declarar la educación como un servicio esencial, garantizando como mínimo el 75% de las clases en toda la provincia y la existencia de un registro publico para que sepamos cuántos días de clases reales tienen nuestros hijos.
+
+Los chicos no pueden seguir siendo rehenes de la desidia y el abandono de la política. Es momento de poner la educación por encima del fracaso de la política fueguina y empezar a cambiar las cosas.
+
+============================================================
+
+## NG-0180 · Cinco semanas sin clases
+
+Natalia Gracianìa | 2026-09-08 13:56:50 | Envío 1 del grupo
+
+Llevamos cinco semanas con los chicos fuera de las aulas. Cinco semanas de contenido perdido, de formación perdida y de contacto con sus amigos que no van a poder recuperar.
+
+Yo sé que llegamos al punto donde esto es habitual en tierra del fuego, pero no podemos aceptar que sea normal. 
+
+Normalizar el abandono, la extorsion y la falta de respuestas es un camino de ida pero no de vuelta.
+
+Tierra del fuego necesita a los chicos en las aulas. Educación servicio esencial ya!
+
+============================================================
+
+OTROS FORMATOS
+
+## SP-0071 · Gacetilla universitaria
+
+Santiago Pauli PL | 2026-06-17 23:57:38 | Envío 1 del grupo
+
+GACETILLA DE PRENSA
+
+Santiago Pauli presentó un proyecto para fortalecer la formación universitaria en temas antárticos
+
+El diputado nacional Santiago Pauli presentó un proyecto de ley para crear el Programa Bicontinental de Formación Universitaria en Temas Antárticos, una iniciativa destinada a promover la formación académica, la investigación y las prácticas profesionales vinculadas a la Antártida Argentina.
+
+La propuesta busca fortalecer la identidad bicontinental de la Argentina y consolidar la política antártica como una política de Estado, articulando el trabajo de universidades de todo el país con organismos especializados como la Dirección Nacional del Antártico, el Instituto Antártico Argentino, las Fuerzas Armadas y distintos organismos científicos y técnicos.
+
+“El futuro de nuestra soberanía también se construye en las aulas. Si no formamos a las nuevas generaciones sobre la importancia estratégica de la Antártida, estamos descuidando una parte fundamental de nuestro territorio y de nuestro futuro como Nación”, sostuvo Pauli.
+
+El proyecto prevé la creación de trayectos curriculares, seminarios, programas de extensión, investigaciones y prácticas académicas vinculadas a la temática antártica, permitiendo que estudiantes, docentes e investigadores accedan a experiencias formativas relacionadas con la actividad científica y logística que la Argentina desarrolla en el continente blanco.
+
+Asimismo, otorga prioridad estratégica a las universidades con sede en Tierra del Fuego, Antártida e Islas del Atlántico Sur, reconociendo su rol central en la proyección bicontinental del país.
+
+“La Argentina mantiene una presencia permanente en la Antártida desde hace más de un siglo. Defender esa presencia implica investigar, educar y formar profesionales comprometidos con el desarrollo científico y la soberanía nacional”, concluyó el diputado fueguino.
+
+============================================================
+
+## SP-0512 · Ejes Banco Central
+
+Santiago Pauli PL | 2026-08-01 19:00:49 | Envío 1 del grupo
+
+---
+
+## Eje 1: La razón de ser del Banco Central
+
+> *"Lo normal en el primer mundo es que el Banco Central tenga una sola razón de ser: preservar el valor de la moneda. En Argentina le pusieron 5 misiones. El que mucho abarca poco aprieta, y por eso, solo en la última década, por culpa de la emisión descontrolada, los argentinos perdimos el 50% del valor de nuestros ingresos."*
+
+* *El respaldo técnico en la Ley:*
+* 
+*Mandato Único (Art. 1°):* Modifica el artículo 3° de la Carta Orgánica para fijar como misión *primaria y fundamental* preservar el valor de la moneda.
+
+
+* 
+*Derogación del mandato múltiple (Art. 17):* Se eliminan las reformas de 2012 (Ley 26.739) que pretendían usar la emisión para "empleo" y "desarrollo". Como dice el proyecto: "Un banco central al que se le encomienda todo no puede ser evaluado por nada".
+
+
+* 
+*Eliminación de la banca de fomento (Arts. 4° y 17):* Se quitan del artículo 14 las facultades para direccionar crédito o subsidiar tasas, asegurando que no se emita dinero para hacer política social distorsiva.
+
+
+
+
+
+---
+
+## Eje 2: Libertad y defensa de la moneda frente al poder político
+
+> *"Parte importante de que el Banco Central pueda cumplir su rol de forma eficiente es que sus autoridades tengan la libertad de defender a nuestra moneda por sobre los intereses del poder político de turno."*
+
+* *El respaldo técnico en la Ley:*
+* 
+*Causales taxativas de remoción (Art. 3°):* Modifica el artículo 9° para que un director *no pueda ser removido por negarse a emitir* o por discrepancias en la política monetaria. Solo procede por faltas graves, objetivas e inequívocas.
+
+
+* 
+*Sin representantes del Tesoro en el Directorio (Art. 17):* Se elimina el segundo párrafo del artículo 12, quitándole la silla y la voz al Ministro de Economía en las reuniones de directorio del BCRA.
+
+
+* 
+*Separación de deudas fiscales (Art. 20):* Se deroga el artículo 61 de la Ley 24.156 , desvinculando al Banco Central del trámite de endeudamiento externo del Poder Ejecutivo.
+
+
+
+
+
+---
+
+## Eje 3: Independencia real y el fin de "la maquinita"
+
+> *"Que empiece a existir la independencia real es un antes y un después en la historia argentina. Se termina la locura del Poder Ejecutivo interviniendo sobre la moneda y dándole a la maquinita sin freno."*
+
+* *El respaldo técnico en la Ley:*
+* 
+*Prohibición de Adelantos Transitorios (Art. 17):* Deroga el artículo 20 de la Carta Orgánica. Bajo la ley actual, el Tesoro podía exigir emisión por más de *$36,6 billones* (más del 80% de la base monetaria). Se les quita la chequera automática.
+
+
+* 
+*Prohibición en Mercado Primario (Art. 9°):* Incorpora el inciso i) al artículo 19. El BCRA ya no podrá comprarle deuda recién emitida al Estado Nacional para financiarlo.
+
+
+* 
+*Cierre a Provincias y Municipios (Art. 7°):* Modifica el artículo 19 inciso a) , prohibiendo taxativamente prestarle un solo peso al Gobierno Nacional, provincias o municipios.
+
+
+
+
+
+---
+
+## Eje 4: Contrapeso de poderes y la exigencia de los 2/3
+
+> *"Tal como el Poder Legislativo y el Judicial son independientes del Ejecutivo, es necesario que el Banco Central lo sea. Por eso la propuesta es que la remoción del Presidente del Banco tenga que ser realizada con la aprobación de 2/3 de la Cámara de Diputados y de Senadores."*
+
+* *El respaldo técnico en la Ley:*
+* 
+*Blindaje Parlamentario (Art. 3°):* La modificación del artículo 9° establece que cualquier intento de destitución de las autoridades del BCRA por parte del Ejecutivo requerirá *obligatoriamente la aprobación previa de ambas Cámaras con 2/3 de los miembros presentes*.
+
+
+* 
+*Representación amplia:* Al sumar a la Cámara de Diputados (la "Casa del Pueblo") con una mayoría cualificada , se evita que cualquier gobierno de turno cambie al Presidente del BCRA por DNU o por simple presión política para obligarlo a devaluar o emitir.
+
+============================================================
+
+## SP-0868 · Gacetilla Defensor del Niño
+
+Santiago Pauli PL | 2026-08-21 15:23:50 | Envío 1 del grupo
+
+# GACETILLA DE PRENSA
+
+## Gracianía cuestionó el proceso de selección del Defensor Provincial de Niñas, Niños y Adolescentes y pidió revisar el concurso
+
+Durante la audiencia pública realizada en el marco del concurso para la designación del Defensor Provincial de los Derechos de Niñas, Niños y Adolescentes, la legisladora provincial *Natalia Gracianía* volvió a cuestionar el proceso de selección y solicitó que se revise lo actuado antes de avanzar en la designación.
+
+Gracianía señaló que *45 personas quedaron excluidas del proceso* y cuestionó la falta de reglas claras durante las distintas etapas del concurso. Además, advirtió que el reglamento y los criterios de evaluación fueron modificándose y adecuándose a medida que avanzaba el proceso, generando dudas sobre la transparencia y la igualdad de condiciones entre los postulantes.
+
+La legisladora también respondió a quienes cuestionaron que fuera la única en expresar críticas al procedimiento: “Me acusaron de ser la única que criticó este proceso, pero fui la única legisladora que lo hizo. En el resto de la sociedad fueron muchos más los que plantearon objeciones y cuestionamientos”.
+
+En ese sentido, insistió en la necesidad de revisar el concurso y sostuvo que todavía existe la oportunidad de corregir las irregularidades y garantizar un procedimiento transparente. “Tenemos la oportunidad de revisar el proceso y de garantizar que el Defensor del Niño sea elegido por su idoneidad, sin que quede la sensación de que el proceso estuvo hecho o adaptado para determinadas personas”, afirmó.
+
+Finalmente, Gracianía remarcó que la designación de una figura con una responsabilidad tan importante para la protección de los derechos de niñas, niños y adolescentes requiere un proceso claro, objetivo y que genere confianza en toda la sociedad.
+
+============================================================
+
+## SP-0983 · Debate legislativo
+
+Santiago Pauli PL | 2026-09-02 17:01:00 | Envío 1 del grupo
+
+Los problemas se enfrentan con seriedad, no con slogans y populismo. El rumbo que marcó el presidente @JMilei es claro, y desde el Congreso seguiremos trabajando para acompañar este cambio histórico. ¡La Libertad Avanza! 💜🇦🇷
+
+============================================================
+
+## SP-0990 · Debate legislativo
+
+Santiago Pauli PL | 2026-09-02 17:12:28 | Envío 2 del grupo
+
+Sabemos que los problemas necesitan soluciones, pero lo que está haciendo el kirchnerismo es populismo y despilfarro económico. No seamos cómplices.
+
+============================================================
+
+## SP-0991 · Debate legislativo
+
+Santiago Pauli PL | 2026-09-02 17:13:20 | Envío 3 del grupo
+
+Estamos trabajando para tener una discusión seria y a la altura de lo que los argentinos merecen. Los problemas se afrontan con madurez y trabajo, no con populismo como propone el kirchnerismo.
+
+============================================================
+
+## SP-0992 · Debate legislativo
+
+Santiago Pauli PL | 2026-09-02 17:13:58 | Envío 4 del grupo
+
+Agradezco a los diputados que hoy se acercaron a debatir y trabajar con seriedad sobre una problemática que involucra a cientos de argentinos. El camino siempre va a ser con seriedad y compromiso, nunca con populismo.
+
+============================================================
+
+## SP-1032 · Malvinas
+
+Santiago Pauli PL | 2026-09-03 21:18:35 | Envío 1 del grupo
+
+La causa Malvinas trasciende cualquier grieta: nos necesita unidos. Hoy la Argentina recupera peso en el escenario internacional, con inversión real en defensa y una defensa firme de nuestra soberanía. Me enorgullece el compromiso de @JMilei con esta causa, y me enorgullece ser fueguino y argentino. #LasMalvinasSonArgentinas
+
+============================================================
+
+## SP-1033 · Malvinas
+
+Santiago Pauli PL | 2026-09-03 21:18:57 | Envío 2 del grupo
+
+La causa Malvinas trasciende cualquier grieta: nos necesita a todos unidos. Hoy la Argentina recupera seriedad en el plano internacional, invierte como corresponde en defensa y sostiene la soberanía con hechos, no con consignas vacías. Me enorgullece el compromiso de @JMilei, y me enorgullece ser fueguino y argentino. Las Malvinas fueron, son y serán nuestras. #LasMalvinasSonArgentinas
+
+============================================================
+
+## SP-1034 · Malvinas
+
+Santiago Pauli PL | 2026-09-03 21:20:10 | Envío 3 del grupo
+
+Como fueguino, sé muy bien lo que significa Malvinas: no es un slogan, es nuestra tierra. Por eso me enorgullece tener en la Casa Rosada a un líder como @JMilei, que entiende que no existe soberanía con un Estado quebrado ni con Fuerzas Armadas de rodillas. Inversión histórica en defensa, presencia estratégica en el Sur y firmeza absoluta. Las Malvinas fueron, son y serán argentinas. #LasMalvinasSonArgentinas
+
+============================================================
+
+## SP-1042 · Malvinas
+
+Santiago Pauli PL | 2026-09-03 21:24:18 | Envío 4 del grupo
+
+Defender la patria es defender cada metro cuadrado de nuestro territorio. Lo que manifestó hoy el presidente @JMilei marca un antes y un después: firmeza para poner límites, inversión real en defensa y seriedad estratégica en materia internacional. La Causa Malvinas nos une y nos exige estar juntos en defensa de lo que nos pertenece. ¡Viva la Patria! #LasMalvinasSonArgentinas
+
+============================================================
+
+## SP-1050 · Malvinas
+
+Santiago Pauli PL | 2026-09-03 21:26:31 | Envío 5 del grupo
+
+La causa Malvinas trasciende cualquier grieta: nos necesita a todos unidos. 
+
+Hoy la Argentina decide defender sus recursos frente al incumplimiento de Gran Bretaña.
+Inversión en defensa,  sostener la soberanía con hechos, y darle el rol central a Tierra del Fuego con la Base Integrada.
+
+Esta decisión del presidente @JMilei nos necesita trabajando con seriedad y compromiso. Las Malvinas fueron, son y serán Argentinas. #LasMalvinasSonArgentinas.
+
+============================================================
+
+## SP-1106 · Respuestas públicas
+
+Santiago Pauli PL | 2026-09-03 22:47:16 | Envío 1 del grupo
+
+Cristina, sos socia del peor gobierno provincial de la historia. Se promedian 60 días de clase por año y te dedicas a chicanear al presidente que más hizo por la Causa Malvinas en décadas. Pónganse a trabajar que fundieron Tierra del Fuego.
+
+============================================================
+
+## SP-1113 · Respuestas públicas
+
+Santiago Pauli PL | 2026-09-03 22:50:35 | Envío 2 del grupo
+
+La base naval en Ushuaia está abandonada y vacía por culpa de tu gobierno. Afortunadamente llegó @JMilei para invertir en serio y defender nuestra soberanía. Años de desinversión en materia de defensa y de pésima política internacional trajeron consecuencias. Llámense al silencio.
+
+============================================================
+
+## SP-1125 · Respuestas públicas
+
+Santiago Pauli PL | 2026-09-03 23:04:22 | Envío 3 del grupo
+
+El kirchnerismo critica el discurso de @JMilei porque no está acostumbrado a ver hechos concretos en defensa de nuestros recursos y de nuestra soberanía. Están tan atrapados en los slogans y las internas que se olvidan de que hay algo más importante que los políticos de turno: la defensa de nuestra patria. Vergonzoso lo tuyo, Martín.
+
+============================================================
+
+## SP-1179 · Declaración para prensa
+
+Santiago Pauli PL | 2026-09-04 16:06:41 | Envío 1 del grupo
+
+Como pocas veces en la historia, este gobierno puso en el centro de la agenda el valor geopolítico de Tierra del Fuego. Los que dicen que desarrollar una base militar propia en nuestra provincia es perder soberanía son funcionales a intereses extranjeros. Lo que anunció el presidente Milei marca un antes y un después en la Causa Malvinas y en la posición estratégica de nuestra provincia frente al mundo.
+
+============================================================
+
+## SP-1183 · Declaración para prensa
+
+Santiago Pauli PL | 2026-09-04 16:32:11 | Envío 2 del grupo
+
+Como pocas veces en la historia, este gobierno puso en el centro de la agenda la relevancia geopolítica de Tierra del Fuego. La decisión es plantarse con firmeza frente al avance del Reino Unido sobre nuestros recursos en el Atlántico Sur, y quienes pretendan frenar esto son funcionales a intereses extranjeros. La Causa Malvinas exige unidad nacional: no hay margen para hacer politiquería con nuestra soberanía
+
+============================================================
+
+## SP-1360 · Cooperación internacional
+
+Santiago Pauli PL | 2026-09-15 17:29:01 | Envío 1 del grupo
+
+Hace 8 años se lleva adelante el programa Subject Matter Expert Exchange, una serie de encuentros de cooperación internacional entre distintos países. El personal llega sin armamento propio y utiliza el equipamiento argentino para su capacitación, del mismo modo en que efectivos locales viajan a formarse al exterior.
+No requiere aval del Congreso porque no constituye un ingreso formal de tropas ni califica militarmente como un ejercicio de combate: son instancias de instrucción técnica.
+Estaría buenísimo que conozcas el territorio que pretendés gobernar, Martín. Abrazo.
+
+============================================================
+
+## SP-1374 · Cooperación internacional
+
+Santiago Pauli PL | 2026-09-15 17:53:14 | Envío 2 del grupo
+
+Hace varios años se lleva adelante el programa Subject Matter Expert Exchange, un trabajo de cooperación internacional entre distintos países.
+No requiere aval del Congreso porque no es ingreso formal de tropas ni califica militarmente como un ejercicio de combate: son instancias de instrucción técnica.
+Estaría buenísimo que conozcas el territorio que pretendés gobernar, Martín. Abrazo.
+
+============================================================
+
+## SP-1984 · Cierres para video
+
+Santiago Pauli PL | 2026-10-22 16:26:20 | Envío 1 del grupo
+
+La solución siempre va a estar resolviendo los problemas de fondo. Se terminó la época de los parches.
+
+============================================================
+
+## SP-1991 · Cierres para video
+
+Santiago Pauli PL | 2026-10-22 16:30:33 | Envío 2 del grupo
+
+La solución siempre va a estar resolviendo los problemas de fondo. Estamos trabajando para que la Argentina sea próspera. ¡La Libertad Avanza!
+
+============================================================
+
+## SP-2016 · Formación de dirigentes
+
+Santiago Pauli PL | 2026-10-24 20:43:29 | Envío 1 del grupo
+
+Desde Ushuaia, para toda la Argentina, decimos con fuerza: ¡Milei 2027!
+
+Hoy dimos inicio al curso de formación de dirigentes, con más de 150 personas presentes. Se sienten aires de cambio y libertad en Tierra del Fuego. ¡La Libertad Avanza! 💜🇦🇷
+
+============================================================
+
+## SP-2198 · Líneas para entrevista
+
+Santiago Pauli PL | 2026-11-11 04:04:52 | Envío 1 del grupo
+
+Extracto literal desde el inicio de las líneas para entrevista.
+
+Estoy podrido de que nos quieran hacer creer que el único futuro laboral que podemos ofrecerles a los fueguinos es trabajar en una fábrica.
+
+El trabajo industrial es importante y hay miles de familias que viven de él. Pero Tierra del Fuego es mucho más que eso. Vivimos en una provincia con recursos naturales de todo tipo, con personas formadas, capacitadas y con ganas de trabajar. Y tenemos 10 sindicalistas de turno que viven de la extorsión y pretenden frenar cualquier discusión sobre el futuro de nuestra provincia.
+
+Los sindicalistas en tierra del fuego son delincuentes que viven del esfuerzo de los trabajadores. No representan a nadie. 
+
+Necesitamos empezar a discutir una visión de futuro para Tierra del Fuego. Una donde invitemos a nuevos sectores a invertir, a generar nuevos mercados laborales y, sobre todo, donde nuestros hijos puedan desarrollarse mirando a nuestra provincia sin tener que mirar todo el tiempo a Buenos Aires.
+
+También tenemos que empezar a poner en valor el verdadero empleo estatal. No puede ser que nuestros docentes, médicos y fuerzas de seguridad cobren los pésimos sueldos que cobran por culpa de los acomodados que viven de nuestros impuestos sin trabajar. Vamos a cuidar a cada persona que realmente trabaja en el Estado y terminar con los privilegios de los que se acostumbraron a vivir de él.
+
+¿Y qué hacemos con las 7.000 personas que trabajan en fábricas?
+
+Cuidamos sus puestos de trabajo y generamos las condiciones para que su futuro no dependa exclusivamente de un régimen industrial. No podemos condenar a generaciones enteras a depender de una sola actividad económica.
+
+Tierra del Fuego tiene todo para crecer de verdad. Lo que necesitamos es empezar a pensar en la provincia que queremos construir para los próximos 30 años y no seguir atados a las discusiones de los últimos 30.
+
+============================================================
+
+## SP-2285 · Educación y salarios
+
+Santiago Pauli PL | 2026-11-15 14:48:32 | Envío 1 del grupo
+
+Sueldos dignos para los docentes y los chicos SIEMPRE en las aulas. Educación servicio esencial.
+
+============================================================
+
+## SP-2346 · Cierre sobre soberanía
+
+Santiago Pauli PL | 2026-11-18 19:16:28 | Envío 1 del grupo
+
+Cuando la oposición prioriza la rosca por sobre la soberanía los únicos que perdemos somos los argentinos. Una vez más los políticos no estuvieron a la altura.
+
+============================================================
+
+## SP-2390 · Texto junto a video de Catena
+
+Santiago Pauli PL | 2026-11-24 19:26:58 | Envío 1 del grupo
+
+<video omitido> Hace años que Horacio Catena es uno de los responsables del fracaso educativo de nuestra provincia, pero parece que el daño que hizo en el camino todavía no le alcanza.
+
+============================================================
+
+## SP-2447 · Presupuesto breve
+
+Santiago Pauli PL | 2026-11-27 00:00:21 | Envío 1 del grupo
+
+Se aprobó la ley de leyes en Diputados: tenemos presupuesto.
+
+Orden fiscal, inversión en defensa y fortalecimiento de la salud pública.
+
+La Libertad Avanza.
+
+============================================================
+
+## NG-0007 · Selección del Defensor
+
+Natalia Gracianìa | 2026-06-12 21:13:11 | Envío 1 del grupo
+
+Es necesario que el gobierno provincial explique los criterios para la selección de los defensores del niño.
+Estamos hablando del futuro de nuestros hijos, necesitamos transparencia y claridad.
+
+============================================================
+
+## NG-0052 · Selección del Defensor
+
+Natalia Gracianìa | 2026-06-23 23:31:48 | Envío 2 del grupo
+
+No podemos permitir que el proceso para seleccionar al Defensor del Niño esté manchado. Se está discutiendo el futuro de nuestros hijos y una vez más la política no está a la altura.
+
+============================================================
+
+## NG-0058 · Selección del Defensor
+
+Natalia Gracianìa | 2026-06-27 15:57:44 | Envío 3 del grupo
+
+Las explicaciones se las tienen que dar a los fueguinos, no a la política. Terminemos con la lógica de casta.
+
+============================================================
+
+## NG-0033 · Gacetilla sobre concurso
+
+Natalia Gracianìa | 2026-06-15 20:06:18 | Envío 1 del grupo
+
+Gracianía pidió revisar los criterios de admisibilidad del concurso para Defensor de los Derechos de Niñas, Niños y Adolescentes
+
+La legisladora provincial Natalia Gracianía presentó una nota ante la Comisión Evaluadora del concurso para la designación del Defensor o Defensora Provincial de los Derechos de Niñas, Niños y Adolescentes, solicitando la revisión de los criterios aplicados durante la etapa de admisibilidad.
+
+La presentación surge a partir de las inquietudes planteadas por distintos postulantes y de la elevada cantidad de exclusiones registradas durante el proceso, particularmente aquellas vinculadas al requisito de residencia, que representaron más del 84% de los rechazos informados.
+
+En ese sentido, Gracianía solicitó que la Comisión detalle de manera clara y fundada los criterios utilizados para evaluar cada caso, con el objetivo de garantizar la transparencia, la objetividad y la igualdad de oportunidades en un procedimiento de alta relevancia institucional.
+
+Asimismo, requirió la suspensión de los plazos vigentes hasta tanto se brinden las aclaraciones correspondientes, entendiendo que resulta fundamental despejar cualquier duda sobre el proceso y asegurar condiciones de participación claras para todos los postulantes.
+
+“La designación de una figura tan importante para la protección de los derechos de niñas, niños y adolescentes exige un procedimiento transparente, previsible y que brinde garantías a todos los participantes”, señalaron desde el bloque.
+
+La iniciativa busca fortalecer la confianza pública en el concurso y garantizar que el proceso se desarrolle con los más altos estándares de imparcialidad y seguridad jurídica.
+
+============================================================
+
+## NG-0044 · Proyecto Causa Malvinas
+
+Natalia Gracianìa | 2026-06-18 21:34:50 | Envío 1 del grupo
+
+Empezó en comisión el debate para que nuestro proyecto sobre la Causa Malvinas sea Ley en la provincia. Necesitamos que en todas las aulas nuestros hijos se formen y eduquen sobre nuestra historia.
+
+============================================================
+
+## NG-0107 · Margen Sur
+
+Natalia Gracianìa | 2026-07-11 15:05:23 | Envío 1 del grupo
+
+Un día más en la Margen Sur, donde el sector privado se encarga de acompañar a quienes el Estado municipal ignora. Gracias a todos los que fueron parte de esta hermosa jornada. 💜
+
+============================================================
+
+DUDOSOS
+
+## SP-0588 · Texto reenviado sobre comisiones
+
+Santiago Pauli PL | 2026-08-05 19:15:36 | Envío 1 del grupo
+
+[Reenviado] Hoy, en la Reunión Conjunta de las comisiones de finanzas y presupuesto y hacienda que tengo el orgullo de presidir, recibimos al presidente del Banco Central, Santiago Bausili, quien expuso sobre la reforma de la Carta Orgánica enviada al Congreso por el presidente Javier Milei.
+
+A pesar de la violencia del kirchnerismo y los intentos de obstaculizar el debate, pudimos explicar por qué esta reforma es fundamental para terminar con la inflación y darle independencia al Banco Central.
+
+No van a frenar. La Libertad Avanza.
+
+============================================================
+
+## SP-1489 · Radar de Tolhuin
+
+Santiago Pauli PL | 2026-09-22 17:05:33 | Envío 1 del grupo
+
+Jorge Taiana, diputado kirchnerista y ex ministro de defensa, confirmó que el radar inglés en Tolhuin está ahí por decisión de Melella y el gobierno provincial. 
+
+Quiero ser claro porque durante meses eligieron hacer política mintiendo con esto. Que hoy haya un radar británico en nuestra provincia es decisión de la provincia. Son los únicos que pueden sacarlo. 
+
+Nuestra soberanía hay que defenderla, pero defenderla en serio. Cómo está haciendo el presidente Milei. Estén a la altura.
+
+============================================================
+
+## SP-1667 · Ingresos provinciales
+
+Santiago Pauli PL | 2026-10-06 14:23:32 | Envío 1 del grupo
+
+Lo que está pasando en la Legislatura fueguina es realmente grave.
+
+Melella busca destinar el 100% de los futuros ingresos de la industria del conocimiento y del hidrógeno a su caja de Educación.
+
+Esto tiene dos problemas.
+
+Primero: todos sabemos lo que hicieron con la educación. Meses sin clases, escuelas que se caen a pedazos y sueldos miserables. Si un área fracasó con Melella, es la educación. Darle fondos ilimitados no va a solucionar el problema: va a profundizar el desfalco.
+
+Segundo: se siguen comprometiendo a largo plazo las cuentas públicas para sostener un modelo ineficiente. Esto sería terminar de comprometer el futuro de nuestros hijos.
+
+Nuestros legisladores van a hacer todo lo posible para ponerle un freno.
+
+Le pido a todos los bloques que sean responsables.
+
+============================================================
+
+## SP-1675 · Ingresos provinciales
+
+Santiago Pauli PL | 2026-10-06 17:34:49 | Envío 2 del grupo
+
+Una vez más Gustavo Melella quiere hipotecar la provincia para su caja política. No se lo vamos a permitir.
+
+============================================================
+
+## SP-1811 · Policías territoriales
+
+Santiago Pauli PL | 2026-10-13 20:38:13 | Envío 1 del grupo
+
+Abandonados, ignorados y maltratados. Así se sienten los policías territoriales que en Tierra del Fuego hace más de 6 meses no cobran sus haberes jubilatorios.
+
+Hoy los recibimos en la Bicameral de Seguridad Interior para buscarle soluciones a este problema. La cosa así no puede seguir.
+
+============================================================
+
+## SP-1933 · Aranceles y prestaciones
+
+Santiago Pauli PL | 2026-10-21 19:36:01 | Envío 1 del grupo
+
+Presupuesto garantizado para que no se interrumpan las prestaciones; un mismo arancel para obras sociales, prepagas y Estado; pensiones para quienes las necesitan, sin que trabajar implique perderlas; cobertura de salud e incentivos para la contratación.
+
+============================================================
+
+## SP-2040 · Salarios públicos
+
+Santiago Pauli PL | 2026-10-26 18:58:13 | Envío 1 del grupo
+
+Para que nuestros docentes, médicos, policías y buenos empleados públicos cobren sueldos dignos hay que terminar con los acomodos de la política. Tierra del Fuego necesita un cambio urgente. La libertad va a avanzar. 💜🇦🇷
+
+============================================================
+
+## SP-2253 · Matriz productiva breve
+
+Santiago Pauli PL | 2026-11-13 15:23:19 | Envío 1 del grupo
+
+Río Grande no puede seguir siendo preso de las mezquindades políticas. Es momento de ampliar nuestra matriz productiva, apostar por nuevos mercados laborales y, de una vez por todas, adherir al RIGI.
+
+============================================================
+
+## SP-1466 · Inversión en Chubut
+
+Santiago Pauli PL | 2026-09-18 16:34:43 | Envío 1 del grupo
+
+10.000 millones de inversion en chubut que podrian haber sido en tierra del fuego
+
+============================================================
+
+## NG-0240 · Catena en la Legislatura
+
+Natalia Gracianìa | 2026-11-04 15:31:19 | Envío 1 del grupo
+
+Una vez más en la legislatura estamos viendo a Horacio Catena ser quien es. No es normal tener sindicalistas patoteando legisladores en plena sesión. No es normal que quieren deberían trabajar para la educación de nuestros chicos los dejen afuera de las aulas. Y no es normal que esa persona sea socia del único responsable del desastre que hay en nuestra provincia que es Gustavo Melella. Tierra del fuego necesita renovarse. Tierra del fuego necesita que la libertad avance.
+
+============================================================
+
+COBERTURA
+
+Santiago Pauli PL: 4/9/26, 8:10:02 PM a 11/29/26, 2:12:14 PM (mes/día/año); 2486 registros, 1479 del remitente Tú.
+Natalia Gracianìa: 4/28/26, 2:21:03 PM a 11/25/26, 10:28:26 PM (mes/día/año); 250 registros, 144 del remitente Tú.
+
+Se revisaron los chat.txt de ambos ZIP. Los chat.md representan los mismos chats. La numeración del ID cuenta los registros fechados desde 1 e incluye llamadas. Se conservaron los envíos identificados como Tú. La agrupación temática conserva variantes y textos relacionados en orden de envío; no implica aprobación, publicación ni autoría original. Dudosos reúne piezas cuyo destino o procedencia no quedó claro. Los ZIP contienen únicamente exportaciones de texto. Los audios, documentos y videos omitidos y el contenido de enlaces no se reconstruyeron. Las cifras son citas de los mensajes, sin verificación externa. La cobertura no alcanza doce meses. Se excluyeron conversaciones privadas, coordinación y referencias externas sin texto editorial recuperable.
