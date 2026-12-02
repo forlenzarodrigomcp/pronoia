@@ -6,6 +6,8 @@ Desde main en 39e2dd3, ambas modalidades piden guion y copy en pasado aunque el 
 
 QA local: 140/140 pruebas Node, compilación y ocho consultas en Edge (390 y 1366 píxeles, estándar y experimental, actividad futura y realizada). Se verificó el prompt generado sin consultar una IA externa.
 
+Producción: [PR #93](https://github.com/forlenzarodrigomcp/pronoia/pull/93) fusionada en main (f8bf5ea). Cloudflare Builds completó con éxito 9edc6ac1 para ese commit. A las 19:05:57 ART se activó al 100 % la versión acaae7a8-81a7-4365-bafe-c383dbb79aa5. El sitio publicado respondió HTTP 401 sin credenciales. Etapa cerrada.
+
 ## Selector de contexto del Creador · 02/12/2026
 
 [PR #92 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/92), implementación 94a899c. Rama codex/contexto-creador desde main en 533aa2b. El Creador lee las síntesis y los bloques de las secciones y del núcleo existentes. En Trabajo y Estado utiliza la síntesis del núcleo para conservar los últimos cortes cargados. Los datos de los dossiers históricos se ofrecen por separado. Las secciones pertinentes se seleccionan por tema y los antecedentes específicos quedan desmarcados. Las correcciones de estilo u ortografía pueden prepararse sin contexto. La casilla general sigue siendo opcional.
