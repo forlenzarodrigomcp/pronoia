@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Corpus editorial original · 01/12/2026
+
+El propietario autorizó la incorporación del material original al repositorio privado. Se archivó el texto completo del corpus disponible (803 líneas, 58 registros, incluidas variantes y material dudoso). Se reemplazaron los ocho ejemplos ficticios de #87 por ocho extractos literales identificados por registro, dos por formato. Se conserva su condición de material histórico, no verificado ni atribuible al pedido actual; la selección es únicamente por formato. Se mantienen Creador, Actividades, consulta abreviada y HTML autónomo; Asistente de investigación no recibe referencias editoriales automáticamente. Se actualizan manual, definición incrustada, CSP y pruebas de fidelidad textual. Validación puntual del armado en JavaScript realizada antes de guardar el commit. Pendientes suite completa, navegador, evaluación editorial de salidas y despliegue de esta revisión.
+
 ## Ejemplos de formato en las consultas · 01/12/2026
 
 Sobre la rama de reforma editorial transversal (#87), se agrega un bloque de dos ejemplos ficticios por formato, derivado de convenciones formales generales observadas en la revisión del corpus. No son transcripciones ni se incorporan textos políticos o privados. El bloque viaja separado del material y del contexto en Creador (incluido HTML autónomo) y en la página 2 de Actividades; no interviene en Asistente. Se conserva también en consultas abreviadas. El manual explica el alcance. Se agrega una prueba de selección por formato y aislamiento. Verificación puntual en JavaScript del núcleo y del Creador autónomo: ocho combinaciones de formato y superficie, consultas abreviadas, Ficha de actividad, aislamiento del Asistente, formato desconocido, correspondencia de la definición generada y hash CSP. Pendientes suite completa, navegador y evaluación de respuestas reales: no se considera demostrada una mejora editorial. Sin fusión ni despliegue.

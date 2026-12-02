@@ -287,8 +287,8 @@ test('Referencias formales: por formato, separadas del pedido y del análisis',(
  for(const format of Object.keys(policy.formats)){
   for(const prompt of [pc.creator(format,'Pedido único'),standalone(format,'Pedido único')]){
    assert.ok(prompt.includes(policy.referenceBlock([format])));
-   assert.equal(prompt.split('EJEMPLOS FICTICIOS DE FORMATO').length-1,1);
-   assert.ok(prompt.indexOf('EJEMPLOS FICTICIOS DE FORMATO')<prompt.indexOf('PEDIDO Y MATERIAL DEL USUARIO'));
+   assert.equal(prompt.split('REFERENCIAS ORIGINALES DE FORMATO').length-1,1);
+   assert.ok(prompt.indexOf('REFERENCIAS ORIGINALES DE FORMATO')<prompt.indexOf('PEDIDO Y MATERIAL DEL USUARIO'));
    for(const other of Object.keys(policy.formats).filter(x=>x!==format))for(const example of policy.examples[other])assert.ok(!prompt.includes(example));
    assert.ok(manual.abbreviate(prompt).includes(policy.referenceBlock([format])));
   }
@@ -296,6 +296,21 @@ test('Referencias formales: por formato, separadas del pedido y del análisis',(
  const act=pc.activity('Reunión prevista');
  assert.ok(act.referenceText.includes(policy.referenceBlock(['Guion de video','Publicación para redes'])));
  assert.ok(manual.abbreviate(act.question+'\n\n'+act.referenceText).includes(policy.referenceBlock(['Guion de video','Publicación para redes'])));
- assert.doesNotMatch(pc.packet('Consulta de prueba',[],[]),/EJEMPLOS FICTICIOS DE FORMATO/);
+ assert.doesNotMatch(pc.packet('Consulta de prueba',[],[]),/REFERENCIAS ORIGINALES DE FORMATO/);
  assert.equal(policy.referenceBlock(['desconocido']),policy.referenceBlock(['Libre']));
+});
+
+test('Las referencias son extractos literales del corpus aportado, sin material inventado',()=>{
+ const corpus=read('docs/editorial/corpus-editorial-unificado.txt');
+ const policy=editorialV12(),ids=new Set();
+ for(const [format,refs] of Object.entries(policy.examples)){
+  assert.equal(refs.length,2,format);
+  for(const ref of refs){
+   const [header,...body]=ref.split('\n');
+   const id=header.match(/^(SP|NG)-\d{4}/)?.[0];
+   assert.ok(id&&corpus.includes('## '+id+' · '),header);
+   assert.ok(!ids.has(id),id);ids.add(id);
+   assert.ok(corpus.includes(body.join('\n')),id+' no literal');
+  }
+ }
 });
