@@ -231,11 +231,10 @@ function coreCreatorPrompt(format,material,base=[],specific=[]){
  if(!String(material).trim())return '';
  const lines=[
   coreEditorial.common,
-  coreAttribution,
   coreFormats[format]||coreFormats.Libre,
   'Entregá el texto listo para usar. Si algo necesita verificación, anotalo aparte en una línea.'
  ];
- const context=base.length||specific.length?coreBlock('CONTEXTO DE PRONOIA (opcional: usá un dato solo si mejora el texto, con su fuente)',base)+coreSources(specific):'';
+ const context=base.length||specific.length?coreBlock('CONTEXTO DE PRONOIA (opcional: usá un dato solo si mejora el texto, sin trasladar la ficha de fuente a la pieza)',base)+coreSources(specific):'';
  return 'TAREA EDITORIAL · PRONOIA\nFormato: '+format+'\n\nCRITERIOS\n'+lines.join('\n')+'\n\nPEDIDO Y MATERIAL DEL USUARIO\n'+material+context;
 }
 if(typeof window!=='undefined')window.pronoiaCreatorPrompt=coreCreatorPrompt;
