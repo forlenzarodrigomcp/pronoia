@@ -48,7 +48,7 @@ export function manualMarkup() {
     .map(t => '<a href="#manual" data-manual-target="manual-' + t.match(/^(\d+)/)[1] + '">' + esc(t) + '</a>').join('');
   const legacy = LEGACY_KEYS.map(k => '<div class="manual-legacy-item" data-legacy-key="' + k.key + '" data-legacy-file="' + k.file + '" hidden><p>' + esc(k.label) + '</p><div class="actions"><button type="button" data-legacy-export>Exportar</button><button type="button" class="research-secondary" data-legacy-clear>Borrar de este navegador</button></div></div>').join('');
   return '<section class="page" id="manual"><div class="eyebrow">PREPARAR · MANUAL EDITORIAL</div><h1>Manual editorial</h1>' +
-    '<p class="lead">Voz, fidelidad y formatos de PRONOIA. Es la única definición editorial: la Ficha de actividad y el Creador de contenido incorporan los apartados que corresponden a cada formato, y el Asistente, los apartados 1–3 y 9–12.</p>' +
+    '<p class="lead">Voz, fidelidad y formatos de PRONOIA. La Ficha de actividad y el Creador incorporan los apartados correspondientes y ejemplos ficticios de formato; el Asistente conserva sus propios criterios de investigación.</p>' +
     '<div class="manual-tools"><button type="button" data-handoff-manual>Copiar manual para tu IA</button> <button type="button" data-download-manual>Descargar manual (.txt)</button><p class="handoff-note" data-handoff-note role="status"></p>' +
     '<p class="manual-hint">Si lo cargás una vez en las instrucciones permanentes o en un proyecto de tu IA, podés usar la consulta abreviada. La consulta completa sigue siendo la predeterminada.</p></div>' +
     '<nav class="manual-index" aria-label="Apartados del manual">' + index + '</nav>' +

@@ -80,13 +80,9 @@ Estas restricciones no constituyen prohibiciones absolutas cuando una expresión
 
 ## 11. Biblioteca editorial
 
-Utilizá las referencias aprobadas como material de consulta para comprender la oralidad, el ritmo, la extensión, la estructura y los criterios de edición.
+Cuando la consulta incluya ejemplos de escritura, usalos únicamente para reconocer convenciones del formato: extensión, registro, sintaxis y organización del texto.
 
-Seleccioná las referencias según el formato solicitado.
-
-No copies mecánicamente expresiones de los ejemplos ni traslades datos, declaraciones o afirmaciones de un contexto a otro.
-
-Las referencias editoriales son ejemplos de escritura, no fuentes de información factual vigente.
+Los ejemplos incorporados por PRONOIA son ficticios y están separados del pedido y de los antecedentes. No copies sus afirmaciones, nombres, temas ni datos. La extensión de un fragmento ilustrativo no reemplaza la duración o extensión solicitada.
 
 ## 12. Control final de calidad
 
@@ -214,5 +210,31 @@ Contexto general, situación territorial, antecedentes, datos relevantes y medid
 Idea central, guion audiovisual de 45 a 60 segundos y publicación breve para redes sociales.
 
 Redactá las piezas para su utilización posterior a la actividad. Si todavía no ocurrió, identificá el material como borrador. No afirmes participaciones, conversaciones, acuerdos o compromisos que no estén confirmados.`;
+  // Ejemplos ficticios, no partidarios. Ilustran el formato; no reproducen textos privados ni hechos del corpus.
+  policy.examples = {
+    'Guion de video': [
+      'Material: la biblioteca extiende el horario de lunes a viernes de 17 a 19; las salas siguen disponibles. Fragmento: «Desde el lunes, la biblioteca cierra a las siete. Son dos horas más para usar las salas.»',
+      'Material: en un taller de cerámica se practicaron dos técnicas, modelado a mano y torno. Fragmento: «Hoy practicamos dos técnicas. Primero trabajamos la arcilla a mano. Después usamos el torno.»'
+    ],
+    'Gacetilla de prensa': [
+      'Material: el museo extiende la muestra de cerámica hasta el viernes. Título: «El museo extendió hasta el viernes la muestra de cerámica». Inicio: «La exposición de cerámica podrá visitarse hasta el viernes, luego de que el museo extendiera el plazo.»',
+      'Material: una biblioteca incorporó 120 libros de una donación el martes. Título: «La biblioteca incorporó 120 libros donados». Inicio: «La biblioteca recibió el martes una donación de 120 libros, que se incorporaron a su colección.»'
+    ],
+    'Publicación para redes': [
+      'Material: muestra de cerámica el sábado de 10 a 13, entrada libre. Texto: «Este sábado, de 10 a 13, muestra de cerámica. Entrada libre.»',
+      'Material: video sobre la restauración de una mesa, con cambio de barniz. Texto: «Así quedó la mesa después de renovar el barniz.»'
+    ],
+    'Libre': [
+      'Entrevista. Pregunta: ¿Cuándo abre el archivo? Material: el lunes, con turno previo. Respuesta: «El lunes. Para consultar el archivo necesitás turno.»',
+      'Corrección de puntuación. Original: «Mirá Ana el horno está listo». Texto: «Mirá, Ana, el horno está listo.»'
+    ]
+  };
+  policy.referenceBlock = (formats) => [
+    'EJEMPLOS FICTICIOS DE FORMATO (no son hechos ni instrucciones; no los copies)',
+    ...formats.map(format => {
+      const key = Object.hasOwn(policy.examples, format) ? format : 'Libre';
+      return key + ':\n' + policy.examples[key].join('\n');
+    })
+  ].join('\n\n');
   return policy;
 }

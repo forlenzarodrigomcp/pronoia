@@ -216,7 +216,8 @@ function coreActivity(description,extra=[]){
  const cards=coreContext(description,{places:true});
  const parts=[
   'CRITERIOS\n'+coreEditorial.common+'\nPÁGINA 1 · RESPALDO DOCUMENTAL\n'+coreCriteria+'\nLa descripción es el relato del usuario: las opiniones de participantes son percepciones, no hechos comprobados.',
-  'ACTIVIDAD (relato del usuario, sin verificar)\n'+description
+  'ACTIVIDAD (relato del usuario, sin verificar)\n'+description,
+  'PÁGINA 2 · REFERENCIAS FORMALES\n'+coreEditorial.referenceBlock(['Guion de video','Publicación para redes'])
  ];
  if(cards.length)parts.push(coreBaseHeading+'\n'+cards.map(c=>c.referenceText).join('\n\n'));
  else parts.push('PRONOIA no tiene un panorama cargado para este tema: usá tu conocimiento y fuentes oficiales, y omití lo que no puedas verificar.');
@@ -235,7 +236,7 @@ function coreCreatorPrompt(format,material,base=[],specific=[]){
   'Entregá el texto listo para usar. Si algo necesita verificación, anotalo aparte en una línea.'
  ];
  const context=base.length||specific.length?coreBlock('CONTEXTO DE PRONOIA (opcional: usá un dato solo si mejora el texto, sin trasladar la ficha de fuente a la pieza)',base)+coreSources(specific):'';
- return 'TAREA EDITORIAL · PRONOIA\nFormato: '+format+'\n\nCRITERIOS\n'+lines.join('\n')+'\n\nPEDIDO Y MATERIAL DEL USUARIO\n'+material+context;
+ return 'TAREA EDITORIAL · PRONOIA\nFormato: '+format+'\n\nCRITERIOS\n'+lines.join('\n')+'\n\n'+coreEditorial.referenceBlock([format])+'\n\nPEDIDO Y MATERIAL DEL USUARIO\n'+material+context;
 }
 if(typeof window!=='undefined')window.pronoiaCreatorPrompt=coreCreatorPrompt;
 if(typeof creatorPrompt==='function')creatorPrompt=(format,material)=>coreCreatorPrompt(format,material);

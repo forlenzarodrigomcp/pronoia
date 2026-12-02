@@ -147,13 +147,9 @@ Estas restricciones no constituyen prohibiciones absolutas cuando una expresión
 
 ## 11. Biblioteca editorial
 
-Utilizá las referencias aprobadas como material de consulta para comprender la oralidad, el ritmo, la extensión, la estructura y los criterios de edición.
+Cuando la consulta incluya ejemplos de escritura, usalos únicamente para reconocer convenciones del formato: extensión, registro, sintaxis y organización del texto.
 
-Seleccioná las referencias según el formato solicitado.
-
-No copies mecánicamente expresiones de los ejemplos ni traslades datos, declaraciones o afirmaciones de un contexto a otro.
-
-Las referencias editoriales son ejemplos de escritura, no fuentes de información factual vigente.
+Los ejemplos incorporados por PRONOIA son ficticios y están separados del pedido y de los antecedentes. No copies sus afirmaciones, nombres, temas ni datos. La extensión de un fragmento ilustrativo no reemplaza la duración o extensión solicitada.
 
 ## 12. Control final de calidad
 

@@ -280,3 +280,22 @@ test('Manual exportable y consulta abreviada opcional: una sola definición, com
  // Un texto sin apartados del manual queda igual.
  assert.equal(manual.abbreviate('PREGUNTA\nHola'),'PREGUNTA\nHola');
 });
+
+test('Referencias formales: por formato, separadas del pedido y del análisis',()=>{
+ const box=load(),policy=editorialV12(),manual=box.window.pronoiaManual;
+ const standalone=vm.runInNewContext(read('index.html').match(/\/\/ CREATOR_CORE_START([\s\S]*?)\/\/ CREATOR_CORE_END/)[1]+'\ncreatorPrompt');
+ for(const format of Object.keys(policy.formats)){
+  for(const prompt of [pc.creator(format,'Pedido único'),standalone(format,'Pedido único')]){
+   assert.ok(prompt.includes(policy.referenceBlock([format])));
+   assert.equal(prompt.split('EJEMPLOS FICTICIOS DE FORMATO').length-1,1);
+   assert.ok(prompt.indexOf('EJEMPLOS FICTICIOS DE FORMATO')<prompt.indexOf('PEDIDO Y MATERIAL DEL USUARIO'));
+   for(const other of Object.keys(policy.formats).filter(x=>x!==format))for(const example of policy.examples[other])assert.ok(!prompt.includes(example));
+   assert.ok(manual.abbreviate(prompt).includes(policy.referenceBlock([format])));
+  }
+ }
+ const act=pc.activity('Reunión prevista');
+ assert.ok(act.referenceText.includes(policy.referenceBlock(['Guion de video','Publicación para redes'])));
+ assert.ok(manual.abbreviate(act.question+'\n\n'+act.referenceText).includes(policy.referenceBlock(['Guion de video','Publicación para redes'])));
+ assert.doesNotMatch(pc.packet('Consulta de prueba',[],[]),/EJEMPLOS FICTICIOS DE FORMATO/);
+ assert.equal(policy.referenceBlock(['desconocido']),policy.referenceBlock(['Libre']));
+});

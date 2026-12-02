@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Ejemplos de formato en las consultas · 01/12/2026
+
+Sobre la rama de reforma editorial transversal (#87), se agrega un bloque de dos ejemplos ficticios por formato, derivado de convenciones formales generales observadas en la revisión del corpus. No son transcripciones ni se incorporan textos políticos o privados. El bloque viaja separado del material y del contexto en Creador (incluido HTML autónomo) y en la página 2 de Actividades; no interviene en Asistente. Se conserva también en consultas abreviadas. El manual explica el alcance. Se agrega una prueba de selección por formato y aislamiento. Pendientes ejecución de la suite y evaluación de respuestas reales: no se considera demostrada una mejora editorial. Sin fusión ni despliegue.
+
 ## Reforma editorial transversal · 01/12/2026
 
 Rama independiente desde ca2dfec. La PR #86 sigue aparte en borrador. Se estudió localmente el inventario de 58 registros, con 15 entradas de guiones, variantes, otros formatos y material de procedencia incierta. El orden de envío no acredita autoría, aprobación ni publicación. Solo se incorporaron convenciones formales.
