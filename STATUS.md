@@ -1,6 +1,25 @@
 # PRONOIA — estado operativo
 
-## Reforma editorial v2 · 02/12/2026 — desarrollo, sin fusionar ni publicar
+## Publicación de la reforma editorial v2 · 02/12/2026
+
+- **Autorización:** el propietario autorizó el despliegue.
+- **Integración:** PR forlenzarodrigomcp/pronoia#89, fusionado por squash como `3b8a077` en `main`.
+- **Compilación:**
+  - El aviso de GitHub no disparó la compilación en Cloudflare: el commit quedó sin check y sin versión nueva. La API de compilaciones devolvía errores internos (500).
+  - Se lanzó a mano con el disparador existente (`main`), sin cambiar su configuración. El primer intento (`5c8f5f25`) terminó por un error interno de Cloudflare («An internal error occurred. Please retry your build»), sin llegar a las pruebas.
+  - El reintento `b954157e` terminó con éxito: 137/137 pruebas en las dos ejecuciones de la compilación y página generada de 6.129.751 caracteres.
+- **Producción:**
+  - versión `875c67f0-314d-4e6d-ba2b-2f80c7d2586a`, activa al 100 % desde las 23:35:29 ART, verificada en Cloudflare;
+  - versión anterior: `5d84609d`.
+  - Comprobación sin credenciales: `/`, `/manual` y `/logo.png` responden 401, con `WWW-Authenticate`, CSP `default-src 'none'` y noindex.
+  - No se hizo QA autenticada de producción: este entorno no tiene ni debe pedir la contraseña.
+- **Sin cambios de acceso, permisos ni costos:** se usaron minutos de compilación del plan gratuito, sin alcanzar el límite.
+- **Pendientes:**
+  - el propietario prueba pedidos reales en la aplicación con ChatGPT, Claude y Gemini, y revisa las cuatro decisiones editoriales de la sección siguiente;
+  - revisar en Cloudflare por qué el aviso de GitHub no disparó la compilación. El disparador sigue configurado para `main`, excluyendo solo `STATUS.md` y `AGENTS.md`.
+- **Próximo paso:** ajustar la definición editorial según la prueba real del propietario, con el mismo método de evaluación (`scripts/eval-editorial.mjs`).
+
+## Reforma editorial v2 · 02/12/2026 — desarrollo (publicada después: ver la sección anterior)
 
 - **Punto de partida:** `main` y `origin/main` en `1360fde` (producción: versión `5d84609d`, según el registro anterior; no se volvió a comprobar Cloudflare). Rama `claude/nice-euler-h338t6`, creada desde `1360fde`. Suite de partida: 138/138.
 - **Pedido del propietario:** replantear desde cero el sistema editorial, porque las piezas eran genéricas, burocráticas y sin voz. Había que estudiar los 58 registros del corpus y evaluar piezas completas reales antes de decidir la arquitectura.
