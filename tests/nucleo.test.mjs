@@ -110,6 +110,55 @@ test('Asistente: panorama del tema, detalle sin marcar y consulta breve',()=>{
  assert.match(box.packet.value,/PRONOIA no tiene un panorama cargado para esta pregunta/);
 });
 
+test('Asistente: todas las áreas que la pregunta nombra, jerarquizadas; identificador y contexto se suman al panorama',()=>{
+ const nodes=new Map(),node=()=>({hidden:false,textContent:'',value:'',append(){},replaceChildren(){},focus(){}});
+ const byId=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
+ const asked=[];
+ const law={title:'Biblioteca Normativa',label:'Ley nacional 19.640',body:'ley',referenceText:'Ley 19.640',sourceId:'normativa'};
+ const series={title:'Indicadores',label:'Gasto tributario',body:'serie',referenceText:'Serie',sourceId:'series'};
+ const box=load({byId,make:()=>node(),document:{getElementById:id=>id==='pronoia-nucleo'?{textContent:JSON.stringify(core)}:null,createElement:node},
+  findResearch(){},prepareResearchPacket(){},researchQuestion:{value:''},researchSources:node(),researchResults:node(),packet:{value:''},
+  researchMatches:[],researchSelected:new Set(),preparedQuestion:'',researchPacketSnapshot:'',mapResearchContext:null,contextQuestion:'',
+  clearMapResearchContext(){box.mapResearchContext=null;},resolveAssistantItem:r=>r,researchReference:r=>r.referenceText,
+  searchAssistantSources:q=>{asked.push(q);return /19\.640/.test(q)?[law]:[series];}});
+ const ask=q=>{box.researchQuestion.value=q;box.findResearch();return [...box.researchSelected].map(r=>r.label);};
+ // Una pregunta de un solo tema recibe lo mismo que antes: un panorama completo, sin síntesis.
+ assert.deepEqual(ask('¿Cómo está la salud en la provincia?'),['Salud']);
+ // Tres temas nombrados: los principales completos y el resto en síntesis; el completo queda para marcar.
+ assert.deepEqual(ask('Educación, salud y empleo: ¿cuáles son los principales problemas?'),['Educación','Salud','Economía, trabajo e ingresos · síntesis']);
+ const synthesis=box.packet.value;
+ assert.match(synthesis,/Economía, trabajo e ingresos \(síntesis\)\nEstructura \(PBG 2025/);
+ assert.doesNotMatch(synthesis,/Mercado de trabajo \(EPH/);
+ const full=box.researchMatches.find(r=>r.label==='Economía, trabajo e ingresos');
+ assert.ok(full&&!box.researchSelected.has(full));
+ box.researchSelected.add(full);box.prepareResearchPacket();
+ assert.match(box.packet.value,/Mercado de trabajo \(EPH/);
+ assert.doesNotMatch(box.packet.value,/\(síntesis\)/);
+ // Un identificador suma su antecedente exacto al panorama, y los demás antecedentes se buscan sin la norma.
+ asked.length=0;
+ assert.deepEqual(ask('¿Cómo se relaciona el empleo industrial de la Ley 19.640 con la recaudación?'),['Ley nacional 19.640','Industria y régimen de la Ley 19.640','Economía, trabajo e ingresos · síntesis','Estado y finanzas públicas · síntesis']);
+ assert.ok(asked.some(q=>!/19\.640/.test(q)&&/empleo industrial/.test(q)),asked.join(' | '));
+ assert.ok(box.researchMatches.includes(series)&&!box.researchSelected.has(series));
+ // Un identificador solo trae el documento pedido; si el núcleo lo reconoce como tema (la 19.640 es Industria), también su panorama.
+ assert.deepEqual(ask('Ley 19.640'),['Ley nacional 19.640','Industria y régimen de la Ley 19.640']);
+ assert.deepEqual(ask('¿Qué dice la Ley 19.640?'),['Ley nacional 19.640','Industria y régimen de la Ley 19.640']);
+ // El contexto seleccionado se conserva al editar la pregunta y se suma al panorama del tema y de su localidad.
+ const place={title:'Perfil sociodemográfico',label:'Ciudad de Río Grande · localidad censal',body:'perfil',referenceText:'Perfil de Río Grande',sourceId:'censo2022'};
+ box.mapResearchContext=place;box.contextQuestion='Explicá el perfil sociodemográfico seleccionado, sus indicadores y límites.';
+ assert.deepEqual(ask(box.contextQuestion),['Ciudad de Río Grande · localidad censal']);
+ assert.deepEqual(ask(box.contextQuestion+' ¿Cómo se relaciona con el empleo y la salud?'),['Ciudad de Río Grande · localidad censal','Economía, trabajo e ingresos','Salud','Río Grande · contexto local']);
+ assert.equal(box.mapResearchContext,place);
+ assert.match(box.packet.value,/CONOCIMIENTO DE BASE DE PRONOIA[\s\S]*ANTECEDENTES ESPECÍFICOS ELEGIDOS\nFUENTE 1\nPerfil de Río Grande/);
+ // Actividades conserva su propio armado.
+ const activity={title:'Actividad',label:'Actividad local',body:'a',referenceText:'Ficha de actividad',sourceId:'actividades-locales'};
+ box.mapResearchContext=activity;
+ assert.deepEqual(ask('Preparar la actividad sobre empleo y salud'),['Actividad local']);
+ assert.equal(box.packet.value,'Preparar la actividad sobre empleo y salud\n\nFicha de actividad');
+ // En la página, escribir en la pregunta no borra el contexto seleccionado.
+ const listener=read('index.html').match(/researchQuestion\.addEventListener\('input',[^\n]*/)[0];
+ assert.doesNotMatch(listener,/clearMapResearchContext/);
+});
+
 test('Actividades: encargo, voz común, panorama del tema y del lugar, relato literal al final',()=>{
  const description='Mañana visito una escuela de Tolhuin con el equipo directivo para hablar de alfabetización. Algunos padres dicen que nadie los escucha.';
  const r=pc.activity(description,[]),policy=editorialPronoia();

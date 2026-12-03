@@ -10,6 +10,47 @@ Rama claude/pensive-lamport-abx2uk desde main en b47073b. Solo cambian scripts d
 - **QA local:** los tres scripts aprueban en escritorio (1440) y móvil (390) contra la página compilada por `scripts/prerender.mjs`. Suite `node --test tests/*.test.mjs`: 140/140.
 - **Pendiente:** revisión del propietario. La integración requiere autorización.
 
+## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026
+
+- **Autorización:** el propietario aprobó la prioridad 1. No se fusiona ni se despliega sin una nueva autorización.
+- **Rama:** `claude/tender-pasteur-qgoqd7`, desde `main` (`b47073b`). Incluye el commit del diagnóstico (`06e32d3`) y la implementación (`3f91894`). [PR #96 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/96), sin fusionar ni desplegar.
+- **Cambios** (`worker/documental/nucleo.mjs`, más una línea de `index.html`):
+  - el contexto seleccionado se conserva al editar la pregunta;
+  - con un contexto, entran también el núcleo de los temas de la pregunta y la localidad;
+  - un identificador normativo suma sus antecedentes al panorama y no excluye los demás, que se buscan sin el identificador si queda un tema;
+  - una mención sin número («proyectos de ley») ya no limita la biblioteca a una sola fuente;
+  - entran todas las áreas que la pregunta nombra: las principales completas y el resto en síntesis (primer párrafo), con su panorama completo opcional.
+- **CSP:** se reemplazaron solo los dos hashes del script principal; la política no cambió.
+- **Sin cambios en:** las consignas editoriales, Actividades, el Creador y el diseño.
+- **Verificación local:**
+  - **Suite Node:** 141/141, con una prueba nueva.
+  - **Transversales:** las 20 consultas del diagnóstico. Las 12 que perdían un área ahora la incluyen; T06 pasa de 0 a 6 antecedentes pertinentes; las otras 8 quedan idénticas.
+  - **Banco de 120 casos:** Actividades 18/18 y Creador 16/16 idénticos; Asistente 85/86, solo cambia RA6.
+  - **Preguntas simples inéditas:** 12/12 idénticas.
+  - **Recorridos mapa → Asistente:** siete, en escritorio y en móvil.
+  - **Navegador:** `qa-demographic-browser` aprobado en escritorio y móvil.
+  - Detalle: [comparación](docs/evaluacion/inteligencia-territorial-20261203/prioridad-1/comparacion.md).
+- **Falla previa:** `qa-knowledge-browser`, `qa-barrios-herramientas` y `qa-editorial-territorial` fallan igual en `main`. Esperan la redacción estándar, pero desde la PR #91 la predeterminada es la experimental. Hay que actualizarlas.
+- **Pendientes:**
+  - revisión del propietario y autorización para fusionar y desplegar;
+  - prioridad 2: proveedor de series de Indicadores, banco legislativo por jurisdicción y correcciones de texto del núcleo («inversión», «nacionales», sistema previsional, área de legislación).
+- **Próximo paso:** que el propietario revise la PR.
+
+## Inteligencia documental y territorial · diagnóstico · 03/12/2026
+
+- **Punto de partida:** `main` y `origin/main` en `b47073b`, que ya incluye la fusión de la PR #95. La anotación siguiente («pendiente de revisión») quedó superada en GitHub. No se verificó en Cloudflare si esa versión está publicada.
+- **Rama:** `claude/tender-pasteur-qgoqd7`. Suite local: 140/140.
+- **Alcance:** solo diagnóstico, sin cambios de código, consignas ni diseño. Sin despliegue ni costos.
+- **Informe:** [docs/evaluacion/inteligencia-territorial-20261203/informe.md](docs/evaluacion/inteligencia-territorial-20261203/informe.md), con las 20 consultas transversales, sus salidas, los recorridos entre el mapa y el Asistente y scripts reproducibles.
+- **Hallazgos principales:**
+  - En 12 de 20 consultas transversales se pierde al menos un área del núcleo que la pregunta nombra (tope de dos áreas).
+  - Un identificador de ley elimina todo el panorama.
+  - «Proyecto de ley» limita la búsqueda al banco federal, que no tiene material del Congreso.
+  - Las 35 series de Indicadores no tienen proveedor registrado: llegan como 194 filas sueltas y se pierden en preguntas largas (deuda, planta APNF, exportaciones, crucerismo, puestos por actividad).
+  - En Geolocalización no hay ninguna correspondencia entre circuitos y radios o barrios. Los circuitos solo existen como trazos SVG simplificados.
+  - Editar la pregunta borra el contexto territorial elegido en el mapa, y ese contexto excluye al núcleo.
+- **Próximo paso:** Etapa 1 del plan (P1 en `nucleo.mjs`, con pruebas y QA). Requiere la aprobación del propietario.
+
 ## Ayudas para escribir pedidos de IA · 02/12/2026
 
 PR #95 · ux/guia-pedidos-ia. La revisión 9764129 sobre 498a8a0 reemplaza las ayudas permanentes por una orientación en cada campo vacío y «Cómo escribirlo» junto a la etiqueta. La explicación y el ejemplo se despliegan a pedido. Se conservan los prompts. QA local: compilación correcta, 140/140 pruebas y seis recorridos en Edge a 390 y 1366 píxeles. Se verificaron las capturas, la apertura táctil y por teclado, el cierre y la conservación del borrador. Pendiente de revisión del usuario antes de fusionar o desplegar.
