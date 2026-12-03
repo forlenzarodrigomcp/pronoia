@@ -147,6 +147,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   const pref=p.terms.filter(t=>t.length>3&&label.includes(t)).length;
   let score=lexical+Math.min(30,thematic)*.32+pref*1.8+(descriptive?6:0)+(scopeHit?3:0);
   if(specialized)score+=5;
+  if(item.seriesScore)score+=Math.min(25,item.seriesScore*3);
   // Las etiquetas temáticas curadas cuentan como coincidencia directa.
   if(record.topics.some(topic=>lexemes(topic).some(term=>terms.includes(term))))score+=8;
   if(record.kind==='statistic'&&/\b(censo|departamento|hogares)\b/.test(p.n))score+=12;
@@ -161,6 +162,14 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   for(let i=ranked.length-1;i>=0;i--){
    const item=ranked[i].item;
    if(!['normativa','series-estadisticas'].includes(item.sourceId)&&exactLaw([key],item)&&!legal.some(other=>other!==key&&exactLaw([other],item)))ranked.splice(i,1);
+  }
+ }
+ if(!comm&&!source&&!legal.length&&!barrioNamed){
+  const groups=new Set();
+  for(const {item} of [...ranked].filter(x=>x.item.seriesScore).sort((a,b)=>b.item.seriesScore-a.item.seriesScore)){
+   if(groups.has(item.seriesGroup))continue;
+   groups.add(item.seriesGroup);pinned.push(item);
+   if(groups.size===2)break;
   }
  }
  const top=ranked[0]?.score||0;

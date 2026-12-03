@@ -45,9 +45,9 @@ function legalKeys(text){
 }
 function exactLaw(keys,item){
  if(!['normativa','gestion-nacional','banco-legislativo','series-estadisticas'].includes(item.sourceId))return false;
- const text=[item.label,item.sourceId==='gestion-nacional'?item.instrumentText:''].join(' ');
+ const text=[item.sourceId==='series-estadisticas'?item.instrumentText:item.label,item.sourceId==='gestion-nacional'?item.instrumentText:''].join(' ');
  return legalKeys(text).some(actual=>keys.some(want=>actual.number===want.number&&(!want.year||want.year===actual.year)
-  &&(want.type==='norma'||want.type===actual.type)&&(!want.scope||want.scope===(actual.scope||(item.sourceId==='gestion-nacional'?'nacional':null)))));
+  &&(want.type==='norma'||want.type===actual.type)&&(!want.scope||want.scope===(actual.scope||(['gestion-nacional','series-estadisticas'].includes(item.sourceId)?'nacional':null)))));
 }
 const catalogCache=new WeakMap();
 function catalogItems(provider){

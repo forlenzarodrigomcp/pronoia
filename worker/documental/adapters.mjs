@@ -34,6 +34,7 @@ if(typeof records!=='undefined'&&typeof document!=='undefined'&&typeof readable=
  };
 }
 const priorCorpus=getAssistantCorpus;
+const censusCircuitLimit='El circuito electoral carece de correspondencia documentada con barrios o radios censales en esta base. Sus indicadores no pueden atribuirse al circuito.';
 let compactCorpus=null;
 getAssistantCorpus=function(){
  if(compactCorpus)return compactCorpus;
@@ -46,9 +47,9 @@ getAssistantCorpus=function(){
   return !!r.node.matches?.('figure,.tablewrap,table,.territorial-panel,article,[data-territory-record]')&&r.node.querySelectorAll('table').length<=1;
  });
  for(const item of compactCorpus.filter(record=>record.kind==='circuit')){
-  const limit='El circuito electoral carece de correspondencia documentada con barrios o radios censales en esta base. Sus indicadores no pueden atribuirse al circuito.';
-  item.body+='\n'+limit;
-  item.referenceText+='\n'+limit;
+
+  item.body+='\n'+censusCircuitLimit;
+  item.referenceText+='\n'+censusCircuitLimit;
  }
  return compactCorpus;
 };
@@ -70,17 +71,39 @@ if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
   const link=node.querySelector('a');
   const body=[label,...observations,node.querySelector('p').textContent,link.textContent+' · '+link.href].join('\n');
   const aliases=synonyms.filter(([pattern])=>pattern.test(node.dataset.seriesGroup)).map(([,alias])=>alias);
-  return {label,title:'Indicadores · Series estadísticas',body,referenceText:body+'\nSección: #indicadores',documentKind:'indicador',documentTopics:[node.dataset.seriesGroup,node.dataset.seriesLabel,...aliases]};
+  return {label,sourceUrl:link.href,instrumentText:node.dataset.seriesLabel,seriesLabel:node.dataset.seriesLabel,title:'Indicadores · Series estadísticas',body,referenceText:body+'\nSección: #indicadores',documentKind:'indicador',documentTopics:[node.dataset.seriesGroup,node.dataset.seriesLabel,...aliases]};
  });
  registerAssistantSource('series-estadisticas',{search(query,limit=8){
-  const wanted=new Set(lexemes(query));
-  return cards.map(item=>({item,score:lexemes(item.documentTopics.join(' ')).filter(t=>wanted.has(t)&&!['tierra','fuego','fueguino','fueguina','rio','grande','ushuaia','tolhuin'].includes(t)&&!/^\d+$/.test(t)).length}))
-   .filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>x.item);
+  const n=normal(query);
+  if(/\b(?:barrio|circuito|radio censal)\b/.test(n))return [];
+  const law=legalKeys(query);
+  if(law.length)return cards.filter(item=>exactLaw(law,{...item,sourceId:'series-estadisticas'})).slice(0,limit);
+  const ignored=new Set('en el la al lo le se su sus un es no de y e o tierra fuego fueguino fueguina rio grande ushuaia tolhuin provincial nacional publica publico inversion regimen ley sector'.split(' '));
+  const wanted=new Set(lexemes(query).filter(t=>!ignored.has(t)&&!/^\d+$/.test(t)));
+  const cities=['Río Grande','Tolhuin','Ushuaia'];
+  const requested=cities.filter(city=>n.includes(normal(city)));
+  const result=[];
+  for(const item of cards){
+   if(requested.length&&cities.includes(item.seriesLabel)&&!requested.includes(item.seriesLabel))continue;
+   const [group,label,...aliases]=item.documentTopics;
+   const hits=text=>new Set(lexemes(text).filter(t=>wanted.has(t))).size;
+   const phrase=aliases.some(alias=>{const words=alias.split(' ');return words.some((word,i)=>i>0&&n.includes(words[i-1]+' '+word));});
+   const score=hits(group)+3*hits(label)+hits(aliases.join(' '))+(phrase?5:0);
+   if(score)result.push({...item,seriesScore:score,seriesGroup:group});
+  }
+  result.sort((a,b)=>b.seriesScore-a.seriesScore);
+  const groups=new Set(),first=[],remaining=[];
+  for(const record of result){
+   if(groups.has(record.seriesGroup))remaining.push(record);
+   else{groups.add(record.seriesGroup);first.push(record);}
+  }
+  return [...first,...remaining].slice(0,limit);
  }});
 }
 const priorSearch=searchAssistantSources;
 const priorReference=researchReference;
 researchReference=function(item){
+ if(item.title==='Geolocalización · consulta del visor')return priorReference(item)+'\n'+censusCircuitLimit;
  const raw=item.sourceId==='series-estadisticas'?item.referenceText:priorReference(item);
  if(typeof mapResearchContext!=='undefined'&&item===mapResearchContext)return raw;
  return uniqueLines(raw);
