@@ -2,7 +2,7 @@ import {writeFileSync} from 'node:fs';
 import {chromium,server,base,contextOptions} from '../../../../scripts/qa-loopback.mjs';
 const browser=await chromium.launch({headless:true});const out=[];
 const snap=async(page,step)=>{const r={step,hash:await page.evaluate(()=>location.hash),question:await page.locator('#research-question').inputValue(),ctxVisible:await page.locator('#research-map-context').isVisible(),summary:await page.locator('#research-map-summary').textContent(),status:await page.locator('#research-status').textContent(),rows:await page.$$eval('#research-sources .research-source label span',n=>n.map(x=>x.textContent.slice(0,140))),packet:await page.locator('#packet').inputValue()};r.chars=r.packet.length;out.push(r);console.log('\n## '+step+'\n q: '+r.question+'\n ctx: '+r.ctxVisible+' | '+r.summary+'\n status: '+r.status+'\n rows: '+r.rows.join(' || ')+'\n chars '+r.chars);};
-try{const context=await browser.newContext({viewport:{width:1280,height:900},...contextOptions});
+try{const context=await browser.newContext(process.env.MOVIL?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,...contextOptions}:{viewport:{width:1280,height:900},...contextOptions});
  await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  const page=await context.newPage();const errs=[];page.on('pageerror',e=>errs.push(e.message));page.on('dialog',d=>d.accept());
  await page.goto(base+'/#perfil-sociodemografico');await page.waitForTimeout(500);

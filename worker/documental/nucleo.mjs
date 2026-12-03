@@ -77,6 +77,29 @@ function coreContext(text,options={}){
  if(options.places!==false&&(cards.length||options.places))for(const place of corePlaces(text))cards.push(coreCard(place,'localidad'));
  return cards;
 }
+// Asistente: todas las áreas que la pregunta nombra, jerarquizadas. Las principales (las que elige coreAreas)
+// van completas; las demás, en síntesis (su primer párrafo, el panorama estructural), y su panorama completo
+// queda disponible para marcar. Una pregunta de un solo tema recibe lo mismo que antes.
+function coreSynthesis(area){
+ const first=(Array.isArray(area.texto)?area.texto:[area.texto])[0];
+ return {...coreCard(area,'area'),label:area.titulo+' · síntesis',body:first,synthesis:true,
+  referenceText:area.titulo+' (síntesis)\n'+first+(area.fuentes?'\nFuentes del área: '+area.fuentes:'')};
+}
+function coreResearchContext(text,options={}){
+ if(!coreData)return {chosen:[],optional:[]};
+ const main=coreAreas(text),rest=coreAreas(text,true).filter(area=>!main.includes(area));
+ const chosen=[...main.map(area=>coreCard(area,'area')),...rest.map(coreSynthesis)];
+ if(!chosen.length&&options.general&&coreGeneral(text))chosen.push(coreCard(coreData.provincia,'provincia'));
+ // La localidad acompaña a un tema; puede nombrarla la pregunta o el lugar seleccionado.
+ if(chosen.length)for(const place of corePlaces(options.placesText||text))chosen.push(coreCard(place,'localidad'));
+ return {chosen,optional:rest.map(area=>coreCard(area,'area'))};
+}
+// Identificadores exactos (normas, mesas, radios, circuitos, cartas orgánicas, proyectos): se quitan del texto
+// para buscar también los demás antecedentes del tema, sin que la norma los excluya.
+const coreIdentifiers=/\b(?:(?:leyes|ley|decreto|resoluci[oó]n|ordenanza|disposici[oó]n|expediente|asunto)(?:\s+(?:provincial|nacional|municipal|territorial))?(?:\s+(?:n[°º.]?|nro\.?|n[uú]mero))?\s*\d[\d.\/-]*|mesa(?:\s+(?:n[°º.]?|nro\.?|n[uú]mero))?\s*\d+|(?:radio(?:\s+censal)?\s+)?94\d{7}|circuito\s*\d+[a-z]?|00\d{3}[a-z]?|cartas?\s+org[aá]nicas?(?:\s+del?\s+(?:la\s+)?(?:ciudad\s+de\s+)?(?:ushuaia|r[ií]o grande|tolhuin))?|proyectos?\s+de\s+(?:ley|ordenanza|resoluci[oó]n)(?:\s+(?:n[°º.]?\s*)?\d[\d.\/-]*)?)/gi;
+// Solo si lo que queda nombra un tema del núcleo: «¿Qué dice la ley 1071?» no busca nada más.
+function coreWithoutIdentifiers(text){const rest=String(text).replace(coreIdentifiers,' ').replace(/\s+/g,' ').trim();return coreAreas(rest,true).length?rest:'';}
+const coreKey=item=>item.title+'\u0000'+item.label;
 if(typeof registerAssistantSource==='function'&&typeof assistantSources!=='undefined'&&coreData&&!assistantSources.has('nucleo-pronoia')){
  registerAssistantSource('nucleo-pronoia',{search:(query,limit=3)=>coreContext(query).slice(0,limit)});
 }
@@ -130,28 +153,45 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
  };
  findResearch=function(){
   const question=researchQuestion.value.trim();
-  if(mapResearchContext&&question!==preparedQuestion&&question!==contextQuestion)clearMapResearchContext();
+  // El contexto seleccionado se conserva aunque el usuario edite la pregunta; se quita solo con su botón.
   preparedQuestion=question;researchSources.replaceChildren();
   const status=byId('research-status');
   if(mapResearchContext){const current=resolveAssistantItem(mapResearchContext);if(current)mapResearchContext=current;else clearMapResearchContext();}
   if(!question){researchMatches=[];researchSelected=new Set();researchResults.hidden=true;packet.value='';researchPacketSnapshot='';byId('work-status').textContent='';status.textContent='Escribí una pregunta primero.';return}
   let chosen=[],optional=[];
-  if(mapResearchContext)chosen=[mapResearchContext];
-  else if(coreExplicit(question))chosen=coreLibrary(question,4,'research');
-  else{chosen=coreContext(question);optional=coreLibrary(question,6,'research');}
+  if(mapResearchContext?.sourceId==='actividades-locales')chosen=[mapResearchContext];
+  else if(mapResearchContext){
+   // Contexto seleccionado y, junto a él, el panorama de los temas de la pregunta y su localidad.
+   const core=coreResearchContext(question,{placesText:question+' '+(mapResearchContext.label||'')});
+   chosen=[mapResearchContext,...core.chosen];optional=core.optional;
+  }else if(coreExplicit(question)){
+   // El identificador suma sus antecedentes exactos; no reemplaza el panorama ni los demás antecedentes del tema.
+   const core=coreResearchContext(question),exact=coreLibrary(question,4,'research'),rest=coreWithoutIdentifiers(question);
+   const keys=new Set(exact.map(coreKey));
+   chosen=[...exact,...core.chosen];
+   optional=[...core.optional,...(rest?coreLibrary(rest,6,'research'):[]).filter(item=>!keys.has(coreKey(item)))];
+  }else{
+   // Una mención normativa sin número («proyectos de ley») no limita la búsqueda: también se busca el tema sin ella.
+   const core=coreResearchContext(question,{general:true}),rest=coreWithoutIdentifiers(question),found=coreLibrary(question,6,'research');
+   const keys=new Set(found.map(coreKey)),more=rest&&rest!==question?coreLibrary(rest,6,'research').filter(item=>!keys.has(coreKey(item))).slice(0,Math.max(0,8-found.length)):[];
+   chosen=core.chosen;optional=[...core.optional,...found,...more];
+  }
   researchMatches=[...chosen,...optional];researchSelected=new Set(chosen);
   byId('normative-alert').hidden=!researchMatches.some(r=>r.sourceId==='normativa');
   researchResults.hidden=!researchMatches.length;
-  for(const item of chosen)row(item,true,'');
-  for(const item of optional)row(item,false,'detalle disponible: marcalo para sumarlo');
-  const base=chosen.filter(r=>r.sourceId==='nucleo-pronoia').length;
-  status.textContent=mapResearchContext?'Contexto seleccionado incorporado.':
-   (base?'Conocimiento de base: '+base+(base===1?' panorama':' panoramas')+'.':chosen.length?'Antecedentes del identificador pedido: '+chosen.length+'.':'Sin panorama cargado para esta pregunta.')+
+  for(const item of chosen)row(item,true,item.synthesis?'el panorama completo está abajo, para marcarlo si lo necesitás':'');
+  for(const item of optional)row(item,false,item.sourceId==='nucleo-pronoia'?'panorama completo: marcalo para ampliar la síntesis':'detalle disponible: marcalo para sumarlo');
+  const base=chosen.filter(r=>r.sourceId==='nucleo-pronoia'),summaries=base.filter(r=>r.synthesis).length,specific=chosen.length-base.length;
+  const baseText=base.length?'Conocimiento de base: '+base.length+(base.length===1?' panorama':' panoramas')+(summaries?' ('+summaries+' en síntesis)':'')+'.':'';
+  status.textContent=(mapResearchContext?'Contexto seleccionado incorporado.'+(baseText?' '+baseText:''):
+   specific?'Antecedentes del identificador pedido: '+specific+'.'+(baseText?' '+baseText:''):baseText||'Sin panorama cargado para esta pregunta.')+
    (optional.length?' Hay '+optional.length+' antecedentes de detalle sin incluir: sumalos solo si los necesitás.':'');
   prepareResearchPacket();
  };
  prepareResearchPacket=function(){
-  const selected=researchMatches.filter(r=>researchSelected.has(r)).map(resolveAssistantItem).filter(Boolean);
+  const marked=researchMatches.filter(r=>researchSelected.has(r)).map(resolveAssistantItem).filter(Boolean);
+  // Si se marcó el panorama completo de un área, reemplaza a su síntesis.
+  const selected=marked.filter(r=>!(r.synthesis&&marked.some(o=>!o.synthesis&&o.sourceId==='nucleo-pronoia'&&o.coreId===r.coreId)));
   const explicit=typeof mapResearchContext!=='undefined'?mapResearchContext:null;
   byId('research-count').textContent=selected.length+' de '+researchMatches.length+' incluidos';
   if(typeof assistantWritingFormat==='function'&&assistantWritingFormat()){

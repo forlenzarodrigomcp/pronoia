@@ -1,5 +1,31 @@
 # PRONOIA — estado operativo
 
+## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026
+
+- **Autorización:** el propietario aprobó la prioridad 1. No se fusiona ni se despliega sin una nueva autorización.
+- **Rama:** `claude/asistente-prioridad-1`, desde `main` (`b47073b`). Incluye el commit del diagnóstico (`06e32d3`). La PR de esta etapa queda registrada en GitHub.
+- **Cambios** (`worker/documental/nucleo.mjs`, más una línea de `index.html`):
+  - el contexto seleccionado se conserva al editar la pregunta;
+  - con un contexto, entran también el núcleo de los temas de la pregunta y la localidad;
+  - un identificador normativo suma sus antecedentes al panorama y no excluye los demás, que se buscan sin el identificador si queda un tema;
+  - una mención sin número («proyectos de ley») ya no limita la biblioteca a una sola fuente;
+  - entran todas las áreas que la pregunta nombra: las principales completas y el resto en síntesis (primer párrafo), con su panorama completo opcional.
+- **CSP:** se reemplazaron solo los dos hashes del script principal; la política no cambió.
+- **Sin cambios en:** las consignas editoriales, Actividades, el Creador y el diseño.
+- **Verificación local:**
+  - **Suite Node:** 141/141, con una prueba nueva.
+  - **Transversales:** las 20 consultas del diagnóstico. Las 12 que perdían un área ahora la incluyen; T06 pasa de 0 a 6 antecedentes pertinentes; las otras 8 quedan idénticas.
+  - **Banco de 120 casos:** Actividades 18/18 y Creador 16/16 idénticos; Asistente 85/86, solo cambia RA6.
+  - **Preguntas simples inéditas:** 12/12 idénticas.
+  - **Recorridos mapa → Asistente:** siete, en escritorio y en móvil.
+  - **Navegador:** `qa-demographic-browser` aprobado en escritorio y móvil.
+  - Detalle: [comparación](docs/evaluacion/inteligencia-territorial-20261203/prioridad-1/comparacion.md).
+- **Falla previa:** `qa-knowledge-browser`, `qa-barrios-herramientas` y `qa-editorial-territorial` fallan igual en `main`. Esperan la redacción estándar, pero desde la PR #91 la predeterminada es la experimental. Hay que actualizarlas.
+- **Pendientes:**
+  - revisión del propietario y autorización para fusionar y desplegar;
+  - prioridad 2: proveedor de series de Indicadores, banco legislativo por jurisdicción y correcciones de texto del núcleo («inversión», «nacionales», sistema previsional, área de legislación).
+- **Próximo paso:** que el propietario revise la PR.
+
 ## Inteligencia documental y territorial · diagnóstico · 03/12/2026
 
 - **Punto de partida:** `main` y `origin/main` en `b47073b`, que ya incluye la fusión de la PR #95. La anotación siguiente («pendiente de revisión») quedó superada en GitHub. No se verificó en Cloudflare si esa versión está publicada.

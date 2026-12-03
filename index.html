@@ -1407,7 +1407,7 @@ function findResearch(){
   prepareResearchPacket();
 }
 byId('research-find').onclick=findResearch;
-researchQuestion.addEventListener('input',()=>{if(mapResearchContext&&researchQuestion.value.trim()!==contextQuestion)clearMapResearchContext();if(preparedQuestion&&researchQuestion.value.trim()!==preparedQuestion)byId('research-status').textContent='La pregunta cambió. Volvé a buscar fuentes para actualizar la consulta.'});
+researchQuestion.addEventListener('input',()=>{if(preparedQuestion&&researchQuestion.value.trim()!==preparedQuestion)byId('research-status').textContent='La pregunta cambió. Volvé a buscar fuentes para actualizar la consulta.'});
 document.querySelectorAll('[data-research-example]').forEach(button=>button.onclick=()=>{clearMapResearchContext();researchQuestion.value=button.dataset.researchExample;findResearch()});
 researchQuestion.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();findResearch()}});
 // CHAT_HANDOFF_START
