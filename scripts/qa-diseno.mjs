@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { chromium, devices, base, contextOptions, server } from './qa-loopback.mjs';
 
 const PAGES_TO_CHECK = ['inicio', 'actividades', 'editorial', 'cuaderno', 'manual', 'educación', 'trabajo', 'territorio', 'hidrocarburos',
-  'perfil-sociodemografico', 'geolocalizacion', 'geografia-electoral', 'indicadores', 'agenda', 'marco', 'encuestas', 'actores', 'fundacion-libertad', 'historia', 'elecciones', 'gestion-nacional', 'normativa', 'legislativo', 'fuentes'];
+  'perfil-sociodemografico', 'geolocalizacion', 'geografia-electoral', 'indicadores', 'agenda', 'marco', 'puerta', 'salud/politicas', 'encuestas', 'actores', 'fundacion-libertad', 'historia', 'elecciones', 'gestion-nacional', 'normativa', 'legislativo', 'fuentes'];
 const browser = await chromium.launch();
 try {
   for (const [label, options] of [['escritorio', { viewport: { width: 1440, height: 900 } }], ['móvil', { ...devices['iPhone 13'] }]]) {
@@ -97,10 +97,17 @@ try {
     assert.ok(await page.locator('#educación>.policy-development').isVisible(), 'opciones del Plan 2027 visibles');
     assert.equal(await fold.isVisible(), false, 'el detalle de datos no aparece en la vista del Plan 2027');
 
+    // Plan 2027: puente al diagnóstico y hoja de ruta de Puerta Austral con enlaces a sus apartados.
+    assert.equal(await page.locator('#educación .ds-bridge').getAttribute('href'), '#educación');
+    await page.evaluate(() => { location.hash = 'puerta'; });
+    await page.locator('#puerta.active').waitFor();
+    const stops = await page.locator('#puerta .ds-roadmap a[data-ds-goto]').evaluateAll(as => as.map(a => !!document.getElementById(a.dataset.dsGoto)));
+    assert.ok(stops.length >= 4 && stops.every(Boolean), 'hoja de ruta enlazada');
+
     // Sin desborde horizontal en las páginas principales.
     for (const id of PAGES_TO_CHECK) {
       await page.evaluate(i => { location.hash = i; }, id);
-      await page.locator('[id="' + id + '"].active').waitFor();
+      await page.locator('[id="' + id.split('/')[0] + '"].active').waitFor();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(overflow <= 1, label + ' · ' + id + ' desborda ' + overflow + ' px');
       if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/' + (mobile ? 'm' : 'd') + '-' + id.replace(/\W/g, '_') + '.png' });

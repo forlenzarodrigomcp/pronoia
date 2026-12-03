@@ -379,14 +379,14 @@ for(const id of ['educación','salud','trabajo','estado','elecciones']){
  if(!moved.length)continue;
  const box=document.createElement('details');box.className='ds-detail';box.dataset.areaContent='datos';
  const sum=document.createElement('summary');
- const parts=[];if(moved.some(n=>n.matches('.territorial-control')))parts.push('datos por ámbito');
+ const parts=[];if(moved.some(n=>n.matches('.territorial-control')))parts.push('por ciudad');
  for(const n of moved)if(n.matches('h3'))parts.push(n.textContent.trim().split(':')[0].toLowerCase());
- sum.innerHTML='<span>Detalle para verificar</span><small></small>';sum.querySelector('small').textContent=parts.join(' · ');
+ sum.innerHTML='<span>Todos los datos del tema</span><small></small>';sum.querySelector('small').textContent=parts.join(' · ');
  box.append(sum);
  (grid||moved[moved.length-1]).after(box);for(const n of moved)box.append(n);
 }
 // Documentos de Conocer: la síntesis abre la página, antes del panel por ámbito.
-for(const id of ['territorio','historia','indicadores']){
+for(const id of ['territorio','historia','indicadores','puerta']){
  const page=document.getElementById(id),lead=page&&page.querySelector(':scope>.lead'),sum=page&&page.querySelector(':scope>.exec-summary');
  if(!lead||!sum)continue;const limit=page.querySelector(':scope>.territorial-limit');lead.after(sum);if(limit)lead.after(limit);
 }
@@ -399,6 +399,27 @@ for(const h of document.querySelectorAll('#territorio>h3.dossier-heading')){
  s.innerHTML='<span>Ver los enlaces</span><small></small>';s.querySelector('small').textContent=count+' fuentes oficiales';box.append(s);
  h.after(box);for(const x of links)box.append(x);
 }
+// Plan 2027 · ejes: puente al diagnóstico del mismo tema y fichas numeradas.
+const AREA_NAMES={'educación':'Educación','salud':'Salud','trabajo':'Trabajo','estado':'Estado'};
+for(const id in AREA_NAMES){
+ const head=document.querySelector('#'+CSS.escape(id)+'>.area-view-heading[data-area-content="politicas"]');
+ if(!head||head.querySelector('.ds-bridge'))continue;
+ const a=document.createElement('a');a.className='ds-bridge';a.href='#'+id;a.textContent='Ver el diagnóstico de '+AREA_NAMES[id]+' →';head.append(a);
+}
+// Síntesis del Plan 2027: cada eje enlaza sus opciones en estudio.
+for(const art of document.querySelectorAll('#marco>.grid>article')){
+ const t=art.querySelector('h3')?.textContent.trim();const id=Object.keys(AREA_NAMES).find(k=>AREA_NAMES[k]===t);
+ if(!id||art.querySelector('.ds-bridge'))continue;const a=document.createElement('a');a.className='ds-bridge';a.href='#'+id+'/politicas';a.textContent='Opciones en estudio →';art.append(a);
+}
+// Puerta Austral: hoja de ruta por etapa, armada con los títulos del propio documento.
+(()=>{const page=document.getElementById('puerta'),sum=page&&page.querySelector(':scope>.exec-summary');if(!sum||page.querySelector('.ds-roadmap'))return;
+ const stages=new Map();for(const h of page.querySelectorAll(':scope>h3.dossier-heading[id]')){const m=h.textContent.match(/^(.*?)\s*·\s*(\d{4}[–-]\d{4})\s*$/);if(!m)continue;if(!stages.has(m[2]))stages.set(m[2],[]);stages.get(m[2]).push([m[1],h.id]);}
+ if(stages.size<2)return;const nav=document.createElement('nav');nav.className='ds-roadmap';nav.setAttribute('aria-label','Hoja de ruta por etapa');
+ const title=document.createElement('p');title.className='ds-roadmap-title';title.textContent='Hoja de ruta del documento';nav.append(title);
+ const row=document.createElement('ol');for(const [period,items] of stages){const li=document.createElement('li');const b=document.createElement('b');b.textContent=period;li.append(b);
+  for(const [label,target] of items){const a=document.createElement('a');a.href='#puerta';a.dataset.dsGoto=target;a.textContent=label;li.append(a);}row.append(li);}
+ nav.append(row);sum.after(nav);})();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-ds-goto]');if(!a)return;const t=document.getElementById(a.dataset.dsGoto);if(!t)return;e.preventDefault();reveal(t);t.scrollIntoView({behavior:'smooth',block:'start'});});
 // Un enlace o un hash que apunta a algo plegado abre el detalle.
 function reveal(t){const d=t&&t.closest&&t.closest('details.ds-detail');if(d&&!d.open)d.open=true;}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-target]');if(a)reveal(document.getElementById(a.dataset.target));},true);

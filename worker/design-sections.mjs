@@ -293,8 +293,10 @@ html{scroll-padding-top:72px}
 
 /* ═══ 13. Temas de Conocer: detalle plegado bajo la lectura y los gráficos ═══ */
 .page>details.ds-detail{margin:28px 0 8px;border:1px solid var(--ds-rule);border-radius:var(--ds-r);background:var(--ds-sheet);box-shadow:none;overflow:visible}
-.page>details.ds-detail>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:16px 20px;min-height:0;font-weight:600;font-size:15.5px;color:var(--ds-ink);background:transparent;border:0;border-radius:var(--ds-r)}
-.page>details.ds-detail>summary small{font-weight:400;font-family:var(--ds-mono);font-size:11.5px;letter-spacing:.02em;color:var(--ds-ink-3)}
+.page>details.ds-detail>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:16px 20px;min-height:0;font-weight:600;font-size:15.5px!important;color:var(--ds-ink);background:transparent;border:0;border-radius:var(--ds-r)}
+.page>details.ds-detail>summary::after{content:"Mostrar";margin-left:auto;font-family:var(--ds-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--zone)}
+.page>details.ds-detail[open]>summary::after{content:"Ocultar"}
+.page>details.ds-detail>summary small{flex-basis:100%;order:3;font-weight:400;font-family:var(--ds-mono);font-size:11.5px;letter-spacing:.02em;color:var(--ds-ink-3)}
 .page>details.ds-detail[open]>summary{border-bottom:1px solid var(--ds-rule);border-radius:var(--ds-r) var(--ds-r) 0 0}
 .page>details.ds-detail>:not(summary){margin-left:20px;margin-right:20px}
 .page>details.ds-detail>:last-child{margin-bottom:22px}
@@ -302,4 +304,46 @@ html{scroll-padding-top:72px}
 .page>details.ds-detail>h3.dossier-heading{margin-top:28px}
 #territorio>details.ds-links{margin-top:10px}#territorio>details.ds-links>a{display:inline-block;margin:10px 14px 0 20px}#territorio>details.ds-links>a:last-of-type{margin-bottom:20px}#territorio>details.ds-links>:is(p:empty,br){display:none}
 @media (max-width:760px){.page>details.ds-detail>:not(summary){margin-left:14px;margin-right:14px}.page>details.ds-detail>summary{padding:14px}}
+
+/* ═══ 14. Plan 2027: puente entre diagnóstico y opciones, fichas numeradas y hoja de ruta ═══ */
+.page .ds-bridge{display:inline-flex;align-items:center;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--ds-ember);text-decoration:none}
+.page .ds-bridge:hover{text-decoration:underline}
+.page[data-area-view="politicas"]>.area-view-heading[data-area-content="politicas"]{padding:18px 22px 16px;margin:0 0 26px;background:var(--ds-ember-wash);border-left:3px solid var(--ds-ember);border-radius:0 var(--ds-r) var(--ds-r) 0}
+.page[data-area-view="politicas"]>.area-view-heading span{color:var(--ds-ember)}
+.page[data-area-view="politicas"]>.area-view-heading h2{margin:4px 0 6px}
+.page[data-area-view="politicas"]>.area-view-heading p{margin:0;max-width:70ch}
+.page .policy-development>h3{font-family:var(--ds-serif);font-weight:500;font-size:clamp(22px,2vw,26px);margin:0 0 6px}
+.page .policy-development>p{max-width:72ch;color:var(--ds-ink-2)}
+.page .policy-grid{display:block;counter-reset:ficha;margin:18px 0 8px;border-top:2px solid var(--ds-ink)}
+.page .policy-grid>.policy-case{counter-increment:ficha;border-bottom:1px solid var(--ds-rule)}
+.page .policy-grid>.policy-case>details{border:0;border-radius:0;background:transparent;box-shadow:none;margin:0}
+.page .policy-grid>.policy-case>details>summary{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:12px;padding:16px 4px;min-height:0;background:transparent;border:0;font-family:var(--ds-serif);font-weight:500;font-size:clamp(18px,1.6vw,21px)!important;color:var(--ds-ink)}
+.page .policy-grid>.policy-case>details>summary::before{content:counter(ficha,decimal-leading-zero);position:static;width:auto;height:auto;background:none;line-height:inherit;font-family:var(--ds-mono);font-size:12px;letter-spacing:.06em;color:var(--ds-ember);transform:none}
+.page .policy-grid>.policy-case>details>summary::after{content:"Ver ficha";font-family:var(--ds-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page .policy-grid>.policy-case>details[open]>summary::after{content:"Cerrar"}
+.page .policy-grid>.policy-case>details>summary:hover{background:var(--ds-sheet)}
+.page .policy-grid>.policy-case>details[open]{background:var(--ds-sheet)}
+.page .policy-case-body{padding:4px 4px 20px 60px;border:0}
+.page .policy-case-body>p:has(>b:first-child){position:relative;margin:0;padding:10px 0 10px 210px;border-top:1px solid var(--ds-rule-2);font-size:14.5px}
+.page .policy-case-body>p>b:first-child{position:absolute;left:0;top:10px;width:190px;font-family:var(--ds-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page .policy-case-body>.source{margin-top:12px}
+.page .ds-roadmap{margin:0 0 34px;padding:20px 22px;background:var(--ds-sheet);border:1px solid var(--ds-rule-2);border-radius:var(--ds-r)}
+.page .ds-roadmap-title{margin:0 0 14px;font-family:var(--ds-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page .ds-roadmap ol{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:18px;list-style:none;margin:0;padding:18px 0 0}
+.page .ds-roadmap ol::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:linear-gradient(90deg,var(--ds-ember),color-mix(in srgb,var(--ds-ember) 25%,transparent))}
+.page .ds-roadmap li{position:relative;display:flex;flex-direction:column;gap:6px}
+.page .ds-roadmap li::before{content:"";position:absolute;top:-18px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ds-white);border:2px solid var(--ds-ember)}
+.page .ds-roadmap b{font-family:var(--ds-serif);font-weight:500;font-size:22px;color:var(--ds-ink)}
+.page .ds-roadmap a{font-size:14px;line-height:1.35;color:var(--ds-ink);text-decoration:none;padding-left:10px;border-left:2px solid var(--ds-rule)}
+.page .ds-roadmap a:hover{border-color:var(--ds-ember);color:var(--ds-ember)}
+@media (max-width:760px){
+.page .policy-case-body{padding-left:4px}
+.page .policy-case-body>p:has(>b:first-child){padding-left:0}
+.page .policy-case-body>p>b:first-child{position:static;display:block;width:auto;margin-bottom:2px}
+.page .policy-grid>.policy-case>details>summary{grid-template-columns:32px 1fr}
+.page .policy-grid>.policy-case>details>summary::after{display:none}
+.page .ds-roadmap ol{grid-auto-flow:row;padding:0 0 0 22px}
+.page .ds-roadmap ol::before{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto}
+.page .ds-roadmap li::before{top:6px;left:-22px}
+}
 `;
