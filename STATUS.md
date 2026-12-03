@@ -9,7 +9,7 @@
 - **QA local:** `node --test tests/*.test.mjs` 148/148 (7 nuevas en `tests/conocimiento.test.mjs`); `qa-knowledge-browser`, `qa-barrios-herramientas`, `qa-editorial-territorial`, `qa-demographic-browser` y `qa-contexto-creador` aprobadas en escritorio y móvil. `qa-electoral-browser.py` no ejecutada (sin Playwright para Python en el entorno).
 - **Decisión para el propietario:** la sección 0 de AGENTS.md reserva el contexto automático al núcleo. Esta etapa suma automáticamente (marcada, removible) la ficha consolidada que responde la pregunta. Si se aprueba, conviene reflejarlo en AGENTS.md; si no, basta con dejarla ofrecida sin marcar (un cambio en `nucleo.mjs`).
 - **Limitaciones:** un inédito sin dato elegido (matrícula primaria de Río Grande); material elegido más extenso; búsqueda léxica; vacíos de datos (pobreza por departamento, delitos, series municipales). Pendientes del Trabajo 2 fuera de alcance: carga diferida, búsqueda semántica, actualización automática, unificación de navegación.
-- **Integración:** PR pendiente de revisión. Sin fusión ni despliegue. **Próximo paso:** revisión del propietario y, si la aprueba, fusión y verificación de la publicación.
+- **Integración:** [PR #102](https://github.com/forlenzarodrigomcp/pronoia/pull/102), cabeza `298f6bf` (más este registro), pendiente de revisión. Sin fusión ni despliegue. **Próximo paso:** revisión del propietario y, si la aprueba, fusión y verificación de la publicación.
 
 ## Publicación de la prioridad 2 del Asistente · 03/12/2026
 
