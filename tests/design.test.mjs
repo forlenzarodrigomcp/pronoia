@@ -75,3 +75,9 @@ test('Diseño: patrones por naturaleza de sección dentro de la misma capa, sin 
   // Solo tokens de la capa para el color de zona.
   assert.match(sectionsCss, /var\(--zone\)/);
 });
+
+test('Diseño: el plegado de los temas reubica nodos de datos sin borrarlos ni tocar las opciones del Plan 2027', () => {
+  assert.match(designScript, /n\.dataset\.areaContent==='datos'/);
+  assert.match(designScript, /box\.dataset\.areaContent='datos'/);
+  assert.doesNotMatch(designScript, /\.remove\(\)|innerHTML\s*=\s*''|outerHTML/);
+});

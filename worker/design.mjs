@@ -370,6 +370,39 @@ function watch(){if(spy)spy.disconnect();const page=document.querySelector('.pag
   const first=[...byId.keys()].find(t=>seen.has(t));if(!first)return;for(const a of links)a.classList.toggle('is-current',a===byId.get(first));},{rootMargin:'-90px 0px -55% 0px'});
  for(const t of byId.keys())spy.observe(t);}
 addEventListener('hashchange',()=>requestAnimationFrame(watch));watch();
+// Temas de Conocer: lectura y gráficos clave a la vista; el resto de los datos, plegado en «Detalle para verificar».
+// Solo se reubican nodos de la vista de datos (las opciones del Plan 2027 quedan donde están); no se borra nada.
+for(const id of ['educación','salud','trabajo','estado','elecciones']){
+ const page=document.getElementById(id);if(!page||page.querySelector(':scope>.ds-detail'))continue;
+ const grid=page.querySelector(':scope>.data-grid');
+ const moved=[...page.children].filter(n=>n.dataset.areaContent==='datos'&&!n.matches('.area-view-heading,.data-grid')&&(grid||!n.matches('.territorial-control,.territorial-panel')));
+ if(!moved.length)continue;
+ const box=document.createElement('details');box.className='ds-detail';box.dataset.areaContent='datos';
+ const sum=document.createElement('summary');
+ const parts=[];if(moved.some(n=>n.matches('.territorial-control')))parts.push('datos por ámbito');
+ for(const n of moved)if(n.matches('h3'))parts.push(n.textContent.trim().split(':')[0].toLowerCase());
+ sum.innerHTML='<span>Detalle para verificar</span><small></small>';sum.querySelector('small').textContent=parts.join(' · ');
+ box.append(sum);
+ (grid||moved[moved.length-1]).after(box);for(const n of moved)box.append(n);
+}
+// Documentos de Conocer: la síntesis abre la página, antes del panel por ámbito.
+for(const id of ['territorio','historia','indicadores']){
+ const page=document.getElementById(id),lead=page&&page.querySelector(':scope>.lead'),sum=page&&page.querySelector(':scope>.exec-summary');
+ if(!lead||!sum)continue;const limit=page.querySelector(':scope>.territorial-limit');lead.after(sum);if(limit)lead.after(limit);
+}
+// Listas largas de enlaces sueltos: plegadas bajo su título.
+for(const h of document.querySelectorAll('#territorio>h3.dossier-heading')){
+ if(!/Fuentes oficiales/.test(h.textContent))continue;const links=[];let n=h.nextSibling;
+ while(n&&!(n.nodeType===1&&n.matches('h3,.exec-summary,.subnav'))){links.push(n);n=n.nextSibling;}
+ const count=links.filter(x=>x.nodeType===1&&x.matches('a')).length;if(!count)continue;
+ const box=document.createElement('details');box.className='ds-detail ds-links';const s=document.createElement('summary');
+ s.innerHTML='<span>Ver los enlaces</span><small></small>';s.querySelector('small').textContent=count+' fuentes oficiales';box.append(s);
+ h.after(box);for(const x of links)box.append(x);
+}
+// Un enlace o un hash que apunta a algo plegado abre el detalle.
+function reveal(t){const d=t&&t.closest&&t.closest('details.ds-detail');if(d&&!d.open)d.open=true;}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-target]');if(a)reveal(document.getElementById(a.dataset.target));},true);
+
 // Atajo de búsqueda según la plataforma.
 const kbd=document.querySelector('.ds-kbd');if(kbd&&/Mac|iPhone|iPad/.test(navigator.platform||''))kbd.textContent='⌘ K';
 const searchTab=document.querySelector('.ds-tabbar [data-tab-search]');

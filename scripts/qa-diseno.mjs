@@ -81,6 +81,22 @@ try {
     if (!mobile) assert.deepEqual(toc, { pos: 'sticky', right: true }, 'índice lateral de la sección');
     else assert.equal(toc.right, false, 'en celular el índice va arriba');
 
+    // Temas de Conocer: lectura y gráficos a la vista, el resto plegado; la vista del Plan 2027 no cambia.
+    await page.evaluate(() => { location.hash = 'educación'; });
+    await page.locator('#educación.active').waitFor();
+    const fold = page.locator('#educación>details.ds-detail');
+    assert.equal(await fold.count(), 1);
+    assert.equal(await fold.evaluate(d => d.open), false);
+    assert.ok(await page.locator('#educación>.data-grid').isVisible(), 'gráficos clave a la vista');
+    assert.equal(await page.locator('#educación>.exec-summary').isVisible(), true);
+    await fold.locator('summary').click();
+    assert.ok(await fold.locator('.territorial-control').isVisible(), 'el detalle conserva el panel por ámbito');
+    assert.ok(await fold.locator('.tablewrap').first().isVisible(), 'y las tablas');
+    await page.evaluate(() => { location.hash = 'educación/politicas'; });
+    await page.waitForFunction(() => document.getElementById('educación').dataset.areaView === 'politicas');
+    assert.ok(await page.locator('#educación>.policy-development').isVisible(), 'opciones del Plan 2027 visibles');
+    assert.equal(await fold.isVisible(), false, 'el detalle de datos no aparece en la vista del Plan 2027');
+
     // Sin desborde horizontal en las páginas principales.
     for (const id of PAGES_TO_CHECK) {
       await page.evaluate(i => { location.hash = i; }, id);

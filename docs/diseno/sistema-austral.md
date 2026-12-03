@@ -42,6 +42,7 @@ Cada sección adopta el patrón que corresponde a su contenido, no una tarjeta g
 | Salida para tu IA | Consulta, Contenido, Ficha de actividad | La tarea en papel; la consulta lista como panel nocturno con acciones en señal. |
 | Hoja | Toda página salvo Inicio | El contenido se apoya en una superficie blanca con la cabecera teñida por la zona y filete superior de color; en celular, a sangre. Nada de texto suelto sobre el fondo. |
 | Portada en bloques | Inicio | «La provincia en cuatro cifras», Preparar y Conocimiento como bloques con cabecera propia; cada cifra lleva comparación y fuente y enlaza la sección que la publica (QA lo verifica). |
+| Tema con detalle plegado | Educación, Salud, Trabajo, Estado, Panorama electoral | A la vista: «En pocas palabras», lectura de conjunto y gráficos clave. Plegado en «Detalle para verificar»: panel por ámbito, indicadores y definiciones, vacíos y profundización. Lo hace el script de `design.mjs` moviendo nodos de la vista de datos; no borra nada ni toca las opciones del Plan 2027. Territorio, Historial e Indicadores abren con la síntesis. |
 | Móvil | ≤760 px | Cabecera no fija, controles desplazables a sangre, registros en una columna. |
 
 Cuando un módulo trae estilos con `#id`, el patrón usa el mismo `#id` (la capa va después y gana a igual especificidad). Para agrupar selectores con id sin elevar la especificidad, usar `:where()`.

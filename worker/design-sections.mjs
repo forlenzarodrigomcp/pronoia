@@ -290,4 +290,16 @@ html{scroll-padding-top:72px}
 #inicio .ds-atlas{grid-template-columns:1fr}
 #inicio .ds-panorama .ds-pulse b{font-size:28px}
 }
+
+/* ═══ 13. Temas de Conocer: detalle plegado bajo la lectura y los gráficos ═══ */
+.page>details.ds-detail{margin:28px 0 8px;border:1px solid var(--ds-rule);border-radius:var(--ds-r);background:var(--ds-sheet);box-shadow:none;overflow:visible}
+.page>details.ds-detail>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:16px 20px;min-height:0;font-weight:600;font-size:15.5px;color:var(--ds-ink);background:transparent;border:0;border-radius:var(--ds-r)}
+.page>details.ds-detail>summary small{font-weight:400;font-family:var(--ds-mono);font-size:11.5px;letter-spacing:.02em;color:var(--ds-ink-3)}
+.page>details.ds-detail[open]>summary{border-bottom:1px solid var(--ds-rule);border-radius:var(--ds-r) var(--ds-r) 0 0}
+.page>details.ds-detail>:not(summary){margin-left:20px;margin-right:20px}
+.page>details.ds-detail>:last-child{margin-bottom:22px}
+.page>details.ds-detail>.territorial-control{position:static;margin-top:18px}
+.page>details.ds-detail>h3.dossier-heading{margin-top:28px}
+#territorio>details.ds-links{margin-top:10px}#territorio>details.ds-links>a{display:inline-block;margin:10px 14px 0 20px}#territorio>details.ds-links>a:last-of-type{margin-bottom:20px}#territorio>details.ds-links>:is(p:empty,br){display:none}
+@media (max-width:760px){.page>details.ds-detail>:not(summary){margin-left:14px;margin-right:14px}.page>details.ds-detail>summary{padding:14px}}
 `;
