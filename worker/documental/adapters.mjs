@@ -45,17 +45,22 @@ getAssistantCorpus=function(){
   // Oversized containers qualify only if they are a coherent table, figure or territorial record.
   return !!r.node.matches?.('figure,.tablewrap,table,.territorial-panel,article,[data-territory-record]')&&r.node.querySelectorAll('table').length<=1;
  });
+ for(const item of compactCorpus.filter(record=>record.kind==='circuit')){
+  const limit='El circuito electoral carece de correspondencia documentada con barrios o radios censales en esta base. Sus indicadores no pueden atribuirse al circuito.';
+  item.body+='\n'+limit;
+  item.referenceText+='\n'+limit;
+ }
  return compactCorpus;
 };
 if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
  const synonyms=[
   [/^Crucerismo/, 'cruceros turismo de cruceros'],
-  [/^Planta ocupada/, 'empleo público empleados públicos personal estatal'],
+  [/^Planta ocupada/, 'empleo pÃºblico empleados pÃºblicos personal estatal'],
   [/^Puestos asalariados registrados por actividad/, 'empleo por sector puestos por rama'],
   [/^Personal en establecimientos industriales/, 'empleo industrial personal por sector'],
   [/^Stock de deuda/, 'endeudamiento provincial'],
-  [/^Remuneración/, 'salario sueldo'],
-  [/^Índice de precios/, 'IPC inflación patagónica'],
+  [/^RemuneraciÃ³n/, 'salario sueldo'],
+  [/^Ãndice de precios/, 'IPC inflaciÃ³n patagÃ³nica'],
   [/^Hechos vitales/, 'natalidad mortalidad'],
  ];
  const cards=Array.from(document.querySelectorAll('[data-series-group]'),node=>{
