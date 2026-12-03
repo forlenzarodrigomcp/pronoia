@@ -3,7 +3,7 @@
 ## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026
 
 - **Autorización:** el propietario aprobó la prioridad 1. No se fusiona ni se despliega sin una nueva autorización.
-- **Rama:** `claude/tender-pasteur-qgoqd7`, desde `main` (`b47073b`). Incluye el commit del diagnóstico (`06e32d3`). La PR de esta etapa queda registrada en GitHub.
+- **Rama:** `claude/tender-pasteur-qgoqd7`, desde `main` (`b47073b`). Incluye el commit del diagnóstico (`06e32d3`) y la implementación (`3f91894`). [PR #96 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/96), sin fusionar ni desplegar.
 - **Cambios** (`worker/documental/nucleo.mjs`, más una línea de `index.html`):
   - el contexto seleccionado se conserva al editar la pregunta;
   - con un contexto, entran también el núcleo de los temas de la pregunta y la localidad;
