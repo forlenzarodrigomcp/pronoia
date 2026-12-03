@@ -1,8 +1,12 @@
 # PRONOIA — estado operativo
 
-## Ajuste de portada · rama local
+## Consulta y redacción · rama local
 
-La Mesa de trabajo ofrece una sola acción para la pregunta: preparar la consulta para la IA. El buscador general continúa en la cabecera. Conocimiento ocupa dos tercios y la agenda un tercio en escritorio. En celular se apilan. Suite 154/154 y comprobación a 1440, 1105 y 390 px sin desborde. Pendiente de publicación.
+El pedido y el prompt editable comparten el panel de Consulta. Las fuentes se pueden revisar debajo. Experimental al iniciar incluso con una preferencia antigua; Estándar queda en Opciones de redacción durante la sesión. Suite 154/154 y verificación del panel a 390 y 1366 px. Sin publicar.
+
+## Ajuste de portada · publicado mediante PR #104 (baf9d50)
+
+La Mesa de trabajo ofrece una sola acción para la pregunta: preparar la consulta para la IA. El buscador general continúa en la cabecera. Conocimiento ocupa dos tercios y la agenda un tercio en escritorio. En celular se apilan. Suite 154/154 y comprobación a 1440, 1105 y 390 px sin desborde. Publicado en Cloudflare.
 
 ## Publicación para la presentación · 03/12/2026
 

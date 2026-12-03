@@ -104,9 +104,13 @@ try {
       await item.locator('[data-legacy-clear]').click();
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:knowledge:v1')),null);
 
-      // Recorrido de la redacción estándar: elegida explícitamente (la experimental es la inicial) y conservada al recargar.
-      await chooseWritingMode(page,'standard');
+      // Cada carga empieza en experimental, aun con una preferencia antigua.
+      await page.evaluate(() => localStorage.setItem('pronoia:tdf:redaccion','standard'));
       await page.reload();
+      assert.deepEqual(await page.locator('select[data-writing-mode]').evaluateAll(n=>n.map(s=>s.value)),['experimental','experimental','experimental']);
+      assert.equal(await page.locator('.research-query #packet').count(),1);
+      assert.equal(await page.locator('details[open] select[data-writing-mode]').count(),0);
+      await chooseWritingMode(page,'standard');
       assert.deepEqual(await page.locator('select[data-writing-mode]').evaluateAll(n=>n.map(s=>s.value)),['standard','standard','standard']);
       // El Creador conserva su definición editorial única.
       let prompt = await creator('Libre','Corregí este ejemplo.');

@@ -22,6 +22,7 @@ try{
   const ctx=await browser.newContext({viewport:{width,height:850}});
   await ctx.route('https://pronoia.test/**',r=>r.fulfill({contentType:'text/html',body:html}));
   const page=await ctx.newPage();await page.goto('https://pronoia.test/#editorial');
+  await page.locator('[data-writing-mode="creator-material"]').evaluate(el=>el.closest('details').open=true);
   await page.locator('[data-writing-mode="creator-material"]').selectOption(width===390?'experimental':'standard');
   await page.locator('#creator-context').check();
   for(const [pedido,esperadas] of cases){
