@@ -11,10 +11,12 @@ test('Navegación: seis secciones en dos niveles, desde un registro único', () 
   assert.deepEqual(SECTIONS.map(s => s.label), ['Inicio', 'Preparar', 'Conocer Tierra del Fuego', 'Plan 2027', 'Gestión Nacional', 'Biblioteca']);
   const nav = navigationMarkup();
   assert.doesNotMatch(nav, /nav-area|nav-subviews|<details[^>]*\bopen\b/); // sin tercer nivel ni grupos abiertos por defecto
-  assert.equal((nav.match(/<details class="nav-group nav-fold"/g) || []).length, 4);
-  // Preparar reúne las herramientas que producen una consulta; Plan 2027 tiene sus cuatro ejes como opciones en estudio.
+  // Preparar es la acción principal: sus herramientas quedan siempre visibles (sin plegar). Las otras tres secciones se pliegan.
+  assert.equal((nav.match(/<details class="nav-group nav-fold"/g) || []).length, 3);
+  const tools = nav.match(/<div class="nav-group nav-tools" data-group="preparar">[\s\S]*?<\/div>/)[0];
+  assert.deepEqual([...tools.matchAll(/data-id="([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno', 'manual']);
+  // Plan 2027 tiene sus cuatro ejes como opciones en estudio.
   const group = key => nav.match(new RegExp('data-group="' + key + '">[\\s\\S]*?</details>'))[0];
-  assert.deepEqual([...group('preparar').matchAll(/data-id="([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno', 'manual']);
   assert.deepEqual([...group('plan').matchAll(/data-area="([^"]+)" data-view="politicas"/g)].map(m => m[1]), ['educación', 'salud', 'trabajo', 'estado']);
   assert.doesNotMatch(nav, /elecciones\/politicas|\/datos"/);
   assert.match(group('conocer'), /<p class="nav-set">Lugares y mapas<\/p>/);
@@ -37,12 +39,19 @@ test('Navegación: cada página es alcanzable, con título y rótulo de su secci
   }
   assert.match(html, /<section class="page zone-plan" id="marco">/);
   assert.match(html, /<h1>Consulta<\/h1>/);
-  assert.match(html, /<a class="top-cta" href="#actividades"/);
-  // Inicio: sin el directorio que duplicaba el menú y sin número de versión visible.
+  // Sin acceso duplicado a Preparar en la cabecera: está en el riel y en la barra móvil.
+  assert.doesNotMatch(html, /class="top-cta"/);
+  // Inicio: pregunta, pulso provincial, herramientas y áreas; sin el directorio completo ni número de versión.
   const home = html.match(/<section class="page" id="inicio">[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(home, /home-directory|Explorar la base|v09\.1/);
-  assert.deepEqual([...home.match(/<div class="shortcuts shortcuts-main">[\s\S]*?<\/div>/)[0].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno']);
-  assert.match(home, /<details class="home-reference">/);
+  assert.deepEqual([...home.match(/<div class="ds-tools">[\s\S]*?<\/div><div class="ds-block-head">/)[0].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno']);
+  assert.match(home, /id="ds-ask-input"/);
+  assert.match(home, /data-ds-ask="investigar"[\s\S]*?Investigar con fuentes/);
+  // Las cifras de referencia de la portada se conservan, ahora visibles y enlazadas a su sección.
+  const pulse = home.match(/<nav class="ds-pulse"[\s\S]*?<\/nav>/)[0];
+  for (const n of ['8,1%', 'USD 490 M', '77,68%', '25.618']) assert.ok(pulse.includes(n), n);
+  assert.deepEqual([...pulse.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['trabajo', 'indicadores', 'educación', 'empleo']);
+  for (const [, id] of home.matchAll(/href="#([^"]+)"/g)) assert.ok(pages.includes(id), id);
   for (const area of THEMATIC_AREAS) assert.ok(html.includes('id="' + area + '"'));
   const csp = (await serve(new Request('https://example.invalid/'), {}, html)).headers.get('Content-Security-Policy');
   assert.ok(csp.includes("'sha256-" + createHash('sha256').update(navigationScript).digest('base64') + "'"));

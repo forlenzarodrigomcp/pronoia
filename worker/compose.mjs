@@ -12,12 +12,14 @@ import { renderActivities } from './activities.mjs';
 import { renderContextBudget } from './context-budget.mjs';
 import { renderHandoff } from './handoff.mjs';
 import { renderNavigation } from './navigation.mjs';
+import { renderDesign } from './design.mjs';
 
 export function composePage(html, data) {
   const local = renderManual(renderAgenda(renderLegislativeBank(renderCensusHtml(renderStatisticalSeries(html, data.statisticalSeries),
     data.census, buildBarriosReference(data.barrios), data.population, data.crosswalk), data.legislativeBank), data.agenda));
-  // La navegación se genera al final, desde el registro único de secciones (worker/navigation.mjs).
-  return renderNavigation(renderHandoff(renderContextBudget(renderActivities(renderNationalManagement(local, data.national)), data.core,data.consolidado)));
+  // La navegación se genera al final, desde el registro único de secciones (worker/navigation.mjs); después, la
+  // capa de diseño (worker/design.mjs) aplica el sistema visual y la carcasa.
+  return renderDesign(renderNavigation(renderHandoff(renderContextBudget(renderActivities(renderNationalManagement(local, data.national)), data.core,data.consolidado))));
 }
 
 // Archivos de origen de la composición, relativos a la raíz del repositorio.

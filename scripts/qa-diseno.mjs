@@ -1,0 +1,86 @@
+// QA de navegador del sistema de diseño «Austral» (03/12/2026), en escritorio y celular, contra el Worker completo.
+// Recorre la portada (pregunta → Consulta real y buscador real), el riel, el menú y la barra móvil, y verifica
+// que ninguna página desborde horizontalmente ni registre errores de consola.
+// Uso: node scripts/qa-diseno.mjs   (SHOTS=directorio guarda capturas)
+import assert from 'node:assert/strict';
+import { chromium, devices, base, contextOptions, server } from './qa-loopback.mjs';
+
+const PAGES_TO_CHECK = ['inicio', 'actividades', 'editorial', 'cuaderno', 'manual', 'educación', 'trabajo', 'territorio', 'hidrocarburos',
+  'perfil-sociodemografico', 'geolocalizacion', 'geografia-electoral', 'indicadores', 'agenda', 'marco', 'gestion-nacional', 'normativa', 'legislativo', 'fuentes'];
+const browser = await chromium.launch();
+try {
+  for (const [label, options] of [['escritorio', { viewport: { width: 1440, height: 900 } }], ['móvil', { ...devices['iPhone 13'] }]]) {
+    const context = await browser.newContext({ ...contextOptions, ...options });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + '/', { waitUntil: 'load' });
+    const mobile = label === 'móvil';
+
+    // Portada: zona, fecha y próximas fechas con formato de calendario.
+    await page.locator('#inicio.active .ds-brief').waitFor();
+    assert.equal(await page.evaluate(() => document.body.dataset.zone), 'home');
+    assert.ok((await page.locator('[data-ds-today]').textContent()).length > 8, 'fecha de la portada');
+    assert.equal(await page.locator('#agenda-home-next .ds-day').count(), 2);
+    assert.equal(await page.locator('.ds-pulse a').count(), 4);
+    assert.equal(await page.locator('.ds-tabbar').isVisible(), mobile);
+
+    // Pregunta → buscador general real.
+    await page.locator('#ds-ask-input').fill('empleo público');
+    await page.locator('[data-ds-ask="buscar"]').click();
+    await page.locator('#results.active').waitFor();
+    assert.match(await page.locator('#results h2').textContent(), /\d+ fragmentos encontrados/);
+    assert.ok(await page.locator('#results article').count() > 0, 'el buscador encuentra fragmentos');
+
+    // Pregunta → Consulta real: la pregunta llega y la búsqueda de fuentes arma la consulta.
+    await page.evaluate(() => { location.hash = 'inicio'; });
+    await page.locator('#inicio.active').waitFor();
+    await page.locator('[data-ds-try]').first().click();
+    const question = await page.locator('#ds-ask-input').inputValue();
+    assert.ok(question.length > 10);
+    await page.locator('#ds-ask-input').press('Enter');
+    await page.locator('#cuaderno.active').waitFor();
+    assert.equal(await page.locator('#research-question').inputValue(), question);
+    await page.waitForFunction(() => document.getElementById('packet').value.length > 200);
+    assert.ok((await page.locator('#packet').inputValue()).includes(question), 'la consulta incluye la pregunta');
+    assert.equal(await page.evaluate(() => document.body.dataset.zone), 'tool');
+
+    // Navegación: riel en escritorio; menú y barra inferior en celular.
+    if (mobile) {
+      await page.locator('.ds-tabbar a[data-tab="actividades"]').click();
+      await page.locator('#actividades.active').waitFor();
+      assert.equal(await page.locator('.ds-tabbar a[data-tab="actividades"]').getAttribute('aria-current'), 'page');
+      await page.locator('.ds-tabbar [data-tab-search]').click();
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'search');
+      await page.locator('.mobile-menu').click();
+      assert.ok(await page.locator('#navigation').isVisible());
+      await page.locator('#navigation a[data-id="manual"]').click();
+      await page.locator('#manual.active').waitFor();
+      assert.equal(await page.locator('#navigation').isVisible(), false, 'el menú se cierra al elegir');
+    } else {
+      assert.ok(await page.locator('#navigation a[data-id="editorial"]').isVisible(), 'Preparar siempre visible');
+      await page.locator('#navigation a[data-id="editorial"]').click();
+      await page.locator('#editorial.active').waitFor();
+      await page.locator('#navigation details[data-group="conocer"]>summary').click();
+      await page.locator('#navigation a[data-id="educación"]').click();
+      await page.locator('#educación.active').waitFor();
+      assert.equal(await page.evaluate(() => document.body.dataset.zone), 'ctx');
+    }
+
+    // Sin desborde horizontal en las páginas principales.
+    for (const id of PAGES_TO_CHECK) {
+      await page.evaluate(i => { location.hash = i; }, id);
+      await page.locator('[id="' + id + '"].active').waitFor();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(overflow <= 1, label + ' · ' + id + ' desborda ' + overflow + ' px');
+      if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/' + (mobile ? 'm' : 'd') + '-' + id.replace(/\W/g, '_') + '.png' });
+    }
+    assert.deepEqual(errors, [], label + ': errores de consola');
+    await context.close();
+    console.log('qa-diseno · ' + label + ': aprobada');
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
