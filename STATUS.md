@@ -1,6 +1,6 @@
 # PRONOIA — estado operativo
 
-## Consolidación e inteligencia documental · 03/12/2026 (en revisión, sin fusionar ni desplegar)
+## Consolidación e inteligencia documental · 03/12/2026 (publicada)
 
 - **Punto de partida:** `main` en `2fb94d7` (PR #101). Rama `claude/blissful-sagan-f0atg6`. Insumos: material de Gemini (Trabajo 1: 20 documentos consolidados; Trabajo 2: evaluación de una versión anterior, tomada como referencia).
 - **Cambio:** capa de conocimiento consolidado complementaria. `scripts/construir-conocimiento.mjs` genera `data/conocimiento-consolidado.json` (146 fichas) desde las bases originales y `data/conocimiento/fichas-curadas.md` (13 fichas con cifras trazables). Recuperación en `worker/documental/conocimiento.mjs`: Asistente (la ficha que responde se suma marcada y removible; el resto, ofrecido), buscador general (fichas primero y coincidencia tolerante cuando la literal no encuentra nada), Creador y Fichas de actividad por la biblioteca común. Sin cambios de diseño, navegación, Manual Editorial, consignas, modos de redacción, acceso ni CSP.
@@ -10,7 +10,9 @@
 - **Decisión para el propietario:** la sección 0 de AGENTS.md reserva el contexto automático al núcleo. Esta etapa suma automáticamente (marcada, removible) la ficha consolidada que responde la pregunta. Si se aprueba, conviene reflejarlo en AGENTS.md; si no, basta con dejarla ofrecida sin marcar (un cambio en `nucleo.mjs`).
 - **Limitaciones:** un inédito sin dato elegido (matrícula primaria de Río Grande); material elegido más extenso; búsqueda léxica; vacíos de datos (pobreza por departamento, delitos, series municipales). Pendientes del Trabajo 2 fuera de alcance: carga diferida, búsqueda semántica, actualización automática, unificación de navegación.
 - **Revisión posterior (autorizada por el propietario):** (1) excepción de selección automática registrada en la sección 0 de AGENTS.md; (2) rendimiento medido con `scripts/medir-rendimiento.mjs` (main contra la rama, 7 corridas): documento +3,7 % comprimido (+61 KB), carga móvil emulada +150 ms, Asistente +79 ms en uso habitual, buscador ~39 ms por tecla en móvil con CPU 4× (147 ms la primera vez). Sin regresión significativa ni optimizaciones; (3) banco de 10 prompts completos para evaluación manual de respuestas en `docs/evaluacion/consolidacion-20261203/banco-prompts/` (`scripts/banco-prompts.mjs`), sin respuestas de IA todavía. Motor sin cambios.
-- **Integración:** [PR #102](https://github.com/forlenzarodrigomcp/pronoia/pull/102), cabeza `ffd8ef3` (más este registro), pendiente de revisión. Sin fusión ni despliegue. **Próximo paso:** revisión del propietario y, si la aprueba, fusión y verificación de la publicación.
+- [PR #102](https://github.com/forlenzarodrigomcp/pronoia/pull/102) autorizada y fusionada. Cabeza verificada `77ffff2`, compatible con main. Commit de fusión `ea552fb5b6e16e93ae764dda63682a6f475c02b1`.
+- Cloudflare completó la compilación automática `ec1038b9-3744-43b5-8cff-55f0ba026d56` de ese commit. Despliegue `cfa2e2b5-e2cc-482e-8757-626e22adf41d`, versión `6db380f6-c0e0-4855-a833-64a07cb9fb9d` activa al 100 % desde las 14:45:46 ART.
+- El registro de Cloudflare confirma 148 pruebas aprobadas, cero fallas y cero omitidas. En producción, la portada y `/data/conocimiento-consolidado.json` respondieron HTTP 401 sin credenciales. Quedan pendientes el recorrido autenticado en producción, la QA electoral de navegador y la evaluación manual de las diez respuestas de IA. El disparador excluye STATUS.md.
 
 ## Publicación de la prioridad 2 del Asistente · 03/12/2026
 
