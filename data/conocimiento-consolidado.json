@@ -2,7 +2,7 @@
  "version": 1,
  "descripcion": "Capa de conocimiento consolidado de PRONOIA. Generada con scripts/construir-conocimiento.mjs desde las bases originales y data/conocimiento/fichas-curadas.md; no editar a mano.",
  "entradas": {
-  "index.html": "62000a04b1e6c4a4",
+  "index.html": "995a1c2c6fdb3432",
   "data/series-estadisticas-tdf.json": "da07e0572bdd34cc",
   "data/censo2022-tdf.json": "84c80d36603f82e8",
   "data/poblacion-radios-2022.json": "13fe10dd07f71e8e",

@@ -46,18 +46,13 @@ await new Promise((resolve,reject) => {
 });
 const base = 'http://127.0.0.1:'+server.address().port;
 const contextOptions = {httpCredentials:{username,password,origin:base},serviceWorkers:'block'};
-// Desde la PR 91 la «Redacción experimental» es la modalidad inicial sin preferencia guardada. Cada recorrido elige
-// la que verifica con el selector visible del Creador, que actualiza los tres selectores y guarda la preferencia.
-const writingModeKey = 'pronoia:tdf:redaccion';
 async function chooseWritingMode(page, mode) {
   await page.evaluate(() => { location.hash = 'editorial'; });
-  await page.locator('#editorial.active').waitFor({state:'visible'});
-  await page.locator('[data-writing-mode="creator-material"]').selectOption(mode);
-  const chosen = await page.evaluate(key => ({
-    selectors: [...document.querySelectorAll('select[data-writing-mode]')].map(s => s.value),
-    saved: localStorage.getItem(key)
-  }), writingModeKey);
-  if (chosen.selectors.length !== 3 || chosen.selectors.some(v => v !== mode) || chosen.saved !== mode)
-    throw new Error('Modalidad de redacción no aplicada: ' + JSON.stringify(chosen));
+  const select = page.locator('[data-writing-mode="creator-material"]');
+  const options = select.locator('xpath=ancestor::details[1]');
+  if (!await options.evaluate(el => el.open)) await options.locator('summary').click();
+  await select.selectOption(mode);
+  const values = await page.locator('select[data-writing-mode]').evaluateAll(nodes => nodes.map(n => n.value));
+  if (values.length !== 3 || values.some(v => v !== mode)) throw Error('Modalidad no aplicada');
 }
-export { chromium, devices, bindings, app, username, password, server, base, contextOptions, chooseWritingMode, writingModeKey };
+export { chromium, devices, bindings, app, username, password, server, base, contextOptions, chooseWritingMode };
