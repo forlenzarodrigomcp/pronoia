@@ -438,6 +438,26 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 const kbd=document.querySelector('.ds-kbd');if(kbd&&/Mac|iPhone|iPad/.test(navigator.platform||''))kbd.textContent='⌘ K';
 const searchTab=document.querySelector('.ds-tabbar [data-tab-search]');
 if(searchTab&&search)searchTab.addEventListener('click',()=>{window.scrollTo({top:0});search.focus({preventScroll:true});});
+// Consulta presenta un solo editor a la vez y conserva la pregunta al revisar el prompt.
+const queryPanel=document.querySelector('#cuaderno .research-query');
+const output=queryPanel.querySelector('.research-packet');
+const questionField=document.getElementById('research-question');
+const promptField=document.getElementById('packet');
+const editQuestion=document.createElement('button');
+editQuestion.type='button';editQuestion.className='research-secondary';editQuestion.textContent='Editar pregunta';
+output.prepend(editQuestion);
+function showPrompt(show){
+ queryPanel.classList.toggle('is-reviewing',show);
+ (show?promptField:questionField).focus();
+}
+editQuestion.addEventListener('click',()=>showPrompt(false));
+document.getElementById('research-find').addEventListener('click',()=>queueMicrotask(()=>{
+ if(questionField.value.trim()&&promptField.value)showPrompt(true);
+}));
+document.getElementById('prepare')?.addEventListener('click',()=>queueMicrotask(()=>{
+ if(promptField.value)showPrompt(true);
+}));
+questionField.addEventListener('input',()=>queryPanel.classList.remove('is-reviewing'));
 // Fecha de la portada.
 const today=document.querySelector('[data-ds-today]');
 if(today){try{today.textContent=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());}catch(e){}}
@@ -447,7 +467,7 @@ function grow(){if(!ask)return;ask.style.height='auto';ask.style.height=Math.min
 function investigate(){const q=ask.value.trim(),field=document.getElementById('research-question'),find=document.getElementById('research-find');if(!q){ask.focus();return;}
  if(field){field.value=q;field.dispatchEvent(new Event('input',{bubbles:true}));}
  location.hash='cuaderno';
- if(find)requestAnimationFrame(()=>requestAnimationFrame(()=>{find.click();document.getElementById('research-status')?.scrollIntoView({block:'center'});}));}
+ if(find)requestAnimationFrame(()=>requestAnimationFrame(()=>{find.click();}));}
 if(ask){ask.addEventListener('input',grow);ask.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();investigate();}});
  document.querySelector('[data-ds-ask=investigar]')?.addEventListener('click',investigate);
  for(const chip of document.querySelectorAll('[data-ds-try]'))chip.addEventListener('click',()=>{ask.value=chip.dataset.dsTry;grow();ask.focus();});}

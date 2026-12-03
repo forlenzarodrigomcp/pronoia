@@ -3,7 +3,7 @@
 // modalidad de redacción inicial). No envía nada a terceros.
 // Uso: node scripts/banco-prompts.mjs <consultas.json> <salida.md>
 import {readFileSync,writeFileSync} from 'node:fs';
-import {chromium,server,base,contextOptions} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,server,base,contextOptions} from './qa-loopback.mjs';
 
 const [inFile,outFile]=process.argv.slice(2);
 const cases=JSON.parse(readFileSync(inFile,'utf8'));
@@ -16,7 +16,7 @@ try{
  await page.goto(base+'/');
  for(const c of cases){
   await page.evaluate(()=>{location.hash='cuaderno'});await page.waitForTimeout(100);
-  if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
+  await editResearchQuestion(page); if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
   await page.locator('#research-question').fill(c.pregunta);
   await page.locator('#research-find').click();
   const rows=await page.$$eval('#research-sources .research-source',ns=>ns.map(n=>({checked:n.querySelector('input').checked,label:n.querySelector('label span').textContent.trim()})));

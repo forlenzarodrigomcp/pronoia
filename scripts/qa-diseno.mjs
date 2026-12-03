@@ -39,6 +39,12 @@ try {
     await page.locator('#cuaderno.active').waitFor();
     assert.equal(await page.locator('#research-question').inputValue(), 'empleo público');
 
+    assert.equal(await page.locator('#research-question').isVisible(), false);
+    assert.equal(await page.locator('#packet').isVisible(), true);
+    await page.getByRole('button', {name:'Editar pregunta', exact:true}).click();
+    assert.equal(await page.locator('#packet').isVisible(), false);
+    assert.equal(await page.locator('#research-question').inputValue(), 'empleo público');
+
     // Pregunta → Consulta real: la pregunta llega y la búsqueda de fuentes arma la consulta.
     await page.evaluate(() => { location.hash = 'inicio'; });
     await page.locator('#inicio.active').waitFor();

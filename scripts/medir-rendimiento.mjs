@@ -5,7 +5,7 @@
 // La transferencia se estima con el tamaño comprimido (gzip y brotli) a 1,6 y 9 Mbps; el servidor local no comprime.
 import {writeFileSync} from 'node:fs';
 import {gzipSync,brotliCompressSync,constants} from 'node:zlib';
-import {chromium,devices,server,base,contextOptions} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,devices,server,base,contextOptions} from './qa-loopback.mjs';
 
 const [outFile,reps='5']=process.argv.slice(2);
 const n=Number(reps);
@@ -32,7 +32,7 @@ try{
    const nav=await page.evaluate(()=>{const t=performance.getEntriesByType('navigation')[0];return {dcl:t.domContentLoadedEventEnd,load:t.loadEventEnd};});
    const metrics=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
    // Interacción: primera consulta (incluye armar índices) y una segunda distinta (uso habitual).
-   const ask=async q=>{await page.locator('#research-question').fill(q);const t0=Date.now();await page.locator('#research-find').click();await page.locator('#research-sources .research-source').first().waitFor();return Date.now()-t0;};
+   const ask=async q=>{await editResearchQuestion(page); await page.locator('#research-question').fill(q);const t0=Date.now();await page.locator('#research-find').click();await page.locator('#research-sources .research-source').first().waitFor();return Date.now()-t0;};
    const type=q=>page.evaluate(q=>{const box=document.getElementById('search');const t=performance.now();box.value=q;box.dispatchEvent(new Event('input',{bubbles:true}));const d=performance.now()-t;box.value='';box.dispatchEvent(new Event('input',{bubbles:true}));return d;},q);
    await page.evaluate(()=>{location.hash='cuaderno'});await page.waitForTimeout(150);
    const asistente=await ask('¿Cuántos habitantes tiene Río Grande?'),asistente2=await ask('¿Cómo evolucionó el empleo industrial?');

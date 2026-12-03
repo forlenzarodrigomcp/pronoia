@@ -2,7 +2,7 @@
 // Lee las consignas reales que arma la interfaz (Chromium, Worker completo en loopback; admite PRONOIA_QA_BUNDLE
 // para verificar el paquete generado por Wrangler). Sin conexiones externas ni despliegues.
 import assert from 'node:assert/strict';
-import {chromium,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
 import {editorialPronoia} from '../worker/documental/editorial.mjs';
 const policy=editorialPronoia(),analysis=editorialPronoia(true).common,F=policy.formats;
 const metodo='Método: la superficie solo clasifica la relación entre el barrio y los radios';
@@ -21,7 +21,7 @@ try{
   await chooseWritingMode(page,'standard');
   // Asistente: solo «Cómo responder», sin voz ni formatos de las piezas; antecedente territorial elegido por el usuario.
   await go('cuaderno');
-  if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
+  await editResearchQuestion(page); if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
   await page.locator('#research-question').fill('Necesidades básicas insatisfechas en el barrio Chacra XIII según el censo');
   await page.locator('#research-find').click();
   let p=await packet();

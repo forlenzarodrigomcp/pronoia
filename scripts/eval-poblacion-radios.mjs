@@ -1,7 +1,7 @@
 // Evalúa la biblioteca censal por radio y ciudad en el Asistente: consultas reales en Chromium contra el Worker completo.
 // Uso: node scripts/eval-poblacion-radios.mjs docs/evaluacion/poblacion-radios/casos.json salida.json
 import {readFileSync,writeFileSync} from 'node:fs';
-import {chromium,server,base,contextOptions} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,server,base,contextOptions} from './qa-loopback.mjs';
 const [casesFile,outFile]=process.argv.slice(2);
 const cases=JSON.parse(readFileSync(casesFile,'utf8'));
 const browser=await chromium.launch({headless:true});
@@ -12,7 +12,7 @@ try{
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/#cuaderno');await page.locator('#cuaderno.active').waitFor();
  for(const c of cases){
-  if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
+  await editResearchQuestion(page); if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
   await page.locator('#research-question').fill(c.input);await page.locator('#research-find').click();
   const packet=await page.locator('#packet').inputValue();
   const lib=await page.evaluate(()=>researchMatches.filter(m=>m.sourceId==='censo2022').map(m=>({label:m.label,marcado:researchSelected.has(m)})));

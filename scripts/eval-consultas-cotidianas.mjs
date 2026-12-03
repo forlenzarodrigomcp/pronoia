@@ -5,7 +5,7 @@
 // Para medir otra revisión: PRONOIA_EVAL_ROOT=<checkout> node scripts/eval-consultas-cotidianas.mjs ...
 // Mide documentación recuperada; no evalúa respuestas redactadas por una IA.
 import {readFileSync,writeFileSync} from 'node:fs';
-import {chromium,devices,server,base,contextOptions} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,devices,server,base,contextOptions} from './qa-loopback.mjs';
 
 const [casesFile,outFile]=process.argv.slice(2);
 const mobile=process.argv.includes('--mobile');
@@ -23,7 +23,7 @@ try{
  for(const c of cases){
   // Asistente
   await page.evaluate(()=>{location.hash='cuaderno'});await page.waitForTimeout(100);
-  if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
+  await editResearchQuestion(page); if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
   await page.locator('#research-question').fill(c.pregunta);
   await page.locator('#research-find').click();
   const rows=await page.$$eval('#research-sources .research-source',ns=>ns.map(n=>({checked:n.querySelector('input').checked,label:n.querySelector('label span').textContent,text:n.querySelector('details p').textContent})));
