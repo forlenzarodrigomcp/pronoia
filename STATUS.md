@@ -1,5 +1,20 @@
 # PRONOIA — estado operativo
 
+## Inteligencia documental y territorial · diagnóstico · 03/12/2026
+
+- **Punto de partida:** `main` y `origin/main` en `b47073b`, que ya incluye la fusión de la PR #95. La anotación siguiente («pendiente de revisión») quedó superada en GitHub. No se verificó en Cloudflare si esa versión está publicada.
+- **Rama:** `claude/tender-pasteur-qgoqd7`. Suite local: 140/140.
+- **Alcance:** solo diagnóstico, sin cambios de código, consignas ni diseño. Sin despliegue ni costos.
+- **Informe:** [docs/evaluacion/inteligencia-territorial-20261203/informe.md](docs/evaluacion/inteligencia-territorial-20261203/informe.md), con las 20 consultas transversales, sus salidas, los recorridos entre el mapa y el Asistente y scripts reproducibles.
+- **Hallazgos principales:**
+  - En 12 de 20 consultas transversales se pierde al menos un área del núcleo que la pregunta nombra (tope de dos áreas).
+  - Un identificador de ley elimina todo el panorama.
+  - «Proyecto de ley» limita la búsqueda al banco federal, que no tiene material del Congreso.
+  - Las 35 series de Indicadores no tienen proveedor registrado: llegan como 194 filas sueltas y se pierden en preguntas largas (deuda, planta APNF, exportaciones, crucerismo, puestos por actividad).
+  - En Geolocalización no hay ninguna correspondencia entre circuitos y radios o barrios. Los circuitos solo existen como trazos SVG simplificados.
+  - Editar la pregunta borra el contexto territorial elegido en el mapa, y ese contexto excluye al núcleo.
+- **Próximo paso:** Etapa 1 del plan (P1 en `nucleo.mjs`, con pruebas y QA). Requiere la aprobación del propietario.
+
 ## Ayudas para escribir pedidos de IA · 02/12/2026
 
 PR #95 · ux/guia-pedidos-ia. La revisión 9764129 sobre 498a8a0 reemplaza las ayudas permanentes por una orientación en cada campo vacío y «Cómo escribirlo» junto a la etiqueta. La explicación y el ejemplo se despliegan a pedido. Se conservan los prompts. QA local: compilación correcta, 140/140 pruebas y seis recorridos en Edge a 390 y 1366 píxeles. Se verificaron las capturas, la apertura táctil y por teclado, el cierre y la conservación del borrador. Pendiente de revisión del usuario antes de fusionar o desplegar.
