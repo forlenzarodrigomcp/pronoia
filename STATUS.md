@@ -1,5 +1,13 @@
 # PRONOIA — estado operativo
 
+## Vista previa independiente del rediseño «Austral» · 03/12/2026 (autorizada por el propietario)
+
+- **Worker nuevo** `pronoia-vista-previa` (plan gratuito, sin recursos pagos ni cambios de facturación) en https://pronoia-vista-previa.forlenzarodrigomcp-1ff.workers.dev. Acceso con usuario `rodrigo` y un secreto `OWNER_PASSWORD` propio de este Worker (distinto del de producción; se entregó al propietario y no se registra aquí). URLs de versión desactivadas.
+- **Compilación:** disparador de Workers Builds «Vista previa Austral» solo para la rama `claude/stoic-euler-njwueu`, con el mismo comando de pruebas que producción y despliegue `npx wrangler deploy --config wrangler.jsonc --name pronoia-vista-previa`. Cada push a la rama actualiza la vista previa (salvo cambios solo en STATUS.md o AGENTS.md). Primera compilación `2274f041-0a1c-49a2-8970-314b9088b0bd` exitosa sobre `cb72a55`, versión `b577d80f-6362-4b64-be01-e7076e824bab`.
+- **Sin cambios** en el Worker `pronoia` de producción (última modificación 17:45:46 UTC, sin tocar), su disparador (solo `main`), Netlify, código ni `wrangler.jsonc`. Sin fusión.
+- **Verificado:** 401 sin credenciales o con clave errónea (página y `/data/…`), 200 con credenciales, CSP, `noindex` y `private, no-store`. Recorrido en Chromium real, escritorio (1440) y móvil (iPhone 13): 20 páginas sin desborde ni errores de consola; pregunta de portada → Consulta armada.
+- **Para retirarla:** borrar el Worker `pronoia-vista-previa` (se borra su disparador). Se agregó su dirección a la red de la sesión de Claude solo para verificarla.
+
 ## Rediseño integral «Austral» — segunda entrega · 03/12/2026 (en rama, sin fusionar)
 
 - **Punto de partida:** rama `claude/stoic-euler-njwueu` en `7e6966a` (primera entrega, dirección «Austral» aprobada por el propietario). Pedido: repensar cada sección según su naturaleza, sin extender mecánicamente los estilos. Sin fusión ni despliegue.
