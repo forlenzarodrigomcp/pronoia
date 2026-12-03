@@ -829,3 +829,18 @@ Se recuperó el documento final de la conversación «Comparar guiones actuales 
 Pasaron 119 pruebas automatizadas y se verificaron los apartados completos en las 15 consultas generadas en navegador local para Actividades, guion y redes. La inclusión literal aumenta la extensión de las consultas. La prueba del presupuesto de contexto mide por separado el material, el manual y las instrucciones adicionales. Verificación de respuestas de un modelo externo pendiente.
 
 Revisión de la PR #87: se corrigió una instrucción heredada que obligaba a incorporar posiciones encontradas en antecedentes. El usuario define la voz y la posición; al explicar posiciones de terceros se conserva la atribución. El Creador dejó de recibir la identidad partidaria del entorno como instrucción de escritura. Las diez comparaciones anteriores son ilustrativas; no validan el efecto del sistema. Suite tras la corrección: 136/136.
+
+## Recuperación documental · 03/12/2026
+Base 7f72185. Etapa 1: biblioteca de series, coincidencia normativa y alcance del banco legislativo. Comparación de navegador en curso.
+
+Etapa 2. Se agregaron equivalencias de búsqueda para series de empleo, remuneración, cruceros, precios y finanzas. Cada observación conserva período y unidad junto a los límites y fuente de su cuadro. Primer avance remoto en 577c753.
+
+Etapa 3. La selección de radio en el mapa incorpora los indicadores disponibles y mantiene la comparación del indicador activo con su referencia. Se documenta el límite censal en las fichas de circuito.
+
+## Evaluación funcional · 03/12/2026
+
+Etapa 4. Rama mejora/inteligencia-documental-territorial en la [PR #100](https://github.com/forlenzarodrigomcp/pronoia/pull/100). Implementación verificada en GitHub hasta 63c7959. Suite completa 141/141. Comparadas 20 consultas originales y 20 nuevas contra main 7f72185. Pasaron las comprobaciones de recuperación, los siete recorridos territoriales en escritorio y móvil y las tres QA de navegador. El [informe y la comparación de fuentes](docs/evaluacion/inteligencia-territorial-20261203/informe-recuperacion.md) describen los resultados y las limitaciones. Pendientes la evaluación de respuestas de IA, la selección múltiple y las correspondencias geográficas sin documentar. PR en borrador para revisión, sin fusión ni despliegue.
+
+## Revisión de la rama de la PR #100 · 03/12/2026
+
+GitHub confirmó una rama compatible con main 7f72185. Se ajustaron la pertinencia de series y el volumen del perfil explícito del radio. Suite 141/141. Los resultados de las 40 consultas y los controles adicionales están en el informe de recuperación.

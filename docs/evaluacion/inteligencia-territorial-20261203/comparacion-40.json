@@ -1,0 +1,2774 @@
+[
+  {
+    "id": "T01",
+    "consulta": "¿Cómo se relacionan el empleo industrial de la Ley 19.640 con la recaudación y las finanzas de la provincia?",
+    "antes": [
+      {
+        "label": "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Plástica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Indicadores · Series estadísticas · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen de Promoción Económica de Tierra del Fuego (Ley 19.640)",
+        "seleccionada": true
+      },
+      {
+        "label": "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Confeccionistas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Recaudación AREF (millones de $, sep/26) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Textiles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Otras · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Plásticas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Pesqueras · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "consulta": "¿Qué relación hay entre la caída de los salarios privados y la demanda en los hospitales públicos?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Demanda del sistema público · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Ley de Modernización Laboral · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Índice de calidad institucional · 41,0% · cargos públicos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos privados registrados · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "consulta": "Educación, salud y empleo en Río Grande: ¿cuáles son los principales problemas?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Educación, Salud y Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Tasa de empleo · Ciudad de Río Grande · localidad censal · incluye 2 radios mixtos con 328 viviendas de zona rural · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Prestaciones en centros de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Remuneración media privada por actividad en Tierra del Fuego · Servicios sociales y de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Educación · Educación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Educación, Salud y Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "consulta": "¿Cuánto pesa el gasto en personal en el presupuesto provincial y cómo afecta a la educación?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Gasto en personal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula nominalizada en el SInIDE · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Gasto en personal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Índice de calidad institucional · 67,1% · gasto rígido · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Relevamiento Nacional del Personal Educativo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Educación · Educación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Gasto en personal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Gasto en personal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Gastos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Gastos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula nominalizada en el SInIDE · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen MiPyME (Ley 27.264) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "consulta": "¿Qué leyes provinciales regulan el empleo público y cuántos empleados tiene el Estado fueguino?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "consulta": "¿Qué proyectos de ley sobre hidrocarburos hay en el Congreso y cómo impactarían en las regalías de Tierra del Fuego?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos",
+        "seleccionada": true
+      },
+      {
+        "label": "Energía e hidrocarburos · Energía e hidrocarburos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Petróleo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Puerta Austral · 06 · Gas de regalías · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Energía e hidrocarburos · Energía e hidrocarburos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Regalías · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Petróleo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "consulta": "¿Qué políticas públicas nacionales afectan a la industria fueguina y al empleo en las fábricas?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Producción industrial fueguina · Textil (3) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Territorio y economía · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Eliminación de derechos de exportación industriales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Transición ante pérdida de empleo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Eliminación de derechos de exportación industriales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Territorio y economía · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "consulta": "¿Cómo evolucionó la desocupación en Ushuaia y Río Grande y qué hizo el gobierno nacional en materia laboral?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Tasa de desocupación · Ciudad de Ushuaia · localidad censal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Tasa de desocupación · Ciudad de Río Grande · localidad censal · incluye 2 radios mixtos con 328 viviendas de zona rural · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Mercado laboral censal — Ushuaia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Mercado laboral censal — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Tasa de desocupación · Ciudad de Ushuaia · localidad censal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Tasa de desocupación · Ciudad de Río Grande · localidad censal · incluye 2 radios mixtos con 328 viviendas de zona rural · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Mercado laboral censal — Ushuaia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Mercado laboral censal — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "consulta": "¿Qué porcentaje de hogares tiene NBI y cuál es la cobertura de salud de la población según el censo 2022?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Hogares con NBI · Tierra del Fuego · conjunto de radios disponibles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Obra social o prepaga (incluye PAMI) · Tierra del Fuego · conjunto de radios disponibles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Cobertura de medicamentos y subsidio social de PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Hechos vitales · Tierra del Fuego · Población de referencia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población: distinguir versiones censales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: departamento · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Hogares con NBI · Tierra del Fuego · conjunto de radios disponibles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Obra social o prepaga (incluye PAMI) · Tierra del Fuego · conjunto de radios disponibles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Cobertura de medicamentos y subsidio social de PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población: distinguir versiones censales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "consulta": "¿Cómo afecta la deuda provincial a la inversión en escuelas y hospitales?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Conocimiento de base · Salud · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Escuelas Alfa en Red · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Puerta Austral · 07 · Escuela de oficios · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Distribución de libros en escuelas primarias · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Controles visuales y anteojos en escuelas rurales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Reglamentación del Régimen de Incentivo para Grandes Inversiones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Deuda externa directa · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Escuelas Alfa en Red · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Total · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Distribución de libros en escuelas primarias · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T11",
+    "consulta": "Compará la matrícula escolar con el crecimiento de la población en Tierra del Fuego",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula nominalizada en el SInIDE · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Matrícula del nivel primario común por departamento · Antártida Argentina · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población: distinguir versiones censales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula y graduación de la Universidad de la Defensa Nacional · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Matrícula del nivel primario común por departamento · Ushuaia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Educación · Educación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Población y territorio · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Total provincial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Antártida Argentina · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Ushuaia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula nominalizada en el SInIDE · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población: distinguir versiones censales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T12",
+    "consulta": "¿Qué normas regulan la obra social OSEF y cuál es su situación financiera?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Biblioteca Normativa · Ley provincial 1071 — Obra Social provincial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF? · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Biblioteca Normativa · Ley provincial 1071 — Obra Social provincial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF? · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T13",
+    "consulta": "¿Qué impacto tiene el turismo en el empleo privado y en la recaudación de Ushuaia?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Turismo, puerto y conectividad",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Demografía · Censo 2022 · Tasa de empleo · Ciudad de Ushuaia · localidad censal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Puerta Austral · Tolhuin y turismo termal · 2028–2029 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Turismo, puerto y conectividad",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Recaudación AREF (millones de $, sep/26) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T14",
+    "consulta": "¿Cuál es la situación de las exportaciones fueguinas y su relación con la producción de hidrocarburos y la pesca?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Exportaciones (miles de USD FOB, sep/26) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Petróleo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T15",
+    "consulta": "¿Qué políticas de vivienda existen y cómo se relacionan con el hacinamiento en los barrios de Río Grande?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: pieza en inquilinato, hotel o pensión · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Educación · Asistencia educativa — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Puerto de Ushuaia: intervención administrativa nacional · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Cobertura sanitaria territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Educación · Asistencia educativa — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Puerto de Ushuaia: intervención administrativa nacional · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Cobertura sanitaria territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Mercado laboral censal — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T16",
+    "consulta": "¿Qué medidas tomó la gestión nacional en educación y salud y cómo repercuten en la provincia?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Educación, Salud y Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Educación · Educación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · Q Salud Humana y Servicios Sociales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Gestión nacional y contexto macroeconómico",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Educación, Salud y Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Educación · Educación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Prestaciones en centros de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T17",
+    "consulta": "¿Cómo se financia el sistema previsional provincial y qué efecto tiene sobre el déficit fiscal?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Propuesta de regla de equilibrio fiscal para presupuestos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Índice de calidad institucional · 1. Marco fiscal y riesgo previsional policial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Apertura 2025: propuesta de una regla de equilibrio fiscal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Propuesta de regla de equilibrio fiscal para presupuestos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Índice de calidad institucional · 1. Marco fiscal y riesgo previsional policial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Apertura 2025: propuesta de una regla de equilibrio fiscal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T18",
+    "consulta": "¿Qué propone el Plan 2027 en materia de empleo privado, educación técnica y diversificación productiva?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Consejos sectoriales de educación técnica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Plan 2027 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Programa y Plan Nacional de Alfabetización · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos privados registrados · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Consejos sectoriales de educación técnica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T19",
+    "consulta": "¿Cuántos trabajadores registrados hay por sector y cómo se compara con el empleo público?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Asalariados registrados del sector privado (mensual) · Tierra del Fuego · Sin estacionalidad · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · J Información y Comunicaciones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · F Construcción · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · E Suministro de Agua · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · B Explotación de Minas y Canteras · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · H Servicios de Transporte y Almacenamiento · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "T20",
+    "consulta": "¿Qué leyes aprobó la Legislatura sobre salud mental y discapacidad y cómo está la atención en los hospitales?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Política, elecciones e instituciones · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Política, elecciones e instituciones · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Red provincial de salud mental comunitaria · Chaco · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Salud mental adolescente en las escuelas · Chubut · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Apadrinamiento de entidades sanitarias · Chaco · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Restricción de celulares en el aula · Chubut · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Protección frente a estafas virtuales · Chubut · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Programa provincial de donación y trasplantes · Chubut · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Política, elecciones e instituciones · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Política, elecciones e instituciones · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Criterios para emitir certificados de discapacidad sin vencimiento · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Discapacidad: exposición sobre prestaciones y aranceles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Recuperación de costos en hospitales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N1",
+    "consulta": "¿Qué muestran los cruceros y la ocupación hotelera en Ushuaia?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Turismo, puerto y conectividad",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de plazas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de habitaciones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Pernoctaciones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Viajeros hospedados · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Turismo, puerto y conectividad",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Crucerismo por temporada · Puerto de Ushuaia · Cruceristas en viajes antárticos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de plazas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de habitaciones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Pernoctaciones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Viajeros hospedados · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N2",
+    "consulta": "¿Cómo evolucionaron deuda pública e ingresos propios?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Pobreza por ingresos: evolución y repunte en la EPH · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Ingresos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Ingresos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ingresos provinciales según origen · Otros Ingresos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Ingresos a Fomentar Empleo mediante acompañamiento penitenciario · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Ingresos Tributarios · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Deuda externa directa · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Ingresos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Ingresos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Ingresos Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Otros Ingresos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N3",
+    "consulta": "¿Qué muestran el empleo público y la matrícula primaria?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Aprender · 6.º grado de primaria · Tierra del Fuego · Participación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Aprender · 6.º grado de primaria · Tierra del Fuego · Lengua · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Total provincial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N4",
+    "consulta": "¿Cómo se comparan salario privado e inflación patagónica?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Inflación nacional a octubre de 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Apertura 2026: presupuesto, inflación e inversiones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Índice de precios al consumidor · Región Patagonia · octubre de 2026 · Variación mensual · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Inflación nacional a octubre de 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Remuneración media privada por actividad en Tierra del Fuego · Construccion · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N5",
+    "consulta": "¿Cómo cambiaron las exportaciones y el empleo industrial?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Plástica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Eliminación de derechos de exportación industriales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Información productiva · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Confeccionistas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Exportaciones (miles de USD FOB, sep/26) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Textiles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Otras · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N6",
+    "consulta": "¿Qué muestran la coparticipación municipal y las MiPyMEs de Tolhuin?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Tolhuin · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Coparticipación transferida a los municipios fueguinos · Tolhuin · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Registro y certificado MiPyME para emprendimientos · Argentina · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Distribución territorial de MiPyMEs fueguinas · Tolhuin · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Indicadores territoriales comparables — Tolhuin · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Tolhuin · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Coparticipación transferida a los municipios fueguinos · Tolhuin · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Distribución territorial de MiPyMEs fueguinas · Tolhuin · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N7",
+    "consulta": "¿Cuál es la serie de petróleo frente al empleo minero?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Plástica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Petróleo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empresas y establecimientos mineros en Tierra del Fuego · Empresas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Plástica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N8",
+    "consulta": "¿Qué datos hay de gas y energía facturada en Río Grande?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Energía eléctrica facturada · último mes informado · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Fénix comenzó a producir gas frente a Tierra del Fuego · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Energía e hidrocarburos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Río Grande · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Actividad comercial y demanda fueguina · Consumo de Energía Eléctrica (5) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Energía eléctrica facturada · último mes informado · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N9",
+    "consulta": "¿Cómo se relacionan nacidos vivos y mortalidad infantil?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Hechos vitales · Tierra del Fuego · Tasa de mortalidad infantil · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mortalidad infantil 2025: datos parciales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Hechos vitales · Tierra del Fuego · Nacidos vivos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Hechos vitales · Tierra del Fuego · Nacidos vivos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Defunciones infantiles registradas en Tierra del Fuego · Posneonatales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Hechos vitales · Tierra del Fuego · Tasa de mortalidad infantil · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N10",
+    "consulta": "¿Qué antecedentes hay sobre repitencia y resultados de Aprender?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Educación · Profundización: de la interrupción al resultado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Aprender · 6.º grado de primaria · Tierra del Fuego · Participación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Aprender 2024 en tercer grado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Historial electoral · Antecedentes electorales por municipio — Tierra del Fuego · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Aprender · 6.º grado de primaria · Tierra del Fuego · Lengua · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Aprender 2025: desempeño de sexto grado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Participación · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Lengua · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Matemática · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N11",
+    "consulta": "¿Cuál fue el gasto tributario de la Ley 19.640 frente a la deuda provincial?",
+    "antes": [
+      {
+        "label": "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen MiPyME (Ley 27.264) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Índice de calidad institucional · 67,1% · gasto rígido · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen de Promoción Económica de Tierra del Fuego (Ley 19.640) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Indicadores · Series estadísticas · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen de Promoción Económica de Tierra del Fuego (Ley 19.640)",
+        "seleccionada": true
+      },
+      {
+        "label": "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640 · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Deuda externa directa · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Tributarios Nacionales (RON) (1) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Gastos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Gasto en personal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Gastos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Gasto en personal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N12",
+    "consulta": "¿Qué datos hay de inversión en escuelas y matrícula?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · síntesis · el panorama completo está abajo, para marcarlo si lo necesitás",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos · panorama completo: marcalo para ampliar la síntesis",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula nominalizada en el SInIDE · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Matrícula del nivel primario común por departamento · Antártida Argentina · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Puerta Austral · 07 · Escuela de oficios · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Matrícula y graduación de la Universidad de la Defensa Nacional · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Matrícula del nivel primario común por departamento · Total provincial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Total provincial · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Antártida Argentina · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Ushuaia · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N13",
+    "consulta": "¿Cómo cambió la remuneración en minería frente a los puestos por sector?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Pobreza por ingresos: evolución y repunte en la EPH · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Remuneración media privada por actividad en Tierra del Fuego · Construccion · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · J Información y Comunicaciones · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · F Construcción · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · E Suministro de Agua · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · L Servicios Inmobiliarios · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Puestos asalariados registrados por actividad en Tierra del Fuego · B Explotación de Minas y Canteras · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N14",
+    "consulta": "¿Qué indican los permisos de edificación y las viviendas censadas?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas particulares · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: departamento · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: rancho · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Particulares deshabitadas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: casilla · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Permisos de edificación · Ushuaia (septiembre de 2026) y Río Grande (octubre de 2026) · Permisos otorgados · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas particulares · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N15",
+    "consulta": "¿Hay datos de alquiler y empleo en el barrio Valle de Andorra?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Barrios y radios censales · Censo 2022 · Valle de Andorra · Ushuaia · catastro municipal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Remuneración media privada por actividad en Tierra del Fuego · Servicios inmobiliarios, empresariales y de alquiler · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Barrios y radios censales · Censo 2022 · Valle de Andorra · Ushuaia · catastro municipal · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N16",
+    "consulta": "¿Se conocen las necesidades básicas del circuito 00201 y sus votos?",
+    "antes": [
+      {
+        "label": "Geolocalización · datos documentados · Circuito 00201 · Río Grande · Oeste y sudoeste (al norte del río)",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Política, elecciones e instituciones",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Coyuntura provincial · comercio, consumo, recaudación y canasta · Canasta Básica Total Patagonia, adulto equivalente ($, jun/26) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Panorama electoral · Panorama electoral · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Geolocalización · datos documentados · Circuito 00201 · Río Grande · Oeste y sudoeste (al norte del río)",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Política, elecciones e instituciones",
+        "seleccionada": true
+      }
+    ]
+  },
+  {
+    "id": "N17",
+    "consulta": "¿Qué cobertura de salud y hacinamiento registra el radio 940080512?",
+    "antes": [
+      {
+        "label": "Demografía · Censo 2022 · Hacinamiento (más de 2 personas por cuarto) · Radio 940080512 · Río Grande",
+        "seleccionada": true
+      },
+      {
+        "label": "Demografía · Censo 2022 · Obra social o prepaga (incluye PAMI) · Radio 940080512 · Río Grande",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Cobertura de medicamentos y subsidio social de PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · Q Salud Humana y Servicios Sociales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Educación, Salud y Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Demografía · Censo 2022 · Hacinamiento (más de 2 personas por cuarto) · Radio 940080512 · Río Grande",
+        "seleccionada": true
+      },
+      {
+        "label": "Demografía · Censo 2022 · Obra social o prepaga (incluye PAMI) · Radio 940080512 · Río Grande",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Salud",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Vivienda, suelo y servicios básicos",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Cobertura de medicamentos y subsidio social de PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Educación, Salud y Trabajo · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Plan 2027 · Salud · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N18",
+    "consulta": "¿Qué muestran los ingresos de origen nacional y la coparticipación a Ushuaia?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Pobreza por ingresos: evolución y repunte en la EPH · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ingresos provinciales según origen · Otros Ingresos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ingresos provinciales según origen · Ingresos Tributarios · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Ingresos provinciales según origen · Total Ingresos Nacionales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Estado y finanzas públicas",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Ushuaia · contexto local",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Ingresos Tributarios · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Ingresos totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Ingresos Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Otros Ingresos · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Total Ingresos Nacionales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Ingresos provinciales según origen · Total Ingresos Provinciales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N19",
+    "consulta": "¿Cómo se compara la producción textil de 2023 y 2024 con el empleo industrial?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Producción industrial fueguina · Textil (3) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Textil · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Empleo público histórico · Empleo público histórico · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Producción industrial fueguina · Hornos microondas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Economía, trabajo e ingresos",
+        "seleccionada": true
+      },
+      {
+        "label": "Conocimiento de base · Industria y régimen de la Ley 19.640",
+        "seleccionada": true
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Textiles · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Producción industrial fueguina · Textil (3) · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Textil · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Confeccionistas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Otras · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Plásticas · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  },
+  {
+    "id": "N20",
+    "consulta": "¿Qué antecedentes legislativos hay sobre educación y qué resultados de primaria se midieron?",
+    "antes": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Banco legislativo federal · Comisión para elaborar la ley provincial de educación · Santa Fe · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Plazos de tratamiento de proyectos legislativos · Río Negro · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Educación técnica y sector productivo · Buenos Aires · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Homologación de cursos de salud y educación · Salta · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Banco legislativo federal · Salud mental adolescente en las escuelas · Chubut · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ],
+    "despues": [
+      {
+        "label": "Conocimiento de base · Educación",
+        "seleccionada": true
+      },
+      {
+        "label": "Gestión Nacional · Distribución de libros en escuelas primarias · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Diseño federal del programa de educación agrotécnica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Consejos sectoriales de educación técnica · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      }
+    ]
+  }
+]

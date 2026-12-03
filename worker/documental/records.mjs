@@ -12,7 +12,8 @@ function evidenceRecord(item){
  const sourceId=item.sourceId||item.page?.id||'documento';
  const label=item.label||'',text=item.body||'';
  const sourceRecordId=item.recordId??item.nativeId??null;
- const restricted=sourceId==='encuestas'||/\b(haime|vox populi|intencion de voto|imagen de dirigentes|focus group|sondeo privado|encuesta privada)\b/.test(normal([label,text,item.referenceText].join(' ')));
+ const officialSeries=sourceId==='series-estadisticas'&&item.sourceUrl?.startsWith('https://www.argentina.gob.ar/economia/sechacienda/');
+ const restricted=sourceId==='encuestas'||!officialSeries&&/\b(haime|vox populi|intencion de voto|imagen de dirigentes|focus group|sondeo privado|encuesta privada)\b/.test(normal([label,text,item.referenceText].join(' ')));
  const editorial=sourceId==='conocimiento-pronoia';
  const kind=item.documentKind||({normativa:'law','banco-legislativo':'legislative',censo2022:'statistic','agenda-fueguina':'public_document','mesa-electoral':'geography'}[sourceId])||
   (restricted?'survey':editorial?'guidance':item.node?.querySelector?.('table')?'table':item.kind?'geography':'other');

@@ -17,7 +17,7 @@ export function renderStatisticalSeries(html, groups) {
         '<tr><th scope="row">' + escape(period) + '</th><td>' +
         (series.values[i] === null ? 'Sin dato numérico' : format.format(series.values[i])) + '</td></tr>'
       ).join('');
-      const record = '<details data-territory-record><summary>' + escape(group.title + ' · ' + series.label) +
+      const record = '<details data-territory-record data-series-group="' + escape(group.title) + '" data-series-label="' + escape(series.label) + '"><summary>' + escape(group.title + ' · ' + series.label) +
         '</summary><table><thead><tr><th>Período</th><th>' + escape(series.unit) +
         '</th></tr></thead><tbody>' + rows + '</tbody></table><p>' + escape(group.limits) +
         '</p><p><a href="' + escape(group.url) + '">' + escape(group.source) + '</a></p></details>';

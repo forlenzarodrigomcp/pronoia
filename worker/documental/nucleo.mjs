@@ -167,9 +167,10 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
   }else if(coreExplicit(question)){
    // El identificador suma sus antecedentes exactos; no reemplaza el panorama ni los demás antecedentes del tema.
    const core=coreResearchContext(question),exact=coreLibrary(question,4,'research'),rest=coreWithoutIdentifiers(question);
+   const geographic=exact.some(item=>item.kind||item.sourceId==='censo2022'||item.sourceId==='mesa-electoral');
    const keys=new Set(exact.map(coreKey));
    chosen=[...exact,...core.chosen];
-   optional=[...core.optional,...(rest?coreLibrary(rest,6,'research'):[]).filter(item=>!keys.has(coreKey(item)))];
+   optional=[...core.optional,...(rest?coreLibrary(rest,6,'research'):[]).filter(item=>!keys.has(coreKey(item))&&!(geographic&&item.sourceId==='series-estadisticas'))];
   }else{
    // Una mención normativa sin número («proyectos de ley») no limita la búsqueda: también se busca el tema sin ella.
    const core=coreResearchContext(question,{general:true}),rest=coreWithoutIdentifiers(question),found=coreLibrary(question,6,'research');
