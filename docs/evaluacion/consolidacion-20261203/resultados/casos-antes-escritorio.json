@@ -1,0 +1,2601 @@
+{
+ "resumen": {
+  "casos": 57,
+  "dispositivo": "escritorio",
+  "asistente_incluido": 36,
+  "asistente_incluido_u_ofrecido": 41,
+  "buscador": 0,
+  "creador": 31,
+  "actividades": 39,
+  "mediana_caracteres": 2941,
+  "maximo_caracteres": 5019,
+  "errores": []
+ },
+ "casos": [
+  {
+   "id": "P01",
+   "area": "poblacion",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos habitantes tiene Tolhuin?",
+   "facts": [
+    {
+     "hecho": "6.039",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3058,
+    "incluidos": [
+     "Conocimiento de base · Población y territorio",
+     "Conocimiento de base · Tolhuin · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico",
+    "[ ] Territorio y economía · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2463,
+    "biblioteca": [
+     "Indicadores · Indicadores territoriales comparables — Tolhuin",
+     "Territorio y economía · Población territorial — Tolhuin",
+     "Territorio y economía · Población: distinguir versiones censales",
+     "Territorio y economía · Población territorial — Tierra del Fuego"
+    ]
+   }
+  },
+  {
+   "id": "P02",
+   "area": "poblacion",
+   "tipo": "comparativa",
+   "pregunta": "¿Qué ciudad tiene más población, Ushuaia o Río Grande?",
+   "facts": [
+    {
+     "hecho": "99.241",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "80.371",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3457,
+    "incluidos": [
+     "Conocimiento de base · Población y territorio",
+     "Conocimiento de base · Ushuaia · contexto local",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Demografía · Censo 2022 · Población en hogares familiares · Ciudad de Ushuaia · localidad censal · detalle disponible: marcalo para sumarlo",
+     "Territorio y economía · Población territorial — Ushuaia · detalle disponible: marcalo para sumarlo",
+     "Demografía · Censo 2022 · Población en hogares familiares · Ciudad de Río Grande · localidad censal · incluye 2 radios mixtos con 328 viviendas de zona rural · detalle disponible: marcalo para sumarlo",
+     "Territorio y economía · Población territorial — Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico",
+    "[ ] Territorio y economía · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2862,
+    "biblioteca": [
+     "Territorio y economía · Población territorial — Ushuaia",
+     "Trabajo · Mercado laboral censal — Ushuaia",
+     "Territorio y economía · Población territorial — Río Grande",
+     "Trabajo · Mercado laboral censal — Río Grande",
+     "Territorio y economía · Población territorial — Tierra del Fuego",
+     "Territorio y economía · Población: distinguir versiones censales"
+    ]
+   }
+  },
+  {
+   "id": "P03",
+   "area": "poblacion",
+   "tipo": "territorial",
+   "pregunta": "¿Cuántos jóvenes hay en Tolhuin?",
+   "facts": [
+    {
+     "hecho": "32,5",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 1620,
+    "incluidos": [],
+    "ofrecidos": [
+     "Demografía · Censo 2022 · Personas de 18 a 29 años · Ciudad de Tolhuin · localidad censal · incluye 2 radios mixtos con 69 viviendas de zona rural · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1273,
+    "biblioteca": [
+     "Indicadores · Indicadores territoriales comparables — Tolhuin",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024",
+     "Energía e hidrocarburos · En tierra · Reservas",
+     "Energía e hidrocarburos · En tierra · Potencial"
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "area": "poblacion",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos barrios tiene Ushuaia?",
+   "facts": [
+    {
+     "hecho": "236",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 1619,
+    "incluidos": [],
+    "ofrecidos": []
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1240,
+    "biblioteca": []
+   }
+  },
+  {
+   "id": "P05",
+   "area": "soberania",
+   "tipo": "simple",
+   "pregunta": "¿Cuántas personas viven en la Antártida?",
+   "facts": [
+    {
+     "hecho": "81",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 3715,
+    "incluidos": [
+     "Conocimiento de base · Población y territorio",
+     "Conocimiento de base · Malvinas, Antártida y defensa"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Antártida Argentina · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Particulares ocupadas con personas presentes · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Malvinas, Antártida y defensa · Síntesis temática",
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico",
+    "[ ] Territorio y economía · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 3120,
+    "biblioteca": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF?"
+    ]
+   }
+  },
+  {
+   "id": "V01",
+   "area": "vivienda",
+   "tipo": "ranking",
+   "pregunta": "¿Cuáles son los radios con menos cloacas en Tolhuin?",
+   "facts": [
+    {
+     "hecho": "940110205",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    },
+    {
+     "hecho": "940110201",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2859,
+    "incluidos": [
+     "Conocimiento de base · Vivienda, suelo y servicios básicos",
+     "Conocimiento de base · Tolhuin · contexto local"
+    ],
+    "ofrecidos": [
+     "Demografía · Censo 2022 · Sin desagüe a red cloacal (incluye hogares sin inodoro) · Ciudad de Tolhuin · localidad censal · incluye 2 radios mixtos con 69 viviendas de zona rural · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Vivienda, suelo y servicios básicos · Síntesis temática",
+    "[ ] Vivienda, suelo y servicios básicos · Datos e indicadores · Particulares ocupadas con personas presentes"
+   ],
+   "actividades": {
+    "autoChars": 2264,
+    "biblioteca": [
+     "Indicadores · Indicadores territoriales comparables — Tolhuin",
+     "Salud · Cobertura sanitaria territorial — Tolhuin",
+     "Territorio y economía · Población territorial — Tolhuin"
+    ]
+   }
+  },
+  {
+   "id": "V02",
+   "area": "vivienda",
+   "tipo": "territorial",
+   "pregunta": "¿Dónde falta gas de red en Río Grande?",
+   "facts": [
+    {
+     "hecho": "gas de red",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3029,
+    "incluidos": [
+     "Conocimiento de base · Energía e hidrocarburos",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Actividad comercial y demanda fueguina · Venta de Gas (4) · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Energía e hidrocarburos · En pocas palabras",
+    "[ ] Energía e hidrocarburos · Diagnóstico",
+    "[ ] Energía e hidrocarburos · Datos e indicadores · Gas"
+   ],
+   "actividades": {
+    "autoChars": 2434,
+    "biblioteca": [
+     "Energía e hidrocarburos · Gas onshore",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024",
+     "Puerta Austral · Energía y transformación productiva · 2028–2029",
+     "Energía e hidrocarburos · Gas offshore",
+     "Gestión Nacional · Fénix comenzó a producir gas frente a Tierra del Fuego",
+     "Energía e hidrocarburos · En tierra · Infraestructura"
+    ]
+   }
+  },
+  {
+   "id": "V03",
+   "area": "vivienda",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos hogares alquilan en Ushuaia?",
+   "facts": [
+    {
+     "hecho": "36,0|36 %",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2812,
+    "incluidos": [
+     "Conocimiento de base · Vivienda, suelo y servicios básicos",
+     "Conocimiento de base · Ushuaia · contexto local"
+    ],
+    "ofrecidos": [
+     "Demografía · Censo 2022 · Hogares · Ciudad de Ushuaia · localidad censal · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Vivienda, suelo y servicios básicos · Síntesis temática",
+    "[ ] Vivienda, suelo y servicios básicos · Datos e indicadores · Particulares ocupadas con personas presentes"
+   ],
+   "actividades": {
+    "autoChars": 2217,
+    "biblioteca": [
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+     "Trabajo · Tres indicadores que no deben mezclarse",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024"
+    ]
+   }
+  },
+  {
+   "id": "V04",
+   "area": "vivienda",
+   "tipo": "comparativa",
+   "pregunta": "Comparar las necesidades básicas insatisfechas entre Ushuaia, Río Grande y Tolhuin",
+   "facts": [
+    {
+     "hecho": "10,5",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    },
+    {
+     "hecho": "15,7",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "14,5",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 3268,
+    "incluidos": [
+     "Conocimiento de base · Vivienda, suelo y servicios básicos",
+     "Conocimiento de base · Ushuaia · contexto local",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Canasta Básica Total Patagonia, adulto equivalente ($, jun/26) · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Vivienda, suelo y servicios básicos · Síntesis temática",
+    "[ ] Vivienda, suelo y servicios básicos · Datos e indicadores · Particulares ocupadas con personas presentes"
+   ],
+   "actividades": {
+    "autoChars": 2673,
+    "biblioteca": [
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+     "Recursos públicos productivos · Registro y certificado MiPyME para emprendimientos · Argentina",
+     "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego"
+    ]
+   }
+  },
+  {
+   "id": "V05",
+   "area": "vivienda",
+   "tipo": "simple",
+   "pregunta": "¿Cuántas casillas o ranchos hay en la provincia?",
+   "facts": [
+    {
+     "hecho": "5.913",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2542,
+    "incluidos": [
+     "Conocimiento de base · Vivienda, suelo y servicios básicos"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: casilla o rancho · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Vivienda, suelo y servicios básicos · Síntesis temática",
+    "[ ] Vivienda, suelo y servicios básicos · Datos e indicadores · Particulares ocupadas con personas presentes"
+   ],
+   "actividades": {
+    "autoChars": 1947,
+    "biblioteca": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF?"
+    ]
+   }
+  },
+  {
+   "id": "V06",
+   "area": "vivienda",
+   "tipo": "ranking",
+   "pregunta": "¿Qué barrios de Río Grande tienen más hacinamiento?",
+   "facts": [
+    {
+     "hecho": "hacinamiento",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2956,
+    "incluidos": [
+     "Conocimiento de base · Vivienda, suelo y servicios básicos",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Trabajo · Mercado laboral censal — Río Grande · detalle disponible: marcalo para sumarlo",
+     "Educación · Asistencia educativa — Río Grande · detalle disponible: marcalo para sumarlo",
+     "Salud · Cobertura sanitaria territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+     "Territorio y economía · Población territorial — Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Vivienda, suelo y servicios básicos · Síntesis temática",
+    "[ ] Vivienda, suelo y servicios básicos · Datos e indicadores · Particulares ocupadas con personas presentes"
+   ],
+   "actividades": {
+    "autoChars": 2361,
+    "biblioteca": [
+     "Trabajo · Mercado laboral censal — Río Grande",
+     "Educación · Asistencia educativa — Río Grande",
+     "Salud · Cobertura sanitaria territorial — Río Grande",
+     "Territorio y economía · Población territorial — Río Grande"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "area": "economia",
+   "tipo": "simple",
+   "pregunta": "¿Cuánto es la desocupación en Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "8,1",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3104,
+    "incluidos": [
+     "Conocimiento de base · Economía, trabajo e ingresos"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Mercado de trabajo: comparación con la región · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Trabajo · Síntesis temática",
+    "[ ] Trabajo · Diagnóstico histórico del dossier",
+    "[ ] Economía, trabajo e ingresos · Datos e indicadores · Total (suma de ramas)",
+    "[ ] Trabajo · Lectura de conjunto",
+    "[ ] Trabajo · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2509,
+    "biblioteca": [
+     "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+     "Indicadores · Mercado de trabajo: comparación con la región",
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026"
+    ]
+   }
+  },
+  {
+   "id": "E02",
+   "area": "economia",
+   "tipo": "historica",
+   "pregunta": "¿Cuánto cayó el empleo industrial desde 2023?",
+   "facts": [
+    {
+     "hecho": "6.845",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "10.541|11.814",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 4504,
+    "incluidos": [
+     "Conocimiento de base · Economía, trabajo e ingresos",
+     "Conocimiento de base · Industria y régimen de la Ley 19.640"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Confeccionistas · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Textiles · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Otras · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Trabajo · Síntesis temática",
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Trabajo · Diagnóstico histórico del dossier",
+    "[ ] Economía, trabajo e ingresos · Datos e indicadores · Total (suma de ramas)",
+    "[ ] Trabajo · Lectura de conjunto",
+    "[ ] Trabajo · Datos e indicadores",
+    "[ ] Territorio y economía · Diagnóstico",
+    "[ ] Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · Antecedente documental"
+   ],
+   "actividades": {
+    "autoChars": 3909,
+    "biblioteca": [
+     "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+     "Indicadores · Estructura económica y fiscal: distintas fechas",
+     "Trabajo · Trabajo",
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+     "Indicadores · Mercado de trabajo: comparación con la región",
+     "Gestión Nacional · Ley de Modernización Laboral"
+    ]
+   }
+  },
+  {
+   "id": "E03",
+   "area": "economia",
+   "tipo": "simple",
+   "pregunta": "¿Cuánto se gana en la industria fueguina?",
+   "facts": [
+    {
+     "hecho": "1.779.875|industria manufacturera",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2966,
+    "incluidos": [
+     "Conocimiento de base · Industria y régimen de la Ley 19.640"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Eliminación de derechos de exportación industriales · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Exportaciones de bienes de origen fueguino en 2025 · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Régimen simplificado de pequeños envíos desde Tierra del Fuego · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico"
+   ],
+   "actividades": {
+    "autoChars": 2371,
+    "biblioteca": [
+     "Gestión Nacional · Eliminación de derechos de exportación industriales",
+     "Gestión Nacional · Exportaciones de bienes de origen fueguino en 2025",
+     "Gestión Nacional · Régimen simplificado de pequeños envíos desde Tierra del Fuego"
+    ]
+   }
+  },
+  {
+   "id": "E04",
+   "area": "economia",
+   "tipo": "simple",
+   "pregunta": "¿Cómo viene la inflación en la Patagonia?",
+   "facts": [
+    {
+     "hecho": "2,5",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "30,4",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3098,
+    "incluidos": [
+     "Conocimiento de base · Economía, trabajo e ingresos"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Canasta Básica Total Patagonia, adulto equivalente ($, jun/26) · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Inflación nacional: cierres 2023, 2024 y 2025 · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Apertura 2026: presupuesto, inflación e inversiones · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Inflación nacional a octubre de 2026 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Trabajo · Síntesis temática",
+    "[ ] Trabajo · Diagnóstico histórico del dossier",
+    "[ ] Economía, trabajo e ingresos · Datos e indicadores · Total (suma de ramas)",
+    "[ ] Trabajo · Lectura de conjunto",
+    "[ ] Trabajo · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2503,
+    "biblioteca": [
+     "Gestión Nacional · Inflación nacional: cierres 2023, 2024 y 2025",
+     "Gestión Nacional · Inflación nacional a octubre de 2026"
+    ]
+   }
+  },
+  {
+   "id": "E05",
+   "area": "economia",
+   "tipo": "historica",
+   "pregunta": "¿Cuántos puestos de trabajo privados se perdieron desde 2023?",
+   "facts": [
+    {
+     "hecho": "31,2",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "38,1|39,2",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3118,
+    "incluidos": [
+     "Conocimiento de base · Economía, trabajo e ingresos"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Puestos privados registrados · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Trabajo · Síntesis temática",
+    "[ ] Trabajo · Diagnóstico histórico del dossier",
+    "[ ] Economía, trabajo e ingresos · Datos e indicadores · Total (suma de ramas)",
+    "[ ] Trabajo · Lectura de conjunto",
+    "[ ] Trabajo · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2523,
+    "biblioteca": [
+     "Indicadores · Estructura económica y fiscal: distintas fechas",
+     "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+     "Trabajo · Trabajo",
+     "Indicadores · Mercado de trabajo: comparación con la región"
+    ]
+   }
+  },
+  {
+   "id": "E06",
+   "area": "economia",
+   "tipo": "simple",
+   "pregunta": "¿Cuánto creció la economía fueguina en 2025?",
+   "facts": [
+    {
+     "hecho": "3,12",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3101,
+    "incluidos": [
+     "Conocimiento de base · Economía, trabajo e ingresos"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Resultado fiscal 2025 del Sector Público Nacional · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Exportaciones de bienes de origen fueguino en 2025 · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Ejecución 2025: saldo de la Administración Pública Nacional · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Trabajo · Síntesis temática",
+    "[ ] Trabajo · Diagnóstico histórico del dossier",
+    "[ ] Economía, trabajo e ingresos · Datos e indicadores · Total (suma de ramas)",
+    "[ ] Trabajo · Lectura de conjunto",
+    "[ ] Trabajo · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2506,
+    "biblioteca": [
+     "Gestión Nacional · Resultado fiscal 2025 del Sector Público Nacional",
+     "Gestión Nacional · Exportaciones de bienes de origen fueguino en 2025",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024",
+     "Gestión Nacional · Ejecución 2025: saldo de la Administración Pública Nacional"
+    ]
+   }
+  },
+  {
+   "id": "I01",
+   "area": "industria",
+   "tipo": "simple",
+   "pregunta": "¿Qué pasa con la fabricación de celulares?",
+   "facts": [
+    {
+     "hecho": "333/2025|arancel",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2967,
+    "incluidos": [
+     "Conocimiento de base · Industria y régimen de la Ley 19.640"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Producción industrial fueguina · Celulares · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico"
+   ],
+   "actividades": {
+    "autoChars": 2372,
+    "biblioteca": [
+     "Gestión Nacional · Organigrama de Fabricaciones Militares SAU",
+     "Gestión Nacional · Arancel cero para posiciones de teléfonos celulares"
+    ]
+   }
+  },
+  {
+   "id": "I02",
+   "area": "industria",
+   "tipo": "historica",
+   "pregunta": "¿Cuántos televisores se produjeron en Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "162.591|164.537",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2980,
+    "incluidos": [
+     "Conocimiento de base · Industria y régimen de la Ley 19.640"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Producción industrial fueguina · Televisores · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico"
+   ],
+   "actividades": {
+    "autoChars": 2385,
+    "biblioteca": [
+     "Energía e hidrocarburos · Energía e hidrocarburos",
+     "Gestión Nacional · Certificados únicos oncopediátricos emitidos",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+     "Gestión Nacional · Población penitenciaria bajo régimen de alto riesgo",
+     "Energía e hidrocarburos · CMA-1, Total Austral",
+     "Gestión Nacional · Actividad federal en procedimientos antidrogas"
+    ]
+   }
+  },
+  {
+   "id": "N01",
+   "area": "energia",
+   "tipo": "simple",
+   "pregunta": "¿Cuánto gas produce Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "738,6|111.697",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2617,
+    "incluidos": [
+     "Conocimiento de base · Energía e hidrocarburos"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Actividad comercial y demanda fueguina · Venta de Gas (4) · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Energía e hidrocarburos · En pocas palabras",
+    "[ ] Energía e hidrocarburos · Diagnóstico",
+    "[ ] Energía e hidrocarburos · Datos e indicadores · Gas"
+   ],
+   "actividades": {
+    "autoChars": 2022,
+    "biblioteca": [
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024",
+     "Energía e hidrocarburos · Áreas y titularidad en tierra",
+     "Energía e hidrocarburos · En tierra · Reservas",
+     "Energía e hidrocarburos · Gas onshore",
+     "Energía e hidrocarburos · Gas offshore",
+     "Energía e hidrocarburos · Quién declara el gas, 2026 enero–septiembre"
+    ]
+   }
+  },
+  {
+   "id": "N02",
+   "area": "energia",
+   "tipo": "especifica",
+   "pregunta": "¿Cuándo vence la concesión de Magallanes?",
+   "facts": [
+    {
+     "hecho": "14/11/2027",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 1629,
+    "incluidos": [],
+    "ofrecidos": [
+     "Energía e hidrocarburos · Magallanes vence en las dos jurisdicciones · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · Magallanes y Poseidón · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1020,
+    "biblioteca": [
+     "Energía e hidrocarburos · Magallanes vence en las dos jurisdicciones",
+     "Energía e hidrocarburos · Magallanes y Poseidón"
+    ]
+   }
+  },
+  {
+   "id": "N03",
+   "area": "energia",
+   "tipo": "especifica",
+   "pregunta": "¿Qué pasa con el área Roch?",
+   "facts": [
+    {
+     "hecho": "18/02/2027",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 1615,
+    "incluidos": [],
+    "ofrecidos": [
+     "Energía e hidrocarburos · Roch opera áreas ya revertidas, sin licitación convocada · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · Producción por área, 2026 enero–septiembre · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · Áreas y titularidad en tierra · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1006,
+    "biblioteca": [
+     "Energía e hidrocarburos · Roch opera áreas ya revertidas, sin licitación convocada",
+     "Energía e hidrocarburos · Producción por área, 2026 enero–septiembre",
+     "Energía e hidrocarburos · Áreas y titularidad en tierra"
+    ]
+   }
+  },
+  {
+   "id": "N04",
+   "area": "energia",
+   "tipo": "historica",
+   "pregunta": "¿Cómo evolucionó la producción de petróleo desde 2019?",
+   "facts": [
+    {
+     "hecho": "petróleo",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2634,
+    "incluidos": [
+     "Conocimiento de base · Energía e hidrocarburos"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Petróleo · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Producción industrial fueguina · Textil (3) · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Energía e hidrocarburos · En pocas palabras",
+    "[ ] Energía e hidrocarburos · Diagnóstico",
+    "[ ] Energía e hidrocarburos · Datos e indicadores · Petróleo"
+   ],
+   "actividades": {
+    "autoChars": 2039,
+    "biblioteca": [
+     "Energía e hidrocarburos · En tierra · Evolución 2019–2026",
+     "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego",
+     "Energía e hidrocarburos · Petróleo + condensado onshore",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024",
+     "Energía e hidrocarburos · Petróleo + condensado offshore",
+     "Energía e hidrocarburos · En tierra · Producción y operadores"
+    ]
+   }
+  },
+  {
+   "id": "D01",
+   "area": "educacion",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos alumnos hay en Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "52.421",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3151,
+    "incluidos": [
+     "Conocimiento de base · Educación"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Controles visuales y anteojos en escuelas rurales · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · En tierra · Reservas · detalle disponible: marcalo para sumarlo",
+     "Educación · Indicadores y definiciones · detalle disponible: marcalo para sumarlo",
+     "Historial electoral · Municipios · ganadores por año · detalle disponible: marcalo para sumarlo",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Educación · En pocas palabras",
+    "[ ] Educación · Diagnóstico",
+    "[ ] Educación · Datos e indicadores · Matemática",
+    "[ ] Educación · Lectura de conjunto",
+    "[ ] Educación · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2556,
+    "biblioteca": [
+     "Gestión Nacional · Controles visuales y anteojos en escuelas rurales",
+     "Energía e hidrocarburos · En tierra · Reservas",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024",
+     "Energía e hidrocarburos · En tierra · Potencial",
+     "Gestión Nacional · Actividad federal en procedimientos antidrogas"
+    ]
+   }
+  },
+  {
+   "id": "D02",
+   "area": "educacion",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos días de clase se perdieron por paros este año?",
+   "facts": [
+    {
+     "hecho": "64",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "123",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3165,
+    "incluidos": [
+     "Conocimiento de base · Educación"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Defunciones infantiles registradas en Tierra del Fuego · Total menores de un año · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Hechos vitales · Tierra del Fuego · Defunciones de menores de 1 año · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Educación · En pocas palabras",
+    "[ ] Educación · Diagnóstico",
+    "[ ] Educación · Datos e indicadores · Matemática",
+    "[ ] Educación · Lectura de conjunto",
+    "[ ] Educación · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2570,
+    "biblioteca": [
+     "Gestión Nacional · Población penitenciaria bajo régimen de alto riesgo",
+     "Energía e hidrocarburos · Tierra del Fuego, onshore, 2025 y 2026 enero–septiembre",
+     "Gestión Nacional · Complemento del Plan 1000 Días",
+     "Gestión Nacional · Matrícula y graduación de la Universidad de la Defensa Nacional"
+    ]
+   }
+  },
+  {
+   "id": "D03",
+   "area": "educacion",
+   "tipo": "historica",
+   "pregunta": "¿Cómo salieron las pruebas Aprender en matemática?",
+   "facts": [
+    {
+     "hecho": "56,2",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "57",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3160,
+    "incluidos": [
+     "Conocimiento de base · Educación"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Matemática · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Educación · En pocas palabras",
+    "[ ] Educación · Diagnóstico",
+    "[ ] Educación · Datos e indicadores · Matemática",
+    "[ ] Educación · Lectura de conjunto",
+    "[ ] Educación · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2565,
+    "biblioteca": [
+     "Gestión Nacional · Aprender 2025: desempeño de sexto grado",
+     "Gestión Nacional · Evaluación nacional del último año de secundaria"
+    ]
+   }
+  },
+  {
+   "id": "D04",
+   "area": "educacion",
+   "tipo": "territorial",
+   "pregunta": "¿Qué porcentaje de adultos terminó la secundaria en Tolhuin?",
+   "facts": [
+    {
+     "hecho": "55,1",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3483,
+    "incluidos": [
+     "Conocimiento de base · Educación",
+     "Conocimiento de base · Tolhuin · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Coyuntura provincial · comercio, consumo, recaudación y canasta · Canasta Básica Total Patagonia, adulto equivalente ($, jun/26) · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Educación · En pocas palabras",
+    "[ ] Educación · Diagnóstico",
+    "[ ] Educación · Datos e indicadores · Matemática",
+    "[ ] Educación · Lectura de conjunto",
+    "[ ] Educación · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2888,
+    "biblioteca": [
+     "Indicadores · Indicadores territoriales comparables — Tolhuin"
+    ]
+   }
+  },
+  {
+   "id": "S01",
+   "area": "salud",
+   "tipo": "simple",
+   "pregunta": "¿Cuánta gente depende solo del hospital público?",
+   "facts": [
+    {
+     "hecho": "15,3",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2705,
+    "incluidos": [
+     "Conocimiento de base · Salud"
+    ],
+    "ofrecidos": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF? · detalle disponible: marcalo para sumarlo",
+     "Salud · Cobertura sanitaria: personas y sistemas · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Salud · En pocas palabras",
+    "[ ] Salud · Diagnóstico",
+    "[ ] Salud · Lectura de conjunto",
+    "[ ] Salud · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2110,
+    "biblioteca": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF?",
+     "Salud · Cobertura sanitaria: personas y sistemas"
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "area": "salud",
+   "tipo": "amplia",
+   "pregunta": "¿Qué pasa con OSEF?",
+   "facts": [
+    {
+     "hecho": "15.416|59.000",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2676,
+    "incluidos": [
+     "Conocimiento de base · Salud"
+    ],
+    "ofrecidos": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF? · detalle disponible: marcalo para sumarlo",
+     "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
+     "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Salud · En pocas palabras",
+    "[ ] Salud · Diagnóstico",
+    "[ ] Salud · Lectura de conjunto",
+    "[ ] Salud · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2081,
+    "biblioteca": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF?",
+     "Salud · OSEF, otras obras sociales y PAMI",
+     "Salud · OSEF, otras obras sociales y PAMI"
+    ]
+   }
+  },
+  {
+   "id": "S03",
+   "area": "salud",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos nacimientos hubo en 2025?",
+   "facts": [
+    {
+     "hecho": "1.325",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 1622,
+    "incluidos": [],
+    "ofrecidos": [
+     "Gestión Nacional · Inflación nacional: cierres 2023, 2024 y 2025 · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Aprender 2025: desempeño de sexto grado · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Mortalidad infantil 2025: datos parciales · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Exportaciones de bienes de origen fueguino en 2025 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1013,
+    "biblioteca": [
+     "Gestión Nacional · Inflación nacional: cierres 2023, 2024 y 2025",
+     "Gestión Nacional · Aprender 2025: desempeño de sexto grado",
+     "Gestión Nacional · Mortalidad infantil 2025: datos parciales",
+     "Gestión Nacional · Exportaciones de bienes de origen fueguino en 2025"
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "area": "salud",
+   "tipo": "comparativa",
+   "pregunta": "¿Dónde hay menos cobertura de obra social, Tolhuin o Ushuaia?",
+   "facts": [
+    {
+     "hecho": "59,1",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    },
+    {
+     "hecho": "75,5",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3312,
+    "incluidos": [
+     "Conocimiento de base · Salud",
+     "Conocimiento de base · Tolhuin · contexto local",
+     "Conocimiento de base · Ushuaia · contexto local"
+    ],
+    "ofrecidos": [
+     "Demografía · Censo 2022 · Obra social o prepaga (incluye PAMI) · Ciudad de Ushuaia · localidad censal · detalle disponible: marcalo para sumarlo",
+     "Salud · Cobertura sanitaria territorial — Tolhuin · detalle disponible: marcalo para sumarlo",
+     "Biblioteca Normativa · Ley provincial 1071 — Obra Social provincial · detalle disponible: marcalo para sumarlo",
+     "Demografía · Censo 2022 · Obra social o prepaga (incluye PAMI) · Ciudad de Tolhuin · localidad censal · incluye 2 radios mixtos con 69 viviendas de zona rural · detalle disponible: marcalo para sumarlo",
+     "Salud · Cobertura sanitaria: personas y sistemas · detalle disponible: marcalo para sumarlo",
+     "Salud · Cobertura sanitaria: personas y sistemas · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Salud · En pocas palabras",
+    "[ ] Salud · Diagnóstico",
+    "[ ] Salud · Lectura de conjunto",
+    "[ ] Salud · Datos e indicadores",
+    "[ ] Biblioteca Normativa · Ley provincial 1071 — Obra Social provincial · Antecedente documental"
+   ],
+   "actividades": {
+    "autoChars": 2717,
+    "biblioteca": [
+     "Salud · Cobertura sanitaria territorial — Tolhuin",
+     "Biblioteca Normativa · Ley provincial 1071 — Obra Social provincial",
+     "Salud · Cobertura sanitaria territorial — Ushuaia",
+     "Salud · Cobertura sanitaria: personas y sistemas",
+     "Salud · Cobertura sanitaria: personas y sistemas",
+     "Salud · Cobertura sanitaria territorial — Tierra del Fuego"
+    ]
+   }
+  },
+  {
+   "id": "F01",
+   "area": "estado",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos empleados públicos tiene la provincia?",
+   "facts": [
+    {
+     "hecho": "25.422",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2672,
+    "incluidos": [
+     "Conocimiento de base · Estado y finanzas públicas"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Estado · Síntesis temática",
+    "[ ] Estado · Diagnóstico histórico del dossier",
+    "[ ] Estado y finanzas públicas · Datos e indicadores · Planta ocupada",
+    "[ ] Estado · Lectura de conjunto",
+    "[ ] Estado · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2077,
+    "biblioteca": [
+     "Indicadores · Mercado de trabajo: comparación con la región",
+     "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+     "Gestión Nacional · Pobreza por ingresos: evolución y repunte en la EPH"
+    ]
+   }
+  },
+  {
+   "id": "F02",
+   "area": "estado",
+   "tipo": "historica",
+   "pregunta": "¿Cuánto creció la planta estatal desde 2019?",
+   "facts": [
+    {
+     "hecho": "19.109",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    },
+    {
+     "hecho": "25.422",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2669,
+    "incluidos": [
+     "Conocimiento de base · Estado y finanzas públicas"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Estado · Síntesis temática",
+    "[ ] Estado · Diagnóstico histórico del dossier",
+    "[ ] Estado y finanzas públicas · Datos e indicadores · Planta ocupada",
+    "[ ] Estado · Lectura de conjunto",
+    "[ ] Estado · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2074,
+    "biblioteca": [
+     "Estado · Indicadores y definiciones",
+     "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+     "Energía e hidrocarburos · En tierra · Infraestructura"
+    ]
+   }
+  },
+  {
+   "id": "F03",
+   "area": "estado",
+   "tipo": "amplia",
+   "pregunta": "¿Por qué hay déficit fiscal en la provincia?",
+   "facts": [
+    {
+     "hecho": "230.578",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2669,
+    "incluidos": [
+     "Conocimiento de base · Estado y finanzas públicas"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Propuesta de regla de equilibrio fiscal para presupuestos · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Asunción: diagnóstico y ajuste fiscal · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Apertura 2024: equilibrio fiscal y convocatoria federal · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Apertura 2025: propuesta de una regla de equilibrio fiscal · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Estado · Síntesis temática",
+    "[ ] Estado · Diagnóstico histórico del dossier",
+    "[ ] Estado y finanzas públicas · Datos e indicadores · Planta ocupada",
+    "[ ] Estado · Lectura de conjunto",
+    "[ ] Estado · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2074,
+    "biblioteca": [
+     "Gestión Nacional · Propuesta de regla de equilibrio fiscal para presupuestos",
+     "Gestión Nacional · Resultado fiscal del SPN a octubre de 2026",
+     "Gestión Nacional · Resultado fiscal 2025 del Sector Público Nacional",
+     "Gestión Nacional · Presupuesto general de la Administración Nacional 2026"
+    ]
+   }
+  },
+  {
+   "id": "F04",
+   "area": "estado",
+   "tipo": "simple",
+   "pregunta": "¿Cuánta deuda tiene la provincia?",
+   "facts": [
+    {
+     "hecho": "310.641.420|310.641",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2658,
+    "incluidos": [
+     "Conocimiento de base · Estado y finanzas públicas"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Deuda externa directa · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Estado · Síntesis temática",
+    "[ ] Estado · Diagnóstico histórico del dossier",
+    "[ ] Estado y finanzas públicas · Datos e indicadores · Planta ocupada",
+    "[ ] Estado · Lectura de conjunto",
+    "[ ] Estado · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2063,
+    "biblioteca": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF?"
+    ]
+   }
+  },
+  {
+   "id": "F05",
+   "area": "estado",
+   "tipo": "comparativa",
+   "pregunta": "¿Cuánta coparticipación recibe cada municipio?",
+   "facts": [
+    {
+     "hecho": "76.983|69.268|12.259",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2671,
+    "incluidos": [
+     "Conocimiento de base · Estado y finanzas públicas"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Coparticipación transferida a los municipios fueguinos · Ushuaia · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Coparticipación transferida a los municipios fueguinos · Tolhuin · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Coparticipación transferida a los municipios fueguinos · Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Estado · Síntesis temática",
+    "[ ] Estado · Diagnóstico histórico del dossier",
+    "[ ] Estado y finanzas públicas · Datos e indicadores · Planta ocupada",
+    "[ ] Estado · Lectura de conjunto",
+    "[ ] Estado · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2076,
+    "biblioteca": [
+     "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF?"
+    ]
+   }
+  },
+  {
+   "id": "X01",
+   "area": "social",
+   "tipo": "simple",
+   "pregunta": "¿Cuánta pobreza hay en Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "13,4|32,3",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2428,
+    "incluidos": [
+     "Conocimiento de base · Pobreza y política social"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Pobreza por ingresos: evolución y repunte en la EPH · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Pobreza: contraste con una canasta alternativa en el segundo trimestre de 2026 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Pobreza y política social · Síntesis temática"
+   ],
+   "actividades": {
+    "autoChars": 1833,
+    "biblioteca": [
+     "Gestión Nacional · Pobreza por ingresos: evolución y repunte en la EPH",
+     "Gestión Nacional · Pobreza: contraste con una canasta alternativa en el segundo trimestre de 2026"
+    ]
+   }
+  },
+  {
+   "id": "T01",
+   "area": "turismo",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos cruceros llegaron a Ushuaia la última temporada?",
+   "facts": [
+    {
+     "hecho": "556",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2954,
+    "incluidos": [
+     "Conocimiento de base · Turismo, puerto y conectividad",
+     "Conocimiento de base · Ushuaia · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Crucerismo por temporada · Puerto de Ushuaia · Recaladas · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Crucerismo por temporada · Puerto de Ushuaia · Cruceristas · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Crucerismo por temporada · Puerto de Ushuaia · Cruceristas en viajes antárticos · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Turismo, puerto y conectividad · Síntesis temática",
+    "[ ] Turismo, puerto y conectividad · Datos e indicadores · Cruceristas"
+   ],
+   "actividades": {
+    "autoChars": 2359,
+    "biblioteca": [
+     "Puerta Austral · Temporada de cruceros"
+    ]
+   }
+  },
+  {
+   "id": "T02",
+   "area": "turismo",
+   "tipo": "especifica",
+   "pregunta": "¿Qué pasa con el puerto de Ushuaia?",
+   "facts": [
+    {
+     "hecho": "intervenci",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2932,
+    "incluidos": [
+     "Conocimiento de base · Turismo, puerto y conectividad",
+     "Conocimiento de base · Ushuaia · contexto local"
+    ],
+    "ofrecidos": [
+     "Puerta Austral · Puerto de Ushuaia: situación normativa · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Puerto de Ushuaia: intervención administrativa nacional · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Plan de obras del Puerto de Ushuaia · detalle disponible: marcalo para sumarlo",
+     "Puerta Austral · 11 · Puerto de Ushuaia · detalle disponible: marcalo para sumarlo",
+     "Puerta Austral · Puerto de Río Grande y corredor marítimo · 2030–2031 · detalle disponible: marcalo para sumarlo",
+     "Puerta Austral · 13 · Puerto Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Turismo, puerto y conectividad · Síntesis temática",
+    "[ ] Turismo, puerto y conectividad · Datos e indicadores · Cruceristas",
+    "[ ] Gestión Nacional · Puerto de Ushuaia: intervención administrativa nacional · Antecedente documental",
+    "[ ] Gestión Nacional · Plan de obras del Puerto de Ushuaia · Antecedente documental"
+   ],
+   "actividades": {
+    "autoChars": 2337,
+    "biblioteca": [
+     "Puerta Austral · Puerto de Ushuaia: situación normativa",
+     "Gestión Nacional · Puerto de Ushuaia: intervención administrativa nacional",
+     "Gestión Nacional · Plan de obras del Puerto de Ushuaia"
+    ]
+   }
+  },
+  {
+   "id": "T03",
+   "area": "turismo",
+   "tipo": "simple",
+   "pregunta": "¿Cómo está la ocupación hotelera en Ushuaia?",
+   "facts": [
+    {
+     "hecho": "74,9",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2941,
+    "incluidos": [
+     "Conocimiento de base · Turismo, puerto y conectividad",
+     "Conocimiento de base · Ushuaia · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de plazas · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de habitaciones · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Pernoctaciones · detalle disponible: marcalo para sumarlo",
+     "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Viajeros hospedados · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Turismo, puerto y conectividad · Síntesis temática",
+    "[ ] Turismo, puerto y conectividad · Datos e indicadores · Cruceristas"
+   ],
+   "actividades": {
+    "autoChars": 2346,
+    "biblioteca": [
+     "Trabajo · Mercado laboral censal — Ushuaia",
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026"
+    ]
+   }
+  },
+  {
+   "id": "Q01",
+   "area": "seguridad",
+   "tipo": "territorial",
+   "pregunta": "¿Cuántos delitos hay en Río Grande?",
+   "facts": [
+    {
+     "hecho": "3,6|homicidio",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2491,
+    "incluidos": [
+     "Conocimiento de base · Seguridad",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Seguridad · Síntesis temática"
+   ],
+   "actividades": {
+    "autoChars": 1896,
+    "biblioteca": [
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+     "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024"
+    ]
+   }
+  },
+  {
+   "id": "L01",
+   "area": "politica",
+   "tipo": "territorial",
+   "pregunta": "¿Quién ganó las elecciones 2025 en Río Grande?",
+   "facts": [
+    {
+     "hecho": "33,8",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 3055,
+    "incluidos": [
+     "Conocimiento de base · Política, elecciones e instituciones",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Elecciones 2025 · Elecciones 2025 · detalle disponible: marcalo para sumarlo",
+     "Historial electoral · Elecciones nacionales 2025 · detalle disponible: marcalo para sumarlo",
+     "Panorama electoral · Elecciones por territorio — Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Panorama electoral · En pocas palabras",
+    "[ ] Panorama electoral · Diagnóstico",
+    "[ ] Panorama electoral · Lectura de conjunto",
+    "[ ] Panorama electoral · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2460,
+    "biblioteca": []
+   }
+  },
+  {
+   "id": "L02",
+   "area": "politica",
+   "tipo": "ranking",
+   "pregunta": "¿En qué circuitos ganó Fuerza Patria?",
+   "facts": [
+    {
+     "hecho": "00201",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    },
+    {
+     "hecho": "00210",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    },
+    {
+     "hecho": "00211",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    },
+    {
+     "hecho": "00219",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 1625,
+    "incluidos": [],
+    "ofrecidos": [
+     "Historial electoral · Historial electoral · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Relevos argentinos en la misión de paz de Chipre · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Recepción de un Hércules de transporte donado por Estados Unidos · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Creación de la Unidad Antimafia · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Protocolo de actuación federal ante cortes · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1016,
+    "biblioteca": [
+     "Gestión Nacional · Relevos argentinos en la misión de paz de Chipre",
+     "Gestión Nacional · Recepción de un Hércules de transporte donado por Estados Unidos",
+     "Gestión Nacional · Creación de la Unidad Antimafia",
+     "Gestión Nacional · Protocolo de actuación federal ante cortes"
+    ]
+   }
+  },
+  {
+   "id": "L03",
+   "area": "politica",
+   "tipo": "ranking",
+   "pregunta": "¿En qué circuitos de Río Grande salió segundo Defendamos Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "00214",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 1662,
+    "incluidos": [],
+    "ofrecidos": [
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1413,
+    "biblioteca": [
+     "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026"
+    ]
+   }
+  },
+  {
+   "id": "L04",
+   "area": "politica",
+   "tipo": "territorial",
+   "pregunta": "¿Cuál fue la participación electoral en Tolhuin?",
+   "facts": [
+    {
+     "hecho": "70,49|70,5",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 2959,
+    "incluidos": [
+     "Conocimiento de base · Política, elecciones e instituciones",
+     "Conocimiento de base · Tolhuin · contexto local"
+    ],
+    "ofrecidos": [
+     "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Participación · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Panorama electoral · En pocas palabras",
+    "[ ] Panorama electoral · Diagnóstico",
+    "[ ] Panorama electoral · Lectura de conjunto",
+    "[ ] Panorama electoral · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2364,
+    "biblioteca": []
+   }
+  },
+  {
+   "id": "L05",
+   "area": "politica",
+   "tipo": "historica",
+   "pregunta": "¿Quién ganó la intendencia de Río Grande en 2019?",
+   "facts": [
+    {
+     "hecho": "Pérez|Perez",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3058,
+    "incluidos": [
+     "Conocimiento de base · Política, elecciones e instituciones",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Historial electoral · Historial electoral · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · Quién declara el gas, 2026 enero–septiembre · detalle disponible: marcalo para sumarlo",
+     "Índice de calidad institucional · 2019 · Gustavo Melella · detalle disponible: marcalo para sumarlo",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · Quién declara el gas, 2026 enero–septiembre · detalle disponible: marcalo para sumarlo",
+     "Historial electoral · Antecedentes electorales por municipio — Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Panorama electoral · En pocas palabras",
+    "[ ] Panorama electoral · Diagnóstico",
+    "[ ] Panorama electoral · Lectura de conjunto",
+    "[ ] Panorama electoral · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2463,
+    "biblioteca": [
+     "Energía e hidrocarburos · Quién declara el gas, 2026 enero–septiembre",
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+     "Energía e hidrocarburos · Quién declara el gas, 2026 enero–septiembre",
+     "Energía e hidrocarburos · En el mar · Evolución 2019–2026",
+     "Energía e hidrocarburos · En tierra · Evolución 2019–2026"
+    ]
+   }
+  },
+  {
+   "id": "L06",
+   "area": "politica",
+   "tipo": "comparativa",
+   "pregunta": "¿Cómo le fue a La Libertad Avanza en Ushuaia comparado con Río Grande?",
+   "facts": [
+    {
+     "hecho": "46,68|46,7",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    },
+    {
+     "hecho": "33,8",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 3360,
+    "incluidos": [
+     "Conocimiento de base · Política, elecciones e instituciones",
+     "Conocimiento de base · Ushuaia · contexto local",
+     "Conocimiento de base · Río Grande · contexto local"
+    ],
+    "ofrecidos": [
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo",
+     "Historial electoral · Antecedentes electorales por municipio — Tierra del Fuego · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Panorama electoral · En pocas palabras",
+    "[ ] Panorama electoral · Diagnóstico",
+    "[ ] Panorama electoral · Lectura de conjunto",
+    "[ ] Panorama electoral · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2765,
+    "biblioteca": [
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande"
+    ]
+   }
+  },
+  {
+   "id": "L07",
+   "area": "politica",
+   "tipo": "simple",
+   "pregunta": "¿Cuántos votos sacó La Libertad Avanza para senadores?",
+   "facts": [
+    {
+     "hecho": "40.118",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2652,
+    "incluidos": [
+     "Conocimiento de base · Política, elecciones e instituciones"
+    ],
+    "ofrecidos": [
+     "Elecciones 2025 · Senadores nacionales · 26/10/2025 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Panorama electoral · En pocas palabras",
+    "[ ] Panorama electoral · Diagnóstico",
+    "[ ] Panorama electoral · Lectura de conjunto",
+    "[ ] Panorama electoral · Datos e indicadores"
+   ],
+   "actividades": {
+    "autoChars": 2057,
+    "biblioteca": []
+   }
+  },
+  {
+   "id": "O01",
+   "area": "opinion",
+   "tipo": "simple",
+   "pregunta": "¿Qué imagen tiene Melella en las encuestas?",
+   "facts": [
+    {
+     "hecho": "Melella",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2201,
+    "incluidos": [
+     "Conocimiento de base · Opinión pública"
+    ],
+    "ofrecidos": [
+     "Imagen de dirigentes · Universo de las mediciones de imagen — Tierra del Fuego · detalle disponible: marcalo para sumarlo",
+     "Índice de calidad institucional · 2019 · Gustavo Melella · detalle disponible: marcalo para sumarlo",
+     "Opinión pública · Imagen personal · detalle disponible: marcalo para sumarlo",
+     "Imagen de dirigentes · Imagen de dirigentes · detalle disponible: marcalo para sumarlo",
+     "Opinión pública · Lectura de encuestas sin combinar universos · detalle disponible: marcalo para sumarlo",
+     "Imagen de dirigentes · Gustavo Melella · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Opinión pública · En pocas palabras",
+    "[ ] Opinión pública · Diagnóstico"
+   ],
+   "actividades": {
+    "autoChars": 1606,
+    "biblioteca": []
+   }
+  },
+  {
+   "id": "O02",
+   "area": "opinion",
+   "tipo": "amplia",
+   "pregunta": "¿Qué es lo que más preocupa a la gente en Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "preocupa|problema",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 2217,
+    "incluidos": [
+     "Conocimiento de base · Opinión pública"
+    ],
+    "ofrecidos": [
+     "Energía e hidrocarburos · En tierra · Regalías · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · En tierra · Reservas · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · En tierra · Potencial · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · En el mar · Producción y operadores · detalle disponible: marcalo para sumarlo",
+     "Energía e hidrocarburos · En tierra · Infraestructura · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Opinión pública · En pocas palabras",
+    "[ ] Opinión pública · Diagnóstico"
+   ],
+   "actividades": {
+    "autoChars": 1622,
+    "biblioteca": [
+     "Energía e hidrocarburos · En tierra · Regalías",
+     "Energía e hidrocarburos · En tierra · Reservas",
+     "Energía e hidrocarburos · En tierra · Potencial",
+     "Energía e hidrocarburos · En el mar · Producción y operadores",
+     "Energía e hidrocarburos · En tierra · Infraestructura"
+    ]
+   }
+  },
+  {
+   "id": "G01",
+   "area": "gestion",
+   "tipo": "amplia",
+   "pregunta": "¿Qué medidas tomó el gobierno nacional sobre la Ley 19.640?",
+   "facts": [
+    {
+     "hecho": "19.640",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 5019,
+    "incluidos": [
+     "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero",
+     "Conocimiento de base · Gestión nacional y contexto macroeconómico",
+     "Conocimiento de base · Industria y régimen de la Ley 19.640"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Memoria detallada del estado de la Nación 2024 · detalle disponible: marcalo para sumarlo",
+     "Estado · Lectura de conjunto · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · Plan de obras del Puerto de Ushuaia · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Gestión Nacional · Síntesis temática",
+    "[x] Territorio y economía · En pocas palabras",
+    "[ ] Territorio y economía · Diagnóstico",
+    "[ ] Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero · Antecedente documental"
+   ],
+   "actividades": {
+    "autoChars": 3747,
+    "biblioteca": [
+     "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero"
+    ]
+   }
+  },
+  {
+   "id": "G02",
+   "area": "gestion",
+   "tipo": "simple",
+   "pregunta": "¿Qué hizo el gobierno nacional con el RIGI?",
+   "facts": [
+    {
+     "hecho": "RIGI",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": true,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 4458,
+    "incluidos": [
+     "Conocimiento de base · Gestión nacional y contexto macroeconómico",
+     "Conocimiento de base · Economía, trabajo e ingresos"
+    ],
+    "ofrecidos": [
+     "Gestión Nacional · Prórroga del plazo para acogerse al RIGI · detalle disponible: marcalo para sumarlo",
+     "Territorio y economía · Adhesión provincial al RIGI · detalle disponible: marcalo para sumarlo",
+     "Gestión Nacional · RIGI: cartera publicada en junio de 2026 · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [
+    "[x] Gestión Nacional · Síntesis temática",
+    "[x] Trabajo · Síntesis temática",
+    "[ ] Trabajo · Diagnóstico histórico del dossier",
+    "[ ] Economía, trabajo e ingresos · Datos e indicadores · Total (suma de ramas)",
+    "[ ] Trabajo · Lectura de conjunto",
+    "[ ] Trabajo · Datos e indicadores",
+    "[ ] Gestión Nacional · Prórroga del plazo para acogerse al RIGI · Antecedente documental",
+    "[ ] Gestión Nacional · RIGI: cartera publicada en junio de 2026 · Antecedente documental"
+   ],
+   "actividades": {
+    "autoChars": 3863,
+    "biblioteca": [
+     "Gestión Nacional · Prórroga del plazo para acogerse al RIGI",
+     "Territorio y economía · Adhesión provincial al RIGI",
+     "Gestión Nacional · RIGI: cartera publicada en junio de 2026"
+    ]
+   }
+  },
+  {
+   "id": "R01",
+   "area": "normativa",
+   "tipo": "especifica",
+   "pregunta": "¿Qué leyes hay sobre Tolhuin?",
+   "facts": [
+    {
+     "hecho": "892",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": false
+    }
+   ],
+   "asistente": {
+    "chars": 1617,
+    "incluidos": [],
+    "ofrecidos": [
+     "Recursos públicos productivos · Registro y certificado MiPyME para emprendimientos · Argentina · detalle disponible: marcalo para sumarlo",
+     "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1270,
+    "biblioteca": [
+     "Recursos públicos productivos · Registro y certificado MiPyME para emprendimientos · Argentina",
+     "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego"
+    ]
+   }
+  },
+  {
+   "id": "R02",
+   "area": "agenda",
+   "tipo": "simple",
+   "pregunta": "¿Qué fechas importantes hay en octubre en Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "octubre",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": true,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 1647,
+    "incluidos": [],
+    "ofrecidos": [
+     "Agenda y efemérides de Tierra del Fuego · Aniversario de Ushuaia · 12 de octubre · detalle disponible: marcalo para sumarlo",
+     "Agenda y efemérides de Tierra del Fuego · Aniversario de Tolhuin · 9 de octubre · detalle disponible: marcalo para sumarlo",
+     "Agenda y efemérides de Tierra del Fuego · Feria de Colectividades Extranjeras · Octubre (orientativo) · detalle disponible: marcalo para sumarlo",
+     "Agenda y efemérides de Tierra del Fuego · Festival de Aves Playeras · Octubre (orientativo) · detalle disponible: marcalo para sumarlo",
+     "Agenda y efemérides de Tierra del Fuego · Día del Antiguo Poblador · 7 de octubre · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1038,
+    "biblioteca": [
+     "Agenda y efemérides de Tierra del Fuego · Aniversario de Ushuaia · 12 de octubre",
+     "Agenda y efemérides de Tierra del Fuego · Aniversario de Tolhuin · 9 de octubre",
+     "Agenda y efemérides de Tierra del Fuego · Feria de Colectividades Extranjeras · Octubre (orientativo)",
+     "Agenda y efemérides de Tierra del Fuego · Festival de Aves Playeras · Octubre (orientativo)",
+     "Agenda y efemérides de Tierra del Fuego · Día del Antiguo Poblador · 7 de octubre"
+    ]
+   }
+  },
+  {
+   "id": "A01",
+   "area": "amplia",
+   "tipo": "amplia",
+   "pregunta": "¿Cuáles son los principales problemas de Tierra del Fuego?",
+   "facts": [
+    {
+     "hecho": "empleo|desocup",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3195,
+    "incluidos": [
+     "Conocimiento de base · Tierra del Fuego · panorama general"
+    ],
+    "ofrecidos": []
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 2600,
+    "biblioteca": []
+   }
+  },
+  {
+   "id": "A02",
+   "area": "amplia",
+   "tipo": "territorial",
+   "pregunta": "Dame un panorama de Tolhuin",
+   "facts": [
+    {
+     "hecho": "6.039",
+     "asistenteIncluido": true,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 3477,
+    "incluidos": [
+     "Conocimiento de base · Tierra del Fuego · panorama general",
+     "Conocimiento de base · Tolhuin · contexto local"
+    ],
+    "ofrecidos": [
+     "Índice de calidad institucional · Panorama y comparación · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 2882,
+    "biblioteca": [
+     "Recursos públicos productivos · Registro y certificado MiPyME para emprendimientos · Argentina",
+     "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego"
+    ]
+   }
+  },
+  {
+   "id": "A03",
+   "area": "amplia",
+   "tipo": "territorial",
+   "pregunta": "Voy a hacer una recorrida por Río Grande, ¿qué datos tengo que saber?",
+   "facts": [
+    {
+     "hecho": "99.241|15,7",
+     "asistenteIncluido": false,
+     "asistenteOfrecido": false,
+     "buscador": false,
+     "creador": false,
+     "actividades": true
+    }
+   ],
+   "asistente": {
+    "chars": 1657,
+    "incluidos": [],
+    "ofrecidos": [
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande · detalle disponible: marcalo para sumarlo"
+    ]
+   },
+   "buscador": {
+    "encabezado": "0 fragmentos encontrados",
+    "primeros": []
+   },
+   "creador": [],
+   "actividades": {
+    "autoChars": 1408,
+    "biblioteca": [
+     "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande"
+    ]
+   }
+  }
+ ]
+}

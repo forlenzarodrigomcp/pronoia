@@ -1,7 +1,7 @@
 export const recordsModule = String.raw`
 const recordCache=new WeakMap();
 const publicPages=new Set(['trabajo','empleo','territorio','indicadores','educación','salud','estado','hidrocarburos','puerta','historia']);
-const publicSources=new Set(['normativa','agenda-fueguina','banco-legislativo','gestion-nacional','recursos-publicos']);
+const publicSources=new Set(['normativa','agenda-fueguina','banco-legislativo','gestion-nacional','recursos-publicos','conocimiento-consolidado']);
 function fingerprint(value){
  let a=2166136261,b=5381;
  for(let i=0;i<value.length;i++){const c=value.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}

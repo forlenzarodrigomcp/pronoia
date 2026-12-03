@@ -138,6 +138,12 @@ function corePacket(question,base,specific){
  const empty=!base.length&&!specific.length?'\n\nPRONOIA no tiene un panorama cargado para esta pregunta: respondé con tu conocimiento y fuentes oficiales, y aclará lo que no puedas verificar.':'';
  return 'PREGUNTA\n'+question+'\n\n'+analysisEditorial.common+'\n\n'+coreCriteria+coreBlock(coreBaseHeading,base)+coreSources(specific)+empty;
 }
+function coreConsolidated(question){
+ if(typeof kbAnswers!=='function')return {chosen:[],optional:[],all:[]};
+ const kb=kbAnswers(question),tag=item=>({...item,sourceId:'conocimiento-consolidado'});
+ const chosen=kb.chosen.map(tag),optional=kb.optional.map(tag);
+ return {chosen,optional,all:[...chosen,...optional]};
+}
 if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-find')){
  const row=(item,checked,note)=>{
   const wrap=make('div','');wrap.className='research-source';
@@ -166,16 +172,20 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
    chosen=[mapResearchContext,...core.chosen];optional=core.optional;
   }else if(coreExplicit(question)){
    // El identificador suma sus antecedentes exactos; no reemplaza el panorama ni los demás antecedentes del tema.
-   const core=coreResearchContext(question),exact=coreLibrary(question,4,'research'),rest=coreWithoutIdentifiers(question);
+   const core=coreResearchContext(question),exact=coreLibrary(question,4,'research').filter(item=>item.sourceId!=='conocimiento-consolidado'),rest=coreWithoutIdentifiers(question);
    const geographic=exact.some(item=>item.kind||item.sourceId==='censo2022'||item.sourceId==='mesa-electoral');
-   const keys=new Set(exact.map(coreKey));
+   const keys=new Set(exact.map(coreKey)),kb=coreConsolidated(question);
+   for(const item of kb.all)keys.add(coreKey(item));
    chosen=[...exact,...core.chosen];
-   optional=[...core.optional,...(rest?coreLibrary(rest,6,'research'):[]).filter(item=>!keys.has(coreKey(item))&&!(geographic&&item.sourceId==='series-estadisticas'))];
+   optional=[...kb.all,...core.optional,...(rest?coreLibrary(rest,6,'research'):[]).filter(item=>!keys.has(coreKey(item))&&!(geographic&&item.sourceId==='series-estadisticas'))];
   }else{
    // Una mención normativa sin número («proyectos de ley») no limita la búsqueda: también se busca el tema sin ella.
-   const core=coreResearchContext(question,{general:true}),rest=coreWithoutIdentifiers(question),found=coreLibrary(question,6,'research');
-   const keys=new Set(found.map(coreKey)),more=rest&&rest!==question?coreLibrary(rest,6,'research').filter(item=>!keys.has(coreKey(item))).slice(0,Math.max(0,8-found.length)):[];
-   chosen=core.chosen;optional=[...core.optional,...found,...more];
+   // Conocimiento consolidado: la ficha que responde directamente una pregunta concreta entra marcada (como máximo dos);
+   // las demás fichas pertinentes quedan ofrecidas antes que el detalle de la biblioteca.
+   const core=coreResearchContext(question,{general:true}),rest=coreWithoutIdentifiers(question),kb=coreConsolidated(question);
+   const kbKeys=new Set(kb.all.map(coreKey)),found=coreLibrary(question,6,'research').filter(item=>!kbKeys.has(coreKey(item)));
+   const keys=new Set([...found,...kb.all].map(coreKey)),more=rest&&rest!==question?coreLibrary(rest,6,'research').filter(item=>!keys.has(coreKey(item))).slice(0,Math.max(0,8-found.length)):[];
+   chosen=[...core.chosen,...kb.chosen];optional=[...core.optional,...found,...kb.optional,...more];
   }
   researchMatches=[...chosen,...optional];researchSelected=new Set(chosen);
   byId('normative-alert').hidden=!researchMatches.some(r=>r.sourceId==='normativa');
@@ -185,7 +195,8 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
   const base=chosen.filter(r=>r.sourceId==='nucleo-pronoia'),summaries=base.filter(r=>r.synthesis).length,specific=chosen.length-base.length;
   const baseText=base.length?'Conocimiento de base: '+base.length+(base.length===1?' panorama':' panoramas')+(summaries?' ('+summaries+' en síntesis)':'')+'.':'';
   status.textContent=(mapResearchContext?'Contexto seleccionado incorporado.'+(baseText?' '+baseText:''):
-   specific?'Antecedentes del identificador pedido: '+specific+'.'+(baseText?' '+baseText:''):baseText||'Sin panorama cargado para esta pregunta.')+
+   specific&&coreExplicit(question)?'Antecedentes del identificador pedido: '+specific+'.'+(baseText?' '+baseText:''):
+   specific?(baseText?baseText+' ':'')+'Conocimiento consolidado que responde la pregunta: '+specific+'.':baseText||'Sin panorama cargado para esta pregunta.')+
    (optional.length?' Hay '+optional.length+' antecedentes de detalle sin incluir: sumalos solo si los necesitás.':'');
   prepareResearchPacket();
  };

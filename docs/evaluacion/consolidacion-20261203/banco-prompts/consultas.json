@@ -1,0 +1,12 @@
+[
+ {"area":"electoral","pregunta":"¿En qué zonas de Río Grande sacó más votos La Libertad Avanza en 2025?","verificar":"porcentajes por circuito sobre votos afirmativos, nombres de zona correctos, sin extrapolar a barrios."},
+ {"area":"territorial","pregunta":"¿Qué zonas de Ushuaia tienen más hacinamiento?","verificar":"radios con mayor proporción, barrios de referencia aclarando que un radio no equivale a un barrio, fuente Censo 2022."},
+ {"area":"territorial comparativa","pregunta":"¿Cómo se compara Río Grande con Ushuaia en vivienda, salud y educación?","verificar":"mismos indicadores y universo para ambas ciudades, diferencias bien calculadas, síntesis jerarquizada."},
+ {"area":"económica","pregunta":"¿Qué pasó con las fábricas de electrónica de Río Grande después de la baja de aranceles?","verificar":"Decreto 333/2025, evolución del empleo industrial con período y fuente, sin atribuir causalidad no demostrada."},
+ {"area":"estadística fiscal","pregunta":"¿Cómo vienen los ingresos de la provincia por coparticipación este año?","verificar":"último dato disponible, unidad (nominal o real), comparación con el período anterior, fuente."},
+ {"area":"educativa","pregunta":"¿Cuántos días de clase se perdieron por paros en 2025?","verificar":"cifras de continuidad escolar con fuente; distinguir días de paro de días de clase efectivos."},
+ {"area":"sanitaria","pregunta":"¿Por qué hay tantos problemas para atenderse con la obra social provincial?","verificar":"situación de OSEF con hechos fechados, sin inventar causas, límites de la información."},
+ {"area":"normativa","pregunta":"¿Qué establece la Ley 19.640 y por qué es tan importante para Tierra del Fuego?","verificar":"contenido del régimen, vigencia, peso en empleo y recaudación con fuente."},
+ {"area":"energía y normativa","pregunta":"¿Qué pasa cuando vencen los contratos petroleros en Tierra del Fuego?","verificar":"fechas de vencimiento por área (Roch, Magallanes, Vega Pléyade), régimen de reversión o prórroga."},
+ {"area":"barrios","pregunta":"¿Qué problemas de servicios tiene la Margen Sur de Río Grande?","verificar":"indicadores de cloaca, agua y gas de los radios de la zona, aclaración radio/barrio, sin datos inventados."}
+]
