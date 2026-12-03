@@ -39,6 +39,7 @@ Cada sección adopta el patrón que corresponde a su contenido, no una tarjeta g
 | Registros | Normativa, Legislativo, Gestión Nacional, Fuentes, Agenda | Filas finas con metadatos a la izquierda; encabezados de grupo fijos. |
 | Lectura | Manual, capítulos de Hidrocarburos | Columna de 72 caracteres; capítulos como banda nocturna. |
 | Lectura de conjunto | Temas de Conocer | La lectura principal es el bloque destacado; la nota de contexto va debajo como nota al pie, sin recuadro. |
+| Eje del Plan | Opciones de Educación, Salud, Trabajo y Rol del Estado | Mensaje central como titular (borrador), planteo debajo, «Falta determinar» y enlace al pie; fichas como «Líneas en estudio» con su síntesis visible. |
 | Cartografía | Mapas electoral, censal y de referencia | Marco de mapa, barra de herramientas y panel lateral con filete en tinta. |
 | Salida para tu IA | Consulta, Contenido, Ficha de actividad | La tarea en papel; la consulta lista como panel nocturno con acciones en señal. |
 | Hoja | Toda página salvo Inicio | El contenido se apoya en una superficie blanca con la cabecera teñida por la zona y filete superior de color; en celular, a sangre. Nada de texto suelto sobre el fondo. |
