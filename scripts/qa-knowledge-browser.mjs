@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {editorialPronoia} from '../worker/documental/editorial.mjs';
 import {manualSections} from '../worker/manual.mjs';
-import {chromium,devices,app,username,password,server,base,contextOptions} from './qa-loopback.mjs';
+import {chromium,devices,app,username,password,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
 let browser;
 try {
   // Acceso restringido por decisión del propietario (01/12/2026): sin credenciales, ninguna ruta entrega contenido.
@@ -104,6 +104,10 @@ try {
       await item.locator('[data-legacy-clear]').click();
       assert.equal(await page.evaluate(()=>localStorage.getItem('pronoia:tdf:knowledge:v1')),null);
 
+      // Recorrido de la redacción estándar: elegida explícitamente (la experimental es la inicial) y conservada al recargar.
+      await chooseWritingMode(page,'standard');
+      await page.reload();
+      assert.deepEqual(await page.locator('select[data-writing-mode]').evaluateAll(n=>n.map(s=>s.value)),['standard','standard','standard']);
       // El Creador conserva su definición editorial única.
       let prompt = await creator('Libre','Corregí este ejemplo.');
       assert.match(prompt,/Corrección: corregí solo ortografía/);
