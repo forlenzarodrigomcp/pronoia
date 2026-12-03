@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Preparación de la presentación · 03/12/2026
+
+Se conserva la marca Borrador en los cuatro ejes. La agenda de portada ofrece el texto completo de cada evento a lectores de pantalla. QA de diseño ampliada a escritorio y móvil. Publicación pendiente de verificación.
+
 ## Ajustes del rediseño tras el recorrido del propietario · 03/12/2026 (en rama y vista previa, sin fusionar)
 
 - **Pedidos del propietario sobre la vista previa:** «En pocas palabras» con recuadro de color; cifras a todo el ancho; Manual editorial fuera del primer nivel; botones de la portada más claros; cifras de portada mejor ubicadas y elegidas; nada de texto suelto sobre el fondo.

@@ -457,10 +457,10 @@ if(ask){ask.addEventListener('input',grow);ask.addEventListener('keydown',e=>{if
  for(const chip of document.querySelectorAll('[data-ds-try]'))chip.addEventListener('click',()=>{ask.value=chip.dataset.dsTry;grow();ask.focus();});}
 // Próximas fechas: día y mes destacados, sin cambiar el texto de la agenda.
 const months={enero:'ene',febrero:'feb',marzo:'mar',abril:'abr',mayo:'may',junio:'jun',julio:'jul',agosto:'ago',septiembre:'sep',setiembre:'sep',octubre:'oct',noviembre:'nov',diciembre:'dic'};
-function dress(p){if(p.dataset.ds)return;const m=p.textContent.match(/^(\d{1,2}) de (\S+) de (\d{4}) · (.+?)(?: \(([^)]+)\))?$/);if(!m)return;p.dataset.ds='1';p.setAttribute('aria-label',p.textContent);p.classList.add('ds-day');
+function dress(p){if(p.dataset.ds)return;const m=p.textContent.match(/^(\d{1,2}) de (\S+) de (\d{4}) · (.+?)(?: \(([^)]+)\))?$/);if(!m)return;p.dataset.ds='1';const full=document.createElement('span');full.className='ds-visually-hidden';full.textContent=p.textContent;p.classList.add('ds-day');
  const time=document.createElement('time'),b=document.createElement('b'),s=document.createElement('span'),text=document.createElement('span'),title=document.createElement('span'),type=document.createElement('small');
  b.textContent=m[1];s.textContent=(months[m[2].toLowerCase()]||m[2].slice(0,3))+' '+m[3].slice(2);time.append(b,s);time.setAttribute('aria-hidden','true');
- text.className='ds-day-text';title.textContent=m[4];type.textContent=m[5]||'';text.append(title);if(m[5])text.append(type);text.setAttribute('aria-hidden','true');p.replaceChildren(time,text);}
+ text.className='ds-day-text';title.textContent=m[4];type.textContent=m[5]||'';text.append(title);if(m[5])text.append(type);text.setAttribute('aria-hidden','true');p.replaceChildren(full,time,text);}
 const next=document.getElementById('agenda-home-next');
 if(next){const run=()=>next.querySelectorAll(':scope>p').forEach(dress);run();new MutationObserver(run).observe(next,{childList:true});}
 })();`.replace('__ZONES__', JSON.stringify(pageZones()));
