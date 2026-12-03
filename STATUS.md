@@ -2,13 +2,14 @@
 
 ## QA de navegador con modalidad explícita · 03/12/2026
 
-Rama claude/pensive-lamport-abx2uk desde main en b47073b. Solo cambian scripts de QA; la aplicación, las consignas y el diseño no cambian. Sin PR, fusión ni despliegue.
+Rama claude/pensive-lamport-abx2uk desde main en b47073b (commit bb4294c), actualizada con main en c8cc1db, que ya incluye la PR #96 (fusión 10eaba8). Solo cambian scripts de QA; la aplicación, las consignas y el diseño no cambian. El propietario autorizó abrir la PR y fusionarla si las pruebas aprobaban. No hubo despliegue manual.
 
 - **Problema:** `qa-knowledge-browser`, `qa-barrios-herramientas` y `qa-editorial-territorial` fallaban en main.
 - **Causa 1 (PR #91):** la redacción experimental es la modalidad inicial sin preferencia guardada, y los scripts esperaban la estándar. Se agregó `chooseWritingMode(page, modo)` a `scripts/qa-loopback.mjs`. Usa el selector visible del Creador y comprueba que los tres selectores cambien y que la preferencia quede guardada. Cada script elige la estándar antes de verificarla. `qa-knowledge-browser` también comprueba que la elección se conserve al recargar. `qa-editorial-territorial` elige después la experimental y compara el prompt de cada formato del Creador con `policy.experimental`.
 - **Causa 2 (PR #92):** sobre 533aa2b, antes de la #92, los scripts corregidos aprobaban, pero sobre main seguían fallando en el Creador. Desde la #92 el tema decide el panorama: un pedido que solo nombra un barrio («recorrida por Valle de Andorra») no ofrece antecedentes. La lista usa `.context-row` y `title`. Ahora los scripts verifican que un barrio solo no ofrezca antecedentes. En un pedido temático (vivienda y servicios básicos en Valle de Andorra), la síntesis queda marcada y la ficha del barrio se ofrece sin marcar, con la advertencia metodológica. La ficha entra solo si el usuario la elige.
-- **QA local:** los tres scripts aprueban en escritorio (1440) y móvil (390) contra la página compilada por `scripts/prerender.mjs`. Suite `node --test tests/*.test.mjs`: 140/140.
-- **Pendiente:** revisión del propietario. La integración requiere autorización.
+- **QA local sobre b47073b:** los tres scripts aprueban en escritorio (1440) y móvil (390) contra la página compilada por `scripts/prerender.mjs`. Suite `node --test tests/*.test.mjs`: 140/140.
+- **QA local sobre main c8cc1db (con la PR #96):** los tres scripts vuelven a aprobar en escritorio y móvil. Suite: 141/141.
+- **Integración:** PR y fusión registradas en la sección siguiente de este archivo. La fusión puede disparar la compilación automática de Cloudflare, porque cambian scripts; no se lanzó ninguna compilación a mano.
 
 ## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026
 
