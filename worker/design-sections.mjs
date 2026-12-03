@@ -18,8 +18,8 @@ export const sectionsCss = String.raw`
 /* Índice en celular y pantallas medianas: una fila deslizable. */
 @media (max-width:1239px){.page .subnav,.page .manual-index{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.page .manual-index a{flex:none}}
 
-/* ═══ 2. Entradilla: «En pocas palabras» deja de ser tarjeta y se lee como apertura editorial ═══ */
-.page .exec-summary{background:transparent;border:0;border-left:3px solid var(--zone);border-radius:0;box-shadow:none;padding:2px 0 2px clamp(18px,2vw,28px);margin:0 0 36px}
+/* ═══ 2. Entradilla: «En pocas palabras» como recuadro acentuado con el color de la zona ═══ */
+.page .exec-summary{background:linear-gradient(180deg,var(--zone-wash),var(--ds-sheet) 85%);border:1px solid var(--ds-rule-2);border-left:3px solid var(--zone);border-radius:0 var(--ds-r) var(--ds-r) 0;box-shadow:0 1px 2px #1b16210a;padding:clamp(18px,2.2vw,28px) clamp(20px,2.6vw,34px);margin:0 0 36px}
 .page .exec-summary .summary-kicker{margin-bottom:10px}
 .page .exec-summary .summary-headline,.page .exec-summary .summary-headline>strong{font-size:clamp(21px,2.1vw,28px);line-height:1.22;letter-spacing:-.012em;max-width:34ch;margin-bottom:12px;text-wrap:balance}
 .page .exec-summary .summary-context,.page .exec-summary p{font-size:16px;line-height:1.65;color:var(--ds-ink-2);max-width:70ch}
