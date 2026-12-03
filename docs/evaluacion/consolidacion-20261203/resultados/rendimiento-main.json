@@ -1,0 +1,183 @@
+{
+ "documento": {
+  "bytes": 6198330,
+  "gzip": 1632110,
+  "brotli": 1574592,
+  "segundos_gzip_1_6Mbps": 8.16,
+  "segundos_gzip_9Mbps": 1.45,
+  "segundos_brotli_1_6Mbps": 7.87,
+  "segundos_brotli_9Mbps": 1.4
+ },
+ "escritorio": {
+  "cpu": "1×",
+  "repeticiones": 7,
+  "mediana": {
+   "dcl": 315.1,
+   "load": 316.4,
+   "scriptSeg": 0.14,
+   "heapMB": 22.18,
+   "asistente": 130,
+   "asistente2": 62,
+   "buscador": 0.8,
+   "buscador2": 0.5
+  },
+  "corridas": [
+   {
+    "dcl": 356,
+    "load": 357.20000000001164,
+    "scriptSeg": 0.134661,
+    "heapMB": 22.18288803100586,
+    "asistente": 128,
+    "asistente2": 60,
+    "buscador": 0.6999999999825377,
+    "buscador2": 0.39999999999417923
+   },
+   {
+    "dcl": 314.1000000000058,
+    "load": 315.3999999999942,
+    "scriptSeg": 0.144123,
+    "heapMB": 22.182964324951172,
+    "asistente": 128,
+    "asistente2": 57,
+    "buscador": 0.7999999999883585,
+    "buscador2": 0.5
+   },
+   {
+    "dcl": 322,
+    "load": 323.3999999999942,
+    "scriptSeg": 0.150204,
+    "heapMB": 22.26416778564453,
+    "asistente": 157,
+    "asistente2": 66,
+    "buscador": 0.6999999999825377,
+    "buscador2": 0.5
+   },
+   {
+    "dcl": 315.1000000000058,
+    "load": 316.3999999999942,
+    "scriptSeg": 0.141031,
+    "heapMB": 22.131038665771484,
+    "asistente": 130,
+    "asistente2": 70,
+    "buscador": 1.1999999999825377,
+    "buscador2": 0.6000000000058208
+   },
+   {
+    "dcl": 320.29999999998836,
+    "load": 322.5,
+    "scriptSeg": 0.165059,
+    "heapMB": 22.163970947265625,
+    "asistente": 158,
+    "asistente2": 60,
+    "buscador": 0.7999999999883585,
+    "buscador2": 0.39999999999417923
+   },
+   {
+    "dcl": 259.6000000000058,
+    "load": 260.8999999999942,
+    "scriptSeg": 0.116892,
+    "heapMB": 22.25946044921875,
+    "asistente": 147,
+    "asistente2": 62,
+    "buscador": 1.1000000000058208,
+    "buscador2": 0.5
+   },
+   {
+    "dcl": 261.6000000000058,
+    "load": 262.9000000000233,
+    "scriptSeg": 0.118118,
+    "heapMB": 22.263809204101562,
+    "asistente": 123,
+    "asistente2": 70,
+    "buscador": 1,
+    "buscador2": 0.7000000000116415
+   }
+  ]
+ },
+ "movil": {
+  "cpu": "4×",
+  "repeticiones": 7,
+  "mediana": {
+   "dcl": 1314.7,
+   "load": 1321.1,
+   "scriptSeg": 0.62,
+   "heapMB": 22.2,
+   "asistente": 849,
+   "asistente2": 187,
+   "buscador": 3.9,
+   "buscador2": 2.4
+  },
+  "corridas": [
+   {
+    "dcl": 1412.8999999999942,
+    "load": 1419.2999999999884,
+    "scriptSeg": 0.661373,
+    "heapMB": 22.201732635498047,
+    "asistente": 877,
+    "asistente2": 177,
+    "buscador": 3.6000000000058208,
+    "buscador2": 2
+   },
+   {
+    "dcl": 1265.2000000000116,
+    "load": 1271.3999999999942,
+    "scriptSeg": 0.614443,
+    "heapMB": 22.194725036621094,
+    "asistente": 542,
+    "asistente2": 164,
+    "buscador": 5,
+    "buscador2": 2.3000000000174623
+   },
+   {
+    "dcl": 1442.5,
+    "load": 1449.6000000000058,
+    "scriptSeg": 0.706177,
+    "heapMB": 22.20142364501953,
+    "asistente": 1340,
+    "asistente2": 415,
+    "buscador": 3.6000000000058208,
+    "buscador2": 2.3999999999941792
+   },
+   {
+    "dcl": 1514.1000000000058,
+    "load": 1523.2999999999884,
+    "scriptSeg": 0.780236,
+    "heapMB": 22.14657211303711,
+    "asistente": 849,
+    "asistente2": 187,
+    "buscador": 3.900000000023283,
+    "buscador2": 2
+   },
+   {
+    "dcl": 1273.5999999999767,
+    "load": 1281.5,
+    "scriptSeg": 0.61914,
+    "heapMB": 22.272762298583984,
+    "asistente": 1387,
+    "asistente2": 438,
+    "buscador": 6.5,
+    "buscador2": 3.3999999999941792
+   },
+   {
+    "dcl": 1314.7000000000116,
+    "load": 1321.1000000000058,
+    "scriptSeg": 0.568545,
+    "heapMB": 22.299388885498047,
+    "asistente": 843,
+    "asistente2": 232,
+    "buscador": 5.400000000023283,
+    "buscador2": 3
+   },
+   {
+    "dcl": 1208.2000000000116,
+    "load": 1215.1000000000058,
+    "scriptSeg": 0.590643,
+    "heapMB": 22.299541473388672,
+    "asistente": 843,
+    "asistente2": 160,
+    "buscador": 3.3000000000174623,
+    "buscador2": 3.3999999999941792
+   }
+  ]
+ }
+}
