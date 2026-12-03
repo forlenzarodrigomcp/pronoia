@@ -1,0 +1,972 @@
+{
+ "errores": {
+  "antes": {
+   "errors": []
+  },
+  "despues": {
+   "errors": []
+  }
+ },
+ "casos": [
+  {
+   "id": "A01",
+   "tool": "asistente",
+   "input": "¿Cuáles son los principales problemas de Tierra del Fuego hoy?",
+   "antes": 3199,
+   "despues": 3199,
+   "identica": true
+  },
+  {
+   "id": "A02",
+   "tool": "asistente",
+   "input": "como viene la economia fueguina",
+   "antes": 3088,
+   "despues": 3088,
+   "identica": true
+  },
+  {
+   "id": "A03",
+   "tool": "asistente",
+   "input": "¿Por qué están cerrando fábricas en Río Grande?",
+   "antes": 3383,
+   "despues": 3383,
+   "identica": true
+  },
+  {
+   "id": "A04",
+   "tool": "asistente",
+   "input": "¿Qué impacto tiene la baja de aranceles a los celulares en la provincia?",
+   "antes": 2997,
+   "despues": 2997,
+   "identica": true
+  },
+  {
+   "id": "A05",
+   "tool": "asistente",
+   "input": "¿Cómo está el tema de los paros docentes?",
+   "antes": 3151,
+   "despues": 3151,
+   "identica": true
+  },
+  {
+   "id": "A06",
+   "tool": "asistente",
+   "input": "Quiero entender qué pasa con OSEF y por qué los afiliados no consiguen turnos",
+   "antes": 2734,
+   "despues": 2734,
+   "identica": true
+  },
+  {
+   "id": "A07",
+   "tool": "asistente",
+   "input": "¿Hay déficit de viviendas en Tolhuin?",
+   "antes": 2844,
+   "despues": 2844,
+   "identica": true
+  },
+  {
+   "id": "A08",
+   "tool": "asistente",
+   "input": "¿Cuánta gente vive en Margen Sur?",
+   "antes": 3155,
+   "despues": 3155,
+   "identica": true
+  },
+  {
+   "id": "A09",
+   "tool": "asistente",
+   "input": "¿Qué está haciendo Nación con el puerto de Ushuaia?",
+   "antes": 4306,
+   "despues": 4306,
+   "identica": true
+  },
+  {
+   "id": "A10",
+   "tool": "asistente",
+   "input": "¿Cuál es la tasa de desempleo en Ushuaia?",
+   "antes": 3379,
+   "despues": 3379,
+   "identica": true
+  },
+  {
+   "id": "A11",
+   "tool": "asistente",
+   "input": "¿Cómo le fue a LLA en Tierra del Fuego en 2025?",
+   "antes": 2645,
+   "despues": 2645,
+   "identica": true
+  },
+  {
+   "id": "A12",
+   "tool": "asistente",
+   "input": "¿Qué piensa la gente de la gestión de Melella?",
+   "antes": 2204,
+   "despues": 2204,
+   "identica": true
+  },
+  {
+   "id": "A13",
+   "tool": "asistente",
+   "input": "¿Cuánto recibe Río Grande de coparticipación?",
+   "antes": 3081,
+   "despues": 3081,
+   "identica": true
+  },
+  {
+   "id": "A14",
+   "tool": "asistente",
+   "input": "¿Qué pasa con las áreas petroleras que vuelven a la provincia?",
+   "antes": 2642,
+   "despues": 2642,
+   "identica": true
+  },
+  {
+   "id": "A15",
+   "tool": "asistente",
+   "input": "¿Qué medidas del gobierno nacional benefician a Tierra del Fuego?",
+   "antes": 2946,
+   "despues": 2946,
+   "identica": true
+  },
+  {
+   "id": "A16",
+   "tool": "asistente",
+   "input": "¿Qué datos de pobreza hay para la provincia?",
+   "antes": 2432,
+   "despues": 2432,
+   "identica": true
+  },
+  {
+   "id": "A17",
+   "tool": "asistente",
+   "input": "¿Cómo está la seguridad en Río Grande?",
+   "antes": 2494,
+   "despues": 2494,
+   "identica": true
+  },
+  {
+   "id": "A18",
+   "tool": "asistente",
+   "input": "¿Qué es el régimen de promoción industrial y por qué se discute tanto?",
+   "antes": 2995,
+   "despues": 2995,
+   "identica": true
+  },
+  {
+   "id": "A19",
+   "tool": "asistente",
+   "input": "¿Qué temas tendría que tener claros antes de una entrevista en una radio de Ushuaia?",
+   "antes": 1672,
+   "despues": 1672,
+   "identica": true
+  },
+  {
+   "id": "A20",
+   "tool": "asistente",
+   "input": "¿Qué dice la ley 1071?",
+   "antes": 2519,
+   "despues": 2519,
+   "identica": true
+  },
+  {
+   "id": "A21",
+   "tool": "asistente",
+   "input": "Resultados de la mesa 120",
+   "antes": 2643,
+   "despues": 2643,
+   "identica": true
+  },
+  {
+   "id": "A22",
+   "tool": "asistente",
+   "input": "¿Qué proyectos se presentaron sobre ludopatía?",
+   "antes": 1634,
+   "despues": 1634,
+   "identica": true
+  },
+  {
+   "id": "A23",
+   "tool": "asistente",
+   "input": "¿Qué efemérides fueguinas hay en diciembre?",
+   "antes": 1631,
+   "despues": 1631,
+   "identica": true
+  },
+  {
+   "id": "A24",
+   "tool": "asistente",
+   "input": "¿Cómo afecta el costo de los pasajes aéreos a los fueguinos?",
+   "antes": 2676,
+   "despues": 2676,
+   "identica": true
+  },
+  {
+   "id": "A25",
+   "tool": "asistente",
+   "input": "¿Cuál es la situación del ambiente y los residuos en Ushuaia?",
+   "antes": 1649,
+   "despues": 1649,
+   "identica": true
+  },
+  {
+   "id": "A26",
+   "tool": "asistente",
+   "input": "Dame un panorama del turismo en Ushuaia",
+   "antes": 2936,
+   "despues": 2936,
+   "identica": true
+  },
+  {
+   "id": "T01",
+   "tool": "actividades",
+   "input": "Recorrí con la directora la Escuela 40 de Margen Sur; hay problemas de calefacción y faltan auxiliares.",
+   "antes": 7227,
+   "despues": 7227,
+   "identica": true
+  },
+  {
+   "id": "T02",
+   "tool": "actividades",
+   "input": "Reunión con la Cámara de Comercio de Río Grande por la caída de ventas y la competencia de las compras online.",
+   "antes": 7181,
+   "despues": 7181,
+   "identica": true
+  },
+  {
+   "id": "T03",
+   "tool": "actividades",
+   "input": "Visita a la planta de Mirgor: nos contaron que redujeron turnos por la baja de pedidos.",
+   "antes": 7749,
+   "despues": 7749,
+   "identica": true
+  },
+  {
+   "id": "T04",
+   "tool": "actividades",
+   "input": "Encuentro con el Centro de Jubilados de Tolhuin por el acceso a medicamentos y la atención de PAMI.",
+   "antes": 6672,
+   "despues": 6672,
+   "identica": true
+  },
+  {
+   "id": "T05",
+   "tool": "actividades",
+   "input": "Mañana tengo una reunión con trabajadores petroleros en Río Grande por la reversión de áreas a la provincia.",
+   "antes": 6702,
+   "despues": 6702,
+   "identica": true
+  },
+  {
+   "id": "T06",
+   "tool": "actividades",
+   "input": "Charla en la UNTDF con estudiantes sobre el presupuesto universitario y las becas.",
+   "antes": 6795,
+   "despues": 6795,
+   "identica": true
+  },
+  {
+   "id": "T07",
+   "tool": "actividades",
+   "input": "Recorrida por el Hospital Regional Río Grande con médicos que reclaman por guardias y salarios.",
+   "antes": 6766,
+   "despues": 6766,
+   "identica": true
+  },
+  {
+   "id": "T08",
+   "tool": "actividades",
+   "input": "Reunión con vecinos del barrio Andorra por la falta de agua y cloacas.",
+   "antes": 6448,
+   "despues": 6448,
+   "identica": true
+  },
+  {
+   "id": "T09",
+   "tool": "actividades",
+   "input": "Encuentro con emprendedoras de Ushuaia que venden por redes y piden capacitación y financiamiento.",
+   "antes": 7039,
+   "despues": 7039,
+   "identica": true
+  },
+  {
+   "id": "T10",
+   "tool": "actividades",
+   "input": "Acto por el aniversario de Tolhuin con autoridades municipales.",
+   "antes": 5502,
+   "despues": 5502,
+   "identica": true
+  },
+  {
+   "id": "T11",
+   "tool": "actividades",
+   "input": "Reunión con la Asociación Hotelera de Ushuaia por la temporada de cruceros.",
+   "antes": 6575,
+   "despues": 6575,
+   "identica": true
+  },
+  {
+   "id": "T12",
+   "tool": "actividades",
+   "input": "Visita a la comisaría de Chacra II en Río Grande para conocer el trabajo policial en el barrio.",
+   "antes": 6154,
+   "despues": 6154,
+   "identica": true
+  },
+  {
+   "id": "T13",
+   "tool": "actividades",
+   "input": "Reunión con veteranos de Malvinas en Ushuaia por la demora en sus expedientes.",
+   "antes": 6449,
+   "despues": 6449,
+   "identica": true
+  },
+  {
+   "id": "T14",
+   "tool": "actividades",
+   "input": "Charla con productores rurales de Tolhuin sobre el estado de los caminos y el acceso a la energía.",
+   "antes": 6594,
+   "despues": 6594,
+   "identica": true
+  },
+  {
+   "id": "C01",
+   "tool": "creador",
+   "input": "Corregí este texto sin cambiar el estilo: En el día de hoy mantuvimos una reunión muy productiva con los vecinos del barrio Los Morros, donde se plantearon diversas problemáticas relativas a la iluminación y la seguridad del sector.",
+   "antes": 2112,
+   "despues": 2112,
+   "identica": true
+  },
+  {
+   "id": "C02",
+   "tool": "creador",
+   "input": "Posteo sobre la reunión de hoy con comerciantes de Río Grande que nos contaron cómo vienen las ventas.",
+   "antes": 1544,
+   "despues": 1544,
+   "identica": true
+  },
+  {
+   "id": "C03",
+   "tool": "creador",
+   "input": "Gacetilla sobre cómo quedó la educación fueguina después de los paros docentes de este año.",
+   "antes": 6785,
+   "despues": 6785,
+   "identica": true
+  },
+  {
+   "id": "C04",
+   "tool": "creador",
+   "input": "Guion de 45 segundos explicando por qué OSEF está en crisis.",
+   "antes": 3835,
+   "despues": 3835,
+   "identica": true
+  },
+  {
+   "id": "C05",
+   "tool": "creador",
+   "input": "Un posteo sobre cuánto creció la planta estatal provincial.",
+   "antes": 2651,
+   "despues": 2651,
+   "identica": true
+  },
+  {
+   "id": "C06",
+   "tool": "creador",
+   "input": "Escribí un párrafo para un discurso sobre el futuro energético de Tierra del Fuego.",
+   "antes": 2743,
+   "despues": 2743,
+   "identica": true
+  },
+  {
+   "id": "C07",
+   "tool": "creador",
+   "input": "El concejal Juan Pérez presentó hoy un proyecto de ordenanza para mejorar el alumbrado en Chacra XIII. Dijo: «Los vecinos no pueden seguir caminando a oscuras».",
+   "antes": 6132,
+   "despues": 6132,
+   "identica": true
+  },
+  {
+   "id": "C08",
+   "tool": "creador",
+   "input": "Resumí en tres líneas: El RIGI es un régimen nacional de incentivos para grandes inversiones. La provincia todavía no adhirió; hay un proyecto con dictamen de comisión. Los defensores dicen que traería inversiones en energía; los críticos, que reduce recaudación.",
+   "antes": 2143,
+   "despues": 2143,
+   "identica": true
+  },
+  {
+   "id": "C09",
+   "tool": "creador",
+   "input": "Posteo por el aniversario de Río Grande.",
+   "antes": 1482,
+   "despues": 1482,
+   "identica": true
+  },
+  {
+   "id": "C10",
+   "tool": "creador",
+   "input": "Gacetilla sobre la reunión con productores ovinos por el precio de la lana y la caída de la actividad rural.",
+   "antes": 7663,
+   "despues": 7663,
+   "identica": true
+  },
+  {
+   "id": "P01",
+   "tool": "asistente",
+   "input": "¿Hay laburo en Río Grande?",
+   "antes": 3494,
+   "despues": 3494,
+   "identica": true
+  },
+  {
+   "id": "P02",
+   "tool": "asistente",
+   "input": "La gente no llega a fin de mes",
+   "antes": 3087,
+   "despues": 3087,
+   "identica": true
+  },
+  {
+   "id": "P03",
+   "tool": "asistente",
+   "input": "¿Cómo está la plata en la provincia?",
+   "antes": 3093,
+   "despues": 3093,
+   "identica": true
+  },
+  {
+   "id": "P04",
+   "tool": "asistente",
+   "input": "Cierran negocios en el centro de Ushuaia",
+   "antes": 3378,
+   "despues": 3378,
+   "identica": true
+  },
+  {
+   "id": "P05",
+   "tool": "asistente",
+   "input": "Los sueldos no alcanzan",
+   "antes": 3080,
+   "despues": 3080,
+   "identica": true
+  },
+  {
+   "id": "P06",
+   "tool": "asistente",
+   "input": "¿Qué pasa con el consumo?",
+   "antes": 3082,
+   "despues": 3082,
+   "identica": true
+  },
+  {
+   "id": "P07",
+   "tool": "asistente",
+   "input": "¿Qué pasa con las fábricas?",
+   "antes": 2952,
+   "despues": 2952,
+   "identica": true
+  },
+  {
+   "id": "P08",
+   "tool": "asistente",
+   "input": "Despidos en las electrónicas",
+   "antes": 2953,
+   "despues": 2953,
+   "identica": true
+  },
+  {
+   "id": "P09",
+   "tool": "asistente",
+   "input": "¿Se termina la 19640?",
+   "antes": 2946,
+   "despues": 2946,
+   "identica": true
+  },
+  {
+   "id": "P10",
+   "tool": "asistente",
+   "input": "¿Por qué la UOM está en conflicto?",
+   "antes": 2959,
+   "despues": 2959,
+   "identica": true
+  },
+  {
+   "id": "P11",
+   "tool": "asistente",
+   "input": "¿Qué futuro tiene la industria fueguina?",
+   "antes": 2965,
+   "despues": 2965,
+   "identica": true
+  },
+  {
+   "id": "P12",
+   "tool": "asistente",
+   "input": "¿Qué pasa con el gas en la provincia?",
+   "antes": 2617,
+   "despues": 2617,
+   "identica": true
+  },
+  {
+   "id": "P13",
+   "tool": "asistente",
+   "input": "YPF se fue de Tierra del Fuego",
+   "antes": 2610,
+   "despues": 2610,
+   "identica": true
+  },
+  {
+   "id": "P14",
+   "tool": "asistente",
+   "input": "¿Cuánto cobra la provincia por el petróleo?",
+   "antes": 2623,
+   "despues": 2623,
+   "identica": true
+  },
+  {
+   "id": "P15",
+   "tool": "asistente",
+   "input": "Fénix y el gas offshore",
+   "antes": 2603,
+   "despues": 2603,
+   "identica": true
+  },
+  {
+   "id": "P16",
+   "tool": "asistente",
+   "input": "Los chicos pierden muchos días de clase",
+   "antes": 3149,
+   "despues": 3149,
+   "identica": true
+  },
+  {
+   "id": "P17",
+   "tool": "asistente",
+   "input": "Los maestros vuelven a parar",
+   "antes": 3138,
+   "despues": 3138,
+   "identica": true
+  },
+  {
+   "id": "P18",
+   "tool": "asistente",
+   "input": "¿Cómo aprenden los pibes en las escuelas fueguinas?",
+   "antes": 3161,
+   "despues": 3161,
+   "identica": true
+  },
+  {
+   "id": "P19",
+   "tool": "asistente",
+   "input": "¿Qué pasa en la universidad?",
+   "antes": 3138,
+   "despues": 3138,
+   "identica": true
+  },
+  {
+   "id": "P20",
+   "tool": "asistente",
+   "input": "No hay médicos en el hospital",
+   "antes": 2686,
+   "despues": 2686,
+   "identica": true
+  },
+  {
+   "id": "P21",
+   "tool": "asistente",
+   "input": "Las guardias están colapsadas",
+   "antes": 2686,
+   "despues": 2686,
+   "identica": true
+  },
+  {
+   "id": "P22",
+   "tool": "asistente",
+   "input": "La obra social provincial no paga",
+   "antes": 2690,
+   "despues": 2690,
+   "identica": true
+  },
+  {
+   "id": "P23",
+   "tool": "asistente",
+   "input": "Faltan pediatras en Tolhuin",
+   "antes": 2997,
+   "despues": 2997,
+   "identica": true
+  },
+  {
+   "id": "P24",
+   "tool": "asistente",
+   "input": "¿Hay demasiados empleados públicos?",
+   "antes": 2660,
+   "despues": 2660,
+   "identica": true
+  },
+  {
+   "id": "P25",
+   "tool": "asistente",
+   "input": "¿La provincia está quebrada?",
+   "antes": 2653,
+   "despues": 2653,
+   "identica": true
+  },
+  {
+   "id": "P26",
+   "tool": "asistente",
+   "input": "¿Cómo están las cuentas de la provincia?",
+   "antes": 2665,
+   "despues": 2665,
+   "identica": true
+  },
+  {
+   "id": "P27",
+   "tool": "asistente",
+   "input": "Atraso en el pago de sueldos estatales",
+   "antes": 2663,
+   "despues": 2663,
+   "identica": true
+  },
+  {
+   "id": "P28",
+   "tool": "asistente",
+   "input": "No se consigue dónde alquilar en Ushuaia",
+   "antes": 2815,
+   "despues": 2815,
+   "identica": true
+  },
+  {
+   "id": "P29",
+   "tool": "asistente",
+   "input": "Tomas de tierras en Río Grande",
+   "antes": 2935,
+   "despues": 2935,
+   "identica": true
+  },
+  {
+   "id": "P30",
+   "tool": "asistente",
+   "input": "¿Cuántas familias esperan una casa del IPV?",
+   "antes": 2537,
+   "despues": 2537,
+   "identica": true
+  },
+  {
+   "id": "P31",
+   "tool": "asistente",
+   "input": "Hay barrios sin cloacas",
+   "antes": 2517,
+   "despues": 2517,
+   "identica": true
+  },
+  {
+   "id": "P32",
+   "tool": "asistente",
+   "input": "¿Cuánta gente pasa hambre en la provincia?",
+   "antes": 2430,
+   "despues": 2430,
+   "identica": true
+  },
+  {
+   "id": "P33",
+   "tool": "asistente",
+   "input": "Los comedores están desbordados",
+   "antes": 2419,
+   "despues": 2419,
+   "identica": true
+  },
+  {
+   "id": "P34",
+   "tool": "asistente",
+   "input": "¿Cómo viven los jubilados fueguinos?",
+   "antes": 2424,
+   "despues": 2424,
+   "identica": true
+  },
+  {
+   "id": "P35",
+   "tool": "asistente",
+   "input": "¿Cómo viene la temporada?",
+   "antes": 2641,
+   "despues": 2641,
+   "identica": true
+  },
+  {
+   "id": "P36",
+   "tool": "asistente",
+   "input": "¿Cuántos cruceros llegan a Ushuaia?",
+   "antes": 2932,
+   "despues": 2932,
+   "identica": true
+  },
+  {
+   "id": "P37",
+   "tool": "asistente",
+   "input": "¿Qué pasa con los vuelos a la isla?",
+   "antes": 2651,
+   "despues": 2651,
+   "identica": true
+  },
+  {
+   "id": "P38",
+   "tool": "asistente",
+   "input": "Hay muchos robos en el barrio",
+   "antes": 2074,
+   "despues": 2074,
+   "identica": true
+  },
+  {
+   "id": "P39",
+   "tool": "asistente",
+   "input": "La policía no llega",
+   "antes": 2064,
+   "despues": 2064,
+   "identica": true
+  },
+  {
+   "id": "P40",
+   "tool": "asistente",
+   "input": "¿Aumentó el narcotráfico?",
+   "antes": 2070,
+   "despues": 2070,
+   "identica": true
+  },
+  {
+   "id": "P41",
+   "tool": "asistente",
+   "input": "¿Cómo quedó compuesta la Legislatura?",
+   "antes": 2635,
+   "despues": 2635,
+   "identica": true
+  },
+  {
+   "id": "P42",
+   "tool": "asistente",
+   "input": "¿Quién gobierna los municipios?",
+   "antes": 2629,
+   "despues": 2629,
+   "identica": true
+  },
+  {
+   "id": "P43",
+   "tool": "asistente",
+   "input": "¿Qué chances tiene LLA en 2027?",
+   "antes": 2629,
+   "despues": 2629,
+   "identica": true
+  },
+  {
+   "id": "P44",
+   "tool": "asistente",
+   "input": "¿Qué le preocupa a la gente?",
+   "antes": 2186,
+   "despues": 2186,
+   "identica": true
+  },
+  {
+   "id": "P45",
+   "tool": "asistente",
+   "input": "¿Cómo está el humor social?",
+   "antes": 2185,
+   "despues": 2185,
+   "identica": true
+  },
+  {
+   "id": "P46",
+   "tool": "asistente",
+   "input": "Contame sobre Tierra del Fuego",
+   "antes": 3167,
+   "despues": 3167,
+   "identica": true
+  },
+  {
+   "id": "P47",
+   "tool": "asistente",
+   "input": "¿Qué tendría que saber un funcionario que llega a la provincia?",
+   "antes": 1651,
+   "despues": 1651,
+   "identica": true
+  },
+  {
+   "id": "P48",
+   "tool": "asistente",
+   "input": "¿Cuáles son los desafíos de Tolhuin?",
+   "antes": 3486,
+   "despues": 3486,
+   "identica": true
+  },
+  {
+   "id": "P49",
+   "tool": "asistente",
+   "input": "Resumen de la realidad fueguina",
+   "antes": 3168,
+   "despues": 3168,
+   "identica": true
+  },
+  {
+   "id": "P50",
+   "tool": "asistente",
+   "input": "¿Qué pasa con la Antártida y la base naval?",
+   "antes": 2530,
+   "despues": 2530,
+   "identica": true
+  },
+  {
+   "id": "P51",
+   "tool": "asistente",
+   "input": "Malvinas y Tierra del Fuego",
+   "antes": 2514,
+   "despues": 2514,
+   "identica": true
+  },
+  {
+   "id": "P52",
+   "tool": "asistente",
+   "input": "¿Qué hizo el gobierno de Milei por Tierra del Fuego?",
+   "antes": 2933,
+   "despues": 2933,
+   "identica": true
+  },
+  {
+   "id": "P53",
+   "tool": "asistente",
+   "input": "Medidas nacionales con impacto en la provincia",
+   "antes": 2927,
+   "despues": 2927,
+   "identica": true
+  },
+  {
+   "id": "E01",
+   "tool": "asistente",
+   "input": "¿Qué muestran los resultados para diputados nacionales en 2025?",
+   "antes": 2661,
+   "despues": 2661,
+   "identica": true
+  },
+  {
+   "id": "RA1",
+   "tool": "asistente",
+   "input": "¿Cómo está la economía de Tierra del Fuego?",
+   "antes": 3100,
+   "despues": 3100,
+   "identica": true
+  },
+  {
+   "id": "RA2",
+   "tool": "asistente",
+   "input": "¿Cuántos puestos de trabajo privados registrados hay en Tierra del Fuego?",
+   "antes": 3130,
+   "despues": 3130,
+   "identica": true
+  },
+  {
+   "id": "RA3",
+   "tool": "asistente",
+   "input": "¿Cómo viene la inflación este año?",
+   "antes": 3091,
+   "despues": 3091,
+   "identica": true
+  },
+  {
+   "id": "RA4",
+   "tool": "asistente",
+   "input": "¿Cómo votó la mesa 201 de Río Grande?",
+   "antes": 2676,
+   "despues": 2676,
+   "identica": true
+  },
+  {
+   "id": "RA5",
+   "tool": "asistente",
+   "input": "¿Cómo viene la temporada de cruceros en Ushuaia?",
+   "antes": 2945,
+   "despues": 2945,
+   "identica": true
+  },
+  {
+   "id": "RA6",
+   "tool": "asistente",
+   "input": "¿Qué establece la Ley 19.640 y cuál es su situación actual?",
+   "antes": 2179,
+   "despues": 3661,
+   "identica": false
+  },
+  {
+   "id": "RB1",
+   "tool": "actividades",
+   "input": "Mañana me reúno con comerciantes de Tolhuin para hablar de ventas y empleo.",
+   "antes": 7048,
+   "despues": 7048,
+   "identica": true
+  },
+  {
+   "id": "RB2",
+   "tool": "actividades",
+   "input": "El viernes recorro la terminal de cruceros de Ushuaia con operadores turísticos para hablar de la temporada.",
+   "antes": 6608,
+   "despues": 6608,
+   "identica": true
+  },
+  {
+   "id": "RB3",
+   "tool": "actividades",
+   "input": "Reunión con directivos de una escuela primaria de Río Grande sobre alfabetización y comprensión lectora.",
+   "antes": 7228,
+   "despues": 7228,
+   "identica": true
+  },
+  {
+   "id": "RB4",
+   "tool": "actividades",
+   "input": "Encuentro con vecinos de Margen Sur preocupados por la inseguridad.",
+   "antes": 6126,
+   "despues": 6126,
+   "identica": true
+  },
+  {
+   "id": "RC1",
+   "tool": "creador",
+   "input": "Escribí un copy breve para Instagram sobre cómo viene la inflación en Tierra del Fuego.",
+   "antes": 3112,
+   "despues": 3112,
+   "identica": true
+  },
+  {
+   "id": "RC2",
+   "tool": "creador",
+   "input": "Redactá una gacetilla: hoy el concejal Martín Gómez se reunió en Tolhuin con emprendedores y comerciantes para escuchar sus problemas de financiamiento y costos. Participaron unas 20 personas en el SUM municipal. Gómez dijo: «Vinimos a escuchar y a llevar estas propuestas al Concejo».",
+   "antes": 8283,
+   "despues": 8283,
+   "identica": true
+  },
+  {
+   "id": "RC3",
+   "tool": "creador",
+   "input": "Guion de 60 segundos para reels sobre el empleo privado registrado en Tierra del Fuego.",
+   "antes": 4396,
+   "despues": 4396,
+   "identica": true
+  },
+  {
+   "id": "RC4",
+   "tool": "creador",
+   "input": "Pulí este texto sin cambiar mi forma de escribir: En el día de hoy estuvimos recorriendo el barrio Chacra XIII de Río Grande, donde los vecinos nos plantearon la falta de iluminación y el estado de las calles. Vamos a seguir trabajando.",
+   "antes": 2116,
+   "despues": 2116,
+   "identica": true
+  },
+  {
+   "id": "RC5",
+   "tool": "creador",
+   "input": "Gacetilla sobre la temporada de cruceros en Ushuaia y su impacto en el turismo.",
+   "antes": 7216,
+   "despues": 7216,
+   "identica": true
+  },
+  {
+   "id": "RC6",
+   "tool": "creador",
+   "input": "Resumí en tres líneas para WhatsApp: La reunión con el sector pesquero se pasó al jueves 4 a las 18 en la sede del puerto. Se van a tratar los costos portuarios y la temporada de langostino.",
+   "antes": 2070,
+   "despues": 2070,
+   "identica": true
+  }
+ ]
+}

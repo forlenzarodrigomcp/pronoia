@@ -1,0 +1,414 @@
+{
+ "corpus": {
+  "total": 706,
+  "bySource": {
+   "marco": 14,
+   "educación": 17,
+   "salud": 31,
+   "trabajo": 18,
+   "estado": 17,
+   "elecciones": 11,
+   "territorio": 12,
+   "puerta": 50,
+   "encuestas": 16,
+   "actores": 23,
+   "empleo": 4,
+   "historia": 12,
+   "hidrocarburos": 77,
+   "geografia-electoral": 20,
+   "geolocalizacion": 119,
+   "fundacion-libertad": 38,
+   "editorial": 10,
+   "fuentes": 23,
+   "indicadores": 194
+  },
+  "providers": [
+   "normativa",
+   "mesa-electoral",
+   "censo2022",
+   "banco-legislativo",
+   "agenda-fueguina",
+   "gestion-nacional",
+   "actividades-locales",
+   "recursos-publicos",
+   "nucleo-pronoia"
+  ]
+ },
+ "T01": {
+  "top40": [
+   "Biblioteca Normativa · Ley nacional 19.640 — Régimen fiscal y aduanero"
+  ],
+  "exist": {
+   "gasto tributario": [
+    "indicadores :: Indicadores · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen de Promoción Económica de Tierra del Fuego (Ley 19.640)",
+    "indicadores :: Indicadores · Gasto tributario nacional · régimen de la Ley 19.640 · Régimen MiPyME (Ley 27.264)"
+   ],
+   "gasto tributario @rank": [],
+   "ingresos provinciales": [
+    "hidrocarburos :: Energía e hidrocarburos · Energía e hidrocarburos",
+    "indicadores :: Indicadores · Ingresos provinciales según origen · Ingresos Totales",
+    "indicadores :: Indicadores · Ingresos provinciales según origen · Total Ingresos Nacionales",
+    "indicadores :: Indicadores · Ingresos provinciales según origen · Tributarios Nacionales (RON) (1)",
+    "indicadores :: Indicadores · Ingresos provinciales según origen · Transferencias corrientes",
+    "indicadores :: Indicadores · Ingresos provinciales según origen · Transferencias de capital"
+   ],
+   "ingresos provinciales @rank": [],
+   "personal en establecimientos industriales": [
+    "indicadores :: Indicadores · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Confeccionistas",
+    "indicadores :: Indicadores · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Electrónicas",
+    "indicadores :: Indicadores · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Plásticas",
+    "indicadores :: Indicadores · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Textiles",
+    "indicadores :: Indicadores · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Pesqueras",
+    "indicadores :: Indicadores · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Otras"
+   ],
+   "personal en establecimientos industriales @rank": [],
+   "empleo industrial": [
+    "trabajo :: Trabajo · Trabajo",
+    "trabajo :: Trabajo · Indicadores y definiciones",
+    "territorio :: Territorio y economía · Capacidad científica",
+    "indicadores :: Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Electrónica",
+    "indicadores :: Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Confeccionista",
+    "indicadores :: Indicadores · Empleo industrial por rama · variación interanual · octubre de 2026 · Textil"
+   ],
+   "empleo industrial @rank": []
+  }
+ },
+ "T04": {
+  "top40": [
+   "Indicadores · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Gasto en personal",
+   "Gestión Nacional · Matrícula nominalizada en el SInIDE",
+   "Indicadores · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Gasto en personal",
+   "Índice de calidad institucional · 67,1% · gasto rígido",
+   "Gestión Nacional · Relevamiento Nacional del Personal Educativo",
+   "Conocimiento de base · Estado y finanzas públicas",
+   "Educación · Educación"
+  ],
+  "exist": {
+   "planta ocupada": [
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada",
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes",
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia"
+   ],
+   "planta ocupada @rank": [],
+   "aprender": [
+    "marco :: Plan 2027 · Síntesis documental por nivel de decisión",
+    "educación :: Educación · Asistencia educativa — Tierra del Fuego",
+    "educación :: Educación · Asistencia educativa — Ushuaia",
+    "educación :: Educación · Asistencia educativa — Río Grande",
+    "educación :: Educación · Asistencia educativa — Tolhuin",
+    "educación :: Educación · Educación"
+   ],
+   "aprender @rank": []
+  }
+ },
+ "T05": {
+  "top40": [
+   "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+   "Empleo público histórico · Empleo público histórico",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales",
+   "Conocimiento de base · Estado y finanzas públicas",
+   "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026"
+  ],
+  "exist": {
+   "planta ocupada": [
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada",
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes",
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia"
+   ],
+   "planta ocupada @rank": []
+  }
+ },
+ "T06": {
+  "top40": [],
+  "exist": {
+   "regal": [
+    "puerta :: Puerta Austral · Energía y transformación productiva · 2028–2029",
+    "puerta :: Puerta Austral · 06 · Gas de regalías",
+    "hidrocarburos :: Energía e hidrocarburos · Energía e hidrocarburos",
+    "hidrocarburos :: Energía e hidrocarburos · Energía e hidrocarburos",
+    "hidrocarburos :: Energía e hidrocarburos · Índice completo del informe",
+    "hidrocarburos :: Energía e hidrocarburos · Áreas y titularidad en tierra"
+   ],
+   "regal @rank": [],
+   "hidrocarburos": [
+    "trabajo :: Trabajo · Lectura de conjunto",
+    "trabajo :: Trabajo · Intermediación y formación laboral",
+    "trabajo :: Trabajo · Diversificación productiva",
+    "trabajo :: Trabajo · Desarrollo de proveedores",
+    "trabajo :: Trabajo · Transición ante pérdida de empleo",
+    "puerta :: Puerta Austral · Energía y transformación productiva · 2028–2029"
+   ],
+   "hidrocarburos @rank": []
+  }
+ },
+ "T10": {
+  "top40": [
+   "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+   "Gestión Nacional · Escuelas Alfa en Red",
+   "Puerta Austral · 07 · Escuela de oficios",
+   "Gestión Nacional · Distribución de libros en escuelas primarias",
+   "Gestión Nacional · Controles visuales y anteojos en escuelas rurales",
+   "Gestión Nacional · Reglamentación del Régimen de Incentivo para Grandes Inversiones",
+   "Gestión Nacional · Actualización de reglamentación del régimen de inversiones mineras"
+  ],
+  "exist": {
+   "stock de deuda": [
+    "indicadores :: Indicadores · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Total",
+    "indicadores :: Indicadores · Stock de deuda pública · Administración Pública Provincial · Tierra del Fuego · Deuda externa directa"
+   ],
+   "stock de deuda @rank": [],
+   "deuda": [
+    "marco :: Plan 2027 · Síntesis documental por nivel de decisión",
+    "salud :: Salud · Salud",
+    "salud :: Salud · Lectura de conjunto",
+    "salud :: Salud · Lectura de conjunto",
+    "salud :: Salud · Indicadores y definiciones",
+    "salud :: Salud · Conciliación financiera de OSEF"
+   ],
+   "deuda @rank": []
+  }
+ },
+ "T11": {
+  "top40": [
+   "Gestión Nacional · Matrícula nominalizada en el SInIDE",
+   "Indicadores · Matrícula del nivel primario común por departamento · Antártida Argentina",
+   "Conocimiento de base · Educación",
+   "Territorio y economía · Población: distinguir versiones censales",
+   "Gestión Nacional · Matrícula y graduación de la Universidad de la Defensa Nacional",
+   "Indicadores · Matrícula del nivel primario común por departamento · Ushuaia",
+   "Educación · Educación",
+   "Indicadores · Matrícula del nivel primario común por departamento · Río Grande",
+   "Territorio y economía · Población: distinguir versiones censales",
+   "Indicadores · Matrícula del nivel primario común por departamento · Total provincial",
+   "Gestión Nacional · Población penitenciaria bajo régimen de alto riesgo",
+   "Recursos públicos productivos · Escuela Municipal de Emprendedores · Río Grande",
+   "Educación · Indicadores y definiciones",
+   "Energía e hidrocarburos · En tierra · Infraestructura"
+  ],
+  "exist": {
+   "hechos vitales": [
+    "indicadores :: Indicadores · Hechos vitales · Tierra del Fuego · Nacidos vivos",
+    "indicadores :: Indicadores · Hechos vitales · Tierra del Fuego · Tasa de natalidad",
+    "indicadores :: Indicadores · Hechos vitales · Tierra del Fuego · Defunciones generales",
+    "indicadores :: Indicadores · Hechos vitales · Tierra del Fuego · Defunciones de menores de 1 año",
+    "indicadores :: Indicadores · Hechos vitales · Tierra del Fuego · Tasa de mortalidad infantil",
+    "indicadores :: Indicadores · Hechos vitales · Tierra del Fuego · Población de referencia"
+   ],
+   "hechos vitales @rank": [],
+   "matrícula del nivel primario": [
+    "indicadores :: Indicadores · Indicadores territoriales comparables — Ushuaia",
+    "indicadores :: Indicadores · Indicadores territoriales comparables — Río Grande",
+    "indicadores :: Indicadores · Matrícula del nivel primario común por departamento · Total provincial",
+    "indicadores :: Indicadores · Matrícula del nivel primario común por departamento · Antártida Argentina",
+    "indicadores :: Indicadores · Matrícula del nivel primario común por departamento · Ushuaia",
+    "indicadores :: Indicadores · Matrícula del nivel primario común por departamento · Río Grande"
+   ],
+   "matrícula del nivel primario @rank": [
+    2,
+    6,
+    8,
+    10
+   ]
+  }
+ },
+ "T13": {
+  "top40": [
+   "Conocimiento de base · Turismo, puerto y conectividad",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado",
+   "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+   "Demografía · Censo 2022 · Tasa de empleo · Ciudad de Ushuaia · localidad censal",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado",
+   "Conocimiento de base · Economía, trabajo e ingresos",
+   "Trabajo · Trabajo",
+   "Puerta Austral · Tolhuin y turismo termal · 2028–2029",
+   "Empleo público histórico · Empleo público histórico",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales",
+   "Empleo público histórico · Empleo público histórico",
+   "Trabajo · Lectura de conjunto",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales",
+   "Índice de calidad institucional · Dimensión fiscal · 5,30 / 10",
+   "Plan 2027 · Trabajo",
+   "Trabajo · Trabajo"
+  ],
+  "exist": {
+   "crucerismo": [
+    "indicadores :: Indicadores · Crucerismo por temporada · Puerto de Ushuaia · Recaladas",
+    "indicadores :: Indicadores · Crucerismo por temporada · Puerto de Ushuaia · Cruceristas",
+    "indicadores :: Indicadores · Crucerismo por temporada · Puerto de Ushuaia · Cruceristas en viajes antárticos"
+   ],
+   "crucerismo @rank": [],
+   "ocupación hotelera": [
+    "indicadores :: Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de habitaciones",
+    "indicadores :: Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Tasa de ocupación de plazas",
+    "indicadores :: Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Pernoctaciones",
+    "indicadores :: Indicadores · Ocupación hotelera · Ushuaia · agosto de 2026 · Viajeros hospedados"
+   ],
+   "ocupación hotelera @rank": [],
+   "coparticipación transferida": [
+    "indicadores :: Indicadores · Indicadores territoriales comparables — Ushuaia",
+    "indicadores :: Indicadores · Indicadores territoriales comparables — Río Grande",
+    "indicadores :: Indicadores · Indicadores territoriales comparables — Tolhuin",
+    "indicadores :: Indicadores · Coparticipación transferida a los municipios fueguinos · Ushuaia",
+    "indicadores :: Indicadores · Coparticipación transferida a los municipios fueguinos · Río Grande",
+    "indicadores :: Indicadores · Coparticipación transferida a los municipios fueguinos · Tolhuin"
+   ],
+   "coparticipación transferida @rank": [],
+   "coyuntura provincial": [
+    "indicadores :: Indicadores · Coyuntura provincial · comercio, consumo, recaudación y canasta · Exportaciones (miles de USD FOB, sep/26)",
+    "indicadores :: Indicadores · Coyuntura provincial · comercio, consumo, recaudación y canasta · Importaciones (miles de USD CIF, sep/26)",
+    "indicadores :: Indicadores · Coyuntura provincial · comercio, consumo, recaudación y canasta · Ventas en supermercados (miles de $, ago/26)",
+    "indicadores :: Indicadores · Coyuntura provincial · comercio, consumo, recaudación y canasta · Recaudación AREF (millones de $, sep/26)",
+    "indicadores :: Indicadores · Coyuntura provincial · comercio, consumo, recaudación y canasta · Canasta Básica Total Patagonia, adulto equivalente ($, jun/26)"
+   ],
+   "coyuntura provincial @rank": []
+  }
+ },
+ "T14": {
+  "top40": [
+   "Gestión Nacional · Participación fueguina en la producción argentina de gas, 2024"
+  ],
+  "exist": {
+   "exportac": [
+    "trabajo :: Trabajo · Indicadores y definiciones",
+    "trabajo :: Trabajo · Diversificación productiva",
+    "territorio :: Territorio y economía · Información productiva",
+    "puerta :: Puerta Austral · Dependencias entre proyectos",
+    "fuentes :: Fuentes y calidad · Fuentes oficiales consultadas",
+    "indicadores :: Indicadores · Indicadores territoriales comparables — Ushuaia"
+   ],
+   "exportac @rank": [],
+   "producción de hidrocarburos": [
+    "indicadores :: Indicadores · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Petróleo",
+    "indicadores :: Indicadores · Producción de hidrocarburos · Tierra del Fuego · agosto de 2026 · Gas"
+   ],
+   "producción de hidrocarburos @rank": [],
+   "pesca": [
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · A Agricultura, Ganadería, Caza, Silvicultura y Pesca",
+    "indicadores :: Indicadores · Remuneración media privada por actividad en Tierra del Fuego · Pesca y servicios conexos",
+    "indicadores :: Indicadores · Valor agregado bruto por sector · Tierra del Fuego · 2025 (preliminar) · Pesca y servicios conexos"
+   ],
+   "pesca @rank": []
+  }
+ },
+ "T15": {
+  "top40": [
+   "Conocimiento de base · Vivienda, suelo y servicios básicos"
+  ],
+  "exist": {
+   "hacinamiento": [],
+   "hacinamiento @rank": [],
+   "barrios y radios": [],
+   "barrios y radios @rank": []
+  }
+ },
+ "T17": {
+  "top40": [
+   "Gestión Nacional · Propuesta de regla de equilibrio fiscal para presupuestos",
+   "Índice de calidad institucional · 1. Marco fiscal y riesgo previsional policial",
+   "Gestión Nacional · Apertura 2025: propuesta de una regla de equilibrio fiscal"
+  ],
+  "exist": {
+   "previsi": [
+    "salud :: Salud · Cobertura sanitaria territorial — Tierra del Fuego",
+    "salud :: Salud · Cobertura sanitaria territorial — Ushuaia",
+    "salud :: Salud · Cobertura sanitaria territorial — Río Grande",
+    "salud :: Salud · Cobertura sanitaria territorial — Tolhuin",
+    "estado :: Estado · Estado",
+    "estado :: Estado · Lectura de conjunto"
+   ],
+   "previsi @rank": [
+    2
+   ]
+  }
+ },
+ "T18": {
+  "top40": [
+   "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada",
+   "Gestión Nacional · Consejos sectoriales de educación técnica",
+   "Plan 2027 · Plan 2027",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado",
+   "Trabajo · Trabajo",
+   "Gestión Nacional · Programa y Plan Nacional de Alfabetización",
+   "Territorio y economía · Información productiva",
+   "Plan 2027 · Trabajo",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado",
+   "Conocimiento de base · Economía, trabajo e ingresos",
+   "Trabajo · Trabajo",
+   "Recursos públicos productivos · Financiamiento provincial para emprendimientos y PyMEs · Tierra del Fuego",
+   "Gestión Nacional · Diseño federal del programa de educación agrotécnica",
+   "Puerta Austral · Soberanía productiva",
+   "Educación · Educación",
+   "Empleo público histórico · Empleo público histórico",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales",
+   "Puerta Austral · Energía y transformación productiva · 2028–2029",
+   "Educación · Educación"
+  ],
+  "exist": {
+   "plan 2027": [
+    "marco :: Plan 2027 · Plan 2027",
+    "marco :: Plan 2027 · Plan 2027",
+    "marco :: Plan 2027 · Educación",
+    "marco :: Plan 2027 · Salud",
+    "marco :: Plan 2027 · Trabajo",
+    "marco :: Plan 2027 · Estado"
+   ],
+   "plan 2027 @rank": [
+    3,
+    8
+   ]
+  }
+ },
+ "T19": {
+  "top40": [
+   "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado",
+   "Empleo público histórico · Empleo público histórico",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado",
+   "Empleo público histórico · Empleo público histórico",
+   "Indicadores · Asalariados registrados del sector privado (mensual) · Tierra del Fuego · Sin estacionalidad",
+   "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026",
+   "Conocimiento de base · Economía, trabajo e ingresos",
+   "Empleo público histórico · Empleo público histórico",
+   "Indicadores · Asalariados registrados del sector privado (mensual) · Tierra del Fuego · Con estacionalidad (serie original)",
+   "Indicadores · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales",
+   "Puerta Austral · Matriz de evaluación"
+  ],
+  "exist": {
+   "puestos asalariados registrados por actividad": [
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · A Agricultura, Ganadería, Caza, Silvicultura y Pesca",
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · B Explotación de Minas y Canteras",
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · C Industria Manufacturera",
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · D Suministro de Electricidad, Gas, Vapor y Aire Acondicionado",
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · E Suministro de Agua",
+    "indicadores :: Indicadores · Puestos asalariados registrados por actividad en Tierra del Fuego · F Construcción"
+   ],
+   "puestos asalariados registrados por actividad @rank": [],
+   "planta ocupada": [
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada",
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Empleados cada 1.000 habitantes",
+    "indicadores :: Indicadores · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia"
+   ],
+   "planta ocupada @rank": []
+  }
+ },
+ "T20": {
+  "top40": [
+   "Banco legislativo federal · Red provincial de salud mental comunitaria · Chaco",
+   "Banco legislativo federal · Salud mental adolescente en las escuelas · Chubut",
+   "Banco legislativo federal · Apadrinamiento de entidades sanitarias · Chaco",
+   "Banco legislativo federal · Restricción de celulares en el aula · Chubut",
+   "Banco legislativo federal · Protección frente a estafas virtuales · Chubut",
+   "Banco legislativo federal · Programa provincial de donación y trasplantes · Chubut",
+   "Banco legislativo federal · Atención pediátrica especializada y derivaciones · Neuquén"
+  ],
+  "exist": {
+   "salud mental": [],
+   "salud mental @rank": [
+    1,
+    2
+   ],
+   "discapacidad": [],
+   "discapacidad @rank": []
+  }
+ }
+}
