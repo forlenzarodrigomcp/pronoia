@@ -17,7 +17,7 @@ export function composePage(html, data) {
   const local = renderManual(renderAgenda(renderLegislativeBank(renderCensusHtml(renderStatisticalSeries(html, data.statisticalSeries),
     data.census, buildBarriosReference(data.barrios), data.population, data.crosswalk), data.legislativeBank), data.agenda));
   // La navegación se genera al final, desde el registro único de secciones (worker/navigation.mjs).
-  return renderNavigation(renderHandoff(renderContextBudget(renderActivities(renderNationalManagement(local, data.national)), data.core)));
+  return renderNavigation(renderHandoff(renderContextBudget(renderActivities(renderNationalManagement(local, data.national)), data.core,data.consolidado)));
 }
 
 // Archivos de origen de la composición, relativos a la raíz del repositorio.
@@ -31,5 +31,6 @@ export const SOURCES = {
   legislativeBank: 'data/banco-legislativo-federal.json',
   agenda: 'data/agenda-fueguina.json',
   national: 'data/gestion-nacional.json',
-  core: 'data/nucleo-pronoia.json'
+  core: 'data/nucleo-pronoia.json',
+  consolidado: 'data/conocimiento-consolidado.json'
 };

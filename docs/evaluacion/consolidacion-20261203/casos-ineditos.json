@@ -1,0 +1,293 @@
+[
+ {
+  "id": "N01",
+  "area": "vivienda",
+  "tipo": "territorial",
+  "pregunta": "¿En qué zonas de Ushuaia hay más hogares con NBI?",
+  "hechos": [
+   "940150603"
+  ]
+ },
+ {
+  "id": "N02",
+  "area": "vivienda",
+  "tipo": "ranking",
+  "pregunta": "Sectores de Río Grande sin cloacas",
+  "hechos": [
+   "940080910"
+  ]
+ },
+ {
+  "id": "N03",
+  "area": "economia",
+  "tipo": "territorial",
+  "pregunta": "desempleo en Ushuaia por barrio",
+  "hechos": [
+   "940150604"
+  ]
+ },
+ {
+  "id": "N04",
+  "area": "poblacion",
+  "tipo": "simple",
+  "pregunta": "población de Río Grande",
+  "hechos": [
+   "99.241"
+  ]
+ },
+ {
+  "id": "N05",
+  "area": "poblacion",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos adultos mayores hay en Ushuaia?",
+  "hechos": [
+   "6,5"
+  ]
+ },
+ {
+  "id": "N06",
+  "area": "vivienda",
+  "tipo": "simple",
+  "pregunta": "¿Cuánta gente no tiene agua de red en Tolhuin?",
+  "hechos": [
+   "23,9"
+  ]
+ },
+ {
+  "id": "N07",
+  "area": "vivienda",
+  "tipo": "comparativa",
+  "pregunta": "¿Qué ciudad tiene más inquilinos?",
+  "hechos": [
+   "36,0",
+   "29,4",
+   "28,1"
+  ]
+ },
+ {
+  "id": "N08",
+  "area": "politica",
+  "tipo": "simple",
+  "pregunta": "resultado electoral de Ushuaia 2025",
+  "hechos": [
+   "46,68"
+  ]
+ },
+ {
+  "id": "N09",
+  "area": "politica",
+  "tipo": "especifica",
+  "pregunta": "¿Cómo votó el circuito 00211?",
+  "hechos": [
+   "00211"
+  ]
+ },
+ {
+  "id": "N10",
+  "area": "politica",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos votos en blanco hubo en diputados en Ushuaia?",
+  "hechos": [
+   "3.304"
+  ]
+ },
+ {
+  "id": "N11",
+  "area": "politica",
+  "tipo": "historica",
+  "pregunta": "¿Quién fue intendente de Ushuaia antes de Vuoto?",
+  "hechos": [
+   "Sciurano"
+  ]
+ },
+ {
+  "id": "N12",
+  "area": "politica",
+  "tipo": "historica",
+  "pregunta": "¿Con cuánto ganó Melella en 2023?",
+  "hechos": [
+   "65,37"
+  ]
+ },
+ {
+  "id": "N13",
+  "area": "politica",
+  "tipo": "ranking",
+  "pregunta": "¿Dónde le fue mejor a La Libertad Avanza?",
+  "hechos": [
+   "94,83|52,27"
+  ]
+ },
+ {
+  "id": "N14",
+  "area": "educacion",
+  "tipo": "historica",
+  "pregunta": "¿Mejoró lengua en las pruebas Aprender?",
+  "hechos": [
+   "81,1",
+   "69,8"
+  ]
+ },
+ {
+  "id": "N15",
+  "area": "educacion",
+  "tipo": "historica",
+  "pregunta": "¿Cuántos chicos van a primaria en Río Grande?",
+  "hechos": [
+   "10.304"
+  ]
+ },
+ {
+  "id": "N16",
+  "area": "salud",
+  "tipo": "simple",
+  "pregunta": "mortalidad infantil en la provincia",
+  "hechos": [
+   "3,02"
+  ]
+ },
+ {
+  "id": "N17",
+  "area": "estado",
+  "tipo": "simple",
+  "pregunta": "¿Cuánto gasta la provincia en sueldos?",
+  "hechos": [
+   "868.210"
+  ]
+ },
+ {
+  "id": "N18",
+  "area": "estado",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos estatales hay cada mil habitantes?",
+  "hechos": [
+   "139,7"
+  ]
+ },
+ {
+  "id": "N19",
+  "area": "economia",
+  "tipo": "historica",
+  "pregunta": "¿Cuánto bajó el empleo en la electrónica?",
+  "hechos": [
+   "8.188|5.353|30,7"
+  ]
+ },
+ {
+  "id": "N20",
+  "area": "economia",
+  "tipo": "simple",
+  "pregunta": "¿Cuánto vale la canasta básica?",
+  "hechos": [
+   "577.633"
+  ]
+ },
+ {
+  "id": "N21",
+  "area": "economia",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos autos se patentaron?",
+  "hechos": [
+   "369|481"
+  ]
+ },
+ {
+  "id": "N22",
+  "area": "turismo",
+  "tipo": "historica",
+  "pregunta": "¿Cuál fue la mejor temporada de cruceros?",
+  "hechos": [
+   "602|2023/24"
+  ]
+ },
+ {
+  "id": "N23",
+  "area": "energia",
+  "tipo": "especifica",
+  "pregunta": "¿Qué es Vega Pléyade y cuándo vuelve a producir?",
+  "hechos": [
+   "2028"
+  ]
+ },
+ {
+  "id": "N24",
+  "area": "energia",
+  "tipo": "simple",
+  "pregunta": "regalías hidrocarburíferas",
+  "hechos": [
+   "regal"
+  ]
+ },
+ {
+  "id": "N25",
+  "area": "industria",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos aires acondicionados se fabrican?",
+  "hechos": [
+   "44.774|120.896"
+  ]
+ },
+ {
+  "id": "N26",
+  "area": "gestion",
+  "tipo": "simple",
+  "pregunta": "medidas nacionales sobre discapacidad",
+  "hechos": [
+   "discapacidad"
+  ]
+ },
+ {
+  "id": "N27",
+  "area": "normativa",
+  "tipo": "especifica",
+  "pregunta": "carta orgánica de Río Grande",
+  "hechos": [
+   "Carta Orgánica|carta organica"
+  ]
+ },
+ {
+  "id": "N28",
+  "area": "agenda",
+  "tipo": "simple",
+  "pregunta": "¿Qué se conmemora en abril?",
+  "hechos": [
+   "Malvinas"
+  ]
+ },
+ {
+  "id": "N29",
+  "area": "legislativo",
+  "tipo": "simple",
+  "pregunta": "proyectos de otras provincias sobre seguridad",
+  "hechos": [
+   "Seguridad"
+  ]
+ },
+ {
+  "id": "N30",
+  "area": "soberania",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos votaron en la Antártida?",
+  "hechos": [
+   "241|73,03"
+  ]
+ },
+ {
+  "id": "N31",
+  "area": "vivienda",
+  "tipo": "simple",
+  "pregunta": "¿Cuántas viviendas están deshabitadas en Tolhuin?",
+  "hechos": [
+   "23,3"
+  ]
+ },
+ {
+  "id": "N32",
+  "area": "amplia",
+  "tipo": "amplia",
+  "pregunta": "¿Cómo está la situación social de Río Grande?",
+  "hechos": [
+   "15,7"
+  ]
+ }
+]

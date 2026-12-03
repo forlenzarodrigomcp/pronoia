@@ -1,0 +1,530 @@
+[
+ {
+  "id": "P01",
+  "area": "poblacion",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos habitantes tiene Tolhuin?",
+  "hechos": [
+   "6.039"
+  ]
+ },
+ {
+  "id": "P02",
+  "area": "poblacion",
+  "tipo": "comparativa",
+  "pregunta": "¿Qué ciudad tiene más población, Ushuaia o Río Grande?",
+  "hechos": [
+   "99.241",
+   "80.371"
+  ]
+ },
+ {
+  "id": "P03",
+  "area": "poblacion",
+  "tipo": "territorial",
+  "pregunta": "¿Cuántos jóvenes hay en Tolhuin?",
+  "hechos": [
+   "32,5"
+  ]
+ },
+ {
+  "id": "P04",
+  "area": "poblacion",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos barrios tiene Ushuaia?",
+  "hechos": [
+   "236"
+  ]
+ },
+ {
+  "id": "P05",
+  "area": "soberania",
+  "tipo": "simple",
+  "pregunta": "¿Cuántas personas viven en la Antártida?",
+  "hechos": [
+   "81"
+  ]
+ },
+ {
+  "id": "V01",
+  "area": "vivienda",
+  "tipo": "ranking",
+  "pregunta": "¿Cuáles son los radios con menos cloacas en Tolhuin?",
+  "hechos": [
+   "940110205",
+   "940110201"
+  ]
+ },
+ {
+  "id": "V02",
+  "area": "vivienda",
+  "tipo": "territorial",
+  "pregunta": "¿Dónde falta gas de red en Río Grande?",
+  "hechos": [
+   "gas de red"
+  ]
+ },
+ {
+  "id": "V03",
+  "area": "vivienda",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos hogares alquilan en Ushuaia?",
+  "hechos": [
+   "36,0|36 %"
+  ]
+ },
+ {
+  "id": "V04",
+  "area": "vivienda",
+  "tipo": "comparativa",
+  "pregunta": "Comparar las necesidades básicas insatisfechas entre Ushuaia, Río Grande y Tolhuin",
+  "hechos": [
+   "10,5",
+   "15,7",
+   "14,5"
+  ]
+ },
+ {
+  "id": "V05",
+  "area": "vivienda",
+  "tipo": "simple",
+  "pregunta": "¿Cuántas casillas o ranchos hay en la provincia?",
+  "hechos": [
+   "5.913"
+  ]
+ },
+ {
+  "id": "V06",
+  "area": "vivienda",
+  "tipo": "ranking",
+  "pregunta": "¿Qué barrios de Río Grande tienen más hacinamiento?",
+  "hechos": [
+   "hacinamiento"
+  ]
+ },
+ {
+  "id": "E01",
+  "area": "economia",
+  "tipo": "simple",
+  "pregunta": "¿Cuánto es la desocupación en Tierra del Fuego?",
+  "hechos": [
+   "8,1"
+  ]
+ },
+ {
+  "id": "E02",
+  "area": "economia",
+  "tipo": "historica",
+  "pregunta": "¿Cuánto cayó el empleo industrial desde 2023?",
+  "hechos": [
+   "6.845",
+   "10.541|11.814"
+  ]
+ },
+ {
+  "id": "E03",
+  "area": "economia",
+  "tipo": "simple",
+  "pregunta": "¿Cuánto se gana en la industria fueguina?",
+  "hechos": [
+   "1.779.875|industria manufacturera"
+  ]
+ },
+ {
+  "id": "E04",
+  "area": "economia",
+  "tipo": "simple",
+  "pregunta": "¿Cómo viene la inflación en la Patagonia?",
+  "hechos": [
+   "2,5",
+   "30,4"
+  ]
+ },
+ {
+  "id": "E05",
+  "area": "economia",
+  "tipo": "historica",
+  "pregunta": "¿Cuántos puestos de trabajo privados se perdieron desde 2023?",
+  "hechos": [
+   "31,2",
+   "38,1|39,2"
+  ]
+ },
+ {
+  "id": "E06",
+  "area": "economia",
+  "tipo": "simple",
+  "pregunta": "¿Cuánto creció la economía fueguina en 2025?",
+  "hechos": [
+   "3,12"
+  ]
+ },
+ {
+  "id": "I01",
+  "area": "industria",
+  "tipo": "simple",
+  "pregunta": "¿Qué pasa con la fabricación de celulares?",
+  "hechos": [
+   "333/2025|arancel"
+  ]
+ },
+ {
+  "id": "I02",
+  "area": "industria",
+  "tipo": "historica",
+  "pregunta": "¿Cuántos televisores se produjeron en Tierra del Fuego?",
+  "hechos": [
+   "162.591|164.537"
+  ]
+ },
+ {
+  "id": "N01",
+  "area": "energia",
+  "tipo": "simple",
+  "pregunta": "¿Cuánto gas produce Tierra del Fuego?",
+  "hechos": [
+   "738,6|111.697"
+  ]
+ },
+ {
+  "id": "N02",
+  "area": "energia",
+  "tipo": "especifica",
+  "pregunta": "¿Cuándo vence la concesión de Magallanes?",
+  "hechos": [
+   "14/11/2027"
+  ]
+ },
+ {
+  "id": "N03",
+  "area": "energia",
+  "tipo": "especifica",
+  "pregunta": "¿Qué pasa con el área Roch?",
+  "hechos": [
+   "18/02/2027"
+  ]
+ },
+ {
+  "id": "N04",
+  "area": "energia",
+  "tipo": "historica",
+  "pregunta": "¿Cómo evolucionó la producción de petróleo desde 2019?",
+  "hechos": [
+   "petróleo"
+  ]
+ },
+ {
+  "id": "D01",
+  "area": "educacion",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos alumnos hay en Tierra del Fuego?",
+  "hechos": [
+   "52.421"
+  ]
+ },
+ {
+  "id": "D02",
+  "area": "educacion",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos días de clase se perdieron por paros este año?",
+  "hechos": [
+   "64",
+   "123"
+  ]
+ },
+ {
+  "id": "D03",
+  "area": "educacion",
+  "tipo": "historica",
+  "pregunta": "¿Cómo salieron las pruebas Aprender en matemática?",
+  "hechos": [
+   "56,2",
+   "57"
+  ]
+ },
+ {
+  "id": "D04",
+  "area": "educacion",
+  "tipo": "territorial",
+  "pregunta": "¿Qué porcentaje de adultos terminó la secundaria en Tolhuin?",
+  "hechos": [
+   "55,1"
+  ]
+ },
+ {
+  "id": "S01",
+  "area": "salud",
+  "tipo": "simple",
+  "pregunta": "¿Cuánta gente depende solo del hospital público?",
+  "hechos": [
+   "15,3"
+  ]
+ },
+ {
+  "id": "S02",
+  "area": "salud",
+  "tipo": "amplia",
+  "pregunta": "¿Qué pasa con OSEF?",
+  "hechos": [
+   "15.416|59.000"
+  ]
+ },
+ {
+  "id": "S03",
+  "area": "salud",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos nacimientos hubo en 2025?",
+  "hechos": [
+   "1.325"
+  ]
+ },
+ {
+  "id": "S04",
+  "area": "salud",
+  "tipo": "comparativa",
+  "pregunta": "¿Dónde hay menos cobertura de obra social, Tolhuin o Ushuaia?",
+  "hechos": [
+   "59,1",
+   "75,5"
+  ]
+ },
+ {
+  "id": "F01",
+  "area": "estado",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos empleados públicos tiene la provincia?",
+  "hechos": [
+   "25.422"
+  ]
+ },
+ {
+  "id": "F02",
+  "area": "estado",
+  "tipo": "historica",
+  "pregunta": "¿Cuánto creció la planta estatal desde 2019?",
+  "hechos": [
+   "19.109",
+   "25.422"
+  ]
+ },
+ {
+  "id": "F03",
+  "area": "estado",
+  "tipo": "amplia",
+  "pregunta": "¿Por qué hay déficit fiscal en la provincia?",
+  "hechos": [
+   "230.578"
+  ]
+ },
+ {
+  "id": "F04",
+  "area": "estado",
+  "tipo": "simple",
+  "pregunta": "¿Cuánta deuda tiene la provincia?",
+  "hechos": [
+   "310.641.420|310.641"
+  ]
+ },
+ {
+  "id": "F05",
+  "area": "estado",
+  "tipo": "comparativa",
+  "pregunta": "¿Cuánta coparticipación recibe cada municipio?",
+  "hechos": [
+   "76.983|69.268|12.259"
+  ]
+ },
+ {
+  "id": "X01",
+  "area": "social",
+  "tipo": "simple",
+  "pregunta": "¿Cuánta pobreza hay en Tierra del Fuego?",
+  "hechos": [
+   "13,4|32,3"
+  ]
+ },
+ {
+  "id": "T01",
+  "area": "turismo",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos cruceros llegaron a Ushuaia la última temporada?",
+  "hechos": [
+   "556"
+  ]
+ },
+ {
+  "id": "T02",
+  "area": "turismo",
+  "tipo": "especifica",
+  "pregunta": "¿Qué pasa con el puerto de Ushuaia?",
+  "hechos": [
+   "intervenci"
+  ]
+ },
+ {
+  "id": "T03",
+  "area": "turismo",
+  "tipo": "simple",
+  "pregunta": "¿Cómo está la ocupación hotelera en Ushuaia?",
+  "hechos": [
+   "74,9"
+  ]
+ },
+ {
+  "id": "Q01",
+  "area": "seguridad",
+  "tipo": "territorial",
+  "pregunta": "¿Cuántos delitos hay en Río Grande?",
+  "hechos": [
+   "3,6|homicidio"
+  ]
+ },
+ {
+  "id": "L01",
+  "area": "politica",
+  "tipo": "territorial",
+  "pregunta": "¿Quién ganó las elecciones 2025 en Río Grande?",
+  "hechos": [
+   "33,8"
+  ]
+ },
+ {
+  "id": "L02",
+  "area": "politica",
+  "tipo": "ranking",
+  "pregunta": "¿En qué circuitos ganó Fuerza Patria?",
+  "hechos": [
+   "00201",
+   "00210",
+   "00211",
+   "00219"
+  ]
+ },
+ {
+  "id": "L03",
+  "area": "politica",
+  "tipo": "ranking",
+  "pregunta": "¿En qué circuitos de Río Grande salió segundo Defendamos Tierra del Fuego?",
+  "hechos": [
+   "00214"
+  ]
+ },
+ {
+  "id": "L04",
+  "area": "politica",
+  "tipo": "territorial",
+  "pregunta": "¿Cuál fue la participación electoral en Tolhuin?",
+  "hechos": [
+   "70,49|70,5"
+  ]
+ },
+ {
+  "id": "L05",
+  "area": "politica",
+  "tipo": "historica",
+  "pregunta": "¿Quién ganó la intendencia de Río Grande en 2019?",
+  "hechos": [
+   "Pérez|Perez"
+  ]
+ },
+ {
+  "id": "L06",
+  "area": "politica",
+  "tipo": "comparativa",
+  "pregunta": "¿Cómo le fue a La Libertad Avanza en Ushuaia comparado con Río Grande?",
+  "hechos": [
+   "46,68|46,7",
+   "33,8"
+  ]
+ },
+ {
+  "id": "L07",
+  "area": "politica",
+  "tipo": "simple",
+  "pregunta": "¿Cuántos votos sacó La Libertad Avanza para senadores?",
+  "hechos": [
+   "40.118"
+  ]
+ },
+ {
+  "id": "O01",
+  "area": "opinion",
+  "tipo": "simple",
+  "pregunta": "¿Qué imagen tiene Melella en las encuestas?",
+  "hechos": [
+   "Melella"
+  ]
+ },
+ {
+  "id": "O02",
+  "area": "opinion",
+  "tipo": "amplia",
+  "pregunta": "¿Qué es lo que más preocupa a la gente en Tierra del Fuego?",
+  "hechos": [
+   "preocupa|problema"
+  ]
+ },
+ {
+  "id": "G01",
+  "area": "gestion",
+  "tipo": "amplia",
+  "pregunta": "¿Qué medidas tomó el gobierno nacional sobre la Ley 19.640?",
+  "hechos": [
+   "19.640"
+  ]
+ },
+ {
+  "id": "G02",
+  "area": "gestion",
+  "tipo": "simple",
+  "pregunta": "¿Qué hizo el gobierno nacional con el RIGI?",
+  "hechos": [
+   "RIGI"
+  ]
+ },
+ {
+  "id": "R01",
+  "area": "normativa",
+  "tipo": "especifica",
+  "pregunta": "¿Qué leyes hay sobre Tolhuin?",
+  "hechos": [
+   "892"
+  ]
+ },
+ {
+  "id": "R02",
+  "area": "agenda",
+  "tipo": "simple",
+  "pregunta": "¿Qué fechas importantes hay en octubre en Tierra del Fuego?",
+  "hechos": [
+   "octubre"
+  ]
+ },
+ {
+  "id": "A01",
+  "area": "amplia",
+  "tipo": "amplia",
+  "pregunta": "¿Cuáles son los principales problemas de Tierra del Fuego?",
+  "hechos": [
+   "empleo|desocup"
+  ]
+ },
+ {
+  "id": "A02",
+  "area": "amplia",
+  "tipo": "territorial",
+  "pregunta": "Dame un panorama de Tolhuin",
+  "hechos": [
+   "6.039"
+  ]
+ },
+ {
+  "id": "A03",
+  "area": "amplia",
+  "tipo": "territorial",
+  "pregunta": "Voy a hacer una recorrida por Río Grande, ¿qué datos tengo que saber?",
+  "hechos": [
+   "99.241|15,7"
+  ]
+ }
+]
