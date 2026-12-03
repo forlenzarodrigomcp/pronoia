@@ -9,7 +9,7 @@ Rama claude/pensive-lamport-abx2uk desde main en b47073b (commit bb4294c), actua
 - **Causa 2 (PR #92):** sobre 533aa2b, antes de la #92, los scripts corregidos aprobaban, pero sobre main seguían fallando en el Creador. Desde la #92 el tema decide el panorama: un pedido que solo nombra un barrio («recorrida por Valle de Andorra») no ofrece antecedentes. La lista usa `.context-row` y `title`. Ahora los scripts verifican que un barrio solo no ofrezca antecedentes. En un pedido temático (vivienda y servicios básicos en Valle de Andorra), la síntesis queda marcada y la ficha del barrio se ofrece sin marcar, con la advertencia metodológica. La ficha entra solo si el usuario la elige.
 - **QA local sobre b47073b:** los tres scripts aprueban en escritorio (1440) y móvil (390) contra la página compilada por `scripts/prerender.mjs`. Suite `node --test tests/*.test.mjs`: 140/140.
 - **QA local sobre main c8cc1db (con la PR #96):** los tres scripts vuelven a aprobar en escritorio y móvil. Suite: 141/141.
-- **Integración:** PR y fusión registradas en la sección siguiente de este archivo. La fusión puede disparar la compilación automática de Cloudflare, porque cambian scripts; no se lanzó ninguna compilación a mano.
+- **Integración:** [PR #98](https://github.com/forlenzarodrigomcp/pronoia/pull/98), fusionada en main por autorización del propietario. La fusión puede disparar la compilación automática de Cloudflare, porque cambian scripts; no se lanzó ninguna compilación a mano.
 
 ## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026
 
