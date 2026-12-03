@@ -836,3 +836,7 @@ Base 7f72185. Etapa 1: biblioteca de series, coincidencia normativa y alcance de
 Etapa 2. Se agregaron equivalencias de búsqueda para series de empleo, remuneración, cruceros, precios y finanzas. Cada observación conserva período y unidad junto a los límites y fuente de su cuadro. Primer avance remoto en 577c753.
 
 Etapa 3. La selección de radio en el mapa incorpora los indicadores disponibles y mantiene la comparación del indicador activo con su referencia. Se documenta el límite censal en las fichas de circuito.
+
+## Evaluación funcional · 03/12/2026
+
+Etapa 4. Rama mejora/inteligencia-documental-territorial en la [PR #100](https://github.com/forlenzarodrigomcp/pronoia/pull/100). Implementación verificada en GitHub hasta 63c7959. Suite completa 141/141. Comparadas 20 consultas originales y 20 nuevas contra main 7f72185. Pasaron las comprobaciones de recuperación, los siete recorridos territoriales en escritorio y móvil y las tres QA de navegador. El [informe y la comparación de fuentes](docs/evaluacion/inteligencia-territorial-20261203/informe-recuperacion.md) describen los resultados y las limitaciones. Pendientes la evaluación de respuestas de IA, la selección múltiple y las correspondencias geográficas sin documentar. PR en borrador para revisión, sin fusión ni despliegue.

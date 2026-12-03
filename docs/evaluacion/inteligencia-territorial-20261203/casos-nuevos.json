@@ -1,0 +1,82 @@
+[
+  {
+    "id": "N1",
+    "input": "¿Qué muestran los cruceros y la ocupación hotelera en Ushuaia?"
+  },
+  {
+    "id": "N2",
+    "input": "¿Cómo evolucionaron deuda pública e ingresos propios?"
+  },
+  {
+    "id": "N3",
+    "input": "¿Qué muestran el empleo público y la matrícula primaria?"
+  },
+  {
+    "id": "N4",
+    "input": "¿Cómo se comparan salario privado e inflación patagónica?"
+  },
+  {
+    "id": "N5",
+    "input": "¿Cómo cambiaron las exportaciones y el empleo industrial?"
+  },
+  {
+    "id": "N6",
+    "input": "¿Qué muestran la coparticipación municipal y las MiPyMEs de Tolhuin?"
+  },
+  {
+    "id": "N7",
+    "input": "¿Cuál es la serie de petróleo frente al empleo minero?"
+  },
+  {
+    "id": "N8",
+    "input": "¿Qué datos hay de gas y energía facturada en Río Grande?"
+  },
+  {
+    "id": "N9",
+    "input": "¿Cómo se relacionan nacidos vivos y mortalidad infantil?"
+  },
+  {
+    "id": "N10",
+    "input": "¿Qué antecedentes hay sobre repitencia y resultados de Aprender?"
+  },
+  {
+    "id": "N11",
+    "input": "¿Cuál fue el gasto tributario de la Ley 19.640 frente a la deuda provincial?"
+  },
+  {
+    "id": "N12",
+    "input": "¿Qué datos hay de inversión en escuelas y matrícula?"
+  },
+  {
+    "id": "N13",
+    "input": "¿Cómo cambió la remuneración en minería frente a los puestos por sector?"
+  },
+  {
+    "id": "N14",
+    "input": "¿Qué indican los permisos de edificación y las viviendas censadas?"
+  },
+  {
+    "id": "N15",
+    "input": "¿Hay datos de alquiler y empleo en el barrio Valle de Andorra?"
+  },
+  {
+    "id": "N16",
+    "input": "¿Se conocen las necesidades básicas del circuito 00201 y sus votos?"
+  },
+  {
+    "id": "N17",
+    "input": "¿Qué cobertura de salud y hacinamiento registra el radio 940080512?"
+  },
+  {
+    "id": "N18",
+    "input": "¿Qué muestran los ingresos de origen nacional y la coparticipación a Ushuaia?"
+  },
+  {
+    "id": "N19",
+    "input": "¿Cómo se compara la producción textil de 2023 y 2024 con el empleo industrial?"
+  },
+  {
+    "id": "N20",
+    "input": "¿Qué antecedentes legislativos hay sobre educación y qué resultados de primaria se midieron?"
+  }
+]
