@@ -1,5 +1,14 @@
 # PRONOIA — estado operativo
 
+## Publicación de la prioridad 2 del Asistente · 03/12/2026
+
+- PR #100 autorizada y fusionada en main como `8e940ab6d275405936056e58c5270e8cc0ec20f4`; rama `mejora/inteligencia-documental-territorial`, cabeza `5f3f2f0`.
+- Cloudflare: compilación automática `cd2334e8-1e07-45e8-aa7f-26989b0dd3e7` exitosa, asociada al commit de fusión. Versión `712b7daf-789b-45d5-bf03-7e1d332e7f5a` activa al 100 % desde las 02:31:25 ART, despliegue `06a5a70e-8a69-4c72-bd29-3374feaedde4`. Verificado directamente en GitHub y Cloudflare.
+- QA previa reportada por Codex: 141/141 pruebas, tres QA de navegador y siete recorridos territoriales en escritorio y móvil, 40 consultas comparadas. Compilación de producción exitosa; no se inspeccionó su log detallado ni se repitió QA autenticada o comprobación HTTP sin credenciales en esta publicación.
+- Alcance: 183 series de 35 cuadros disponibles en biblioteca, mejor pertinencia temática y jurisdiccional, perfil censal compacto de 38 indicadores. Informe: [recuperación documental](docs/evaluacion/inteligencia-territorial-20261203/informe-recuperacion.md).
+- Pendientes para una etapa futura: evaluar respuestas finales de IA externa, selección territorial múltiple y correspondencias cartográficas documentadas. Prioridades 1 y 2 publicadas; no iniciar otra etapa sin decisión del propietario.
+- Registro exclusivamente documental; STATUS.md está excluido del disparador de compilación de Cloudflare. No se inició otro despliegue.
+
 ## QA de navegador con modalidad explícita · 03/12/2026
 
 Rama claude/pensive-lamport-abx2uk desde main en b47073b (commit bb4294c), actualizada con main en c8cc1db, que ya incluye la PR #96 (fusión 10eaba8), y después con main en 95d24c2 (PR #97, solo STATUS.md). Solo cambian scripts de QA; la aplicación, las consignas y el diseño no cambian. El propietario autorizó abrir la PR y fusionarla si las pruebas aprobaban. No hubo despliegue manual.
@@ -839,7 +848,7 @@ Etapa 3. La selección de radio en el mapa incorpora los indicadores disponibles
 
 ## Evaluación funcional · 03/12/2026
 
-Etapa 4. Rama mejora/inteligencia-documental-territorial en la [PR #100](https://github.com/forlenzarodrigomcp/pronoia/pull/100). Implementación verificada en GitHub hasta 63c7959. Suite completa 141/141. Comparadas 20 consultas originales y 20 nuevas contra main 7f72185. Pasaron las comprobaciones de recuperación, los siete recorridos territoriales en escritorio y móvil y las tres QA de navegador. El [informe y la comparación de fuentes](docs/evaluacion/inteligencia-territorial-20261203/informe-recuperacion.md) describen los resultados y las limitaciones. Pendientes la evaluación de respuestas de IA, la selección múltiple y las correspondencias geográficas sin documentar. PR en borrador para revisión, sin fusión ni despliegue.
+Etapa 4. Rama mejora/inteligencia-documental-territorial en la [PR #100](https://github.com/forlenzarodrigomcp/pronoia/pull/100). Implementación verificada en GitHub hasta 63c7959. Suite completa 141/141. Comparadas 20 consultas originales y 20 nuevas contra main 7f72185. Pasaron las comprobaciones de recuperación, los siete recorridos territoriales en escritorio y móvil y las tres QA de navegador. El [informe y la comparación de fuentes](docs/evaluacion/inteligencia-territorial-20261203/informe-recuperacion.md) describen los resultados y las limitaciones. Pendientes la evaluación de respuestas de IA, la selección múltiple y las correspondencias geográficas sin documentar. PR posteriormente fusionada y publicada; ver registro de publicación al inicio.
 
 ## Revisión de la rama de la PR #100 · 03/12/2026
 
