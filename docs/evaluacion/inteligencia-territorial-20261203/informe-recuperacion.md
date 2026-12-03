@@ -29,3 +29,13 @@ El mapa envía para el radio 940080512 los 38 indicadores del perfil y la compar
 - Quedan pendientes la selección territorial múltiple y la cartografía original que permitiría evaluar una eventual correspondencia circuito–radio. Las geometrías simplificadas de pantalla no sustentan ese cruce.
 - La evaluación mide la documentación que PRONOIA prepara y ofrece. La calidad de la respuesta redactada por una IA externa sigue sin evaluarse.
 - Suite completa: 141/141 pruebas Node. El navegador completó las 40 consultas en cada revisión sin errores de página. Pasaron las comprobaciones de comparar-series.mjs. En escritorio y móvil se completaron siete recorridos territoriales por dispositivo y las QA de biblioteca, barrios y modalidad editorial.
+
+## Revisión de la PR #100
+
+GitHub informó mergeable=true y draft=true. La base efectiva era 7f72185, ya incluida en la rama. La actualización de referencias no exigió un commit de integración.
+
+En las 40 consultas, la mediana del paquete preparado fue de 3.597 caracteres y el máximo de 5.926 (T01). En main eran 3.616,5 y 5.461, respectivamente. La longitud se midió en el campo que se entrega al usuario antes de copiar la consulta. Solo T01 y N11 seleccionaron automáticamente una ficha de series, en ambos casos el gasto tributario solicitado. Las demás series pertinentes se ofrecieron como detalle opcional.
+
+La revisión separó el nombre de la medida de los calificadores del cuadro. T09 dejó de ofrecer viviendas y hechos vitales al consultar NBI y cobertura de salud; T12 dejó de ofrecer las cuentas provinciales para explicar las finanzas de OSEF. Cuatro controles adicionales (año de sanción de la Ley 19.640, votación por circuitos, inversión escolar y normas de OSEF) no ofrecieron series estadísticas.
+
+En el traspaso explícito del radio, el texto de cobertura común se conserva en el indicador activo. Los demás indicadores se presentan en una línea por medida con su valor, unidad y componentes. La longitud bajó de 18.856 a 9.146 caracteres. En ambos tamaños de pantalla se cotejaron contra el paquete anterior los 38 nombres y valores, además de la presencia de la comparación territorial.

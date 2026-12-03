@@ -840,3 +840,7 @@ Etapa 3. La selección de radio en el mapa incorpora los indicadores disponibles
 ## Evaluación funcional · 03/12/2026
 
 Etapa 4. Rama mejora/inteligencia-documental-territorial en la [PR #100](https://github.com/forlenzarodrigomcp/pronoia/pull/100). Implementación verificada en GitHub hasta 63c7959. Suite completa 141/141. Comparadas 20 consultas originales y 20 nuevas contra main 7f72185. Pasaron las comprobaciones de recuperación, los siete recorridos territoriales en escritorio y móvil y las tres QA de navegador. El [informe y la comparación de fuentes](docs/evaluacion/inteligencia-territorial-20261203/informe-recuperacion.md) describen los resultados y las limitaciones. Pendientes la evaluación de respuestas de IA, la selección múltiple y las correspondencias geográficas sin documentar. PR en borrador para revisión, sin fusión ni despliegue.
+
+## Revisión de la rama de la PR #100 · 03/12/2026
+
+GitHub confirmó una rama compatible con main 7f72185. Se ajustaron la pertinencia de series y el volumen del perfil explícito del radio. Suite 141/141. Los resultados de las 40 consultas y los controles adicionales están en el informe de recuperación.

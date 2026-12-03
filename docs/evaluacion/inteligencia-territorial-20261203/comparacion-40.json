@@ -146,27 +146,27 @@
         "seleccionada": true
       },
       {
-        "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Remuneración media privada por actividad en Tierra del Fuego · Servicios sociales y de salud · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Puestos privados registrados · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Remuneración media privada por actividad en Tierra del Fuego · Construccion · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Remuneración media privada por actividad en Tierra del Fuego · Industria manufacturera · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Remuneración media privada por actividad en Tierra del Fuego · Electricidad, gas y agua · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -242,15 +242,19 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
         "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
@@ -259,10 +263,6 @@
       },
       {
         "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
-        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -394,11 +394,11 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Habitantes de referencia · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -518,11 +518,11 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Estructura del valor agregado a precios corrientes · Tierra del Fuego · 2025 (preliminar) · Industria manufacturera · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
@@ -530,11 +530,15 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Personal en establecimientos industriales por rama (mensual) · Tierra del Fuego · Confeccionistas · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Gestión Nacional · Empleo y desocupación: referencias de la EPH desde 2023 · detalle disponible: marcalo para sumarlo",
+        "label": "Territorio y economía · Territorio y economía · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -698,14 +702,6 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Hechos vitales · Tierra del Fuego · Población de referencia · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
-        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: departamento · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Demografía · Censo 2022 · Hogares con NBI · Tierra del Fuego · conjunto de radios disponibles · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
@@ -714,11 +710,15 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: rancho · detalle disponible: marcalo para sumarlo",
+        "label": "Gestión Nacional · Cobertura de medicamentos y subsidio social de PAMI · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Ocupadas: casilla · detalle disponible: marcalo para sumarlo",
+        "label": "Territorio y economía · Población: distinguir versiones censales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Elección de beca en residencias nacionales de salud · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -870,10 +870,6 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Hechos vitales · Tierra del Fuego · Población de referencia · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Indicadores · Series estadísticas · Matrícula del nivel primario común por departamento · Total provincial · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
@@ -891,6 +887,10 @@
       },
       {
         "label": "Gestión Nacional · Matrícula nominalizada en el SInIDE · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Territorio y economía · Población: distinguir versiones censales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -926,15 +926,19 @@
         "seleccionada": true
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "label": "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · enero–junio de 2026 · Prestaciones de la seguridad social · detalle disponible: marcalo para sumarlo",
+        "label": "Biblioteca Normativa · Ley provincial 1071 — Obra Social provincial · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Cuenta ahorro-inversión-financiamiento · Administración Pública No Financiera · Tierra del Fuego · anual · Prestaciones de la seguridad social · detalle disponible: marcalo para sumarlo",
+        "label": "Salud · OSEF, otras obras sociales y PAMI · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · ¿Cuántas personas tienen cobertura por fuera de OSEF? · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -1014,10 +1018,6 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
@@ -1031,6 +1031,10 @@
       },
       {
         "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Totales · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Mercado laboral del aglomerado Ushuaia–Río Grande, segundo trimestre 2026 · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -1134,11 +1138,23 @@
         "seleccionada": true
       },
       {
-        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas particulares · detalle disponible: marcalo para sumarlo",
+        "label": "Educación · Asistencia educativa — Río Grande · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Viviendas · Censo 2022 · Tierra del Fuego · Viviendas totales · detalle disponible: marcalo para sumarlo",
+        "label": "Territorio y economía · Población territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Puerto de Ushuaia: intervención administrativa nacional · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Salud · Cobertura sanitaria territorial — Río Grande · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Trabajo · Mercado laboral censal — Río Grande · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -1326,11 +1342,11 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Puestos de trabajo · Sector privado · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Puestos privados registrados · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
@@ -1560,10 +1576,6 @@
       {
         "label": "Indicadores · Series estadísticas · Ocupación hotelera · Ushuaia · agosto de 2026 · Viajeros hospedados · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
-      },
-      {
-        "label": "Indicadores · Series estadísticas · Crucerismo por temporada · Puerto de Ushuaia · Recaladas · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
       }
     ]
   },
@@ -1734,11 +1746,15 @@
         "seleccionada": true
       },
       {
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
         "label": "Indicadores · Series estadísticas · Remuneración promedio registrada · Tierra del Fuego · Sector privado · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Sector privado · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo asalariado y salario bruto promedio en Tierra del Fuego · Salario Bruto Promedio · Totales · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
@@ -1746,15 +1762,11 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Índice de precios al consumidor · Región Patagonia · octubre de 2026 · Variación interanual · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
-        "label": "Indicadores · Series estadísticas · Índice de precios al consumidor · Región Patagonia · octubre de 2026 · Variación acumulada en 2026 · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Gestión Nacional · Inflación nacional a octubre de 2026 · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Indicadores · Series estadísticas · Remuneración media privada por actividad en Tierra del Fuego · Construccion · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]
@@ -1946,11 +1958,11 @@
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Planta ocupada · Administración Pública No Financiera · Tierra del Fuego · Planta ocupada · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Pesquera · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Electrónica · detalle disponible: marcalo para sumarlo",
+        "label": "Indicadores · Series estadísticas · Empleo industrial por rama · variación interanual · octubre de 2026 · Plástica · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
@@ -2742,19 +2754,19 @@
         "seleccionada": true
       },
       {
-        "label": "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Participación · detalle disponible: marcalo para sumarlo",
-        "seleccionada": false
-      },
-      {
         "label": "Gestión Nacional · Distribución de libros en escuelas primarias · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Lengua · detalle disponible: marcalo para sumarlo",
+        "label": "Gestión Nacional · Diseño federal del programa de educación agrotécnica · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       },
       {
-        "label": "Indicadores · Series estadísticas · Aprender · 6.º grado de primaria · Tierra del Fuego · Matemática · detalle disponible: marcalo para sumarlo",
+        "label": "Gestión Nacional · Primer encuentro nacional de educación técnica de gestión privada · detalle disponible: marcalo para sumarlo",
+        "seleccionada": false
+      },
+      {
+        "label": "Gestión Nacional · Consejos sectoriales de educación técnica · detalle disponible: marcalo para sumarlo",
         "seleccionada": false
       }
     ]

@@ -28,4 +28,11 @@ assert.doesNotMatch(labels('N12'), /Conocimiento de base · Economía/);
 assert.doesNotMatch(labels('T20'), /Banco legislativo federal.*(?:Chaco|Chubut)/);
 assert.doesNotMatch(labels('N16'), /Series estadísticas/);
 assert.doesNotMatch(labels('N20'), /Cuenta ahorro-inversión/);
+assert.doesNotMatch(labels('T09'), /Hechos vitales|Series estadísticas · Viviendas/);
+assert.doesNotMatch(labels('T12'), /Series estadísticas/);
+assert.doesNotMatch(labels('T13'), /Planta ocupada/);
+for (const row of after) {
+  const selected = row.rows.filter(r => r.checked && r.label.includes('Series estadísticas'));
+  if (selected.length) assert.ok(['T01', 'N11'].includes(row.id), row.id);
+}
 writeFileSync(outputPath, JSON.stringify(results, null, 2) + '\n');

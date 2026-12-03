@@ -75,10 +75,11 @@ if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
  });
  registerAssistantSource('series-estadisticas',{search(query,limit=8){
   const n=normal(query);
-  if(/\b(?:barrio|circuito|radio censal)\b/.test(n))return [];
+  if(/\b(?:barrios?|circuitos?|radios? censal(?:es)?)\b/.test(n))return [];
   const law=legalKeys(query);
+  if(law.length&&!/\b(?:fiscal\w*|tribut\w*|recaud\w*|finanza\w*|impuest\w*|presupuest\w*)\b/.test(n))return [];
   if(law.length)return cards.filter(item=>exactLaw(law,{...item,sourceId:'series-estadisticas'})).slice(0,limit);
-  const ignored=new Set('en el la al lo le se su sus un es no de y e o tierra fuego fueguino fueguina rio grande ushuaia tolhuin provincial nacional publica publico inversion regimen ley sector'.split(' '));
+  const ignored=new Set('en el la al lo le se su sus un es no de y e o tierra fuego fueguino fueguina rio grande ushuaia tolhuin provincial nacional publica publico social inversion regimen ley sector'.split(' '));
   const wanted=new Set(lexemes(query).filter(t=>!ignored.has(t)&&!/^\d+$/.test(t)));
   const cities=['Río Grande','Tolhuin','Ushuaia'];
   const requested=cities.filter(city=>n.includes(normal(city)));
@@ -86,15 +87,17 @@ if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
   for(const item of cards){
    if(requested.length&&cities.includes(item.seriesLabel)&&!requested.includes(item.seriesLabel))continue;
    const [group,label,...aliases]=item.documentTopics;
+   const measure=group.split(' · ')[0];
    const hits=text=>new Set(lexemes(text).filter(t=>wanted.has(t))).size;
-   const phrase=aliases.some(alias=>n.includes(normal(alias)));
+   const phrase=aliases.some(alias=>(' '+tokens(n).join(' ')+' ').includes(' '+normal(alias)+' '));
    // Un sector o régimen como desagregación no identifica por sí solo la medida pedida.
-   const breakdown=/^(?:Puestos asalariados registrados por actividad|Remuneración media privada por actividad|Valor agregado bruto por sector|Gasto tributario nacional)/.test(group);
-   if(breakdown&&!hits(group)&&!hits(aliases.join(' ')))continue;
+   const breakdown=/^(?:Puestos asalariados registrados por actividad|Remuneración media privada por actividad|Valor agregado bruto por sector|Estructura del valor agregado|Hechos vitales|Gasto tributario nacional)/.test(group);
+   const vitalMeasure=group.startsWith('Hechos vitales')&&!/de referencia/i.test(label)&&hits(label);
+   if(breakdown&&!hits(measure)&&!phrase&&!vitalMeasure)continue;
    if(group.startsWith('Cuenta ahorro-inversión-financiamiento')&&!/\b(presupuest\w*|gast\w*|personal|financ\w*|fiscal\w*|ingres\w*|erogac\w*|superavit|deficit|ahorro)\b/.test(n))continue;
    const lead=lexemes(label)[0];
    const primary=normal(group).startsWith(normal(label))||normal(label)==='total provincial';
-   const score=hits(group)+3*hits(label)+hits(aliases.join(' '))+(phrase?8:0)+(wanted.has(lead)?4:0);
+   const score=hits(measure)+3*hits(label)+(phrase?8:0)+(wanted.has(lead)?4:0);
    if(score)result.push({...item,seriesScore:score+(primary?4:0),seriesGroup:group});
   }
   result.sort((a,b)=>b.seriesScore-a.seriesScore);
