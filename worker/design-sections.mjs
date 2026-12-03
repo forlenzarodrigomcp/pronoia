@@ -346,4 +346,24 @@ html{scroll-padding-top:72px}
 .page .ds-roadmap ol::before{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto}
 .page .ds-roadmap li::before{top:6px;left:-22px}
 }
+
+/* ═══ 15. Plan 2027: portada de documento de discusión y recorrido común ═══ */
+.page:not(.ds-plan-cover)>.ds-plan-nav{display:none}
+@media (min-width:1240px){.page.active.ds-plan-cover:has(>.subnav)>.ds-plan-nav{grid-row:4}.page.active.ds-plan-cover:has(>.subnav):not([data-area-view])>.subnav{grid-row:5/span 400}}
+.page.active.ds-plan-cover{background:var(--ds-white);box-shadow:var(--ds-shadow);overflow:hidden}
+.page.active.ds-plan-cover::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--ds-cover,300px);z-index:0;pointer-events:none;
+ background:repeating-radial-gradient(circle at 96% -30%,transparent 0 33px,#f3c58a14 33px 34px),radial-gradient(70% 160% at 100% 0,#7a3f0c 0,transparent 62%),linear-gradient(160deg,#1d1610 0,#14111a 70%);border-bottom:3px solid var(--ds-ember)}
+.page.active.ds-plan-cover>*{position:relative;z-index:1}
+.page.active.ds-plan-cover>.eyebrow{color:#efb26a}
+.page.active.ds-plan-cover>.eyebrow::before{background:#efb26a}
+.page.active.ds-plan-cover>h1{color:#fff;font-size:clamp(38px,4.4vw,62px)}
+.page.active.ds-plan-cover>.lead{color:#e3d8cb;max-width:60ch}
+.page.active.ds-plan-cover>.ds-plan-nav{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none;margin:4px 0 calc(clamp(26px,3vw,40px) + 3px);padding:4px;max-width:100%;width:max-content;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:999px;grid-column:1/-1}
+.page.active.ds-plan-cover>.ds-plan-nav a{flex:none;padding:7px 14px;border-radius:999px;color:#e3d8cb;font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.page.active.ds-plan-cover>.ds-plan-nav a:hover{background:#ffffff14;color:#fff}
+.page.active.ds-plan-cover>.ds-plan-nav a[aria-current=page]{background:#efb26a;color:#1d1610;font-weight:600}
+.page.active.ds-plan-cover>.ds-plan-nav+*{margin-top:0}
+.page.active.ds-plan-cover>.exec-summary{background:linear-gradient(180deg,var(--ds-ember-wash),var(--ds-sheet) 85%)}
+.page.active.ds-plan-cover h3.dossier-heading{border-top-color:color-mix(in srgb,var(--ds-ember) 35%,var(--ds-rule))}
+@media (max-width:760px){.page.active.ds-plan-cover>.ds-plan-nav{width:auto;max-width:none;margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0;border-left:0;border-right:0;padding:4px var(--ds-gutter)}}
 `;

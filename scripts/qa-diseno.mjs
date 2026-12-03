@@ -104,6 +104,11 @@ try {
     const stops = await page.locator('#puerta .ds-roadmap a[data-ds-goto]').evaluateAll(as => as.map(a => !!document.getElementById(a.dataset.dsGoto)));
     assert.ok(stops.length >= 4 && stops.every(Boolean), 'hoja de ruta enlazada');
 
+    // Plan 2027: portada propia y recorrido común con la página actual marcada.
+    assert.ok(await page.locator('#puerta.ds-plan-cover').count(), 'portada del Plan 2027');
+    assert.equal(await page.locator('#puerta>.ds-plan-nav a[aria-current=page]').getAttribute('href'), '#puerta');
+    assert.equal(await page.locator('#puerta>.ds-plan-nav a').count(), 8);
+
     // Sin desborde horizontal en las páginas principales.
     for (const id of PAGES_TO_CHECK) {
       await page.evaluate(i => { location.hash = i; }, id);

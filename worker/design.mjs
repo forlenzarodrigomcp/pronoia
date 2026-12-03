@@ -386,7 +386,7 @@ for(const id of ['educación','salud','trabajo','estado','elecciones']){
  (grid||moved[moved.length-1]).after(box);for(const n of moved)box.append(n);
 }
 // Documentos de Conocer: la síntesis abre la página, antes del panel por ámbito.
-for(const id of ['territorio','historia','indicadores','puerta']){
+for(const id of ['territorio','historia','indicadores','puerta','actores']){
  const page=document.getElementById(id),lead=page&&page.querySelector(':scope>.lead'),sum=page&&page.querySelector(':scope>.exec-summary');
  if(!lead||!sum)continue;const limit=page.querySelector(':scope>.territorial-limit');lead.after(sum);if(limit)lead.after(limit);
 }
@@ -420,6 +420,18 @@ for(const art of document.querySelectorAll('#marco>.grid>article')){
   for(const [label,target] of items){const a=document.createElement('a');a.href='#puerta';a.dataset.dsGoto=target;a.textContent=label;li.append(a);}row.append(li);}
  nav.append(row);sum.after(nav);})();
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-ds-goto]');if(!a)return;const t=document.getElementById(a.dataset.dsGoto);if(!t)return;e.preventDefault();reveal(t);t.scrollIntoView({behavior:'smooth',block:'start'});});
+// Plan 2027: portada propia y recorrido común por todas sus páginas.
+const PLAN=[['marco','Síntesis'],['educación/politicas','Educación'],['salud/politicas','Salud'],['trabajo/politicas','Trabajo'],['estado/politicas','Rol del Estado'],['puerta','Puerta Austral'],['encuestas','Opinión pública'],['actores','Imagen de dirigentes']];
+const PLAN_PAGES=['marco','puerta','encuestas','actores','educación','salud','trabajo','estado'];
+for(const id of PLAN_PAGES){const page=document.getElementById(id),lead=page&&page.querySelector(':scope>.lead');if(!lead||page.querySelector(':scope>.ds-plan-nav'))continue;
+ const nav=document.createElement('nav');nav.className='ds-plan-nav';nav.setAttribute('aria-label','Recorrido del Plan 2027');
+ for(const [href,label] of PLAN){const a=document.createElement('a');a.href='#'+href;a.textContent=label;nav.append(a);}lead.after(nav);}
+function cover(){const {id,view}=routeId();const page=document.getElementById(id);if(!page)return;
+ const plan=page.classList.contains('zone-plan')||view==='politicas';page.classList.toggle('ds-plan-cover',plan);if(!plan)return;
+ const nav=page.querySelector(':scope>.ds-plan-nav');for(const a of nav?nav.children:[]){if(a.getAttribute('href')==='#'+(view?id+'/'+view:id)){a.setAttribute('aria-current','page');nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;}else a.removeAttribute('aria-current');}
+ const end=nav||page.querySelector(':scope>.lead');if(end)page.style.setProperty('--ds-cover',Math.ceil(end.offsetTop+end.offsetHeight+(nav?0:28))+'px');}
+addEventListener('hashchange',()=>requestAnimationFrame(cover));addEventListener('resize',()=>requestAnimationFrame(cover));cover();
+if(document.fonts)document.fonts.ready.then(cover);
 // Un enlace o un hash que apunta a algo plegado abre el detalle.
 function reveal(t){const d=t&&t.closest&&t.closest('details.ds-detail');if(d&&!d.open)d.open=true;}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-target]');if(a)reveal(document.getElementById(a.dataset.target));},true);
