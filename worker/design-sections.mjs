@@ -26,8 +26,10 @@ export const sectionsCss = String.raw`
 /* Síntesis temática: bloque de lectura con su contexto como nota al margen. */
 .page .reading-heading.dossier-heading,.page .reading-main,.page .reading-context{border-right:0;border-radius:0;box-shadow:none}
 .page .reading-heading.dossier-heading{border:0;border-top:1px solid var(--ds-rule);padding:22px 0 4px;background:transparent}
-.page .reading-main{border-left:0;background:transparent;padding:6px 0 14px;font-size:16.5px;color:var(--ds-ink)}
-.page .reading-context{border:0;border-left:2px solid var(--zone);background:var(--zone-wash);border-radius:0 var(--ds-r-sm) var(--ds-r-sm) 0;padding:14px 18px;font-size:14.5px}
+.page .reading-main{margin:6px 0 0;padding:18px 22px;background:var(--ds-white);border:1px solid var(--ds-rule-2);border-left:3px solid var(--zone);border-radius:0 var(--ds-r) var(--ds-r) 0;font-size:clamp(17px,1.4vw,18.5px);line-height:1.6;color:var(--ds-ink);box-shadow:0 1px 2px #1b16210a}
+.page .reading-context{margin:8px 0 0;padding:0 0 0 25px;border:0;background:transparent;border-radius:0;font-size:13px!important;line-height:1.55;color:var(--ds-ink-3)}
+.page .reading-context::before{content:"Nota · ";font-family:var(--ds-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page .reading-context :is(strong,b){color:var(--ds-ink-2);font-weight:600}
 
 /* ═══ 3. Muro de datos: cifras contiguas separadas por filetes, no tarjetas sueltas ═══ */
 .page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid){display:flex;flex-wrap:wrap;gap:0;background:var(--ds-white);border:1px solid var(--ds-rule-2);border-radius:var(--ds-r);overflow:hidden;box-shadow:none;margin:16px 0 22px}
