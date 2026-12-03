@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {editorialPronoia} from '../worker/documental/editorial.mjs';
 import {manualSections} from '../worker/manual.mjs';
-import {chromium,devices,app,username,password,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,devices,app,username,password,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
 let browser;
 try {
   // Acceso restringido por decisión del propietario (01/12/2026): sin credenciales, ninguna ruta entrega contenido.
@@ -58,7 +58,7 @@ try {
       ),'Desborde horizontal en '+label+' · '+id);
       const readPacket = () => page.locator('#packet').inputValue();
       const searchResearch = async query => {
-        await page.locator('#research-question').fill(query);
+        await editResearchQuestion(page); await page.locator('#research-question').fill(query);
         await page.locator('#research-find').click();
         return readPacket();
       };

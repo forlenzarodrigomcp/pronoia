@@ -1,7 +1,7 @@
 // QA de barrios y sectores en las tres herramientas (Asistente, Actividades y Creador), escritorio y móvil.
 // Chromium real contra el Worker completo en loopback; sin conexiones externas ni despliegues.
 import assert from 'node:assert/strict';
-import {chromium,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
 const metodo='Método: la superficie solo clasifica la relación entre el barrio y los radios; no se distribuyen habitantes ni indicadores por superficie. Un radio censal no es un barrio. No se vinculan datos censales con resultados electorales.';
 const browser=await chromium.launch({headless:true});
 try{
@@ -15,7 +15,7 @@ try{
   await chooseWritingMode(page,'standard');
   // Asistente: consulta sociodemográfica de un sector, sin antecedentes electorales.
   await go('cuaderno');
-  const ask=async q=>{if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();await page.locator('#research-question').fill(q);await page.locator('#research-find').click();return page.evaluate(()=>researchMatches.map(m=>({id:m.sourceId,page:m.page?.id||'',label:m.label,marcado:researchSelected.has(m),ref:m.referenceText||''})));};
+  const ask=async q=>{await editResearchQuestion(page); if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();await page.locator('#research-question').fill(q);await page.locator('#research-find').click();return page.evaluate(()=>researchMatches.map(m=>({id:m.sourceId,page:m.page?.id||'',label:m.label,marcado:researchSelected.has(m),ref:m.referenceText||''})));};
   let m=await ask('¿Qué datos hay de la Margen Sur de Río Grande?');
   assert.ok(m.some(x=>x.label==='Margen Sur · Río Grande · sin delimitación oficial'&&!x.marcado&&x.ref.includes(metodo)));
   assert.ok(!m.some(x=>['historia','elecciones','geografia-electoral','geolocalizacion'].includes(x.page)||/electoral|elecciones|escrutinio/i.test(x.label)),JSON.stringify(m.map(x=>x.label)));

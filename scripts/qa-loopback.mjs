@@ -55,4 +55,8 @@ async function chooseWritingMode(page, mode) {
   const values = await page.locator('select[data-writing-mode]').evaluateAll(nodes => nodes.map(n => n.value));
   if (values.length !== 3 || values.some(v => v !== mode)) throw Error('Modalidad no aplicada');
 }
-export { chromium, devices, bindings, app, username, password, server, base, contextOptions, chooseWritingMode };
+async function editResearchQuestion(page) {
+  const edit = page.getByRole("button", {name:"Editar pregunta", exact:true});
+  if (await edit.isVisible()) await edit.click();
+}
+export { editResearchQuestion, chromium, devices, bindings, app, username, password, server, base, contextOptions, chooseWritingMode };

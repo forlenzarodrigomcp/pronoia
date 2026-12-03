@@ -1,6 +1,10 @@
 # PRONOIA — estado operativo
 
-## Consulta y redacción · rama local
+## Editor único de Consulta
+
+El formulario muestra la pregunta al entrar y cambia al prompt editable al prepararlo. Editar pregunta recupera el pedido original. Verificado a 390 y 1105 px y suite 154/154.
+
+## Consulta y redacción · publicada en PR #105
 
 El pedido y el prompt editable comparten el panel de Consulta. Las fuentes se pueden revisar debajo. Experimental al iniciar incluso con una preferencia antigua; Estándar queda en Opciones de redacción durante la sesión. Suite 154/154 y verificación del panel a 390 y 1366 px. Sin publicar.
 

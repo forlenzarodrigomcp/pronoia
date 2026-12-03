@@ -211,6 +211,10 @@ figcaption,.page figcaption{font-size:12.5px;color:var(--ds-ink-3)}
 #act-output #act-sources>*{background:#ffffff0a!important;border:1px solid #ffffff1f!important;border-radius:var(--ds-r-sm);box-shadow:none!important;color:var(--ds-night-text)}
 #act-output #act-sources>* *{background-color:transparent!important}
 .page :is(.research-packet,#creator-output,#act-output) input[type=checkbox]{accent-color:var(--ds-signal)}
+#cuaderno .research-query:not(.is-reviewing)>.research-packet,
+#cuaderno .research-query.is-reviewing>:not(.research-packet){display:none}
+#cuaderno .research-query.is-reviewing{padding:0}
+#cuaderno .research-query>.research-packet{margin:0}
 .page #research-results .research-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ds-ink);padding-bottom:8px;margin-bottom:8px}
 .page #research-results .research-heading h2{margin:0}
 .page #research-sources>*{border-bottom:1px solid var(--ds-rule-2)}

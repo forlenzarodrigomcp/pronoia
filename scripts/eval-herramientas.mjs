@@ -3,7 +3,7 @@
 // Uso: node scripts/eval-herramientas.mjs casos.json salida.json
 // PRONOIA_EVAL_ROOT=<otra copia> permite generar las consultas de una versión anterior con los mismos casos.
 import {readFileSync,writeFileSync} from 'node:fs';
-import {chromium,server,base,contextOptions} from './qa-loopback.mjs';
+import {editResearchQuestion,chromium,server,base,contextOptions} from './qa-loopback.mjs';
 const [casesFile,outFile]=process.argv.slice(2);
 const cases=JSON.parse(readFileSync(casesFile,'utf8'));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
@@ -20,7 +20,7 @@ try{
   let packet='';
   if(c.tool==='asistente'){
    await go('cuaderno');
-   if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
+   await editResearchQuestion(page); if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
    await page.locator('#research-question').fill(c.input);
    await page.locator('#research-find').click();
    packet=await page.locator('#packet').inputValue();
