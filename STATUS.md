@@ -1,9 +1,30 @@
 # PRONOIA — estado operativo
 
-## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026
+## Publicación de la prioridad 1 del Asistente · 03/12/2026
+
+- **Autorización:** el propietario autorizó fusionar y desplegar la [PR #96](https://github.com/forlenzarodrigomcp/pronoia/pull/96).
+- **Integración:** fusionada en `main` como `c8cc1db` (commit de fusión).
+- **Compilación:** Cloudflare Builds `ef6e9e92-944e-454c-908a-d355afed2f2e`, disparada automáticamente por el commit.
+  - Terminó con éxito y aprobó 141/141 pruebas en las dos ejecuciones de la compilación.
+  - Generó una página de 6.146.334 caracteres.
+- **Producción:**
+  - versión `b5c25fd6-a2b0-4d4e-9ec1-cf6f51de8178`, activa al 100 % desde las 00:52:36 ART del 03/12/2026 (despliegue `b4a79483`), verificada en Cloudflare;
+  - versión anterior: `029d4407`, de la PR #95.
+- **Comprobación sin credenciales:** `/`, `/manual`, `/logo.png` y `/calles-base.json` responden 401, con `WWW-Authenticate`, CSP `default-src 'none'` y `noindex`.
+- **Sin QA autenticada de producción:** este entorno no tiene ni debe pedir la contraseña.
+- **Sin cambios de acceso, permisos ni costos.**
+- **Registro:** este apartado de STATUS.md se integra por una PR documental aparte, pendiente de fusión, porque no había autorización para escribir directamente en `main`.
+- **Pendientes:**
+  - prueba del propietario en la aplicación;
+  - la prioridad 2 queda en espera hasta que el propietario la autorice;
+  - actualizar las tres QA de navegador que fallan también en `main`;
+  - la rama remota sobrante `claude/asistente-prioridad-1` puede eliminarse.
+- **Próximo paso:** decisión del propietario sobre la prioridad 2.
+
+## Asistente · prioridad 1 del diagnóstico territorial · 03/12/2026 — desarrollo (publicada después: ver el apartado anterior)
 
 - **Autorización:** el propietario aprobó la prioridad 1. No se fusiona ni se despliega sin una nueva autorización.
-- **Rama:** `claude/tender-pasteur-qgoqd7`, desde `main` (`b47073b`). Incluye el commit del diagnóstico (`06e32d3`) y la implementación (`3f91894`). [PR #96 en borrador](https://github.com/forlenzarodrigomcp/pronoia/pull/96), sin fusionar ni desplegar.
+- **Rama:** `claude/tender-pasteur-qgoqd7`, desde `main` (`b47073b`). Incluye el commit del diagnóstico (`06e32d3`) y la implementación (`3f91894`). [PR #96](https://github.com/forlenzarodrigomcp/pronoia/pull/96), publicada después: ver el apartado anterior.
 - **Cambios** (`worker/documental/nucleo.mjs`, más una línea de `index.html`):
   - el contexto seleccionado se conserva al editar la pregunta;
   - con un contexto, entran también el núcleo de los temas de la pregunta y la localidad;
@@ -42,6 +63,8 @@
 - **Próximo paso:** Etapa 1 del plan (P1 en `nucleo.mjs`, con pruebas y QA). Requiere la aprobación del propietario.
 
 ## Ayudas para escribir pedidos de IA · 02/12/2026
+
+Fusionada en `main` (`b47073b`) y publicada como versión `029d4407` (compilación `d6e5b078`, 02/12/2026). La nota original sigue a continuación.
 
 PR #95 · ux/guia-pedidos-ia. La revisión 9764129 sobre 498a8a0 reemplaza las ayudas permanentes por una orientación en cada campo vacío y «Cómo escribirlo» junto a la etiqueta. La explicación y el ejemplo se despliegan a pedido. Se conservan los prompts. QA local: compilación correcta, 140/140 pruebas y seis recorridos en Edge a 390 y 1366 píxeles. Se verificaron las capturas, la apertura táctil y por teclado, el cierre y la conservación del borrador. Pendiente de revisión del usuario antes de fusionar o desplegar.
 
