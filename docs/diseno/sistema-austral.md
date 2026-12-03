@@ -1,12 +1,13 @@
 # Sistema de diseño «Austral»
 
-Referencia breve para extender el rediseño (03/12/2026). Una sola capa visual: `worker/design.mjs`, que se aplica al final de la composición (`worker/compose.mjs`), después de la navegación. Los módulos de contenido no se tocan para cambiar su aspecto.
+Referencia breve para extender el rediseño (03/12/2026; segunda entrega el mismo día). Una sola capa visual: `worker/design.mjs`, que se aplica al final de la composición (`worker/compose.mjs`), después de la navegación. Los módulos de contenido no se tocan para cambiar su aspecto.
 
 ## Archivos
 
 | Archivo | Contenido |
 |---|---|
 | `worker/design.mjs` | Tokens, componentes, carcasa (riel, cabecera, barra móvil), zonas y script de interfaz (hash CSP en `worker/serve.mjs`). |
+| `worker/design-sections.mjs` | Patrones por naturaleza de sección (`sectionsCss`), que viajan en la misma capa. Ver abajo. |
 | `worker/design-marks.mjs` | Iconos de trazo, marca de PRONOIA y graticula polar. Sin dependencias. |
 | `worker/navigation.mjs` | Registro único de secciones, menú y portada (`homeMarkup`). |
 | `tests/design.test.mjs`, `scripts/qa-diseno.mjs` | Pruebas de la capa y QA de navegador en escritorio y celular. |
@@ -22,6 +23,26 @@ Referencia breve para extender el rediseño (03/12/2026). Una sola capa visual: 
 ## Componentes
 
 Encabezado de página (`.eyebrow`, `h1`, `.lead`) · superficies (`article`, `.work-block`, `.exec-summary`, `.notice`, `details`) · botones (primario oscuro, `.research-secondary`, `.text-action`) · chips (`.research-examples button`, `.gn-topics button`) · pestañas (`[role=group]>button[aria-pressed]`, `.subnav`) · campos (`input`, `select`, `textarea`) · tablas (`.tablewrap`, encabezado mono fijo) · métricas (`.metrics`, `.gn-metrics`) · resultados de búsqueda (`#results`).
+
+## Patrones por naturaleza de sección (segunda entrega)
+
+Cada sección adopta el patrón que corresponde a su contenido, no una tarjeta genérica:
+
+| Patrón | Dónde | Forma |
+|---|---|---|
+| Documento con índice | Páginas con `.subnav` y el Manual | En ≥1240 px, índice lateral fijo «En esta sección» con resaltado de apartado visible (script de `design.mjs`); debajo, índice horizontal desplazable. |
+| Síntesis | `.exec-summary`, lectura de áreas | Sin caja: filete de zona y titular en serif. |
+| Pared de datos | `.metrics`, `.territory-metrics`, `.gn-metrics`, `.census-profile-grid` | Cifras en una grilla continua con filetes, sin tarjetas sueltas. |
+| Figura | `.data-chart`, `.bars` | Sin caja, filete superior en tinta, exportación como pastilla. |
+| Columnas con filete | `.grid>article`, recomendaciones, mosaicos | Texto en columnas con filete superior, sin borde. |
+| Control territorial | `fieldset.territorial-control` | Control segmentado fijo al desplazar. |
+| Registros | Normativa, Legislativo, Gestión Nacional, Fuentes, Agenda | Filas finas con metadatos a la izquierda; encabezados de grupo fijos. |
+| Lectura | Manual, capítulos de Hidrocarburos | Columna de 72 caracteres; capítulos como banda nocturna. |
+| Cartografía | Mapas electoral, censal y de referencia | Marco de mapa, barra de herramientas y panel lateral con filete en tinta. |
+| Salida para tu IA | Consulta, Contenido, Ficha de actividad | La tarea en papel; la consulta lista como panel nocturno con acciones en señal. |
+| Móvil | ≤760 px | Cabecera no fija, controles desplazables a sangre, registros en una columna. |
+
+Cuando un módulo trae estilos con `#id`, el patrón usa el mismo `#id` (la capa va después y gana a igual especificidad). Para agrupar selectores con id sin elevar la especificidad, usar `:where()`.
 
 ## Para extender a otra sección
 

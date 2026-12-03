@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { renderNavigation, PAGES } from '../worker/navigation.mjs';
+import { sectionsCss } from '../worker/design-sections.mjs';
 import { renderDesign, designCss, designScript, pageZones, TABBAR } from '../worker/design.mjs';
 import { serve } from '../worker/serve.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -62,4 +63,15 @@ test('Diseño: la pregunta de la portada usa la Consulta y el buscador reales, s
   assert.match(designScript, /search\.dispatchEvent\(new Event\('input'/);
   const html = page();
   for (const id of ['research-question', 'research-find', 'search']) assert.equal((html.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, id);
+});
+
+test('Diseño: patrones por naturaleza de sección dentro de la misma capa, sin recursos externos', () => {
+  const html = page();
+  assert.ok(html.includes(sectionsCss), 'los patrones viajan en la capa de diseño');
+  assert.doesNotMatch(sectionsCss, /@import|@font-face|url\(/);
+  // Índice lateral, pared de datos, figura, registros, cartografía, panel de salida y móvil.
+  for (const s of ['En esta sección', '.territory-metrics', '.data-chart', '#normative-cards', '#e25-map', 'Salida para tu IA', '@media (max-width:760px)'])
+    assert.ok(sectionsCss.includes(s), s);
+  // Solo tokens de la capa para el color de zona.
+  assert.match(sectionsCss, /var\(--zone\)/);
 });

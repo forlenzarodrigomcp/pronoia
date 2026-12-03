@@ -1,0 +1,255 @@
+// Sistema de diseño «Austral» — composición por naturaleza del contenido (segunda etapa, 03/12/2026).
+// Patrones reutilizables, no estilos por página: documento con índice, entradilla, muro de datos, figura,
+// columnas con filete, registros en filas, cartografía, panel de salida para IA y móvil. Cada sección los
+// combina según su propósito. Se agrega después de designCss (worker/design.mjs) y usa sus tokens.
+export const sectionsCss = String.raw`
+/* ═══ 1. Documento con índice: los textos largos leen con un índice fijo que marca la parte en lectura ═══ */
+.page .subnav a.is-current,.page .manual-index a.is-current{color:var(--ds-ink)!important}
+@media (min-width:1240px){
+.page.active:where(:has(>.subnav),#manual):not([data-area-view]){display:grid;grid-template-columns:minmax(0,1fr) 208px;column-gap:clamp(32px,4vw,64px);row-gap:0;align-items:start;max-width:1300px}
+.page.active:where(:has(>.subnav),#manual):not([data-area-view])>*{grid-column:1;min-width:0}
+.page.active:where(:has(>.subnav),#manual):not([data-area-view])>:is(.eyebrow,h1,.lead){grid-column:1/-1}
+.page.active:has(>.subnav):not([data-area-view])>.subnav,#manual.active>.manual-index{grid-column:2;grid-row:4/span 400;position:sticky;top:92px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:4px 0 0;padding:0 0 0 14px;border:0;border-left:1px solid var(--ds-rule);max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin}
+.page.active:has(>.subnav):not([data-area-view])>.subnav::before,#manual.active .manual-index::before{content:"En esta sección";display:block;margin:0 0 8px;font-family:var(--ds-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page.active:has(>.subnav):not([data-area-view])>.subnav a,#manual.active .manual-index a{position:relative;display:block;padding:6px 0!important;font-size:13px!important;line-height:1.35;color:var(--ds-ink-3)!important;text-decoration:none;background:none!important;border:0!important;border-radius:0!important;min-height:0}
+.page.active:has(>.subnav):not([data-area-view])>.subnav a.is-current::before,#manual.active .manual-index a.is-current::before{content:"";position:absolute;left:-15px;top:6px;bottom:6px;width:2px;background:var(--zone)}
+#manual.active>.manual-tools{grid-column:1}
+}
+/* Índice en celular y pantallas medianas: una fila deslizable. */
+@media (max-width:1239px){.page .subnav,.page .manual-index{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.page .manual-index a{flex:none}}
+
+/* ═══ 2. Entradilla: «En pocas palabras» deja de ser tarjeta y se lee como apertura editorial ═══ */
+.page .exec-summary{background:transparent;border:0;border-left:3px solid var(--zone);border-radius:0;box-shadow:none;padding:2px 0 2px clamp(18px,2vw,28px);margin:0 0 36px}
+.page .exec-summary .summary-kicker{margin-bottom:10px}
+.page .exec-summary .summary-headline,.page .exec-summary .summary-headline>strong{font-size:clamp(21px,2.1vw,28px);line-height:1.22;letter-spacing:-.012em;max-width:34ch;margin-bottom:12px;text-wrap:balance}
+.page .exec-summary .summary-context,.page .exec-summary p{font-size:16px;line-height:1.65;color:var(--ds-ink-2);max-width:70ch}
+/* Síntesis temática: bloque de lectura con su contexto como nota al margen. */
+.page .reading-heading.dossier-heading,.page .reading-main,.page .reading-context{border-right:0;border-radius:0;box-shadow:none}
+.page .reading-heading.dossier-heading{border:0;border-top:1px solid var(--ds-rule);padding:22px 0 4px;background:transparent}
+.page .reading-main{border-left:0;background:transparent;padding:6px 0 14px;font-size:16.5px;color:var(--ds-ink)}
+.page .reading-context{border:0;border-left:2px solid var(--zone);background:var(--zone-wash);border-radius:0 var(--ds-r-sm) var(--ds-r-sm) 0;padding:14px 18px;font-size:14.5px}
+
+/* ═══ 3. Muro de datos: cifras contiguas separadas por filetes, no tarjetas sueltas ═══ */
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:0;background:var(--ds-white);border:1px solid var(--ds-rule-2);border-radius:var(--ds-r);overflow:hidden;box-shadow:none;margin:16px 0 22px}
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid)>*{background:var(--ds-white)!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:16px 18px 14px!important;min-width:0;display:flex;box-shadow:1px 0 0 var(--ds-rule-2),0 1px 0 var(--ds-rule-2)!important;flex-direction:column;gap:3px}
+.page :is(.territory-metrics,.metrics,.gn-metrics)>*>strong,.page .stat .num,.page .census-profile-grid strong{font-family:var(--ds-serif);font-weight:500;font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:-.015em;color:var(--ds-ink);order:-1}
+.page :is(.territory-metrics,.metrics,.gn-metrics)>*>:is(span,p),.page .stat .lbl{font-size:13px;line-height:1.35;color:var(--ds-ink-2);margin:0}
+.page :is(.territory-metrics,.metrics,.gn-metrics)>*>small,.page .stat .sub{font-family:var(--ds-mono);font-size:11px!important;letter-spacing:.03em;line-height:1.4;color:var(--ds-ink-3)}
+.page .metrics article{border-top:0!important}
+.page .metrics article:first-child{box-shadow:inset 0 2px 0 var(--zone),1px 0 0 var(--ds-rule-2),0 1px 0 var(--ds-rule-2)!important}
+.page .census-profile-grid>*>h3,.page .census-profile-grid>*>h4{font-family:var(--ds-sans);font-size:13px;font-weight:600;line-height:1.3;color:var(--ds-ink-2);margin:0 0 6px}
+.page .census-profile-grid details{border:0;background:transparent;margin:auto 0 0;padding-top:8px}
+.page .census-profile-grid details>summary{padding:4px 0;font-size:12.5px;font-weight:500;color:var(--ds-violet)}
+.page .census-profile-grid details>summary:hover{background:transparent}
+.page .census-profile-grid details>:not(summary){margin-left:0;margin-right:0}
+.page .census-profile-grid details[open]>summary{border:0}
+
+/* ═══ 4. Figura: los gráficos se leen como figuras editoriales, con filete superior y sin caja ═══ */
+.page .data-chart,.page .bars{background:transparent;border:0;border-top:2px solid var(--ds-ink);border-radius:0;box-shadow:none;padding:14px 0 6px}
+.page .data-chart-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:10px}
+.page .data-chart-head h3{font-family:var(--ds-serif);font-weight:500;font-size:19px;margin:2px 0 2px}
+.page .data-chart-head p{font-size:12.5px;color:var(--ds-ink-3);margin:0}
+.page .data-export{flex:none;font-family:var(--ds-mono);font-size:11px!important;letter-spacing:.06em;text-decoration:none;color:var(--ds-ink-2);border:1px solid var(--ds-rule);border-radius:999px;padding:4px 10px;background:var(--ds-white)}
+.page .data-export:hover{border-color:var(--ds-ink-3);color:var(--ds-ink)}
+.page .data-row{gap:12px;padding:5px 0}
+.page .data-track,.page .track,.page .territory-track,.page .hc-track,.page .image-track{height:10px;border-radius:2px;background:#ebe5da}
+.page .data-track i,.page .track i,.page .territory-track i,.page .hc-track i,.page .image-track i{border-radius:2px}
+.page .data-row strong,.page .barline b{font-variant-numeric:tabular-nums;font-weight:600}
+.page .data-scale span{font-family:var(--ds-mono)}
+.page .grid:has(>.data-chart){gap:28px clamp(24px,3vw,44px)}
+figcaption,.page figcaption{font-size:12.5px;color:var(--ds-ink-3)}
+
+/* ═══ 5. Columnas con filete: las grillas de conceptos y hallazgos pierden la caja ═══ */
+.page .grid>article:not(.agenda-card),.page .fl-recs>article,.page .tiles>.tile{background:transparent;border:0;border-top:1px solid var(--ds-rule);border-radius:0;box-shadow:none;padding:16px 0 6px}
+.page .grid>article h3,.page .fl-recs>article h3{font-family:var(--ds-serif);font-weight:500;font-size:19px;line-height:1.25;margin:0 0 8px}
+.page .grid>article p,.page .fl-recs>article p{font-size:14.5px;color:var(--ds-ink-2)}
+.page .grid:has(>article){gap:4px clamp(24px,3vw,44px)}
+.page .fl-recs{counter-reset:rec;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px clamp(24px,3vw,44px)}
+
+/* ═══ 6. Ámbito territorial: selector segmentado que acompaña la lectura de datos ═══ */
+.page fieldset.territorial-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:0;background:color-mix(in srgb,var(--ds-paper) 92%,transparent);box-shadow:none;border-radius:0;padding:10px 0;margin:8px 0 18px;position:sticky;top:66px;z-index:20;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ds-rule-2)}
+.page fieldset.territorial-control legend{float:left;margin:0;padding:0;font-family:var(--ds-mono);font-size:11px!important;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page .territorial-options{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--ds-rule);border-radius:999px;background:var(--ds-white)}
+.page .territorial-options label{position:relative;margin:0;font-weight:500;cursor:pointer}
+.page .territorial-options input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.page .territorial-options span{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:999px;border:0;background:transparent;color:var(--ds-ink-2);font-size:13.5px;box-shadow:none}
+.page .territorial-options input:checked+span{background:var(--ds-ink);color:#fff}
+.page .territorial-options input:focus-visible+span{outline:2px solid var(--ds-violet-2);outline-offset:2px}
+.page .territorial-help{flex-basis:100%;margin:0;color:var(--ds-ink-3)}
+.page .territorial-panel{background:var(--ds-white);box-shadow:none;padding:clamp(18px,2vw,26px)}
+.page .territorial-title h2{font-size:clamp(20px,1.8vw,24px);margin:4px 0 2px}
+.page .territory-meta{font-size:13px;color:var(--ds-ink-3)}
+.page .territorial-panel .territory-metrics{border-radius:var(--ds-r-sm)}
+
+/* ═══ 7. Registros: normas, proyectos, fichas, fuentes y fechas se leen en filas ═══ */
+/* Normativa: ficha en fila (categoría · norma · acciones). */
+#normative-cards{display:block;border-top:2px solid var(--ds-ink)}
+#normative-cards>article{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr) auto;grid-template-areas:"meta title link" "meta sum ai" "meta det det";column-gap:28px;row-gap:2px;align-items:start;background:transparent;border:0;border-bottom:1px solid var(--ds-rule);border-radius:0;box-shadow:none;padding:18px 0;margin:0}
+#normative-cards>article[hidden]{display:none}
+#normative-cards>article>.eyebrow{grid-area:meta;margin:3px 0 0;font-size:11px!important;line-height:1.5;color:var(--ds-ink-3)}
+#normative-cards>article>.eyebrow::before{display:none}
+#normative-cards>article>h3{grid-area:title;margin:0;font-family:var(--ds-serif);font-weight:500;font-size:19px}
+#normative-cards>article>.normative-summary{grid-area:sum;margin:2px 0 4px;font-size:14.5px;color:var(--ds-ink-2)}
+#normative-cards>article>details{grid-area:det;margin:6px 0 0;border:0;background:transparent}
+#normative-cards>article>details>summary{padding:4px 0;font-size:13px;font-weight:500;color:var(--ds-ink-3)}
+#normative-cards>article>details>summary:hover{background:transparent;color:var(--ds-ink)}
+#normative-cards>article>details>:not(summary){margin-left:0;margin-right:0;font-size:14px}
+#normative-cards>article>details[open]>summary{border:0}
+#normative-cards>article>a{grid-area:link;justify-self:end;font-size:13px;white-space:nowrap}
+#normative-cards>article>button{grid-area:ai;justify-self:end;align-self:start;min-height:34px;padding:6px 12px;font-size:13px;background:var(--ds-white);color:var(--ds-ink);border:1px solid var(--ds-rule)}
+#normative-cards>article>button:hover{border-color:var(--ds-violet-2);color:var(--ds-violet)}
+/* Banco legislativo y Gestión Nacional: filas con metadatos en monoespaciada. */
+.page .leg-record,.page .gn-card{background:transparent;border:0;border-bottom:1px solid var(--ds-rule-2);border-radius:0;box-shadow:none;margin:0}
+.page .leg-group>.dossier-heading{position:sticky;top:66px;z-index:5;background:var(--ds-paper);margin-bottom:0;padding-bottom:10px;border-bottom:2px solid var(--ds-ink)}
+.page .leg-record>summary,.page .gn-card>summary{border-radius:0;padding:14px 4px 14px 0;align-items:flex-start}
+.page .leg-record>summary:hover,.page .gn-card>summary:hover{background:color-mix(in srgb,var(--ds-white) 60%,transparent)}
+.page .leg-record[open],.page .gn-card[open]{background:var(--ds-white);border-radius:var(--ds-r-sm);box-shadow:var(--ds-shadow);border-bottom-color:transparent;margin:6px 0}
+.page .leg-record[open]>summary,.page .gn-card[open]>summary{padding-left:14px}
+.page .leg-title{font-weight:600;color:var(--ds-ink)}
+.page .leg-meta,.page .gn-meta{font-family:var(--ds-mono);font-size:11.5px!important;letter-spacing:.02em;line-height:1.5;color:var(--ds-ink-3)}
+.page .gn-card>summary strong{font-family:var(--ds-serif);font-weight:500;font-size:17.5px;line-height:1.3;color:var(--ds-ink)}
+.page .gn-preview,.page .leg-preview{color:var(--ds-ink-2);font-size:14px}
+#gestion-nacional .gn-controls{display:grid;grid-template-columns:minmax(200px,1.4fr) repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:14px 0;margin:8px 0 6px;border-top:1px solid var(--ds-rule);border-bottom:1px solid var(--ds-rule)}
+#gestion-nacional .gn-controls label{margin:0;font-family:var(--ds-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-ink-3);display:grid;gap:6px}
+#gestion-nacional .gn-controls :is(input,select){font-family:var(--ds-sans);text-transform:none;letter-spacing:0;min-height:40px;padding-top:8px;padding-bottom:8px}
+#gestion-nacional .gn-controls>button{min-height:40px;padding:8px 14px;background:var(--ds-white);color:var(--ds-ink);border:1px solid var(--ds-rule);font-size:13.5px}
+#gestion-nacional .gn-controls>button:hover{border-color:var(--ds-ink-3)}
+#gestion-nacional #gn-topics{border:0;background:transparent}
+#gestion-nacional #gn-topics>summary{padding-left:0;color:var(--ds-ink-2)}
+#gestion-nacional #gn-topics>summary:hover{background:transparent;color:var(--ds-ink)}
+#gestion-nacional #gn-topics[open]>summary{border:0}
+#gestion-nacional #gn-topics>:not(summary){margin-left:0}
+/* Fuentes: directorio en filas. */
+#fuentes>article{background:transparent;border:0;border-bottom:1px solid var(--ds-rule-2);border-radius:0;box-shadow:none;padding:12px 0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 28px;align-items:baseline}
+#fuentes>article>a{font-weight:600;text-decoration:none;color:var(--ds-ink)}
+#fuentes>article>a:hover{color:var(--ds-violet);text-decoration:underline}
+#fuentes>article>p{margin:0;font-size:14px;color:var(--ds-ink-2)}
+/* Agenda: calendario en filas, fecha como bloque. */
+#agenda .agenda-card{background:transparent;border:0;border-bottom:1px solid var(--ds-rule-2);border-radius:0;box-shadow:none;margin:0;padding:16px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px}
+#agenda .agenda-date{width:58px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--ds-rule);border-radius:8px;background:var(--ds-white);line-height:1}
+#agenda .agenda-date strong{font-family:var(--ds-serif);font-weight:500;font-size:26px;color:var(--ds-ink)}
+#agenda .agenda-date span{font-family:var(--ds-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-ember);margin-top:4px}
+#agenda .agenda-info h3{font-family:var(--ds-serif);font-weight:500;font-size:19px;margin:2px 0 4px}
+#agenda .agenda-meta{font-family:var(--ds-mono);font-size:11.5px!important;letter-spacing:.03em;color:var(--ds-ink-3)}
+#agenda .agenda-info details{border:0;background:transparent;margin:4px 0 0}
+#agenda .agenda-info details>summary{padding:4px 0;font-size:13px;font-weight:500;color:var(--ds-violet)}
+#agenda .agenda-info details>summary:hover{background:transparent}
+#agenda .agenda-info details[open]>summary{border:0}
+#agenda .agenda-info details>:not(summary){margin-left:0;margin-right:0}
+
+/* ═══ 8. Documentos de lectura: manual y capítulos ═══ */
+#manual .manual-body{background:transparent;border:0;box-shadow:none;padding:0;max-width:72ch;font-size:16.5px;line-height:1.7}
+#manual .manual-body h2{font-size:clamp(24px,2.2vw,30px);margin:44px 0 12px;padding-top:18px;border-top:1px solid var(--ds-rule)}
+#manual .manual-body h2:first-child{margin-top:8px}
+#manual .manual-body li{margin:6px 0}
+#manual .manual-body li::marker{color:var(--zone)}
+#manual .manual-tools .actions{margin-top:0}
+#hidrocarburos .hc-part{position:relative;margin:48px 0 18px;padding:24px clamp(20px,3vw,32px);background:var(--ds-night);color:var(--ds-night-text);border:0;border-radius:var(--ds-r);overflow:hidden}
+#hidrocarburos .hc-part::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 40px);pointer-events:none}
+#hidrocarburos .hc-part h2{color:#fff;margin:0 0 4px;font-size:clamp(24px,2.4vw,32px)}
+#hidrocarburos .hc-part p{color:var(--ds-night-muted);margin:0}
+#hidrocarburos :is(.hc-explain,.hc-legend){background:transparent;border:0;border-left:2px solid var(--ds-rule);border-radius:0;padding:2px 0 2px 18px;color:var(--ds-ink-2)}
+#hidrocarburos .hc-legend{font-size:13.5px}
+#hidrocarburos :is(.chart-box,.mapa){background:transparent;border:0;border-top:2px solid var(--ds-ink);border-radius:0;padding:12px 0 0}
+#hidrocarburos .findings{background:var(--zone-wash);border:0;border-left:2px solid var(--zone);border-radius:0}
+#hidrocarburos .hc-stats .stat{text-align:left}
+#hidrocarburos .hc-stats .stat .num{font-family:var(--ds-serif);font-weight:500;font-size:28px;color:var(--ds-ink)}
+#hidrocarburos .hc-stats .stat .num small,#hidrocarburos .hc-stats .stat .num span{font-family:var(--ds-mono);font-size:11px;color:var(--ds-ink-3)}
+#hidrocarburos .total td{background:var(--ds-paper)}
+#hidrocarburos .mark{font-family:var(--ds-mono);font-weight:500}
+.page .stat{background:var(--ds-white);border:1px solid var(--ds-rule-2);border-top:2px solid var(--zone);border-radius:0 0 var(--ds-r-sm) var(--ds-r-sm);box-shadow:none}
+.page .policy-case{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+.page .policy-case>details{border-radius:var(--ds-r-sm)}
+
+/* ═══ 9. Cartografía: marco de mapa, controles flotantes y lectura lateral ═══ */
+.page .geo-tabs{display:inline-flex;gap:2px;padding:3px;margin:0 0 22px;border:1px solid var(--ds-rule);border-radius:999px;background:var(--ds-white)}
+.page .geo-tabs a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;border:0!important;background:transparent!important;color:var(--ds-ink-2)!important;font-size:14px;font-weight:550;text-decoration:none}
+.page .geo-tabs a[aria-current=page]{background:var(--ds-ink)!important;color:#fff!important}
+.page :is(#e25-map,#census22-map,#geo-ref-svg){display:block;width:100%;background:#e9eef0;border:1px solid #d3dcdf;border-radius:var(--ds-r);box-shadow:inset 0 0 0 1px #ffffff80}
+.page .e25-map-pane,.page .census-map-grid>div:first-child{position:relative}
+.page .e25-map-toolbar,.page .census-map-grid>div:first-child>.census22-mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.page :is(.e25-map-actions,.census-map-grid .census22-mode) button{min-height:36px;min-width:36px;padding:6px 12px;background:var(--ds-white);color:var(--ds-ink);border:1px solid var(--ds-rule);font-size:13.5px}
+.page :is(.e25-map-actions,.census-map-grid .census22-mode) button:hover{border-color:var(--ds-ink-3);background:var(--ds-white)}
+.page .e25-street-toggle{display:inline-flex;align-items:center;gap:6px;margin:0 6px 0 0;font-size:13px;font-weight:500}
+.page :is(.e25-legend,.census22-legend){font-family:var(--ds-mono);font-size:11.5px;color:var(--ds-ink-2)}
+.page .e25-detail-pane,.page #census22-detail{background:var(--ds-white);border:1px solid var(--ds-rule-2);border-top:2px solid var(--ds-ink);border-radius:0 0 var(--ds-r-sm) var(--ds-r-sm);box-shadow:none}
+.page .e25-detail-pane h3{font-family:var(--ds-serif);font-weight:500;font-size:22px}
+.page .e25-count,.page .census22-counts{font-family:var(--ds-mono);font-size:12px;color:var(--ds-ink-3)}
+.page .e25-searchrow{display:flex;gap:8px}
+.page .e25-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.page .e25-controls label,.page .census-controls label{font-family:var(--ds-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-ink-3)}
+.page .e25-controls select,.page .census-controls :is(select,input){font-family:var(--ds-sans);letter-spacing:0;text-transform:none}
+.page .census-place-grid{gap:4px}
+.page .census22-mode[aria-label]{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--ds-rule);margin:18px 0}
+.page .census22-mode[aria-label]>button{background:transparent;color:var(--ds-ink-3);border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:10px 14px;min-height:44px;font-weight:550}
+.page .census22-mode[aria-label]>button:hover{background:transparent;color:var(--ds-ink)}
+.page .census22-mode[aria-label]>button[aria-pressed=true]{color:var(--ds-ink);border-bottom-color:var(--zone)}
+
+/* ═══ 10. Herramientas de IA: la tarea en papel, la salida como panel de envío ═══ */
+.page :is(.research-packet,#creator-output,#act-output){position:relative;background:var(--ds-night);color:var(--ds-night-text);border:0;border-radius:var(--ds-r-lg);box-shadow:var(--ds-shadow-lg);padding:clamp(20px,2.6vw,32px)}
+.page :is(.research-packet,#creator-output,#act-output)::before{content:"Salida para tu IA";display:block;margin-bottom:12px;font-family:var(--ds-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-signal)}
+.page :is(.research-packet,#creator-output,#act-output) :is(h2,h3,label,strong,summary){color:#fff}
+.page :is(.research-packet,#creator-output,#act-output) :is(p,small,.act-meta,.handoff-note,span){color:#cfc7d8}
+.page :is(.research-packet,#creator-output,#act-output) textarea{background:#fbfaf6;color:var(--ds-ink);border-color:transparent;font-family:var(--ds-mono);font-size:13px;line-height:1.6}
+.page :is(.research-packet,#creator-output,#act-output) .notice{background:#ffffff0d;border-left-color:var(--ds-signal);color:#ddd5e6}
+.page :is(.research-packet,#creator-output,#act-output) a{color:var(--ds-signal)}
+.page :is(.research-packet,#creator-output,#act-output) details{background:#ffffff08;border-color:#ffffff1a}
+.page :is(.research-packet,#creator-output,#act-output) details>summary:hover{background:#ffffff0d}
+.page :is(.research-packet,#creator-output,#act-output) details[open]>summary{border-color:#ffffff1a}
+.page :is(.research-packet,#creator-output,#act-output) details>summary::before{color:#cfc7d8}
+.page :is(.research-packet,#creator-output,#act-output) select{background-color:#fbfaf6;color:var(--ds-ink)}
+.page :is(.research-packet,#creator-output,#act-output) button{background:var(--ds-signal);color:var(--ds-night)}
+.page :is(.research-packet,#creator-output,#act-output) button:hover{background:#ddc0f7}
+.page :is(.research-packet,#creator-output,#act-output) .research-secondary{background:transparent;color:#fff;border-color:#ffffff33}
+.page :is(.research-packet,#creator-output,#act-output) .research-secondary:hover{background:#ffffff12;border-color:#ffffff66}
+.page :is(.research-packet,#creator-output,#act-output) .handoff{background:transparent!important;box-shadow:none;border-left:0;border-right:0;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 0;margin:10px 0;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
+.page :is(.research-packet,#creator-output,#act-output) .handoff label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:500;font-size:14px}
+.page :is(.research-packet,#creator-output,#act-output) .handoff-note:empty{display:none}
+.page :is(.research-packet,#creator-output,#act-output) .handoff label span{color:var(--ds-night-muted)}
+#act-output #act-sources>*{background:#ffffff0a!important;border:1px solid #ffffff1f!important;border-radius:var(--ds-r-sm);box-shadow:none!important;color:var(--ds-night-text)}
+#act-output #act-sources>* *{background-color:transparent!important}
+.page :is(.research-packet,#creator-output,#act-output) input[type=checkbox]{accent-color:var(--ds-signal)}
+.page #research-results .research-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ds-ink);padding-bottom:8px;margin-bottom:8px}
+.page #research-results .research-heading h2{margin:0}
+.page #research-sources>*{border-bottom:1px solid var(--ds-rule-2)}
+.page .creator-format-list{display:flex;flex-wrap:wrap;gap:6px}
+.page .creator-format-list span{border-radius:999px!important}
+.page .creator-formats{border:0;padding:0;margin:0 0 14px}
+.page .creator-formats legend{font-family:var(--ds-mono);font-size:11px!important;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-ink-3);padding:0;margin-bottom:8px}
+.page .act-pages{gap:0 clamp(24px,3vw,44px)}
+
+/* ═══ 11. Móvil: densidad, desplazamiento horizontal controlado y registros en una columna ═══ */
+@media (max-width:760px){
+main>.top{position:static}
+html{scroll-padding-top:72px}
+.page fieldset.territorial-control{top:56px;margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);padding:8px var(--ds-gutter)}
+.page fieldset.territorial-control legend{display:none}
+.page .territorial-options{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.page .territorial-options span{white-space:nowrap;padding:4px 12px}
+.page .leg-group>.dossier-heading{top:56px}
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid)>*{padding:12px 12px 10px!important}
+.page :is(.territory-metrics,.metrics,.gn-metrics)>*>strong,.page .census-profile-grid strong{font-size:23px}
+.page .exec-summary{padding-left:16px;margin-bottom:28px}
+.page .exec-summary .summary-headline,.page .exec-summary .summary-headline>strong{font-size:21px}
+#normative-cards>article{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta meta" "title title" "sum sum" "link ai" "det det";row-gap:4px}
+#normative-cards>article>a{justify-self:start;align-self:center;min-height:44px;display:inline-flex;align-items:center}
+#gestion-nacional .gn-controls{grid-template-columns:1fr 1fr}
+#gestion-nacional .gn-controls>label:first-child{grid-column:1/-1}
+#gestion-nacional .gn-controls>button{grid-column:1/-1}
+.page .gn-card>summary,.page .leg-record>summary{display:flex;flex-direction:column;gap:3px;padding-left:26px;position:relative}
+.page .gn-card>summary::before,.page .leg-record>summary::before{position:absolute;left:0;top:18px}
+#fuentes>article{grid-template-columns:1fr}
+#agenda .agenda-card{grid-template-columns:52px minmax(0,1fr);gap:12px}
+#agenda .agenda-date{width:50px;height:54px}
+#manual .manual-body{font-size:16px}
+.page .geo-tabs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.page .geo-tabs a{flex:none;white-space:nowrap;padding:6px 12px;font-size:13.5px}
+.page .census22-mode[aria-label]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);padding:0 var(--ds-gutter)}
+.page .census22-mode[aria-label]>button{flex:none;white-space:nowrap}
+.page :is(.research-packet,#creator-output,#act-output){margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0}
+.page .work-block{padding:16px}
+.page .tablewrap{margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0;border-left:0;border-right:0}
+#hidrocarburos .hc-part{margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0}
+}
+`;

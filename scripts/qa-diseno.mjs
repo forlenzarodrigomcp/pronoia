@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { chromium, devices, base, contextOptions, server } from './qa-loopback.mjs';
 
 const PAGES_TO_CHECK = ['inicio', 'actividades', 'editorial', 'cuaderno', 'manual', 'educación', 'trabajo', 'territorio', 'hidrocarburos',
-  'perfil-sociodemografico', 'geolocalizacion', 'geografia-electoral', 'indicadores', 'agenda', 'marco', 'gestion-nacional', 'normativa', 'legislativo', 'fuentes'];
+  'perfil-sociodemografico', 'geolocalizacion', 'geografia-electoral', 'indicadores', 'agenda', 'marco', 'encuestas', 'actores', 'fundacion-libertad', 'historia', 'elecciones', 'gestion-nacional', 'normativa', 'legislativo', 'fuentes'];
 const browser = await chromium.launch();
 try {
   for (const [label, options] of [['escritorio', { viewport: { width: 1440, height: 900 } }], ['móvil', { ...devices['iPhone 13'] }]]) {
@@ -67,6 +67,14 @@ try {
       await page.locator('#educación.active').waitFor();
       assert.equal(await page.evaluate(() => document.body.dataset.zone), 'ctx');
     }
+
+    // Documentos largos: índice lateral fijo en escritorio, desplazable en celular.
+    await page.evaluate(() => { location.hash = 'marco'; });
+    await page.locator('#marco.active').waitFor();
+    const toc = await page.evaluate(() => { const n = document.querySelector('#marco>.subnav'), h = document.querySelector('#marco>h1');
+      return { pos: getComputedStyle(n).position, right: n.getBoundingClientRect().left > h.getBoundingClientRect().left + 400 }; });
+    if (!mobile) assert.deepEqual(toc, { pos: 'sticky', right: true }, 'índice lateral de la sección');
+    else assert.equal(toc.right, false, 'en celular el índice va arriba');
 
     // Sin desborde horizontal en las páginas principales.
     for (const id of PAGES_TO_CHECK) {

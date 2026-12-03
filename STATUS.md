@@ -1,5 +1,14 @@
 # PRONOIA — estado operativo
 
+## Rediseño integral «Austral» — segunda entrega · 03/12/2026 (en rama, sin fusionar)
+
+- **Punto de partida:** rama `claude/stoic-euler-njwueu` en `7e6966a` (primera entrega, dirección «Austral» aprobada por el propietario). Pedido: repensar cada sección según su naturaleza, sin extender mecánicamente los estilos. Sin fusión ni despliegue.
+- **Cambio:** nueva capa de patrones `worker/design-sections.mjs` (`sectionsCss`), que viaja en la misma hoja de diseño. Índice lateral fijo «En esta sección» con resaltado del apartado visible en los documentos largos (Plan 2027, áreas temáticas, Hidrocarburos, Fundación Libertad, Manual); síntesis sin caja con titular en serif; indicadores como pared de datos continua; gráficos como figuras con filete; columnas con filete en lugar de tarjetas; control territorial segmentado y fijo; Normativa, Legislativo, Gestión Nacional, Fuentes y Agenda como registros en filas; capítulos de Hidrocarburos como bandas; mapas con marco, barra de herramientas y panel lateral; salidas de Consulta, Contenido y Ficha de actividad como panel nocturno «Salida para tu IA». En celular: cabecera no fija, controles desplazables a sangre y registros en una columna. Referencia actualizada en [docs/diseno/sistema-austral.md](docs/diseno/sistema-austral.md).
+- **Sin cambios** en datos, fuentes, recuperación, consignas, modos de redacción, Worker, rutas, acceso ni CSP. El único script tocado es el de la capa de diseño (resaltado del índice), con su hash exacto calculado en `worker/serve.mjs`.
+- **QA local:** `node --test tests/*.test.mjs` 153/153 (una nueva en `tests/design.test.mjs`). `scripts/qa-diseno.mjs` suma el índice lateral (fijo en escritorio, arriba en celular) y 5 páginas más (24 sin desborde). `qa-diseno` aprueba en escritorio (1440) y móvil (iPhone 13). Aprueban también `qa-knowledge-browser` (28 rutas, CSP y desbordes), `qa-barrios-herramientas`, `qa-editorial-territorial`, `qa-demographic-browser` y `qa-contexto-creador`. `qa-electoral-browser.py` no se ejecutó (sin Playwright para Python). La revisión visual corrigió el índice del Manual fuera de la columna lateral, las bandas de Hidrocarburos tapadas por estilos propios del módulo y textos claros sobre fondo claro en los paneles de salida.
+- **Registro:** commit en `origin/claude/stoic-euler-njwueu` (ver historial de la rama). Sin PR, fusión ni despliegue.
+- **Pendiente:** evaluación del propietario sobre la versión funcional; recorrido autenticado en producción solo después de una publicación autorizada.
+
 ## Rediseño integral «Austral» — primera entrega para evaluación · 03/12/2026 (en rama, sin fusionar)
 
 - **Punto de partida:** `main` en `9be0786` (registro de la PR #102). Rama `claude/stoic-euler-njwueu`. Pedido del propietario: repensar diseño y experiencia; entregar una versión funcional de portada, navegación y componentes antes de extender a toda la aplicación. Sin fusión ni despliegue.
@@ -8,7 +17,7 @@
 - **Sin cambios** en datos, fuentes, recuperación, consignas, modos de redacción, Worker, rutas, acceso ni CSP (se suma el hash exacto del script nuevo). Se retiró el botón «Preparar ficha» de la cabecera porque duplicaba el riel y la barra móvil. Las cifras de referencia de la portada se conservan.
 - **QA local:** `node --test tests/*.test.mjs` 152/152 (4 nuevas en `tests/design.test.mjs`; se actualizaron las de portada y menú en `tests/navigation.test.mjs`). Nueva `scripts/qa-diseno.mjs`: pregunta → buscador y → Consulta con consulta armada, riel, menú y barra móvil, zonas, sin errores de consola y sin desborde horizontal en 19 páginas. Aprueba en escritorio (1440) y móvil (iPhone 13). Aprueban también `qa-knowledge-browser` (28 rutas, CSP y desbordes), `qa-barrios-herramientas`, `qa-editorial-territorial`, `qa-demographic-browser` y `qa-contexto-creador`. `qa-electoral-browser.py` no se ejecutó (sin Playwright para Python). La QA nueva detectó y corrigió un desborde en la Ficha de actividad en celular.
 - **Registro:** commit `eb9b678` en `origin/claude/stoic-euler-njwueu` (incluye el ajuste final de las pestañas de Gestión Nacional en celular, verificado con la suite y `qa-diseno`). Sin PR, fusión ni despliegue.
-- **Pendiente:** evaluación del propietario. Si se aprueba la dirección, se extiende sección por sección: mapas y estadísticas (perfil sociodemográfico, elecciones, indicadores), Gestión Nacional (fichas y filtros), Plan 2027 y Biblioteca. No hay PR abierta ni publicación.
+- **Pendiente:** superado por la segunda entrega (arriba).
 
 ## Consolidación e inteligencia documental · 03/12/2026 (publicada)
 

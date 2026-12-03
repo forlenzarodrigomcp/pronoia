@@ -5,6 +5,7 @@
 // --ink, --paper, --line, --muted, --data-*) se redefinen aquí, así los módulos existentes adoptan la paleta.
 import { SECTIONS } from './navigation.mjs';
 import { ICONS, BRAND_MARK } from './design-marks.mjs';
+import { sectionsCss } from './design-sections.mjs';
 
 // Zona visual de cada página, derivada del registro único de secciones (sin duplicar la arquitectura).
 const ZONE_BY_SECTION = { inicio: 'home', preparar: 'tool', conocer: 'ctx', plan: 'plan', nacion: 'nac', biblioteca: 'lib' };
@@ -360,6 +361,15 @@ const tabs=[...document.querySelectorAll('.ds-tabbar a[data-tab]')];
 function routeId(){let raw='';try{raw=decodeURIComponent(location.hash.slice(1));}catch(e){}const [id,view]=(raw||'inicio').split('/');return {id,view};}
 function sync(){const {id,view}=routeId();body.dataset.zone=view==='politicas'?'plan':(zones[id]||'home');for(const t of tabs){if(t.dataset.tab===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');}}
 addEventListener('hashchange',sync);sync();
+// Índices de documento: marca la parte que se está leyendo (subíndices de sección y apartados del manual).
+let spy;
+function watch(){if(spy)spy.disconnect();const page=document.querySelector('.page.active');if(!page||!('IntersectionObserver' in window))return;
+ const links=[...page.querySelectorAll('.subnav a[data-target],.manual-index a[data-manual-target]')];if(!links.length)return;
+ const byId=new Map();for(const a of links){const t=document.getElementById(a.dataset.target||a.dataset.manualTarget);if(t)byId.set(t,a);}
+ const seen=new Set();spy=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);}
+  const first=[...byId.keys()].find(t=>seen.has(t));if(!first)return;for(const a of links)a.classList.toggle('is-current',a===byId.get(first));},{rootMargin:'-90px 0px -55% 0px'});
+ for(const t of byId.keys())spy.observe(t);}
+addEventListener('hashchange',()=>requestAnimationFrame(watch));watch();
 // Atajo de búsqueda según la plataforma.
 const kbd=document.querySelector('.ds-kbd');if(kbd&&/Mac|iPhone|iPad/.test(navigator.platform||''))kbd.textContent='⌘ K';
 const searchTab=document.querySelector('.ds-tabbar [data-tab-search]');
@@ -401,7 +411,7 @@ export function renderDesign(html) {
   const cut = html.indexOf('<section class="page');
   if (cut < 0) throw Error('Diseño: faltan las páginas');
   let shell = html.slice(0, cut);
-  shell = replaceOne(shell, '</head>', '<meta name="theme-color" content="#14111a"/><style id="pronoia-design">' + designCss + '</style></head>');
+  shell = replaceOne(shell, '</head>', '<meta name="theme-color" content="#14111a"/><style id="pronoia-design">' + designCss + sectionsCss + '</style></head>');
   shell = replaceOne(shell, '<aside><strong>PRONOIA</strong><span class="pronoia-author">@RodrigoForlenza</span><small>TIERRA DEL FUEGO / 2027</small>',
     '<aside><a class="ds-brand" href="#inicio" aria-label="PRONOIA · Inicio">' + BRAND_MARK + '<span class="ds-brand-name">Pronoia</span><span class="ds-brand-coord">Tierra del Fuego · 2027</span></a>');
   shell = replaceOne(shell, '</nav></aside>', '</nav><p class="ds-rail-foot"><span>@RodrigoForlenza</span><span>54°S</span></p></aside>');
