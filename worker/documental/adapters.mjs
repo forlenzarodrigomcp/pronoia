@@ -88,6 +88,10 @@ if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
    const [group,label,...aliases]=item.documentTopics;
    const hits=text=>new Set(lexemes(text).filter(t=>wanted.has(t))).size;
    const phrase=aliases.some(alias=>n.includes(normal(alias)));
+   // Un sector o régimen como desagregación no identifica por sí solo la medida pedida.
+   const breakdown=/^(?:Puestos asalariados registrados por actividad|Remuneración media privada por actividad|Valor agregado bruto por sector|Gasto tributario nacional)/.test(group);
+   if(breakdown&&!hits(group)&&!hits(aliases.join(' ')))continue;
+   if(group.startsWith('Cuenta ahorro-inversión-financiamiento')&&!/\b(presupuest\w*|gast\w*|personal|financ\w*|fiscal\w*|ingres\w*|erogac\w*|superavit|deficit|ahorro)\b/.test(n))continue;
    const lead=lexemes(label)[0];
    const primary=normal(group).startsWith(normal(label))||normal(label)==='total provincial';
    const score=hits(group)+3*hits(label)+hits(aliases.join(' '))+(phrase?8:0)+(wanted.has(lead)?4:0);
