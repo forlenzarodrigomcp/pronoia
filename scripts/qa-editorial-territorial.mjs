@@ -2,7 +2,7 @@
 // Lee las consignas reales que arma la interfaz (Chromium, Worker completo en loopback; admite PRONOIA_QA_BUNDLE
 // para verificar el paquete generado por Wrangler). Sin conexiones externas ni despliegues.
 import assert from 'node:assert/strict';
-import {chromium,server,base,contextOptions} from './qa-loopback.mjs';
+import {chromium,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
 import {editorialPronoia} from '../worker/documental/editorial.mjs';
 const policy=editorialPronoia(),analysis=editorialPronoia(true).common,F=policy.formats;
 const metodo='Método: la superficie solo clasifica la relación entre el barrio y los radios';
@@ -17,6 +17,8 @@ try{
   await page.goto(base+'/');
   const go=async id=>{await page.evaluate(id=>{location.hash=id;},id);await page.locator('#'+id+'.active').waitFor({state:'visible'});};
   const packet=()=>page.locator('#packet').inputValue();
+  // Recorrido de la redacción estándar: elegida explícitamente (la experimental es la inicial sin preferencia guardada).
+  await chooseWritingMode(page,'standard');
   // Asistente: solo «Cómo responder», sin voz ni formatos de las piezas; antecedente territorial elegido por el usuario.
   await go('cuaderno');
   if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();
@@ -62,16 +64,26 @@ try{
   }
   await page.locator('input[name="creator-format"][value="Publicación para redes"]').check();
   await page.locator('#creator-context').check();
-  await page.locator('#creator-material').fill('Posteo sobre la recorrida por Valle de Andorra en Ushuaia para escuchar a los vecinos.');
+  // Pedido temático: desde la PR 92 el tema decide el panorama y el barrio se ofrece como antecedente sin marcar.
+  await page.locator('#creator-material').fill('Posteo sobre vivienda y servicios básicos en el barrio Valle de Andorra de Ushuaia.');
   await page.locator('#creator-prepare').click();
   let c=await page.locator('#creator-packet').inputValue();
   assert.doesNotMatch(c,/Valle de Andorra · Ushuaia · catastro municipal/);
-  await page.locator('#creator-source-list .research-source',{hasText:'Valle de Andorra · Ushuaia · catastro municipal'}).locator('input[type=checkbox]').check();
+  await page.locator('#creator-source-list .context-row',{hasText:'Valle de Andorra · Ushuaia · catastro municipal'}).locator('input[type=checkbox]').check();
   c=await page.locator('#creator-packet').inputValue();
   assert.match(c,/Valle de Andorra · Ushuaia[\s\S]*Coincidencia parcial/);assert.ok(c.includes(metodo));assert.ok(has(c,[policy.common,F['Publicación para redes']]));
+  // Redacción experimental, elegida con el mismo selector: el Creador entrega la consigna breve de la definición única.
+  await chooseWritingMode(page,'experimental');
+  if(await page.locator('#creator-context').isChecked())await page.locator('#creator-context').uncheck();
+  for(const format of Object.keys(F)){
+   await page.locator('input[name="creator-format"][value="'+format+'"]').check();
+   await page.locator('#creator-material').fill('Texto de prueba sobre una recorrida.');
+   await page.locator('#creator-prepare').click();
+   assert.equal(await page.locator('#creator-packet').inputValue(),policy.experimental([format],'Texto de prueba sobre una recorrida.'),format+' experimental');
+  }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'desborde');
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log(label+': definición editorial v2 por herramienta y antecedentes territoriales elegidos OK');
+  console.log(label+': definición editorial v2 por herramienta (estándar y experimental) y antecedentes territoriales elegidos OK');
   await context.close();
  }
 }finally{await browser.close();server.close();}

@@ -1,7 +1,7 @@
 // QA de barrios y sectores en las tres herramientas (Asistente, Actividades y Creador), escritorio y móvil.
 // Chromium real contra el Worker completo en loopback; sin conexiones externas ni despliegues.
 import assert from 'node:assert/strict';
-import {chromium,server,base,contextOptions} from './qa-loopback.mjs';
+import {chromium,server,base,contextOptions,chooseWritingMode} from './qa-loopback.mjs';
 const metodo='Método: la superficie solo clasifica la relación entre el barrio y los radios; no se distribuyen habitantes ni indicadores por superficie. Un radio censal no es un barrio. No se vinculan datos censales con resultados electorales.';
 const browser=await chromium.launch({headless:true});
 try{
@@ -11,6 +11,8 @@ try{
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
   await page.goto(base+'/');
   const go=async id=>{await page.evaluate(id=>{location.hash=id;},id);await page.locator('#'+id+'.active').waitFor({state:'visible'});};
+  // Recorrido de la redacción estándar: elegida explícitamente (la experimental es la inicial).
+  await chooseWritingMode(page,'standard');
   // Asistente: consulta sociodemográfica de un sector, sin antecedentes electorales.
   await go('cuaderno');
   const ask=async q=>{if(await page.locator('#research-map-clear').isVisible())await page.locator('#research-map-clear').click();await page.locator('#research-question').fill(q);await page.locator('#research-find').click();return page.evaluate(()=>researchMatches.map(m=>({id:m.sourceId,page:m.page?.id||'',label:m.label,marcado:researchSelected.has(m),ref:m.referenceText||''})));};
@@ -31,14 +33,16 @@ try{
   assert.ok(actTexts.length<=6,'sin saturar: '+actTexts.length);
   assert.equal(await page.evaluate(()=>document.querySelectorAll('#act-sources input:checked').length),0);
   assert.doesNotMatch(await page.locator('#packet').inputValue(),/Chacra XIII · Río Grande · capa provincial/,'no se incorpora sin elección del usuario');
-  // Creador: con «Incorporar datos», la ficha del barrio queda disponible sin marcar.
+  // Creador: con «Incorporar datos», el tema decide el panorama (PR 92). Un barrio solo no abre antecedentes;
+  // en un pedido temático, la ficha del barrio se ofrece sin marcar, con la advertencia metodológica.
   await go('editorial');
   await page.locator('input[name="creator-format"][value="Publicación para redes"]').check();
   if(!await page.locator('#creator-context').isChecked())await page.locator('#creator-context').check();
-  await page.locator('#creator-material').fill('Posteo sobre la recorrida por Valle de Andorra en Ushuaia para escuchar a los vecinos.');
-  await page.locator('#creator-prepare').click();
-  const cand=await page.evaluate(()=>creatorCandidates.map(c=>({label:c.label,sel:creatorSelected.has(c),ref:c.referenceText||''})));
-  assert.ok(cand.some(c=>c.label==='Valle de Andorra · Ushuaia · catastro municipal'&&!c.sel&&c.ref.includes(metodo)),JSON.stringify(cand.map(c=>c.label)));
+  const creator=async material=>{await page.locator('#creator-material').fill(material);await page.locator('#creator-prepare').click();return page.evaluate(()=>creatorCandidates.map(c=>({label:c.title,sel:creatorSelected.has(c),ref:c.referenceText||''})));};
+  assert.deepEqual(await creator('Posteo sobre la recorrida por Valle de Andorra en Ushuaia para escuchar a los vecinos.'),[],'el barrio no desplaza el panorama');
+  const cand=await creator('Posteo sobre vivienda y servicios básicos en el barrio Valle de Andorra de Ushuaia.');
+  assert.ok(cand.some(c=>c.label.endsWith('Valle de Andorra · Ushuaia · catastro municipal')&&!c.sel&&c.ref.includes(metodo)),JSON.stringify(cand.map(c=>c.label)));
+  assert.ok(cand.some(c=>c.label==='Vivienda, suelo y servicios básicos'&&c.sel),'panorama temático marcado');
   assert.ok(cand.length<=8,'sin saturar: '+cand.length);
   const packet=await page.locator('#creator-packet').inputValue();
   assert.doesNotMatch(packet,/Valle de Andorra · Ushuaia · catastro municipal/,'no se incorpora sin elección del usuario');
