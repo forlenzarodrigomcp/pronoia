@@ -55,14 +55,14 @@ getAssistantCorpus=function(){
 };
 if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
  const synonyms=[
-  [/^Crucerismo/, 'cruceros turismo de cruceros'],
-  [/^Planta ocupada/, 'empleo público empleados públicos personal estatal'],
-  [/^Puestos asalariados registrados por actividad/, 'empleo por sector puestos por rama'],
-  [/^Personal en establecimientos industriales/, 'empleo industrial personal por sector'],
+  [/^Crucerismo/, 'cruceros|turismo de cruceros'],
+  [/^Planta ocupada/, 'empleo público|empleados públicos|personal estatal'],
+  [/^Puestos asalariados registrados por actividad/, 'por sector|puestos por rama'],
+  [/^Personal en establecimientos industriales/, 'empleo industrial|personal industrial'],
   [/^Stock de deuda/, 'endeudamiento provincial'],
-  [/^Remuneración/, 'salario sueldo'],
-  [/^Índice de precios/, 'IPC inflación patagónica'],
-  [/^Hechos vitales/, 'natalidad mortalidad'],
+  [/^Remuneración/, 'salario|sueldo'],
+  [/^Índice de precios/, 'IPC|inflación patagónica'],
+  [/^Hechos vitales/, 'natalidad|mortalidad'],
  ];
  const cards=Array.from(document.querySelectorAll('[data-series-group]'),node=>{
   const label=node.querySelector('summary').textContent;
@@ -70,7 +70,7 @@ if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
   const observations=Array.from(node.querySelectorAll('tbody tr'),row=>row.cells[0].textContent+' · '+row.cells[1].textContent+' '+unit);
   const link=node.querySelector('a');
   const body=[label,...observations,node.querySelector('p').textContent,link.textContent+' · '+link.href].join('\n');
-  const aliases=synonyms.filter(([pattern])=>pattern.test(node.dataset.seriesGroup)).map(([,alias])=>alias);
+  const aliases=synonyms.filter(([pattern])=>pattern.test(node.dataset.seriesGroup)).flatMap(([,alias])=>alias.split('|'));
   return {label,sourceUrl:link.href,instrumentText:node.dataset.seriesLabel,seriesLabel:node.dataset.seriesLabel,title:'Indicadores · Series estadísticas',body,referenceText:body+'\nSección: #indicadores',documentKind:'indicador',documentTopics:[node.dataset.seriesGroup,node.dataset.seriesLabel,...aliases]};
  });
  registerAssistantSource('series-estadisticas',{search(query,limit=8){
@@ -87,9 +87,11 @@ if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
    if(requested.length&&cities.includes(item.seriesLabel)&&!requested.includes(item.seriesLabel))continue;
    const [group,label,...aliases]=item.documentTopics;
    const hits=text=>new Set(lexemes(text).filter(t=>wanted.has(t))).size;
-   const phrase=aliases.some(alias=>{const words=alias.split(' ');return words.some((word,i)=>i>0&&n.includes(words[i-1]+' '+word));});
-   const score=hits(group)+3*hits(label)+hits(aliases.join(' '))+(phrase?5:0);
-   if(score)result.push({...item,seriesScore:score,seriesGroup:group});
+   const phrase=aliases.some(alias=>n.includes(normal(alias)));
+   const lead=lexemes(label)[0];
+   const primary=normal(group).startsWith(normal(label))||normal(label)==='total provincial';
+   const score=hits(group)+3*hits(label)+hits(aliases.join(' '))+(phrase?8:0)+(wanted.has(lead)?4:0);
+   if(score)result.push({...item,seriesScore:score+(primary?4:0),seriesGroup:group});
   }
   result.sort((a,b)=>b.seriesScore-a.seriesScore);
   const groups=new Set(),first=[],remaining=[];
