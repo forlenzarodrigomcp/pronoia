@@ -832,3 +832,5 @@ Revisión de la PR #87: se corrigió una instrucción heredada que obligaba a in
 
 ## Recuperación documental · 03/12/2026
 Base 7f72185. Etapa 1: biblioteca de series, coincidencia normativa y alcance del banco legislativo. Comparación de navegador en curso.
+
+Etapa 2. Se agregaron equivalencias de búsqueda para series de empleo, remuneración, cruceros, precios y finanzas. Cada observación conserva período y unidad junto a los límites y fuente de su cuadro. Primer avance remoto en 577c753.

@@ -48,17 +48,28 @@ getAssistantCorpus=function(){
  return compactCorpus;
 };
 if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
+ const synonyms=[
+  [/^Crucerismo/, 'cruceros turismo de cruceros'],
+  [/^Planta ocupada/, 'empleo p鷅lico empleados p鷅licos personal estatal'],
+  [/^Puestos asalariados registrados por actividad/, 'empleo por sector puestos por rama'],
+  [/^Personal en establecimientos industriales/, 'empleo industrial personal por sector'],
+  [/^Stock de deuda/, 'endeudamiento provincial'],
+  [/^Remuneraci髇/, 'salario sueldo'],
+  [/^蚽dice de precios/, 'IPC inflaci髇 patag髇ica'],
+  [/^Hechos vitales/, 'natalidad mortalidad'],
+ ];
  const cards=Array.from(document.querySelectorAll('[data-series-group]'),node=>{
   const label=node.querySelector('summary').textContent;
   const unit=node.querySelector('thead th:last-child').textContent;
   const observations=Array.from(node.querySelectorAll('tbody tr'),row=>row.cells[0].textContent+' 路 '+row.cells[1].textContent+' '+unit);
   const link=node.querySelector('a');
   const body=[label,...observations,node.querySelector('p').textContent,link.textContent+' 路 '+link.href].join('\n');
-  return {label,title:'Indicadores 路 Series estad铆sticas',body,referenceText:body+'\nSecci贸n: #indicadores',documentKind:'indicador',documentTopics:[node.dataset.seriesGroup,node.dataset.seriesLabel]};
+  const aliases=synonyms.filter(([pattern])=>pattern.test(node.dataset.seriesGroup)).map(([,alias])=>alias);
+  return {label,title:'Indicadores 路 Series estad铆sticas',body,referenceText:body+'\nSecci贸n: #indicadores',documentKind:'indicador',documentTopics:[node.dataset.seriesGroup,node.dataset.seriesLabel,...aliases]};
  });
  registerAssistantSource('series-estadisticas',{search(query,limit=8){
   const wanted=new Set(lexemes(query));
-  return cards.map(item=>({item,score:lexemes(item.label).filter(t=>wanted.has(t)&&!['tierra','fuego','fueguino','fueguina','rio','grande','ushuaia','tolhuin'].includes(t)&&!/^\d+$/.test(t)).length}))
+  return cards.map(item=>({item,score:lexemes(item.documentTopics.join(' ')).filter(t=>wanted.has(t)&&!['tierra','fuego','fueguino','fueguina','rio','grande','ushuaia','tolhuin'].includes(t)&&!/^\d+$/.test(t)).length}))
    .filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>x.item);
  }});
 }
