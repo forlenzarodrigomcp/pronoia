@@ -282,6 +282,18 @@ html{scroll-padding-top:72px}
 #inicio .ds-atlas .ds-domain,#inicio .ds-atlas .ds-domain:nth-child(even),#inicio .ds-atlas .ds-domain:nth-child(-n+2){position:relative;padding:22px 22px 20px;border:0;box-shadow:1px 0 0 var(--ds-rule-2),0 1px 0 var(--ds-rule-2);background:linear-gradient(180deg,color-mix(in srgb,var(--d) 9%,transparent),transparent 110px)}
 #inicio .ds-atlas .ds-domain::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--d)}
 #inicio #agenda-home{background:var(--ds-sheet);box-shadow:none}
+#inicio .ds-split{container-type:inline-size}
+#inicio .ds-split:has(.ds-atlas){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+#inicio .ds-atlas{grid-template-columns:1fr}
+@container (min-width:650px){
+#inicio .ds-domain{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);column-gap:16px;align-content:center}
+#inicio .ds-domain>p{margin:0}
+#inicio .ds-domain ul{grid-column:2;grid-row:1 / span 2;align-self:center}
+}
+@media(max-width:990px){
+#inicio .ds-split:has(.ds-atlas){grid-template-columns:minmax(0,1fr)}
+}
+
 
 @media (max-width:1100px){#inicio .ds-panorama .ds-pulse{grid-template-columns:repeat(2,minmax(0,1fr))}
 #inicio .ds-panorama .ds-pulse a:nth-child(odd){padding-left:0;border-left:0}#inicio .ds-panorama .ds-pulse a:nth-child(n+3){margin-top:14px;padding-top:16px;border-top:1px solid var(--ds-rule-2)}}

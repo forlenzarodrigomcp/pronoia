@@ -1,5 +1,9 @@
 # PRONOIA — estado operativo
 
+## Ajuste de portada · rama local
+
+Conocimiento ocupa dos tercios y la agenda un tercio en escritorio. En celular se apilan. Suite 154/154 y comprobación a 1440, 1105 y 390 px sin desborde. Pendiente de publicación.
+
 ## Publicación para la presentación · 03/12/2026
 
 Se conserva la marca Borrador en los cuatro ejes. La agenda de portada ofrece el texto completo de cada evento a lectores de pantalla. QA de diseño ampliada a escritorio y móvil. Suite 154/154 y QA de diseño aprobada en ambas pantallas. PR #103 integrada en main (2962290). Cloudflare confirmó compilación exitosa y producción al 100 % en la versión 55234614-515c-41fd-937b-8435df1928f2; vista previa aae2959, versión 9e77a5ec-3172-46a6-b0cd-d9454f361a8e. Portada, favicon y JSON consolidado devolvieron 401 sin credenciales, private/no-store y noindex. El recorrido autenticado se hizo localmente; queda por comprobar el ingreso desde el equipo de presentación.
