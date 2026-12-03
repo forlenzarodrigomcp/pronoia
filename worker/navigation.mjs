@@ -12,7 +12,7 @@ const area = (id, label, view) => ({ id, label, view });
 export const SECTIONS = [
   { key: 'inicio', label: 'Inicio', link: { id: 'inicio' } },
   { key: 'preparar', label: 'Preparar', hint: 'Fichas, textos y consultas para tu IA', dot: 'tool', sets: [
-    { items: [{ id: 'actividades', label: 'Ficha de actividad' }, { id: 'editorial', label: 'Contenido' }, { id: 'cuaderno', label: 'Consulta' }, { id: 'manual', label: 'Manual editorial' }] }
+    { items: [{ id: 'actividades', label: 'Ficha de actividad' }, { id: 'editorial', label: 'Contenido' }, { id: 'cuaderno', label: 'Consulta' }] }
   ] },
   { key: 'conocer', label: 'Conocer Tierra del Fuego', dot: 'ctx', sets: [
     { title: 'Temas', items: [area('educación', 'Educación', 'diagnostico'), area('salud', 'Salud', 'diagnostico'), area('trabajo', 'Trabajo', 'diagnostico'), area('estado', 'Estado', 'diagnostico'), { id: 'empleo', label: 'Empleo público' }, { id: 'territorio', label: 'Territorio y economía' }, { id: 'hidrocarburos', label: 'Energía e hidrocarburos' }] },
@@ -28,7 +28,8 @@ export const SECTIONS = [
   ] },
   { key: 'nacion', label: 'Gestión Nacional', dot: 'nac', link: { id: 'gestion-nacional' } },
   { key: 'biblioteca', label: 'Biblioteca', dot: 'lib', sets: [
-    { items: [{ id: 'normativa', label: 'Normativa' }, { id: 'legislativo', label: 'Banco legislativo federal' }, { id: 'fundacion-libertad', label: 'Índice de calidad institucional' }, { id: 'fuentes', label: 'Fuentes y calidad' }] }
+    { items: [{ id: 'normativa', label: 'Normativa' }, { id: 'legislativo', label: 'Banco legislativo federal' }, { id: 'fundacion-libertad', label: 'Índice de calidad institucional' }, { id: 'fuentes', label: 'Fuentes y calidad' }] },
+    { title: 'Referencia', items: [{ id: 'manual', label: 'Manual editorial' }] }
   ] }
 ];
 
@@ -38,7 +39,7 @@ export const PAGES = {
   actividades: { eyebrow: 'PREPARAR', title: 'Ficha de actividad' },
   editorial: { eyebrow: 'PREPARAR', title: 'Contenido' },
   cuaderno: { eyebrow: 'PREPARAR', title: 'Consulta' },
-  manual: { eyebrow: 'PREPARAR' },
+  manual: { eyebrow: 'BIBLIOTECA · REFERENCIA' },
   educación: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' }, salud: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' },
   trabajo: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' }, estado: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' },
   elecciones: { eyebrow: 'CONOCER TIERRA DEL FUEGO · POLÍTICA Y ELECCIONES', title: 'Panorama electoral' },

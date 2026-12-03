@@ -55,6 +55,8 @@ try {
       assert.equal(await page.evaluate(() => document.activeElement?.id), 'search');
       await page.locator('.mobile-menu').click();
       assert.ok(await page.locator('#navigation').isVisible());
+      // El Manual editorial es material de referencia: vive en la Biblioteca.
+      await page.locator('#navigation details[data-group="biblioteca"]>summary').click();
       await page.locator('#navigation a[data-id="manual"]').click();
       await page.locator('#manual.active').waitFor();
       assert.equal(await page.locator('#navigation').isVisible(), false, 'el menú se cierra al elegir');

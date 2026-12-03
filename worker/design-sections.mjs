@@ -30,8 +30,8 @@ export const sectionsCss = String.raw`
 .page .reading-context{border:0;border-left:2px solid var(--zone);background:var(--zone-wash);border-radius:0 var(--ds-r-sm) var(--ds-r-sm) 0;padding:14px 18px;font-size:14.5px}
 
 /* ═══ 3. Muro de datos: cifras contiguas separadas por filetes, no tarjetas sueltas ═══ */
-.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:0;background:var(--ds-white);border:1px solid var(--ds-rule-2);border-radius:var(--ds-r);overflow:hidden;box-shadow:none;margin:16px 0 22px}
-.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid)>*{background:var(--ds-white)!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:16px 18px 14px!important;min-width:0;display:flex;box-shadow:1px 0 0 var(--ds-rule-2),0 1px 0 var(--ds-rule-2)!important;flex-direction:column;gap:3px}
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid){display:flex;flex-wrap:wrap;gap:0;background:var(--ds-white);border:1px solid var(--ds-rule-2);border-radius:var(--ds-r);overflow:hidden;box-shadow:none;margin:16px 0 22px}
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid)>*{background:var(--ds-white)!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:16px 18px 14px!important;flex:1 1 170px;min-width:0;display:flex;box-shadow:1px 0 0 var(--ds-rule-2),0 1px 0 var(--ds-rule-2)!important;flex-direction:column;gap:3px}
 .page :is(.territory-metrics,.metrics,.gn-metrics)>*>strong,.page .stat .num,.page .census-profile-grid strong{font-family:var(--ds-serif);font-weight:500;font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:-.015em;color:var(--ds-ink);order:-1}
 .page :is(.territory-metrics,.metrics,.gn-metrics)>*>:is(span,p),.page .stat .lbl{font-size:13px;line-height:1.35;color:var(--ds-ink-2);margin:0}
 .page :is(.territory-metrics,.metrics,.gn-metrics)>*>small,.page .stat .sub{font-family:var(--ds-mono);font-size:11px!important;letter-spacing:.03em;line-height:1.4;color:var(--ds-ink-3)}
@@ -227,7 +227,7 @@ html{scroll-padding-top:72px}
 .page .territorial-options{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
 .page .territorial-options span{white-space:nowrap;padding:4px 12px}
 .page .leg-group>.dossier-heading{top:56px}
-.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+.page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid)>*{flex-basis:140px}
 .page :is(.territory-metrics,.metrics,.gn-metrics,.census-profile-grid)>*{padding:12px 12px 10px!important}
 .page :is(.territory-metrics,.metrics,.gn-metrics)>*>strong,.page .census-profile-grid strong{font-size:23px}
 .page .exec-summary{padding-left:16px;margin-bottom:28px}

@@ -14,7 +14,7 @@ test('Navegación: seis secciones en dos niveles, desde un registro único', () 
   // Preparar es la acción principal: sus herramientas quedan siempre visibles (sin plegar). Las otras tres secciones se pliegan.
   assert.equal((nav.match(/<details class="nav-group nav-fold"/g) || []).length, 3);
   const tools = nav.match(/<div class="nav-group nav-tools" data-group="preparar">[\s\S]*?<\/div>/)[0];
-  assert.deepEqual([...tools.matchAll(/data-id="([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno', 'manual']);
+  assert.deepEqual([...tools.matchAll(/data-id="([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno']);
   // Plan 2027 tiene sus cuatro ejes como opciones en estudio.
   const group = key => nav.match(new RegExp('data-group="' + key + '">[\\s\\S]*?</details>'))[0];
   assert.deepEqual([...group('plan').matchAll(/data-area="([^"]+)" data-view="politicas"/g)].map(m => m[1]), ['educación', 'salud', 'trabajo', 'estado']);
