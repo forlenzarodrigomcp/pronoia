@@ -2,7 +2,7 @@
 
 ## Ajuste de portada · rama local
 
-Conocimiento ocupa dos tercios y la agenda un tercio en escritorio. En celular se apilan. Suite 154/154 y comprobación a 1440, 1105 y 390 px sin desborde. Pendiente de publicación.
+La Mesa de trabajo ofrece una sola acción para la pregunta: preparar la consulta para la IA. El buscador general continúa en la cabecera. Conocimiento ocupa dos tercios y la agenda un tercio en escritorio. En celular se apilan. Suite 154/154 y comprobación a 1440, 1105 y 390 px sin desborde. Pendiente de publicación.
 
 ## Publicación para la presentación · 03/12/2026
 

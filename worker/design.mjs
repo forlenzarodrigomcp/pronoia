@@ -224,8 +224,6 @@ button:disabled,.page button:disabled{background:var(--ds-rule-2);color:var(--ds
 #inicio .ds-ask-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 6px 4px 12px}
 #inicio .ds-ask-hint{margin:0 auto 0 0;font-family:var(--ds-mono);font-size:11px;letter-spacing:.04em;color:var(--ds-ink-3)}
 #inicio .ds-ask-bar button{min-height:40px;border-radius:9px}
-#inicio .ds-ask-bar .ds-quiet{background:transparent;color:var(--ds-ink);border-color:var(--ds-rule)}
-#inicio .ds-ask-bar .ds-quiet:hover{background:var(--ds-white);border-color:var(--ds-ink-3)}
 #inicio .ds-ask-bar .ds-go{background:var(--ds-violet)}
 #inicio .ds-ask-bar .ds-go:hover{background:var(--brand-deep)}
 #inicio .ds-try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
@@ -443,17 +441,15 @@ if(searchTab&&search)searchTab.addEventListener('click',()=>{window.scrollTo({to
 // Fecha de la portada.
 const today=document.querySelector('[data-ds-today]');
 if(today){try{today.textContent=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());}catch(e){}}
-// Pregunta de la portada: la investigación usa la Consulta real; la búsqueda, el buscador general.
+// Pregunta de la portada: se prepara en Consulta.
 const ask=document.getElementById('ds-ask-input');
 function grow(){if(!ask)return;ask.style.height='auto';ask.style.height=Math.min(ask.scrollHeight,220)+'px';}
 function investigate(){const q=ask.value.trim(),field=document.getElementById('research-question'),find=document.getElementById('research-find');if(!q){ask.focus();return;}
  if(field){field.value=q;field.dispatchEvent(new Event('input',{bubbles:true}));}
  location.hash='cuaderno';
  if(find)requestAnimationFrame(()=>requestAnimationFrame(()=>{find.click();document.getElementById('research-status')?.scrollIntoView({block:'center'});}));}
-function lookup(){const q=ask.value.trim();if(!q||!search){ask.focus();return;}search.value=q;search.dispatchEvent(new Event('input',{bubbles:true}));window.scrollTo({top:0});}
 if(ask){ask.addEventListener('input',grow);ask.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();investigate();}});
  document.querySelector('[data-ds-ask=investigar]')?.addEventListener('click',investigate);
- document.querySelector('[data-ds-ask=buscar]')?.addEventListener('click',lookup);
  for(const chip of document.querySelectorAll('[data-ds-try]'))chip.addEventListener('click',()=>{ask.value=chip.dataset.dsTry;grow();ask.focus();});}
 // Próximas fechas: día y mes destacados, sin cambiar el texto de la agenda.
 const months={enero:'ene',febrero:'feb',marzo:'mar',abril:'abr',mayo:'may',junio:'jun',julio:'jul',agosto:'ago',septiembre:'sep',setiembre:'sep',octubre:'oct',noviembre:'nov',diciembre:'dic'};
