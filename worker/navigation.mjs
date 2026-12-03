@@ -2,6 +2,7 @@
 // Define las seis secciones, su orden, sus etiquetas, el título y el rótulo de cada página, y genera el menú.
 // Se aplica al final del ensamblado: reemplaza el menú armado por anclajes de cada módulo, de modo que la
 // navegación se cambia en un solo lugar. Las rutas existentes se conservan; las vistas retiradas redirigen.
+import { ICONS, polarGraticule } from './design-marks.mjs';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Áreas con vistas (#area, #area/politicas). La vista «datos» se integra a la principal.
@@ -11,7 +12,7 @@ const area = (id, label, view) => ({ id, label, view });
 export const SECTIONS = [
   { key: 'inicio', label: 'Inicio', link: { id: 'inicio' } },
   { key: 'preparar', label: 'Preparar', hint: 'Fichas, textos y consultas para tu IA', dot: 'tool', sets: [
-    { items: [{ id: 'actividades', label: 'Ficha de actividad' }, { id: 'editorial', label: 'Contenido' }, { id: 'cuaderno', label: 'Consulta' }, { id: 'manual', label: 'Manual editorial' }] }
+    { items: [{ id: 'actividades', label: 'Ficha de actividad' }, { id: 'editorial', label: 'Contenido' }, { id: 'cuaderno', label: 'Consulta' }] }
   ] },
   { key: 'conocer', label: 'Conocer Tierra del Fuego', dot: 'ctx', sets: [
     { title: 'Temas', items: [area('educación', 'Educación', 'diagnostico'), area('salud', 'Salud', 'diagnostico'), area('trabajo', 'Trabajo', 'diagnostico'), area('estado', 'Estado', 'diagnostico'), { id: 'empleo', label: 'Empleo público' }, { id: 'territorio', label: 'Territorio y economía' }, { id: 'hidrocarburos', label: 'Energía e hidrocarburos' }] },
@@ -27,7 +28,8 @@ export const SECTIONS = [
   ] },
   { key: 'nacion', label: 'Gestión Nacional', dot: 'nac', link: { id: 'gestion-nacional' } },
   { key: 'biblioteca', label: 'Biblioteca', dot: 'lib', sets: [
-    { items: [{ id: 'normativa', label: 'Normativa' }, { id: 'legislativo', label: 'Banco legislativo federal' }, { id: 'fundacion-libertad', label: 'Índice de calidad institucional' }, { id: 'fuentes', label: 'Fuentes y calidad' }] }
+    { items: [{ id: 'normativa', label: 'Normativa' }, { id: 'legislativo', label: 'Banco legislativo federal' }, { id: 'fundacion-libertad', label: 'Índice de calidad institucional' }, { id: 'fuentes', label: 'Fuentes y calidad' }] },
+    { title: 'Referencia', items: [{ id: 'manual', label: 'Manual editorial' }] }
   ] }
 ];
 
@@ -37,7 +39,7 @@ export const PAGES = {
   actividades: { eyebrow: 'PREPARAR', title: 'Ficha de actividad' },
   editorial: { eyebrow: 'PREPARAR', title: 'Contenido' },
   cuaderno: { eyebrow: 'PREPARAR', title: 'Consulta' },
-  manual: { eyebrow: 'PREPARAR' },
+  manual: { eyebrow: 'BIBLIOTECA · REFERENCIA' },
   educación: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' }, salud: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' },
   trabajo: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' }, estado: { eyebrow: 'CONOCER TIERRA DEL FUEGO · TEMA' },
   elecciones: { eyebrow: 'CONOCER TIERRA DEL FUEGO · POLÍTICA Y ELECCIONES', title: 'Panorama electoral' },
@@ -71,26 +73,21 @@ const dot = d => d ? '<span class="nav-dot nav-dot-' + d + '" aria-hidden="true"
 const label = (d, text) => '<span class="nav-fold-label">' + dot(d) + esc(text) + '</span>';
 
 export function navigationMarkup() {
+  // Preparar es la acción principal: sus herramientas quedan siempre a la vista. El resto se agrupa como conocimiento.
   return '<nav id="navigation" aria-label="Secciones de PRONOIA">' + SECTIONS.map(section => {
+    if (section.key === 'inicio') return '<div class="nav-group nav-primary nav-top"><a class="nav-link" data-id="inicio" href="#inicio">' + ICONS.inicio + 'Inicio</a></div>';
+    if (section.key === 'preparar') return '<div class="nav-group nav-tools" data-group="preparar"><p class="nav-head">' + esc(section.label) + '</p>' +
+      section.sets.flatMap(set => set.items).map(item => '<a class="nav-child" data-id="' + esc(item.id) + '" href="#' + esc(item.id) + '">' + (ICONS[item.id] || '') + esc(item.label) + '</a>').join('') + '</div><p class="nav-head">Conocimiento</p>';
     if (section.link) return '<div class="nav-group nav-primary nav-top"><a class="nav-link" data-id="' + esc(section.link.id) + '" href="#' + esc(section.link.id) + '">' + dot(section.dot) + esc(section.label) + '</a></div>';
     const items = section.sets.map(set => (set.title ? '<p class="nav-set">' + esc(set.title) + '</p>' : '') + set.items.map(linkFor).join('')).join('');
     return '<details class="nav-group nav-fold" data-group="' + section.key + '"><summary>' + label(section.dot, section.label) + '</summary><div class="nav-items">' + (section.hint ? '<p class="nav-hint">' + esc(section.hint) + '</p>' : '') + items + '</div></details>';
   }).join('') + '</nav>';
 }
 
-export const navigationCss = '#navigation .nav-fold-label{display:flex;align-items:center;flex:1;text-align:left}#navigation .nav-fold>summary{justify-content:flex-start}#navigation .nav-fold>summary::after{margin-left:auto}#navigation .nav-set{margin:10px 0 2px;padding:0 12px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a99bb8}' +
-  '#navigation .nav-hint{margin:2px 0 6px;padding:0 12px;font-size:.78rem;color:#a99bb8}' +
-  '#navigation .nav-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;vertical-align:middle;flex:none;background:#8f7da1}' +
-  '#navigation .nav-dot-tool{background:#fff}#navigation .nav-dot-ctx{background:#55b3aa}#navigation .nav-dot-plan{background:#e7a43b}#navigation .nav-dot-nac{background:#b98be0}#navigation .nav-dot-lib{background:#c9c1d3}' +
-  '#navigation .nav-top{margin:0}#navigation .nav-top .nav-link{display:flex;align-items:center}' +
-  '.top .top-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:var(--brand,#6e269d);color:#fff!important;font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px}' +
-  '.top .top-cta:hover{background:var(--brand-deep,#4f176f)}.top .top-cta:focus-visible{outline:3px solid #b98be0;outline-offset:2px}' +
-  '.page.zone-plan>.eyebrow,.page[data-area-view="politicas"]>.eyebrow{color:#8f5200}' +
-  '.page.zone-plan>h1::before,.page[data-area-view="politicas"]>h1::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#c47a12;margin-bottom:12px}' +
-  '.page.zone-nac>h1::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#6e269d;margin-bottom:12px}' +
-  '.page[data-area-view="politicas"]>h3.dossier-heading[id^="sub-"][id$="-2"]{display:none}'+
-  '#inicio .shortcuts-main a{border-left:4px solid var(--brand,#6e269d)}' +
-  '@media(max-width:760px){.top .top-cta{width:44px;padding:0;justify-content:center;font-size:1.4rem}.top .top-cta .cta-text{display:none}}';
+// Estilos propios de la navegación que no dependen del sistema de diseño (la capa visual está en worker/design.mjs).
+export const navigationCss = '#navigation .nav-fold-label{display:flex;align-items:center;flex:1;text-align:left}#navigation .nav-top{margin:0}#navigation .nav-top .nav-link{display:flex;align-items:center}' +
+  '#navigation .nav-dot{display:inline-block;flex:none}' +
+  '.page[data-area-view="politicas"]>h3.dossier-heading[id^="sub-"][id$="-2"]{display:none}';
 
 export const navigationScript = String.raw`(()=>{
 const nav=document.getElementById('navigation');if(!nav)return;
@@ -160,8 +157,7 @@ export function renderNavigation(html) {
   const navStart = shell.indexOf('<nav id="navigation">'), navEnd = shell.indexOf('</nav>', navStart);
   if (navStart < 0 || navEnd < 0) throw Error('Navegación: falta el menú');
   shell = shell.slice(0, navStart) + navigationMarkup() + shell.slice(navEnd + 6);
-  // 2. Acceso permanente a Preparar en la cabecera.
-  shell = replaceOne(shell, 'id="search" placeholder="Buscar temas, cifras o expedientes…" type="search"/>', 'id="search" placeholder="Buscar temas, cifras o expedientes…" type="search"/><a class="top-cta" href="#actividades" aria-label="Preparar una ficha de actividad"><span aria-hidden="true">+</span><span class="cta-text">Preparar ficha</span></a>');
+  // 2. Preparar queda siempre visible en el riel y en la barra móvil: sin acceso duplicado en la cabecera.
   shell = replaceOne(shell, '</style>', navigationCss + legibilityCss + '</style>');
   parts[0] = shell;
   // 3. Títulos y rótulos de cada página, e Inicio por tareas.
@@ -183,17 +179,55 @@ export function renderNavigation(html) {
   }).join('');
 }
 
-// Inicio: accesos por tarea, sin el directorio que duplicaba el menú.
+// Inicio: mesa de trabajo. Una pregunta lleva a la Consulta o al buscador; después, el pulso provincial, las
+// herramientas de Preparar y las áreas de conocimiento. Las cifras de referencia se conservan con su período.
+export const HOME_PULSE = [
+  { area: 'Trabajo', value: '8,1%', label: 'Desocupación en Ushuaia–Río Grande', compare: 'Patagonia: 6,3%', source: 'INDEC, EPH · 2.º trim. 2026', href: 'trabajo' },
+  { area: 'Industria', value: '6.845', label: 'Personas empleadas en las principales industrias', compare: '11.814 en octubre de 2023', source: 'Subsecretaría de Industria · oct. 2026', href: 'indicadores' },
+  { area: 'Estado', value: '25.422', label: 'Cargos ocupados en la planta provincial', compare: '19.109 en 2019', source: 'DNAP · 2025', href: 'indicadores' },
+  { area: 'Cuentas públicas', value: '−$230.578 M', label: 'Resultado financiero provincial', compare: 'Superávit de $8.307 M en 2024', source: 'DNAP · 2025 · pesos corrientes', href: 'indicadores' }
+];
+export const HOME_TOOLS = [
+  { id: 'actividades', title: 'Ficha de actividad', text: 'Contá qué vas a hacer o qué hiciste. Pronoia arma el contexto territorial y el diagnóstico esencial.', out: 'Ficha de dos páginas' },
+  { id: 'editorial', title: 'Contenido', text: 'Gacetillas, publicaciones y guiones en la voz del dirigente, o la corrección de un texto propio.', out: 'Texto listo para revisar' },
+  { id: 'cuaderno', title: 'Consulta', text: 'Preguntá sobre la provincia. Pronoia reúne los datos y sus fuentes para tu propia IA.', out: 'Consulta con fuentes para tu IA' }
+];
+const HOME_DOMAINS = [
+  { zone: 'ctx', id: 'educación', title: 'Conocer Tierra del Fuego', text: 'Diagnóstico por temas, territorio, población y elecciones.', links: [['educación', 'Educación'], ['salud', 'Salud'], ['trabajo', 'Trabajo'], ['territorio', 'Territorio y economía'], ['perfil-sociodemografico', 'Lugares y mapas'], ['geografia-electoral', 'Elecciones 2025']] },
+  { zone: 'plan', id: 'marco', title: 'Plan 2027', text: 'Documento de discusión, ejes en estudio, proyectos y escenario.', links: [['marco', 'Síntesis'], ['puerta', 'Puerta Austral'], ['encuestas', 'Opinión pública']] },
+  { zone: 'nac', id: 'gestion-nacional', title: 'Gestión Nacional', text: 'Medidas, discursos e indicadores del Gobierno nacional desde diciembre de 2023, con su estado.', links: [['gestion-nacional', 'Medidas, discursos e indicadores']] },
+  { zone: 'lib', id: 'normativa', title: 'Biblioteca', text: 'Normas, antecedentes legislativos, estudios y calidad de las fuentes.', links: [['normativa', 'Normativa'], ['legislativo', 'Banco legislativo federal'], ['fuentes', 'Fuentes y calidad']] }
+];
+const HOME_TRY = [['Empleo público', '¿Cómo evolucionó el empleo público provincial?'], ['Cobertura sanitaria', '¿Qué datos hay sobre cobertura sanitaria y OSEF?'], ['Aprendizajes', '¿Qué resultados de aprendizaje hay en matemática y lengua?'], ['Exportaciones', '¿Cómo evolucionaron las exportaciones de Tierra del Fuego?']];
+
+export function homeMarkup(agenda) {
+  const h = id => '#' + esc(id);
+  return '<header class="ds-brief">' + polarGraticule() +
+    '<div class="ds-brief-meta"><div class="eyebrow">' + esc(PAGES.inicio.eyebrow) + '</div><p class="ds-brief-date" data-ds-today></p></div>' +
+    '<h1>Mesa de trabajo</h1>' +
+    '<p class="ds-brief-lead"><strong class="editorial-emphasis">Investigá la provincia, contrastá los datos</strong> y prepará documentos con sus fuentes.</p>' +
+    '<div class="ds-ask" role="search"><label class="ds-visually-hidden" for="ds-ask-input">Pregunta o tema</label>' +
+    '<textarea id="ds-ask-input" rows="2" maxlength="1200" placeholder="¿Qué necesitás saber sobre Tierra del Fuego?"></textarea>' +
+    '<div class="ds-ask-bar"><p class="ds-ask-hint">Enter ↵ prepara la consulta</p>' +
+    '<button type="button" class="ds-quiet" data-ds-ask="buscar"><span>Buscar en PRONOIA</span><small>Muestra lo que hay, al instante</small></button>' +
+    '<button type="button" class="ds-go" data-ds-ask="investigar"><span>Preparar consulta para tu IA</span><small>Elige las fuentes y arma el pedido</small></button></div></div>' +
+    '<div class="ds-try"><span>Probá</span>' + HOME_TRY.map(([label, q]) => '<button type="button" data-ds-try="' + esc(q) + '">' + esc(label) + '</button>').join('') + '</div>' +
+    '</header>' +
+    '<section class="ds-block ds-panorama" aria-labelledby="ds-panorama-title"><div class="ds-block-head"><span class="ds-index">00</span><h2 id="ds-panorama-title">La provincia en cuatro cifras</h2><p>Cada cifra lleva a su sección, con universo, fuente y limitaciones.</p></div>' +
+    '<nav class="ds-pulse" aria-label="Indicadores de referencia">' + HOME_PULSE.map(m => '<a href="' + h(m.href) + '"><small>' + esc(m.area) + '</small><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span><i>' + esc(m.compare) + '</i><cite>' + esc(m.source) + '</cite></a>').join('') + '</nav></section>' +
+    '<section class="ds-block"><div class="ds-block-head"><span class="ds-index">01</span><h2>Preparar</h2><p>Arma el material; la redacción final la hace tu IA con tu cuenta.</p></div>' +
+    '<div class="ds-tools">' + HOME_TOOLS.map((t, i) => '<a href="' + h(t.id) + '"><span class="ds-tool-top"><span>0' + (i + 1) + '</span>' + ICONS[t.id] + '</span><strong>' + esc(t.title) + '</strong><small>' + esc(t.text) + '</small><em>' + esc(t.out) + '</em></a>').join('') + '</div></section>' +
+    '<section class="ds-block"><div class="ds-block-head"><span class="ds-index">02</span><h2>Conocimiento</h2><p>Diagnóstico, plan, gestión y fuentes.</p></div>' +
+    '<div class="ds-split"><div class="ds-atlas">' + HOME_DOMAINS.map(d => '<section class="ds-domain ' + d.zone + '" aria-label="' + esc(d.title) + '"><h3><a href="' + h(d.id) + '">' + esc(d.title) + '</a></h3><p>' + esc(d.text) + '</p><ul>' +
+      d.links.map(([id, label]) => '<li><a href="' + h(id) + '">' + esc(label) + '</a></li>').join('') + '</ul></section>').join('') + '</div>' +
+    agenda + '</div></section>';
+}
+
 function renderHome(part) {
-  const start = part.indexOf('<h2 class="home-heading">Accesos rápidos</h2><div class="shortcuts">');
-  if (start < 0) throw Error('Navegación: faltan los accesos de Inicio');
-  const end = part.indexOf('</div>', start) + 6;
-  part = part.slice(0, start) +
-    '<h2 class="home-heading">Preparar</h2><div class="shortcuts shortcuts-main"><a href="#actividades">Ficha de actividad ↗<small>Dos páginas: información y comunicación</small></a><a href="#editorial">Contenido ↗<small>Gacetillas, publicaciones, guiones y correcciones</small></a><a href="#cuaderno">Consulta ↗<small>Preguntá con fuentes y llevalo a tu IA</small></a></div>' +
-    '<h2 class="home-heading">Consultar</h2><div class="shortcuts"><a href="#perfil-sociodemografico">Lugares y mapas ↗<small>Ciudades, barrios, radios y mapa electoral</small></a><a href="#indicadores">Indicadores ↗<small>Trabajo, exportaciones y series</small></a><a href="#gestion-nacional">Gestión Nacional ↗<small>Medidas e indicadores, con su estado</small></a><a href="#marco">Plan 2027 ↗<small>Síntesis, ejes y proyectos</small></a><a href="#normativa">Normativa ↗<small>Normas y antecedentes legislativos</small></a></div>' +
-    part.slice(end);
-  const directory = part.indexOf('<h2 class="home-heading">Explorar la base</h2>');
-  const reference = part.indexOf('<details class="home-reference">', directory);
-  if (directory < 0 || reference < 0) throw Error('Navegación: falta el directorio de Inicio');
-  return part.slice(0, directory) + part.slice(reference);
+  // La agenda la inserta su módulo (worker/agenda.mjs); sin él, la portada se arma igual.
+  const agendaStart = part.indexOf('<article id="agenda-home"');
+  const agendaEnd = agendaStart < 0 ? -1 : part.indexOf('</article>', agendaStart) + 10;
+  const close = part.lastIndexOf('</section>');
+  if (close < 0 || close < agendaEnd) throw Error('Navegación: Inicio incompleto');
+  return ' id="inicio">' + homeMarkup(agendaStart < 0 ? '' : part.slice(agendaStart, agendaEnd)) + part.slice(close);
 }

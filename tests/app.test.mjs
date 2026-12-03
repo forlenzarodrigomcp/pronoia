@@ -304,7 +304,10 @@ test('Plan 2027 contiene cinco áreas con tres vistas y rutas independientes',()
     }
     assert.ok(page.includes('class="policy-development"'));
     assert.ok(page.includes('data-area-content="politicas"'));
-    assert.ok(page.includes('No constituyen decisiones adoptadas'));
+    // Desde el 03/12/2026 (pedido del propietario) la cabecera de opciones presenta el mensaje central del eje, marcado como borrador,
+    // y las fichas como «Líneas en estudio»; se retiró la aclaración repetida «No constituyen decisiones adoptadas».
+    assert.match(page,/<div class="area-view-heading axis-heading" data-area-content="politicas"><span>Eje [^<]+ · Mensaje central <em class="axis-draft">Borrador<\/em><\/span><h2>[^<]+<\/h2><p>El Plan [^<]+<\/p><p class="axis-pending"><b>Falta determinar:<\/b> [^<]+<\/p><\/div>/);
+    assert.ok(page.includes('<h3>Líneas en estudio</h3>'));
   }
   const core=html.match(/\/\/ AREA_VIEWS_START([\s\S]*?)\/\/ AREA_VIEWS_END/)[1];
   const parse=new Script('const pages=[];'+core+'\nparseAreaRoute').runInNewContext();
@@ -458,8 +461,9 @@ test('Políticas públicas: fichas desplegables y referencias sin simulador gen�
   const ids=['educación','salud','trabajo','estado'];
   for(const id of ids){
     const page=html.match(new RegExp('<section class="page" id="'+id+'">([\\s\\S]*?)</section>'))[1];
-    const cards=[...page.matchAll(/<article id="(policy-[^"]+)" class="policy-case"><details><summary>([^<]+)<\/summary>([\s\S]*?)<\/details><\/article>/g)];
+    const cards=[...page.matchAll(/<article id="(policy-[^"]+)" class="policy-case">(?:<p class="policy-gist">[^<]+<\/p>)?<details><summary>([^<]+)<\/summary>([\s\S]*?)<\/details><\/article>/g)];
     assert.equal(cards.length,4);
+    assert.equal((page.match(/<p class="policy-gist">/g)||[]).length,4,'cada ficha muestra su línea de síntesis');
     for(const [,key,title,body] of cards){
       for(const phrase of ['Diagnóstico documentado','Instrumento','Implementación por etapas','Componentes de costo','Información faltante y límites','Evaluación','Antecedente comparable','Consultar en PRONOIA'])assert.ok(body.includes(phrase),title+' '+phrase);
       assert.ok(body.includes('data-policy-ask="'+key+'"'));
