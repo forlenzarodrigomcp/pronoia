@@ -33,6 +33,7 @@ function kbQuery(text){
   evolution:/\b(evoluc\w*|desde|historic\w*|serie|cayo|caida|crecio|subio|bajo|aument\w*|variacion|perdi\w*|ultimos|antes|tendencia)\b/.test(n)||/\b(19|20)\d\d\b.*\b(19|20)\d\d\b/.test(n),
   ranking:/\b(donde|cuales|ranking|peores|mejores|mas|menos|mayor|menor|que (?:barrios|radios|sectores|zonas|circuitos))\b/.test(n),
   units:/\b(circuitos?|zonas?|escuelas?|establecimientos?|barrios?|mesas?)\b/.test(n),
+  federal:/\b(otras? (?:provincias?|jurisdicci\w*|ciudades|municipios)|comparad\w*|banco legislativo|federal|en el pais|resto del pais|chubut|neuquen|santa cruz|cordoba|mendoza|corrientes|salta|caba|buenos aires)\b/.test(n),
   quantity:/\b(cuant\w*|cifra|numero|porcentaje|tasa|nivel|monto|total)\b/.test(n),
   legal:/\b(ley|leyes|norma\w*|constituc\w*|carta organica|regimen|legisla\w*|ordenanza\w*|decreto\w*|proyectos?|iniciativas?)\b/.test(n),
   compare:/\b(compar\w*|versus|vs|diferencias?|entre|(?:que|cual|en que) (?:ciudad|localidad|departamento)\w*)\b/.test(n)||places.length>=2};
@@ -68,6 +69,8 @@ function kbScore(q,f){
  if(f.tipo==='evolucion')score+=q.evolution?2:q.quantity?0:-1;
  // Catálogos normativos y legislativos: solo ante una pregunta sobre normas o proyectos.
  if(/^(normativa|banco)-/.test(f.id)&&!q.legal)score-=4;
+ // Legislación de otras jurisdicciones: solo si se la pide expresamente (sus fichas individuales siguen en la biblioteca).
+ if(/^banco-/.test(f.id)&&!q.federal)return 0;
  if(f.tipo==='ranking')score+=q.ranking?2:-3;
  // Detalle por circuito: solo si la pregunta pide esa unidad.
  if(/circuitos-/.test(f.id))score+=q.units?2:-4;
@@ -108,7 +111,10 @@ function kbAnswers(text){
  const {q,ranked}=kbRank(text);
  if(!ranked.length)return {chosen:[],optional:[]};
  const need=q.stems.length>2?6:4,top=ranked[0];
- const direct=x=>x.score>=need&&x.strong>=Math.ceil(q.stems.length/2);
+ // Si además del tipo de norma la pregunta nombra un tema, ese tema debe coincidir: un asunto ajeno no se responde con la lista del lugar.
+ const kinds=new Set(['ley','leyes','orden','norma','decre','resol','proye','carta']),topics=q.stems.filter(s=>!kinds.has(s));
+ const onTopic=x=>!topics.length||topics.length===q.stems.length||kbStrong({stems:topics},x.f)>0;
+ const direct=x=>x.score>=need&&x.strong>=Math.ceil(q.stems.length/2)&&onTopic(x);
  const chosen=direct(top)?[top]:[];
  const second=ranked[1];
  if(chosen.length&&second&&direct(second)&&second.strong>=top.strong&&second.score>=top.score*.85&&second.f.texto.length+top.f.texto.length<=5000)chosen.push(second);

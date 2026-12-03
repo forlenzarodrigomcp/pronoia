@@ -185,7 +185,7 @@ if(typeof findResearch==='function'&&typeof byId==='function'&&byId('research-fi
    const core=coreResearchContext(question,{general:true}),rest=coreWithoutIdentifiers(question),kb=coreConsolidated(question);
    const kbKeys=new Set(kb.all.map(coreKey)),found=coreLibrary(question,6,'research').filter(item=>!kbKeys.has(coreKey(item)));
    const keys=new Set([...found,...kb.all].map(coreKey)),more=rest&&rest!==question?coreLibrary(rest,6,'research').filter(item=>!keys.has(coreKey(item))).slice(0,Math.max(0,8-found.length)):[];
-   chosen=[...core.chosen,...kb.chosen];optional=[...kb.optional,...core.optional,...found,...more];
+   chosen=[...core.chosen,...kb.chosen];optional=[...core.optional,...found,...kb.optional,...more];
   }
   researchMatches=[...chosen,...optional];researchSelected=new Set(chosen);
   byId('normative-alert').hidden=!researchMatches.some(r=>r.sourceId==='normativa');

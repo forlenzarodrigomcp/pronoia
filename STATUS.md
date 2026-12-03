@@ -1,5 +1,16 @@
 # PRONOIA — estado operativo
 
+## Consolidación e inteligencia documental · 03/12/2026 (en revisión, sin fusionar ni desplegar)
+
+- **Punto de partida:** `main` en `2fb94d7` (PR #101). Rama `claude/blissful-sagan-f0atg6`. Insumos: material de Gemini (Trabajo 1: 20 documentos consolidados; Trabajo 2: evaluación de una versión anterior, tomada como referencia).
+- **Cambio:** capa de conocimiento consolidado complementaria. `scripts/construir-conocimiento.mjs` genera `data/conocimiento-consolidado.json` (146 fichas) desde las bases originales y `data/conocimiento/fichas-curadas.md` (13 fichas con cifras trazables). Recuperación en `worker/documental/conocimiento.mjs`: Asistente (la ficha que responde se suma marcada y removible; el resto, ofrecido), buscador general (fichas primero y coincidencia tolerante cuando la literal no encuentra nada), Creador y Fichas de actividad por la biblioteca común. Sin cambios de diseño, navegación, Manual Editorial, consignas, modos de redacción, acceso ni CSP.
+- **Contraste con Gemini:** cerca de 1.478 de 3.549 cifras no son trazables en PRONOIA; los cálculos se recalculan desde las bases. Corregidos: DTF por sección (Ushuaia 12,44 %, Río Grande 26,72 %), Fuerza Patria a senadores en Tolhuin (27,61 %), gobernación 2011 (balotaje).
+- **Resultados de recuperación** (no hubo respuestas de IA externa): 57 casos, hechos en el material elegido por el Asistente 36 → 57, buscador general 0 → 52, Actividades 39 → 53, Creador 31 → 39; 32 inéditos, 11 → 31 (29 sin ajustes), buscador 3 → 27. Escritorio y móvil idénticos. 40 consultas previas: 17 suman una ficha consolidada, ninguna pierde material. Mediana del material elegido 2.941 → 4.307 caracteres. Informe: [consolidación](docs/evaluacion/consolidacion-20261203/informe.md).
+- **QA local:** `node --test tests/*.test.mjs` 148/148 (7 nuevas en `tests/conocimiento.test.mjs`); `qa-knowledge-browser`, `qa-barrios-herramientas`, `qa-editorial-territorial`, `qa-demographic-browser` y `qa-contexto-creador` aprobadas en escritorio y móvil. `qa-electoral-browser.py` no ejecutada (sin Playwright para Python en el entorno).
+- **Decisión para el propietario:** la sección 0 de AGENTS.md reserva el contexto automático al núcleo. Esta etapa suma automáticamente (marcada, removible) la ficha consolidada que responde la pregunta. Si se aprueba, conviene reflejarlo en AGENTS.md; si no, basta con dejarla ofrecida sin marcar (un cambio en `nucleo.mjs`).
+- **Limitaciones:** un inédito sin dato elegido (matrícula primaria de Río Grande); material elegido más extenso; búsqueda léxica; vacíos de datos (pobreza por departamento, delitos, series municipales). Pendientes del Trabajo 2 fuera de alcance: carga diferida, búsqueda semántica, actualización automática, unificación de navegación.
+- **Integración:** PR pendiente de revisión. Sin fusión ni despliegue. **Próximo paso:** revisión del propietario y, si la aprueba, fusión y verificación de la publicación.
+
 ## Publicación de la prioridad 2 del Asistente · 03/12/2026
 
 - PR #100 autorizada y fusionada en main como `8e940ab6d275405936056e58c5270e8cc0ec20f4`; rama `mejora/inteligencia-documental-territorial`, cabeza `5f3f2f0`.

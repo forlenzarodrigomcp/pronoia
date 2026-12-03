@@ -189,6 +189,7 @@ territorio: prov
 seccion: fuentes
 terminos: que significa, que es, glosario, definicion, nbi, ipmh, eph, radio censal, departamento, cuenta aif, onshore, offshore, afirmativos, validos, calmat, calidad de materiales
 preguntas: ¿Qué es el NBI? | ¿Qué significa IPMH? | ¿Qué diferencia hay entre votos afirmativos y válidos?
+fuentes: Definiciones metodológicas de INDEC (Censo 2022, EPH), Código Electoral Nacional y Ministerio de Economía, según las secciones Fuentes y Metodología de PRONOIA
 
 - Departamento y localidad: el departamento censal incluye zona rural; no coincide con el ejido municipal ni con la ciudad (localidad censal).
 - Radio censal: unidad geográfica pequeña del INDEC para relevar el censo; no equivale a un barrio.

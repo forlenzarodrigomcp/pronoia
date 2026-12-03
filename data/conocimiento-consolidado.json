@@ -11,7 +11,7 @@
   "data/normativa-tdf.json": "be14c2100ba08799",
   "data/banco-legislativo-federal.json": "21e5acf38aa1744f",
   "data/agenda-fueguina.json": "592e6e4b19fb06f7",
-  "data/conocimiento/fichas-curadas.md": "cedca57d06c4a834"
+  "data/conocimiento/fichas-curadas.md": "e1cfeea72944ab3e"
  },
  "cantidad": 146,
  "fichas": [
@@ -482,7 +482,7 @@
     "¿Qué diferencia hay entre votos afirmativos y válidos?"
    ],
    "texto": "- Departamento y localidad: el departamento censal incluye zona rural; no coincide con el ejido municipal ni con la ciudad (localidad censal).\n- Radio censal: unidad geográfica pequeña del INDEC para relevar el censo; no equivale a un barrio.\n- EPH: encuesta trimestral del INDEC que mide actividad, empleo y desocupación en el aglomerado conjunto Ushuaia–Río Grande; no incluye Tolhuin.\n- NBI (necesidades básicas insatisfechas): pobreza estructural por hacinamiento crítico, vivienda precaria, falta de retrete, inasistencia escolar o capacidad de subsistencia.\n- IPMH (índice de privación material de los hogares): privación patrimonial (vivienda e infraestructura), de recursos corrientes o convergente (ambas).\n- Calidad de materiales III o IV: viviendas con materiales precarios o insuficiencias importantes.\n- Cuenta ahorro-inversión-financiamiento (AIF): ingresos, gastos y resultado de la Administración Pública No Financiera provincial.\n- Onshore y offshore: producción en tierra firme o en el mar; hasta las 12 millas es jurisdicción de Tierra del Fuego y más allá, nacional.\n- Votos afirmativos y válidos: los afirmativos excluyen los votos en blanco; los válidos los incluyen. No mezclar porcentajes con distinto denominador.",
-   "fuentes": "",
+   "fuentes": "Definiciones metodológicas de INDEC (Censo 2022, EPH), Código Electoral Nacional y Ministerio de Economía, según las secciones Fuentes y Metodología de PRONOIA",
    "periodo": "",
    "seccion": "fuentes",
    "uso": "factual",
