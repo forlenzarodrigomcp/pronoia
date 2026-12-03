@@ -40,6 +40,8 @@ Cada sección adopta el patrón que corresponde a su contenido, no una tarjeta g
 | Lectura | Manual, capítulos de Hidrocarburos | Columna de 72 caracteres; capítulos como banda nocturna. |
 | Cartografía | Mapas electoral, censal y de referencia | Marco de mapa, barra de herramientas y panel lateral con filete en tinta. |
 | Salida para tu IA | Consulta, Contenido, Ficha de actividad | La tarea en papel; la consulta lista como panel nocturno con acciones en señal. |
+| Hoja | Toda página salvo Inicio | El contenido se apoya en una superficie blanca con la cabecera teñida por la zona y filete superior de color; en celular, a sangre. Nada de texto suelto sobre el fondo. |
+| Portada en bloques | Inicio | «La provincia en cuatro cifras», Preparar y Conocimiento como bloques con cabecera propia; cada cifra lleva comparación y fuente y enlaza la sección que la publica (QA lo verifica). |
 | Móvil | ≤760 px | Cabecera no fija, controles desplazables a sangre, registros en una columna. |
 
 Cuando un módulo trae estilos con `#id`, el patrón usa el mismo `#id` (la capa va después y gana a igual especificidad). Para agrupar selectores con id sin elevar la especificidad, usar `:where()`.

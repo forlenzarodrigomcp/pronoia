@@ -42,15 +42,15 @@ test('Navegación: cada página es alcanzable, con título y rótulo de su secci
   // Sin acceso duplicado a Preparar en la cabecera: está en el riel y en la barra móvil.
   assert.doesNotMatch(html, /class="top-cta"/);
   // Inicio: pregunta, pulso provincial, herramientas y áreas; sin el directorio completo ni número de versión.
-  const home = html.match(/<section class="page" id="inicio">[\s\S]*?<\/section>/)[0];
+  const home = html.match(/<section class="page" id="inicio">[\s\S]*?(?=<section class="page)/)[0];
   assert.doesNotMatch(home, /home-directory|Explorar la base|v09\.1/);
-  assert.deepEqual([...home.match(/<div class="ds-tools">[\s\S]*?<\/div><div class="ds-block-head">/)[0].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno']);
+  assert.deepEqual([...home.match(/<div class="ds-tools">[\s\S]*?<\/div><\/section>/)[0].matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['actividades', 'editorial', 'cuaderno']);
   assert.match(home, /id="ds-ask-input"/);
-  assert.match(home, /data-ds-ask="investigar"[\s\S]*?Investigar con fuentes/);
-  // Las cifras de referencia de la portada se conservan, ahora visibles y enlazadas a su sección.
+  assert.match(home, /data-ds-ask="investigar"[\s\S]*?Preparar consulta para tu IA/);
+  // Cifras estructurales del núcleo, con comparación y fuente, enlazadas a la sección que las publica.
   const pulse = home.match(/<nav class="ds-pulse"[\s\S]*?<\/nav>/)[0];
-  for (const n of ['8,1%', 'USD 490 M', '77,68%', '25.618']) assert.ok(pulse.includes(n), n);
-  assert.deepEqual([...pulse.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['trabajo', 'indicadores', 'educación', 'empleo']);
+  for (const n of ['8,1%', '6.845', '25.422', '230.578']) assert.ok(pulse.includes(n), n);
+  assert.deepEqual([...pulse.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ['trabajo', 'indicadores', 'indicadores', 'indicadores']);
   for (const [, id] of home.matchAll(/href="#([^"]+)"/g)) assert.ok(pages.includes(id), id);
   for (const area of THEMATIC_AREAS) assert.ok(html.includes('id="' + area + '"'));
   const csp = (await serve(new Request('https://example.invalid/'), {}, html)).headers.get('Content-Security-Policy');

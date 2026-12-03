@@ -182,10 +182,10 @@ export function renderNavigation(html) {
 // Inicio: mesa de trabajo. Una pregunta lleva a la Consulta o al buscador; después, el pulso provincial, las
 // herramientas de Preparar y las áreas de conocimiento. Las cifras de referencia se conservan con su período.
 export const HOME_PULSE = [
-  { value: '8,1%', label: 'Desocupación EPH · 2T 2026', href: 'trabajo', area: 'Trabajo' },
-  { value: 'USD 490 M', label: 'Exportaciones de bienes · 2025', href: 'indicadores', area: 'Indicadores' },
-  { value: '77,68%', label: 'Matrícula pública · 2025', href: 'educación', area: 'Educación' },
-  { value: '25.618', label: 'Planta provincial · 2024', href: 'empleo', area: 'Empleo público' }
+  { area: 'Trabajo', value: '8,1%', label: 'Desocupación en Ushuaia–Río Grande', compare: 'Patagonia: 6,3%', source: 'INDEC, EPH · 2.º trim. 2026', href: 'trabajo' },
+  { area: 'Industria', value: '6.845', label: 'Personas empleadas en las principales industrias', compare: '11.814 en octubre de 2023', source: 'Subsecretaría de Industria · oct. 2026', href: 'indicadores' },
+  { area: 'Estado', value: '25.422', label: 'Cargos ocupados en la planta provincial', compare: '19.109 en 2019', source: 'DNAP · 2025', href: 'indicadores' },
+  { area: 'Cuentas públicas', value: '−$230.578 M', label: 'Resultado financiero provincial', compare: 'Superávit de $8.307 M en 2024', source: 'DNAP · 2025 · pesos corrientes', href: 'indicadores' }
 ];
 export const HOME_TOOLS = [
   { id: 'actividades', title: 'Ficha de actividad', text: 'Contá qué vas a hacer o qué hiciste. Pronoia arma el contexto territorial y el diagnóstico esencial.', out: 'Ficha de dos páginas' },
@@ -208,18 +208,19 @@ export function homeMarkup(agenda) {
     '<p class="ds-brief-lead"><strong class="editorial-emphasis">Investigá la provincia, contrastá los datos</strong> y prepará documentos con sus fuentes.</p>' +
     '<div class="ds-ask" role="search"><label class="ds-visually-hidden" for="ds-ask-input">Pregunta o tema</label>' +
     '<textarea id="ds-ask-input" rows="2" maxlength="1200" placeholder="¿Qué necesitás saber sobre Tierra del Fuego?"></textarea>' +
-    '<div class="ds-ask-bar"><p class="ds-ask-hint">Enter ↵ investiga con fuentes</p>' +
-    '<button type="button" class="ds-quiet" data-ds-ask="buscar">Buscar en la base</button><button type="button" class="ds-go" data-ds-ask="investigar">Investigar con fuentes</button></div></div>' +
+    '<div class="ds-ask-bar"><p class="ds-ask-hint">Enter ↵ prepara la consulta</p>' +
+    '<button type="button" class="ds-quiet" data-ds-ask="buscar"><span>Buscar en PRONOIA</span><small>Muestra lo que hay, al instante</small></button>' +
+    '<button type="button" class="ds-go" data-ds-ask="investigar"><span>Preparar consulta para tu IA</span><small>Elige las fuentes y arma el pedido</small></button></div></div>' +
     '<div class="ds-try"><span>Probá</span>' + HOME_TRY.map(([label, q]) => '<button type="button" data-ds-try="' + esc(q) + '">' + esc(label) + '</button>').join('') + '</div>' +
     '</header>' +
-    '<nav class="ds-pulse" aria-label="Indicadores de referencia">' + HOME_PULSE.map(m => '<a href="' + h(m.href) + '"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span><small>' + esc(m.area) + ' →</small></a>').join('') + '</nav>' +
-    '<p class="ds-pulse-note">Cifras de referencia. Cada sección detalla universo, fuente y limitaciones.</p>' +
-    '<div class="ds-block-head"><span class="ds-index">01</span><h2>Preparar</h2><p>Arma el material; la redacción final la hace tu IA con tu cuenta.</p></div>' +
-    '<div class="ds-tools">' + HOME_TOOLS.map((t, i) => '<a href="' + h(t.id) + '"><span class="ds-tool-top"><span>0' + (i + 1) + '</span>' + ICONS[t.id] + '</span><strong>' + esc(t.title) + '</strong><small>' + esc(t.text) + '</small><em>' + esc(t.out) + '</em></a>').join('') + '</div>' +
-    '<div class="ds-block-head"><span class="ds-index">02</span><h2>Conocimiento</h2><p>Diagnóstico, plan, gestión y fuentes.</p></div>' +
+    '<section class="ds-block ds-panorama" aria-labelledby="ds-panorama-title"><div class="ds-block-head"><span class="ds-index">00</span><h2 id="ds-panorama-title">La provincia en cuatro cifras</h2><p>Cada cifra lleva a su sección, con universo, fuente y limitaciones.</p></div>' +
+    '<nav class="ds-pulse" aria-label="Indicadores de referencia">' + HOME_PULSE.map(m => '<a href="' + h(m.href) + '"><small>' + esc(m.area) + '</small><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span><i>' + esc(m.compare) + '</i><cite>' + esc(m.source) + '</cite></a>').join('') + '</nav></section>' +
+    '<section class="ds-block"><div class="ds-block-head"><span class="ds-index">01</span><h2>Preparar</h2><p>Arma el material; la redacción final la hace tu IA con tu cuenta.</p></div>' +
+    '<div class="ds-tools">' + HOME_TOOLS.map((t, i) => '<a href="' + h(t.id) + '"><span class="ds-tool-top"><span>0' + (i + 1) + '</span>' + ICONS[t.id] + '</span><strong>' + esc(t.title) + '</strong><small>' + esc(t.text) + '</small><em>' + esc(t.out) + '</em></a>').join('') + '</div></section>' +
+    '<section class="ds-block"><div class="ds-block-head"><span class="ds-index">02</span><h2>Conocimiento</h2><p>Diagnóstico, plan, gestión y fuentes.</p></div>' +
     '<div class="ds-split"><div class="ds-atlas">' + HOME_DOMAINS.map(d => '<section class="ds-domain ' + d.zone + '" aria-label="' + esc(d.title) + '"><h3><a href="' + h(d.id) + '">' + esc(d.title) + '</a></h3><p>' + esc(d.text) + '</p><ul>' +
       d.links.map(([id, label]) => '<li><a href="' + h(id) + '">' + esc(label) + '</a></li>').join('') + '</ul></section>').join('') + '</div>' +
-    agenda + '</div>';
+    agenda + '</div></section>';
 }
 
 function renderHome(part) {

@@ -252,4 +252,42 @@ html{scroll-padding-top:72px}
 .page .tablewrap{margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0;border-left:0;border-right:0}
 #hidrocarburos .hc-part{margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0}
 }
+
+/* ═══ 12. Hojas: el contenido se apoya en una superficie, no queda suelto sobre el fondo ═══ */
+.page.active:not(#inicio){position:relative;background:var(--ds-white) linear-gradient(180deg,var(--zone-wash),transparent 320px) no-repeat;border:1px solid var(--ds-rule-2);border-radius:var(--ds-r-lg);box-shadow:inset 0 3px 0 var(--zone),var(--ds-shadow);padding:clamp(26px,3.2vw,48px) clamp(22px,3.6vw,56px) clamp(34px,4vw,60px)}
+.page.active:not(#inicio) .territorial-control{background:color-mix(in srgb,var(--ds-white) 88%,transparent)}
+
+/* Portada: bloques con cabecera propia y cifras con contexto. */
+#inicio .ds-ask-bar button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:7px 16px;text-align:left;line-height:1.2}
+#inicio .ds-ask-bar button span{font-weight:600;font-size:14.5px}
+#inicio .ds-ask-bar button small{font-weight:400;font-size:12px;opacity:.78}
+#inicio .ds-block{margin:clamp(22px,2.6vw,32px) 0 0;padding:clamp(20px,2.4vw,30px) clamp(18px,2.4vw,30px) clamp(22px,2.6vw,30px);background:var(--ds-white);border:1px solid var(--ds-rule-2);border-radius:var(--ds-r-lg);box-shadow:var(--ds-shadow)}
+#inicio .ds-block>.ds-block-head{margin:0 0 20px}
+#inicio .ds-tools a{background:var(--ds-sheet);box-shadow:none}
+#inicio .ds-tools a:hover{background:var(--ds-white)}
+#inicio .ds-panorama{background:var(--ds-white) linear-gradient(180deg,var(--ds-sheet),var(--ds-white) 70%)}
+#inicio .ds-panorama .ds-pulse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#inicio .ds-panorama .ds-pulse a{gap:6px;padding:6px clamp(14px,1.8vw,24px) 4px;border-left:1px solid var(--ds-rule-2);background:none}
+#inicio .ds-panorama .ds-pulse a:first-child{padding-left:0;border-left:0}
+#inicio .ds-panorama .ds-pulse a:hover b{color:var(--ds-violet)}
+#inicio .ds-panorama .ds-pulse small{order:-1;margin:0 0 4px;padding:0;color:var(--ds-glacier)}
+#inicio .ds-panorama .ds-pulse b{font-size:clamp(26px,2.5vw,38px);white-space:nowrap;transition:color .15s}
+#inicio .ds-panorama .ds-pulse span{font-size:14px;color:var(--ds-ink);line-height:1.4}
+#inicio .ds-panorama .ds-pulse i{font-style:normal;font-size:13px;color:var(--ds-ink-2)}
+#inicio .ds-panorama .ds-pulse i::before{content:"";display:inline-block;width:12px;height:1px;margin:0 7px 4px 0;background:var(--ds-ink-3);vertical-align:middle}
+#inicio .ds-panorama .ds-pulse cite{margin-top:auto;padding-top:10px;font-style:normal;font-family:var(--ds-mono);font-size:10.5px;letter-spacing:.04em;color:var(--ds-ink-3)}
+#inicio .ds-atlas{border:1px solid var(--ds-rule-2);border-radius:var(--ds-r);overflow:hidden;background:var(--ds-white)}
+#inicio .ds-atlas .ds-domain,#inicio .ds-atlas .ds-domain:nth-child(even),#inicio .ds-atlas .ds-domain:nth-child(-n+2){position:relative;padding:22px 22px 20px;border:0;box-shadow:1px 0 0 var(--ds-rule-2),0 1px 0 var(--ds-rule-2);background:linear-gradient(180deg,color-mix(in srgb,var(--d) 9%,transparent),transparent 110px)}
+#inicio .ds-atlas .ds-domain::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--d)}
+#inicio #agenda-home{background:var(--ds-sheet);box-shadow:none}
+
+@media (max-width:1100px){#inicio .ds-panorama .ds-pulse{grid-template-columns:repeat(2,minmax(0,1fr))}
+#inicio .ds-panorama .ds-pulse a:nth-child(odd){padding-left:0;border-left:0}#inicio .ds-panorama .ds-pulse a:nth-child(n+3){margin-top:14px;padding-top:16px;border-top:1px solid var(--ds-rule-2)}}
+@media (max-width:760px){
+.page.active:not(#inicio){margin:0 calc(var(--ds-gutter)*-1);border-left:0;border-right:0;border-radius:0;padding:24px var(--ds-gutter) 36px}
+#inicio .ds-block{margin-left:calc(var(--ds-gutter)*-1);margin-right:calc(var(--ds-gutter)*-1);border-radius:0;border-left:0;border-right:0;padding:20px var(--ds-gutter)}
+#inicio .ds-ask-bar button{flex:1 1 100%}
+#inicio .ds-atlas{grid-template-columns:1fr}
+#inicio .ds-panorama .ds-pulse b{font-size:28px}
+}
 `;

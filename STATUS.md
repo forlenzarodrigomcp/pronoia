@@ -1,5 +1,12 @@
 # PRONOIA — estado operativo
 
+## Ajustes del rediseño tras el recorrido del propietario · 03/12/2026 (en rama y vista previa, sin fusionar)
+
+- **Pedidos del propietario sobre la vista previa:** «En pocas palabras» con recuadro de color; cifras a todo el ancho; Manual editorial fuera del primer nivel; botones de la portada más claros; cifras de portada mejor ubicadas y elegidas; nada de texto suelto sobre el fondo.
+- **Cambios:** «En pocas palabras» con fondo del tono de la zona; paredes de datos que reparten el ancho completo; Manual editorial en Biblioteca → Referencia (sigue accesible desde las herramientas); botones «Buscar en PRONOIA» y «Preparar consulta para tu IA» con su explicación; nuevo bloque «La provincia en cuatro cifras» separado del encabezado, con comparación y fuente: desocupación 8,1 % (Patagonia 6,3 %), personal industrial 6.845 (11.814 en oct. 2023), planta provincial 25.422 cargos (19.109 en 2019) y resultado financiero −$230.578 M en 2025 (superávit de $8.307 M en 2024), todas del núcleo y publicadas en Trabajo o Indicadores; Preparar y Conocimiento como bloques; todas las páginas sobre una hoja con cabecera teñida por zona.
+- **QA local:** suite 153/153; `qa-diseno` (ahora verifica que cada cifra de la portada figure en la sección enlazada), `qa-knowledge-browser`, `qa-barrios-herramientas`, `qa-editorial-territorial`, `qa-demographic-browser` y `qa-contexto-creador` aprobadas en escritorio y móvil.
+- **Vista previa:** se actualiza sola con cada push a la rama. Sin cambios en producción, datos, recuperación, consignas, acceso ni CSP. Sin fusión.
+
 ## Vista previa independiente del rediseño «Austral» · 03/12/2026 (autorizada por el propietario)
 
 - **Worker nuevo** `pronoia-vista-previa` (plan gratuito, sin recursos pagos ni cambios de facturación) en https://pronoia-vista-previa.forlenzarodrigomcp-1ff.workers.dev. Acceso con usuario `rodrigo` y un secreto `OWNER_PASSWORD` propio de este Worker (distinto del de producción; se entregó al propietario y no se registra aquí). URLs de versión desactivadas.

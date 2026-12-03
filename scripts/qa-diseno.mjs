@@ -24,6 +24,9 @@ try {
     assert.ok((await page.locator('[data-ds-today]').textContent()).length > 8, 'fecha de la portada');
     assert.equal(await page.locator('#agenda-home-next .ds-day').count(), 2);
     assert.equal(await page.locator('.ds-pulse a').count(), 4);
+    // Cada cifra de la portada está publicada en la sección a la que lleva.
+    for (const [href, value] of await page.$$eval('.ds-pulse a', as => as.map(a => [a.getAttribute('href').slice(1), a.querySelector('b').textContent.replace(/[^\d.,]/g, '')])))
+      assert.ok(await page.evaluate(([id, v]) => document.getElementById(id).textContent.includes(v), [href, value]), 'cifra ' + value + ' en ' + href);
     assert.equal(await page.locator('.ds-tabbar').isVisible(), mobile);
 
     // Pregunta → buscador general real.
