@@ -74,7 +74,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
  const namedBankJurisdiction=typeof assistantSources!=='undefined'&&!!assistantSources.get('banco-legislativo')?.matchesJurisdiction?.(query);
  const legislative=/\b(legislativ[oa]s?|legislatura|proyecto de ley|expedientes?|ordenanzas?)\b/.test(p.n)||namedBankJurisdiction&&/\b(proyectos?|iniciativas?|propuestas?)\b/.test(p.n);
  const placeNames={rg:'Río Grande',ush:'Ushuaia',tol:'Tolhuin'};
- const source=only||(exactTable?'mesa-electoral':radio?'censo2022':null)||(anniversary?'agenda-fueguina':charter?'normativa':legislative&&!legal.length?'banco-legislativo':null);
+ const source=only||(exactTable?'mesa-electoral':radio?'censo2022':null)||(anniversary?'agenda-fueguina':charter?'normativa':null);
  const budget=mode==='activity'?6000:p.budget;
  const accept=r=>admissible(p,r)&&(!comm||communicationEligible(evidenceRecord(r)));
  if(typeof registeredResearch!=='function')return selectComplete(priorSearch(query,limit,source,r=>includeDocument(r)&&accept(r),includeSource),budget,p.maxEach,researchReference,limit);
@@ -127,6 +127,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(!p.opinion&&(record.usage==='research_only'||record.sourceId==='actores')){trace.scope++;continue;}
   if(!accept(item)||legal.length&&!exactLaw(legal,item)||radio&&!String(item.label+' '+item.body).includes(radio[1])){trace.scope++;continue;}
   if(source&&source!==item.sourceId)continue;
+  if(legislative&&!namedBankJurisdiction&&item.sourceId==='banco-legislativo'&&!only&&!normal(item.scopeLabel).includes('tierra del fuego'))continue;
   if(source==='banco-legislativo'&&!lexicalScore(terms,item,stats))continue;
   if(legal.length||source){ranked.push({item,score:100+lexicalScore(terms,item,stats)});continue;}
   const lexical=lexicalScore(terms,item,stats);
@@ -159,7 +160,7 @@ searchAssistantSources=function(query,limit=8,only=null,includeDocument=()=>true
   if(!ranked.some(x=>x.item.sourceId==='normativa'&&exactLaw([key],x.item)))continue;
   for(let i=ranked.length-1;i>=0;i--){
    const item=ranked[i].item;
-   if(item.sourceId!=='normativa'&&exactLaw([key],item)&&!legal.some(other=>other!==key&&exactLaw([other],item)))ranked.splice(i,1);
+   if(!['normativa','series-estadisticas'].includes(item.sourceId)&&exactLaw([key],item)&&!legal.some(other=>other!==key&&exactLaw([other],item)))ranked.splice(i,1);
   }
  }
  const top=ranked[0]?.score||0;

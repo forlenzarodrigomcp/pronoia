@@ -829,3 +829,6 @@ Se recuperó el documento final de la conversación «Comparar guiones actuales 
 Pasaron 119 pruebas automatizadas y se verificaron los apartados completos en las 15 consultas generadas en navegador local para Actividades, guion y redes. La inclusión literal aumenta la extensión de las consultas. La prueba del presupuesto de contexto mide por separado el material, el manual y las instrucciones adicionales. Verificación de respuestas de un modelo externo pendiente.
 
 Revisión de la PR #87: se corrigió una instrucción heredada que obligaba a incorporar posiciones encontradas en antecedentes. El usuario define la voz y la posición; al explicar posiciones de terceros se conserva la atribución. El Creador dejó de recibir la identidad partidaria del entorno como instrucción de escritura. Las diez comparaciones anteriores son ilustrativas; no validan el efecto del sistema. Suite tras la corrección: 136/136.
+
+## Recuperación documental · 03/12/2026
+Base 7f72185. Etapa 1: biblioteca de series, coincidencia normativa y alcance del banco legislativo. Comparación de navegador en curso.

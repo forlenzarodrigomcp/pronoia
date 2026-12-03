@@ -39,6 +39,7 @@ getAssistantCorpus=function(){
  if(compactCorpus)return compactCorpus;
  // Keep complete long individual records available for detailed queries. Never index structured page containers.
  compactCorpus=priorCorpus().filter(r=>{
+  if(r.node?.matches?.('[data-series-group]'))return false;
   if(structuredPages.has(r.page?.id)||String(r.body||'').length>10000)return false;
   if(!r.node||r.kind||r.body.length<=3500)return true;
   // Oversized containers qualify only if they are a coherent table, figure or territorial record.
@@ -46,10 +47,25 @@ getAssistantCorpus=function(){
  });
  return compactCorpus;
 };
+if(typeof registerAssistantSource==='function'&&typeof document!=='undefined'){
+ const cards=Array.from(document.querySelectorAll('[data-series-group]'),node=>{
+  const label=node.querySelector('summary').textContent;
+  const unit=node.querySelector('thead th:last-child').textContent;
+  const observations=Array.from(node.querySelectorAll('tbody tr'),row=>row.cells[0].textContent+' · '+row.cells[1].textContent+' '+unit);
+  const link=node.querySelector('a');
+  const body=[label,...observations,node.querySelector('p').textContent,link.textContent+' · '+link.href].join('\n');
+  return {label,title:'Indicadores · Series estadísticas',body,referenceText:body+'\nSección: #indicadores',documentKind:'indicador',documentTopics:[node.dataset.seriesGroup,node.dataset.seriesLabel]};
+ });
+ registerAssistantSource('series-estadisticas',{search(query,limit=8){
+  const wanted=new Set(lexemes(query));
+  return cards.map(item=>({item,score:lexemes(item.label).filter(t=>wanted.has(t)&&!['tierra','fuego','fueguino','fueguina','rio','grande','ushuaia','tolhuin'].includes(t)&&!/^\d+$/.test(t)).length}))
+   .filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,limit).map(x=>x.item);
+ }});
+}
 const priorSearch=searchAssistantSources;
 const priorReference=researchReference;
 researchReference=function(item){
- const raw=priorReference(item);
+ const raw=item.sourceId==='series-estadisticas'?item.referenceText:priorReference(item);
  if(typeof mapResearchContext!=='undefined'&&item===mapResearchContext)return raw;
  return uniqueLines(raw);
 };
