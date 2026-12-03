@@ -33,12 +33,11 @@ try {
       assert.ok(await page.evaluate(([id, v]) => document.getElementById(id).textContent.includes(v), [href, value]), 'cifra ' + value + ' en ' + href);
     assert.equal(await page.locator('.ds-tabbar').isVisible(), mobile);
 
-    // Pregunta → buscador general real.
+    assert.equal(await page.locator('.ds-ask button').count(), 1);
     await page.locator('#ds-ask-input').fill('empleo público');
-    await page.locator('[data-ds-ask="buscar"]').click();
-    await page.locator('#results.active').waitFor();
-    assert.match(await page.locator('#results h2').textContent(), /\d+ fragmentos encontrados/);
-    assert.ok(await page.locator('#results article').count() > 0, 'el buscador encuentra fragmentos');
+    await page.getByRole('button', { name: /Preparar consulta para tu IA/ }).click();
+    await page.locator('#cuaderno.active').waitFor();
+    assert.equal(await page.locator('#research-question').inputValue(), 'empleo público');
 
     // Pregunta → Consulta real: la pregunta llega y la búsqueda de fuentes arma la consulta.
     await page.evaluate(() => { location.hash = 'inicio'; });

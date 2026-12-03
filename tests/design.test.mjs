@@ -56,11 +56,11 @@ test('Diseño: cada página del registro tiene zona visual', () => {
   assert.equal(zones.normativa, 'lib');
 });
 
-test('Diseño: la pregunta de la portada usa la Consulta y el buscador reales, sin simularlos', () => {
+test('Diseño: la pregunta de la portada prepara la Consulta real', () => {
   assert.match(designScript, /getElementById\('research-question'\)/);
   assert.match(designScript, /getElementById\('research-find'\)/);
   assert.match(designScript, /location\.hash='cuaderno'/);
-  assert.match(designScript, /search\.dispatchEvent\(new Event\('input'/);
+  assert.doesNotMatch(designScript, /data-ds-ask=buscar/);
   const html = page();
   for (const id of ['research-question', 'research-find', 'search']) assert.equal((html.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, id);
 });

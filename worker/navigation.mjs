@@ -206,10 +206,9 @@ export function homeMarkup(agenda) {
     '<div class="ds-brief-meta"><div class="eyebrow">' + esc(PAGES.inicio.eyebrow) + '</div><p class="ds-brief-date" data-ds-today></p></div>' +
     '<h1>Mesa de trabajo</h1>' +
     '<p class="ds-brief-lead"><strong class="editorial-emphasis">Investigá la provincia, contrastá los datos</strong> y prepará documentos con sus fuentes.</p>' +
-    '<div class="ds-ask" role="search"><label class="ds-visually-hidden" for="ds-ask-input">Pregunta o tema</label>' +
+    '<div class="ds-ask"><label class="ds-visually-hidden" for="ds-ask-input">Pregunta o tema</label>' +
     '<textarea id="ds-ask-input" rows="2" maxlength="1200" placeholder="¿Qué necesitás saber sobre Tierra del Fuego?"></textarea>' +
     '<div class="ds-ask-bar"><p class="ds-ask-hint">Enter ↵ prepara la consulta</p>' +
-    '<button type="button" class="ds-quiet" data-ds-ask="buscar"><span>Buscar en PRONOIA</span><small>Muestra lo que hay, al instante</small></button>' +
     '<button type="button" class="ds-go" data-ds-ask="investigar"><span>Preparar consulta para tu IA</span><small>Elige las fuentes y arma el pedido</small></button></div></div>' +
     '<div class="ds-try"><span>Probá</span>' + HOME_TRY.map(([label, q]) => '<button type="button" data-ds-try="' + esc(q) + '">' + esc(label) + '</button>').join('') + '</div>' +
     '</header>' +
